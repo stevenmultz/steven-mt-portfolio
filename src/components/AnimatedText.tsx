@@ -11,7 +11,7 @@ if (typeof window !== 'undefined') {
 
 interface AnimatedTextProps {
   text: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: any;
   className?: string;
   delay?: number;
   duration?: number;
