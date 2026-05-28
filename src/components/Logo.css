@@ -1,0 +1,59 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.logo-box {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+.logo-container:hover .logo-box {
+  /* Removed static scale and rotate */
+}
+
+.logo-blue {
+  background-color: var(--color-blue);
+  color: white;
+}
+
+.logo-yellow {
+  background-color: var(--color-yellow);
+  color: white;
+}
+
+.logo-green {
+  background-color: var(--color-green);
+  color: white;
+}
+
+.logo-red {
+  background-color: var(--color-red);
+  color: white;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+@keyframes shrinkBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.75); }
+}
+
+/* Sequential shrink animation */
+.logo-container:hover .logo-blue { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0s; }
+.logo-container:hover .logo-yellow { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.1s; }
+.logo-container:hover .logo-green { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.2s; }
+.logo-container:hover .logo-red { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.3s; }

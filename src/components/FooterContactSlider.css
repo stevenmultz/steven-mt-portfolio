@@ -1,0 +1,154 @@
+.footer-slider-container {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.slider-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+}
+
+.slider-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.slider-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  color: white;
+}
+
+.slide-bg-dark {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-content h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.mt-sm { margin-top: 1rem; }
+
+.slide-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.slide-inputs input,
+.slide-content textarea {
+  width: 100%;
+  padding: 0.75rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  font-family: inherit;
+  font-size: 1rem;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.slide-inputs input::placeholder,
+.slide-content textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.slide-inputs input:focus,
+.slide-content textarea:focus {
+  border-bottom-color: white;
+}
+
+.slide-content textarea {
+  resize: vertical;
+}
+
+.slider-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.slider-btn {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: flex-end;
+}
+
+.slider-btn:hover {
+  background: currentColor;
+  color: var(--color-bg) !important;
+}
+
+.slider-btn-outline {
+  background: transparent;
+  color: inherit;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.slider-btn-outline:hover {
+  opacity: 1;
+}
+
+.slider-indexes {
+  display: flex;
+  margin-top: 0.5rem;
+  gap: 4px;
+}
+
+.index-stripe {
+  flex: 1;
+  height: 8px;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.index-stripe:hover {
+  opacity: 0.7;
+}
+
+.index-stripe.active {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .slide-inputs {
+    grid-template-columns: 1fr;
+  }
+}
