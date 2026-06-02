@@ -10,7 +10,7 @@ import HeroWebGLBackground from './HeroWebGLBackground';
 import AnimatedText from './AnimatedText';
 import './HeroSection.css';
 
-export default function HeroSection() {
+export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement> }) {
   const container = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -35,9 +35,11 @@ export default function HeroSection() {
   };
 
   useGSAP(() => {
+    const triggerElement = masterPinRef?.current || '.portal-master-pin';
+
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '.portal-master-pin',
+        trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
         end: '+=250%',
         scrub: 2.5

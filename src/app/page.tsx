@@ -7,6 +7,7 @@ import Lenis from 'lenis';
 
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import SelectedWorksSection from '@/components/SelectedWorksSection';
 
 import './home.css';
 
@@ -15,11 +16,15 @@ if (typeof window !== 'undefined') {
 }
 
 import { useGSAP } from '@gsap/react';
+import React, { useRef } from 'react';
 
 export default function Home() {
+  const masterPinRef = useRef<HTMLDivElement>(null);
+
   useGSAP(() => {
+    if (!masterPinRef.current) return;
     ScrollTrigger.create({
-      trigger: '.portal-master-pin',
+      trigger: masterPinRef.current,
       start: 'top top',
       end: '+=250%',
       pin: true,
@@ -64,17 +69,20 @@ export default function Home() {
 
   return (
     <div className="home-fluid-body">
-      <div className="portal-master-pin" style={{ position: 'relative', width: '100vw' }}>
-        {/* Hero is absolute so it stays exactly at the top behind About */}
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100vh', zIndex: 1, overflow: 'hidden' }}>
-          <HeroSection />
-        </div>
-        
-        {/* About is relative so it provides the natural height for scrolling AFTER the pin */}
-        <div style={{ position: 'relative', zIndex: 2, width: '100%', pointerEvents: 'none' }}>
-          <AboutSection />
+      <div className="portal-master-pin" ref={masterPinRef} style={{ position: 'relative', width: '100vw', height: '100vh' }}>
+        {/* Hero takes exactly 100vh so it scrolls away naturally when pin releases, without empty gaps */}
+        <div style={{ position: 'relative', width: '100%', height: '100%', zIndex: 1, overflow: 'hidden' }}>
+          <HeroSection masterPinRef={masterPinRef} />
         </div>
       </div>
+      
+      {/* About is now OUTSIDE the pin so it scrolls naturally and native sticky works */}
+      <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
+        <AboutSection />
+      </div>
+      
+      {/* New Selected Works Section */}
+      <SelectedWorksSection />
     </div>
   );
 }

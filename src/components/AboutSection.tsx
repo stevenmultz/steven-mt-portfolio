@@ -1,136 +1,174 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AnimatedText from './AnimatedText';
 import './AboutSection.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const ArrowRight = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="5" y1="12" x2="19" y2="12"></line>
-    <polyline points="12 5 19 12 12 19"></polyline>
-  </svg>
-);
-
-const EXPERIENCE_DATA = [
+const ROLES_DATA = [
   {
     id: 1,
     company: "Freelance",
-    role: "Fullstack Developer",
-    year: "2024 - Present"
+    role: "Freelance Fullstack Web Developer",
+    duration: "1 Year",
+    timeline: "2024 - Present"
   },
   {
     id: 2,
     company: "NTT DATA",
-    role: "Software & Network Engineer",
-    year: "2023 - 2024"
+    role: "Software Engineer Intern",
+    duration: "6 Months",
+    timeline: "2024"
   },
   {
     id: 3,
-    company: "Panca Budi",
-    role: "Java Backend Engineer",
-    year: "2022 - 2023"
-  }
-];
-
-const EDUCATION_DATA = [
+    company: "NTT DATA",
+    role: "Network Infrastructure Intern",
+    duration: "6 Months",
+    timeline: "2023 - 2024"
+  },
   {
-    id: 1,
-    school: "Bina Nusantara University",
-    degree: "Computer Engineering (Computer Vision)",
-    year: "Grad. 2025"
+    id: 4,
+    company: "Panca Budi",
+    role: "Full-Time Java Backend Engineer",
+    duration: "1 Year",
+    timeline: "2022 - 2023"
   }
 ];
 
 export default function AboutSection() {
   const container = useRef<HTMLDivElement>(null);
-  const [openExp, setOpenExp] = useState<number | null>(null);
+
+  const scrollToRole = (index: number) => {
+    if (container.current) {
+      const rect = container.current.getBoundingClientRect();
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      // Because the wrapper is 400vh tall, scrolling down 100vh = 1 role slide.
+      // So target = Top of wrapper + (index * 100vh)
+      const targetY = rect.top + scrollTop + (index * window.innerHeight);
+      
+      window.scrollTo({
+        top: targetY,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   useGSAP(() => {
-    // Master Portal Fade-In Timeline
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.portal-master-pin',
-        start: 'top top',
-        end: '+=250%',
-        scrub: 2.5
-      }
-    });
+    let mm = gsap.matchMedia();
 
-    // 1. Hold invisible for the first 85% of the scroll
-    tl.set(container.current, { opacity: 0, pointerEvents: 'none' })
-      .to(container.current, { opacity: 0, duration: 8.5 }) 
-      // 2. Fade the black background in over the white blob in the last 15%
-      .to(container.current, { opacity: 1, pointerEvents: 'auto', duration: 1.5, ease: 'none' });
-
-    // 3. Staggered slide-up of content inside the About Section (scrubs together with the end of the fade)
-    tl.fromTo('.reveal-item', 
+    // 1. Entrance Animation (All devices)
+    gsap.fromTo('.reveal-item', 
       { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, stagger: 0.15, duration: 2, ease: 'power3.out' },
-      "-=1" // Start sliding up slightly before the background finishes fading in
+      { 
+        opacity: 1, 
+        y: 0, 
+        stagger: 0.15, 
+        duration: 1.5, 
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-sticky-container',
+          start: 'top 75%',
+          toggleActions: 'play none none reverse'
+        }
+      }
     );
 
-  }, { scope: container });
+    // 2. The Main Pinned Scrub Timeline (Desktop ONLY)
+    mm.add("(min-width: 1024px)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1, // Smooth scrub
+          snap: {
+            snapTo: 1 / (ROLES_DATA.length - 1),
+            duration: 0.5,
+            ease: 'power2.inOut'
+          },
+          onUpdate: (self) => {
+            // Sync Progress Bar
+            gsap.set('.about-progress-bar', { height: `${self.progress * 100}%` });
+
+            // Sync Active Index exactly to the timeline
+            const currentIndex = Math.round(self.progress * (ROLES_DATA.length - 1));
+            document.querySelectorAll('.about-index-list li').forEach((el, idx) => {
+              if (idx === currentIndex) {
+                el.classList.add('active');
+              } else {
+                el.classList.remove('active');
+              }
+            });
+          }
+        }
+      });
+
+      // Animate the right column sliding UP based on scroll
+      tl.to('.roles-scroll-container', {
+        y: `-${(ROLES_DATA.length - 1) * 100}vh`,
+        ease: 'none'
+      });
+    });
+
+  }, { scope: container, dependencies: [] });
 
   return (
-    <section id="about" className="page-section bg-black" ref={container} style={{ opacity: 0, pointerEvents: 'none' }}>
-      <div className="container about-minimal-container">
-        
-        {/* Minimalist Headline */}
-        <div className="reveal-item minimal-headline-wrapper">
-          <h2 className="minimal-headline">
-            Blending <span className="text-highlight">Computer Vision</span>, <span className="text-highlight">AI</span>, and <span className="text-highlight">Fullstack Engineering</span> into seamless digital experiences.
-          </h2>
-        </div>
-
-        {/* Experience & Education */}
-        <div className="minimal-lists-wrapper">
+    <section id="about" className="page-section bg-black about-section-wrapper" ref={container}>
+      {/* Sticky container that locks to the screen */}
+      <div className="about-sticky-container">
+        <div className="container about-minimal-container">
           
-          <div className="reveal-item minimal-list-column">
-            <span className="minimal-list-title">Experience</span>
-            <div className="minimal-accordion">
-              {EXPERIENCE_DATA.map((item) => (
-                <div 
-                  key={item.id} 
-                  className={`minimal-item ${openExp === item.id ? 'open' : ''}`}
-                  onClick={() => setOpenExp(openExp === item.id ? null : item.id)}
-                >
-                  <div className="minimal-item-header">
-                    <span className="minimal-item-role">{item.role}</span>
-                    <span className="minimal-item-company">{item.company}</span>
-                    <span className="minimal-item-year">{item.year}</span>
-                    <span className="minimal-item-icon">
-                      <ArrowRight />
-                    </span>
-                  </div>
-                </div>
-              ))}
+          <div className="about-split-layout">
+            {/* LEFT COLUMN: INDEX (Static inside sticky) */}
+            <div className="about-index-col">
+              <span className="minimal-list-title reveal-item">Roles & Expertise</span>
+              <div className="about-index-wrapper">
+                <div className="about-progress-track"></div>
+                <div className="about-progress-bar"></div>
+                <ul className="about-index-list">
+                  {ROLES_DATA.map((item, index) => (
+                    <li 
+                      key={item.id} 
+                      id={`index-item-${index}`} 
+                      className={`reveal-item ${index === 0 ? 'active' : ''}`}
+                      onClick={() => scrollToRole(index)}
+                    >
+                      <span className="index-number">0{index + 1}</span>
+                      <span className="index-role">{item.role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
 
-          <div className="reveal-item minimal-list-column">
-            <span className="minimal-list-title">Education</span>
-            <div className="minimal-accordion">
-              {EDUCATION_DATA.map((item) => (
-                <div key={item.id} className="minimal-item static">
-                  <div className="minimal-item-header">
-                    <span className="minimal-item-role">{item.degree}</span>
-                    <span className="minimal-item-company">{item.school}</span>
-                    <span className="minimal-item-year">{item.year}</span>
+            {/* RIGHT COLUMN: CONTENT (GSAP Translated) */}
+            <div className="about-content-col">
+              <div className="roles-scroll-container">
+                {ROLES_DATA.map((item, index) => (
+                  <div key={item.id} className="role-scroll-block" id={`role-block-${index}`}>
+                    <div className="role-block-content">
+                      <span className="role-block-company">{item.company}</span>
+                      <h3 className="role-block-title">{item.role}</h3>
+                      <div className="role-block-meta">
+                        <span className="role-block-timeline">{item.timeline}</span>
+                        <span className="meta-divider">/</span>
+                        <span className="role-block-duration">{item.duration}</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+            
           </div>
 
         </div>
-
       </div>
     </section>
   );

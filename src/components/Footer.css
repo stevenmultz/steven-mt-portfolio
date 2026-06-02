@@ -1,133 +1,135 @@
-.footer {
+.footer-minimal {
+  padding: 15vh 4vw 2vh;
   position: relative;
-  background-color: #050505;
-  color: white;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 6rem;
-  padding-bottom: 2rem;
-  overflow: hidden; /* For the massive text */
-  z-index: 1;
+  z-index: 10;
 }
 
-.footer-split-layout {
-  display: flex;
-  justify-content: space-between;
-  gap: 4rem;
-  position: relative;
-  z-index: 2;
-  flex-wrap: wrap;
-}
-
-.footer-left {
-  flex: 1;
-  min-width: 300px;
+.footer-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
-/* Massive Background Typography */
-.footer-massive-text {
-  position: absolute;
-  top: -15%;
-  left: -5%;
-  font-size: 15vw; /* Massive */
+/* Massive CTA */
+.footer-massive-cta {
+  width: 100%;
+  margin-bottom: 5vh;
+}
+
+.cta-link {
+  font-size: clamp(3rem, 12vw, 15rem);
   font-weight: 900;
-  color: rgba(255, 255, 255, 0.03); /* Barely visible */
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 0;
+  line-height: 0.9;
   letter-spacing: -0.05em;
-  user-select: none;
+  color: white;
+  text-decoration: none;
+  display: block;
+  transition: opacity 0.4s ease;
+  word-wrap: break-word;
 }
 
-.footer-brand-content {
-  position: relative;
-  z-index: 2;
+.cta-link-hover {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+.cta-link:hover .cta-link-hover {
+  color: white;
+  -webkit-text-stroke: 0px transparent;
+}
+
+/* Divider */
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
   margin-bottom: 4rem;
 }
 
-.footer-tagline {
-  margin-top: 1.5rem;
-  max-width: 350px;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.footer-location-time {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 1.5rem;
-  font-family: monospace;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-}
-
-.footer-links {
+/* Info Row */
+.footer-info-row {
   display: flex;
-  gap: 4rem;
-  position: relative;
-  z-index: 2;
+  flex-direction: column;
+  gap: 3rem;
+  margin-bottom: 8rem;
 }
 
-.footer-column h4 {
-  font-weight: 700;
-  margin-bottom: 1.5rem;
+@media (min-width: 768px) {
+  .footer-info-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.footer-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1rem;
+}
+
+.footer-value {
+  font-size: 1.1rem;
   color: white;
-  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.footer-value.link-hover {
+  position: relative;
+  width: max-content;
+}
+
+.footer-value.link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+
+.footer-value.link-hover:hover::after {
+  width: 100%;
+}
+
+/* Copyright & Back to Top */
+.footer-copyright {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (min-width: 768px) {
+  .footer-copyright {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.back-to-top {
+  cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  transition: color 0.3s ease;
 }
 
-.footer-column a, .footer-text-links a {
-  display: block;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 0.75rem;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.footer-column a:hover, .footer-text-links a:hover {
+.back-to-top:hover {
   color: white;
-  transform: translateX(5px);
-}
-
-/* Bottom Copyright */
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 2rem;
-  margin-top: 5rem;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-}
-
-.copyright-text {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: 0.05em;
-}
-
-@media (max-width: 900px) {
-  .footer {
-    padding-top: 4rem;
-  }
-  
-  .footer-split-layout {
-    flex-direction: column;
-    gap: 3rem;
-  }
-  
-  .footer-massive-text {
-    font-size: 20vw;
-    top: -5%;
-  }
-  
-  .footer-links {
-    gap: 2.5rem;
-    flex-wrap: wrap;
-  }
 }
