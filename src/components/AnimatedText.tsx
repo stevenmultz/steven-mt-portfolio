@@ -18,6 +18,7 @@ interface AnimatedTextProps {
   stagger?: number;
   splitType?: 'words' | 'lines' | 'chars';
   style?: React.CSSProperties;
+  colorfulAppearance?: boolean;
 }
 
 export default function AnimatedText({
@@ -28,7 +29,8 @@ export default function AnimatedText({
   duration = 1,
   stagger = 0.03,
   splitType = 'words',
-  style
+  style,
+  colorfulAppearance = false
 }: AnimatedTextProps) {
   const containerRef = useRef<HTMLElement>(null);
 
@@ -53,6 +55,30 @@ export default function AnimatedText({
         }
       }
     );
+
+    if (colorfulAppearance) {
+      const colors = ['#2563eb', '#eab308', '#16a34a', '#dc2626']; // Blue, Yellow, Green, Red
+      elements.forEach((el, i) => {
+        const color = colors[i % 4];
+        
+        // Pulse color
+        gsap.to(el, {
+          color: color,
+          textShadow: `0 10px 20px ${color}80`,
+          duration: 0.4,
+          delay: delay + (i * stagger),
+        });
+        
+        // Fade back to normal and clear props so CSS hover takes over smoothly
+        gsap.to(el, {
+          color: 'white',
+          textShadow: 'none',
+          duration: 0.6,
+          delay: delay + (i * stagger) + 0.8,
+          clearProps: 'color,textShadow'
+        });
+      });
+    }
   }, { scope: containerRef });
 
   // Simple split implementation since we can't guarantee GSAP SplitText is available

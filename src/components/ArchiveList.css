@@ -35,13 +35,13 @@
 .archive-title-col {
   width: 75%;
   font-weight: 500;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 
 .archive-icon-col {
   width: 5%;
   text-align: right;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 300;
 }
 
@@ -58,7 +58,7 @@
 
 .archive-details-content {
   padding: 0 5% var(--spacing-lg) 20%;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.6;
   max-width: 800px;
   color: rgba(255, 255, 255, 0.9);
@@ -76,11 +76,11 @@
   .archive-date-col {
     width: 100%;
     margin-bottom: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.8rem;
   }
   .archive-title-col {
     width: 85%;
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   .archive-icon-col {
     width: 15%;

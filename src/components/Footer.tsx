@@ -30,10 +30,15 @@ export default function Footer() {
         
         {/* Left Side: Footer Branding and Links */}
         <div className="footer-left">
-          <div className="footer-brand">
+          {/* Massive Typography Background */}
+          <div className="footer-massive-text" aria-hidden="true">
+            STEVEN MULYA
+          </div>
+
+          <div className="footer-brand-content">
             <Logo />
             <p className="footer-tagline">Crafting digital experiences that inspire and perform. Let's build something extraordinary together.</p>
-            <p style={{ fontSize: '0.875rem', color: 'var(--color-text-light)', marginTop: '0.5rem' }}>
+            <p className="footer-location-time">
               Jakarta, Indonesia<br/>
               {wibTime}
             </p>
@@ -49,8 +54,8 @@ export default function Footer() {
               <h4>Connect</h4>
               <div className="footer-text-links">
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="mailto:hello@mulatama.com">Email</a>
-                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="mailto:stevenmulya@gmail.com">Email</a>
+                <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </div>
             </div>
           </div>

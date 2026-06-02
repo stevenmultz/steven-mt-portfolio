@@ -2,15 +2,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: var(--spacing-lg);
-  padding-bottom: var(--spacing-lg);
+  padding: 1.5rem 4vw; /* Slightly smaller initial padding */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
   background-color: transparent;
-  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.4s ease, color 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.4s ease, color 0.3s ease, background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
 }
 
 .navbar-hidden {
@@ -25,6 +24,10 @@
 
 .navbar-light {
   color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 4vw; /* Shrinks compactly when scrolled */
 }
 
 .menu-open-mode {
@@ -50,29 +53,60 @@
   border-radius: 0;
   display: inline-block;
   text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.4s cubic-bezier(0.7, 0, 0.3, 1), color 0.4s ease;
+}
+
+.nav-link-content {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.nav-text {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.nav-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 1.1em;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.nav-link:hover .nav-text {
+  transform: translateY(-100%);
+}
+
+.nav-link:hover .nav-icon {
+  transform: translateY(0);
 }
 
 /* Color Highlights on Hover */
-.navbar .nav-home:hover { 
+.navbar .hover-blue:hover { 
   background-color: var(--color-blue);
   color: white;
-  transform: scale(1.05);
 }
-.navbar .nav-features:hover { 
+.navbar .hover-yellow:hover { 
   background-color: var(--color-yellow);
   color: black;
-  transform: scale(1.05);
 }
-.navbar .nav-projects:hover { 
+.navbar .hover-green:hover { 
   background-color: var(--color-green);
   color: white;
-  transform: scale(1.05);
 }
-.navbar .nav-community:hover { 
+.navbar .hover-red:hover { 
   background-color: var(--color-red);
   color: white;
-  transform: scale(1.05);
 }
 
 /* Let's Talk Button - Simple, Immersive, No Border Radius */
@@ -85,7 +119,7 @@
   background-color: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -205,7 +239,7 @@
 }
 
 .mobile-nav-link {
-  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-size: clamp(2rem, 8vw, 3rem);
   font-weight: 700;
   text-decoration: none;
   color: var(--color-text);
@@ -225,7 +259,7 @@
   background-color: var(--color-text);
   color: var(--color-bg);
   border: none;
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -248,7 +282,7 @@
 
 .mobile-menu-footer-title {
   color: var(--color-text-light);
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   letter-spacing: 0.15em;
   font-weight: 600;
 }
@@ -261,7 +295,7 @@
 
 .mobile-social-link-text {
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--color-text);
   text-decoration: none;
   opacity: 0.8;
@@ -285,7 +319,9 @@
     display: flex;
   }
   .navbar {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+    padding: 1rem 5vw;
+  }
+  .navbar-light {
+    padding: 0.75rem 5vw;
   }
 }

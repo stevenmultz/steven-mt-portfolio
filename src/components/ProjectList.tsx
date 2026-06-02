@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -14,74 +14,40 @@ const projects = [
 
 export default function ProjectList() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const cursorImageRef = useRef<HTMLDivElement>(null);
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
   useGSAP(() => {
-    // Reveal animation for list items
-    gsap.fromTo('.project-list-item', 
-      { opacity: 0, y: 50 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        stagger: 0.1, 
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%',
+    gsap.utils.toArray('.simple-project-card').forEach((card: any) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%'
+          }
         }
-      }
-    );
+      );
+    });
   }, { scope: containerRef });
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (cursorImageRef.current) {
-        gsap.to(cursorImageRef.current, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.4,
-          ease: 'power3.out',
-        });
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
-    <div className="project-list-container" ref={containerRef}>
-      <div className="project-list">
-        {projects.map((project, index) => (
-          <Link 
-            href={`/projects/${project.id}`} 
-            key={project.id}
-            className="project-list-item"
-            onMouseEnter={() => setHoveredProject(project.image)}
-            onMouseLeave={() => setHoveredProject(null)}
-          >
-            <div className="project-list-number">0{index + 1}</div>
-            <h3 className="project-list-title">{project.title}</h3>
-            <div className="project-list-category">{project.category}</div>
+    <div className="simple-project-grid" ref={containerRef}>
+      {projects.map((project, index) => (
+        <div className="simple-project-card" key={project.id}>
+          <Link href={`/projects/${project.id}`} className="simple-project-link">
+            <div className="simple-project-image-wrapper">
+              <img src={project.image} alt={project.title} className="simple-project-image" />
+              <div className="simple-project-overlay">
+                <span>View Case Study</span>
+              </div>
+            </div>
+            <div className="simple-project-info">
+              <h3 className="simple-project-title">{project.title}</h3>
+              <p className="simple-project-category">{project.category}</p>
+            </div>
           </Link>
-        ))}
-      </div>
-
-      <div 
-        ref={cursorImageRef} 
-        className={`cursor-image-reveal ${hoveredProject ? 'active' : ''}`}
-      >
-        {projects.map((project) => (
-          <img 
-            key={project.id} 
-            src={project.image} 
-            alt={project.title} 
-            className={`cursor-img ${hoveredProject === project.image ? 'visible' : ''}`}
-          />
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }

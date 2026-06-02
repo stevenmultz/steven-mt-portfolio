@@ -52,8 +52,9 @@ function LiquidBlob({ onClick }: { onClick: () => void }) {
       
       // Smooth scale on hover + Scroll progress
       const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
-      const maxScroll = typeof window !== 'undefined' ? window.innerHeight : 1000;
-      const scrollProgress = Math.min(scrollY / maxScroll, 1);
+      // The pin distance is 250vh, so we use 2.5 * innerHeight for our progress max
+      const pinDistance = typeof window !== 'undefined' ? window.innerHeight * 2.5 : 1000;
+      const scrollProgress = Math.min(scrollY / pinDistance, 1);
       
       const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
       const mobileMultiplier = isMobile ? 0.65 : 1.0;
@@ -65,8 +66,12 @@ function LiquidBlob({ onClick }: { onClick: () => void }) {
       } else {
         // Lerp based scaling after entrance is complete
         const baseScale = hovered ? 1.1 : 1;
-        const finalScale = (baseScale + (scrollProgress * 2.5)) * mobileMultiplier;
-        meshRef.current.scale.lerp(new THREE.Vector3(finalScale, finalScale, finalScale), 0.1);
+        // Exponential scale: grows slowly at first, then explodes massively at the end to engulf the camera
+        const explosionScale = Math.pow(scrollProgress, 5) * 60;
+        const finalScale = (baseScale + explosionScale) * mobileMultiplier;
+        
+        // Fast lerp so it keeps up with fast scrolling
+        meshRef.current.scale.lerp(new THREE.Vector3(finalScale, finalScale, finalScale), 0.15);
       }
     }
   });
@@ -91,6 +96,7 @@ function LiquidBlob({ onClick }: { onClick: () => void }) {
           roughness={0.4}
           distort={0.4}
           speed={2}
+          side={THREE.DoubleSide}
         />
       </mesh>
     </Float>

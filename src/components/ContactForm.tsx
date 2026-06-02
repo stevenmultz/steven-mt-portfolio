@@ -44,7 +44,7 @@ export default function ContactForm() {
 
       {formStatus === 'success' ? (
         <div className="contact-success contact-animate">
-          <div className="logo-box logo-green" style={{ width: 48, height: 48, borderRadius: '50%', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 24 }}>✓</div>
+          <div className="logo-box logo-green" style={{ width: 48, height: 48, borderRadius: '50%', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 20 }}>✓</div>
           <h3>Message Received</h3>
           <p>We'll get back to you within 24 hours.</p>
         </div>

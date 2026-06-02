@@ -1,0 +1,22 @@
+.bg-red {
+  background-color: var(--color-red);
+  color: white;
+}
+
+.archive-section {
+  position: relative;
+  z-index: 2;
+}
+
+.archive-header {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.text-white-light {
+  color: rgba(255,255,255,0.8) !important;
+}
+
+.archive-wrapper {
+  --color-border: rgba(255,255,255,0.2);
+  --color-text-light: rgba(255,255,255,0.7);
+}

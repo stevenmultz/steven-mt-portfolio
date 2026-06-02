@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   font-family: monospace;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
   transition: transform 0.2s ease;
 }
@@ -43,7 +43,7 @@
 
 .logo-text {
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1rem;
   letter-spacing: -0.02em;
 }
 

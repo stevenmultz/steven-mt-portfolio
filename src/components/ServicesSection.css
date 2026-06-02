@@ -1,0 +1,43 @@
+.bg-yellow {
+  background-color: var(--color-yellow);
+  color: black;
+}
+
+.services-header {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 2rem;
+  margin-bottom: 4rem;
+}
+
+.services-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4rem;
+}
+
+.service-number {
+  font-family: monospace;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.text-blue { color: var(--color-blue); }
+.text-red { color: var(--color-red); }
+.text-green { color: var(--color-green); }
+
+.service-heading {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-desc {
+  color: rgba(0,0,0,0.7) !important;
+  line-height: 1.6;
+  font-size: 1rem;
+}
