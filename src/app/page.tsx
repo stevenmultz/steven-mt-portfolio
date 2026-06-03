@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 import HeroSection from '@/components/HeroSection';
+import YellowSection from '@/components/YellowSection';
 import AboutSection from '@/components/AboutSection';
 import SelectedWorksSection from '@/components/SelectedWorksSection';
 
@@ -75,6 +76,8 @@ export default function Home() {
           <HeroSection masterPinRef={masterPinRef} />
         </div>
       </div>
+      
+      <YellowSection />
       
       {/* About is now OUTSIDE the pin so it scrolls naturally and native sticky works */}
       <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>

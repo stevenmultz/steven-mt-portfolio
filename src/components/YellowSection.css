@@ -1,0 +1,26 @@
+.yellow-section {
+  background-color: #facc15;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 4rem 2rem;
+  color: #1a1a1a;
+}
+
+.yellow-section-content {
+  text-align: center;
+  max-width: 800px;
+}
+
+.yellow-section-content h2 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.yellow-section-content p {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}

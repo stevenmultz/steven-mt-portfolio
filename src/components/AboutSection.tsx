@@ -79,47 +79,55 @@ export default function AboutSection() {
       }
     );
 
-    // 2. The Main Pinned Scrub Timeline (Desktop ONLY)
+    // 2. The Main Index Animation Timeline (Desktop ONLY)
     mm.add("(min-width: 1024px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1, // Smooth scrub
-          snap: {
-            snapTo: 1 / (ROLES_DATA.length - 1),
-            duration: 0.5,
-            ease: 'power2.inOut'
-          },
-          onUpdate: (self) => {
-            // Sync Progress Bar
-            gsap.set('.about-progress-bar', { height: `${self.progress * 100}%` });
+      const blocks = gsap.utils.toArray('.role-scroll-block') as HTMLElement[];
+      const listItems = gsap.utils.toArray('.about-index-list li') as HTMLElement[];
+      const progressBar = document.querySelector('.about-progress-bar') as HTMLElement;
 
-            // Sync Active Index exactly to the timeline
-            const currentIndex = Math.round(self.progress * (ROLES_DATA.length - 1));
-            document.querySelectorAll('.about-index-list li').forEach((el, idx) => {
-              if (idx === currentIndex) {
-                el.classList.add('active');
-              } else {
-                el.classList.remove('active');
-              }
-            });
+      const updateActiveItem = (index: number) => {
+        listItems.forEach((el, idx) => {
+          if (idx === index) {
+            el.classList.add('active');
+            if (progressBar) {
+              // Exact pixel height to the bottom of the active item ensures perfect precision
+              const targetHeight = el.offsetTop + el.offsetHeight;
+              gsap.to(progressBar, {
+                height: targetHeight,
+                duration: 0.4,
+                ease: 'power3.out',
+                overwrite: true
+              });
+            }
+          } else {
+            el.classList.remove('active');
           }
-        }
-      });
+        });
+      };
 
-      // Animate the right column sliding UP based on scroll
-      tl.to('.roles-scroll-container', {
-        y: `-${(ROLES_DATA.length - 1) * 100}vh`,
-        ease: 'none'
+      // Initialize the progress bar position perfectly based on actual DOM dimensions
+      setTimeout(() => updateActiveItem(0), 100);
+
+      blocks.forEach((block, index) => {
+        ScrollTrigger.create({
+          trigger: block,
+          start: 'top 50%', // Triggers exactly when block reaches the center of the screen
+          end: 'bottom 50%',
+          onEnter: () => updateActiveItem(index),
+          onEnterBack: () => updateActiveItem(index),
+        });
       });
     });
 
   }, { scope: container, dependencies: [] });
 
   return (
-    <section id="about" className="page-section bg-black about-section-wrapper" ref={container}>
+    <section 
+      id="about" 
+      className="page-section bg-black about-section-wrapper" 
+      ref={container}
+      style={{ '--roles-count': ROLES_DATA.length } as React.CSSProperties}
+    >
       {/* Sticky container that locks to the screen */}
       <div className="about-sticky-container">
         <div className="container about-minimal-container">

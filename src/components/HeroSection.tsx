@@ -10,7 +10,7 @@ import HeroWebGLBackground from './HeroWebGLBackground';
 import AnimatedText from './AnimatedText';
 import './HeroSection.css';
 
-export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement> }) {
+export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 

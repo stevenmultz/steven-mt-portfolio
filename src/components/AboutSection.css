@@ -23,41 +23,43 @@
 .about-split-layout {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 2rem;
+}
+
+@media (max-width: 1023px) {
+  .about-index-col {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {
   .about-section-wrapper {
-    height: 400vh; /* 4 roles * 100vh */
+    /* Height is now dictated natively by the right column content */
   }
   .about-sticky-container {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
+    position: relative;
   }
   .about-minimal-container {
     padding: 0;
-    height: 100vh;
   }
   .about-split-layout {
     flex-direction: row;
     align-items: flex-start;
     gap: 8rem;
-    height: 100vh;
+    position: relative;
   }
   .about-index-col {
+    position: sticky;
+    top: 0;
     width: 30%;
     flex-shrink: 0;
     height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    position: relative;
   }
   .about-content-col {
     width: 70%;
-    height: 100vh;
     position: relative;
   }
 }
