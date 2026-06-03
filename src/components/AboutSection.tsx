@@ -14,169 +14,112 @@ const ROLES_DATA = [
   {
     id: 1,
     company: "Freelance",
-    role: "Freelance Fullstack Web Developer",
+    role: "Freelance Full-Stack Developer",
     duration: "1 Year",
-    timeline: "2024 - Present"
+    timeline: "2024 - Present",
+    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
   },
   {
     id: 2,
     company: "NTT DATA",
-    role: "Software Engineer Intern",
+    role: "Software Engineering Intern (Python)",
     duration: "6 Months",
-    timeline: "2024"
+    timeline: "2024",
+    description: "Developed an automated Python solution to parse complex network device logs and generate streamlined PDF reports. This initiative optimized internal operations, turning a 3-day manual reporting task into an automated process completed in minutes"
   },
   {
     id: 3,
     company: "NTT DATA",
-    role: "Network Infrastructure Intern",
+    role: "Network Engineer Intern",
     duration: "6 Months",
-    timeline: "2023 - 2024"
+    timeline: "2023 - 2024",
+    description: "Responsible for the staging, testing, and quality assurance of incoming and outgoing enterprise network devices, including servers, switches, and routers. Conducted on-site visits to client data centers for hardware deployment, system updates, and active troubleshooting"
   },
   {
     id: 4,
     company: "Panca Budi",
-    role: "Full-Time Java Backend Engineer",
+    role: "Backend Engineer (Java)",
     duration: "1 Year",
-    timeline: "2022 - 2023"
+    timeline: "2022 - 2023",
+    description: "Focused on the end-to-end development of robust backend systems. Responsibilities include building Java microservices, ensuring code reliability through rigorous unit testing, managing version control via Git, and streamlining deployments with CI/CD pipeline automation"
   }
 ];
 
 export default function AboutSection() {
-  const container = useRef<HTMLDivElement>(null);
-
-  const scrollToRole = (index: number) => {
-    const block = document.getElementById(`role-block-${index}`);
-    if (block) {
-      const rect = block.getBoundingClientRect();
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      // Scroll so the center of the block is perfectly in the center of the screen
-      const targetY = rect.top + scrollTop + (rect.height / 2) - (window.innerHeight / 2);
-      
-      window.scrollTo({
-        top: targetY,
-        behavior: 'smooth'
-      });
-    }
-  };
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-
-    // 1. Entrance Animation (All devices)
-    gsap.fromTo('.reveal-item', 
-      { opacity: 0, y: 40 },
+    // Section Header Entrance
+    gsap.fromTo('.roles-header-anim', 
+      { opacity: 0, y: 50 },
       { 
         opacity: 1, 
         y: 0, 
-        stagger: 0.15, 
-        duration: 1.5, 
+        duration: 1.2, 
+        stagger: 0.1, 
         ease: 'power3.out',
         scrollTrigger: {
-          trigger: '.about-sticky-container',
-          start: 'top 75%',
+          trigger: sectionRef.current,
+          start: 'top 80%',
           toggleActions: 'play none none reverse'
         }
       }
     );
 
-    // 2. The Main Index Animation Timeline (Desktop ONLY)
-    mm.add("(min-width: 1024px)", () => {
-      const blocks = gsap.utils.toArray('.role-scroll-block') as HTMLElement[];
-      const listItems = gsap.utils.toArray('.about-index-list li') as HTMLElement[];
-      const progressBar = document.querySelector('.about-progress-bar') as HTMLElement;
-
-      const updateActiveItem = (index: number) => {
-        listItems.forEach((el, idx) => {
-          if (idx === index) {
-            el.classList.add('active');
-            if (progressBar) {
-              // Exact pixel height to the bottom of the active item ensures perfect precision
-              const targetHeight = el.offsetTop + el.offsetHeight;
-              gsap.to(progressBar, {
-                height: targetHeight,
-                duration: 0.4,
-                ease: 'power3.out',
-                overwrite: true
-              });
-            }
-          } else {
-            el.classList.remove('active');
-          }
-        });
-      };
-
-      // Initialize the progress bar position perfectly based on actual DOM dimensions
-      setTimeout(() => updateActiveItem(0), 100);
-
-      blocks.forEach((block, index) => {
-        ScrollTrigger.create({
-          trigger: block,
-          start: 'top 50%', // Triggers exactly when block reaches the center of the screen
-          end: 'bottom 50%',
-          onEnter: () => updateActiveItem(index),
-          onEnterBack: () => updateActiveItem(index),
-        });
-      });
-    });
-
-  }, { scope: container, dependencies: [] });
+    // List Items Entrance
+    gsap.fromTo('.role-item-anim',
+      { opacity: 0, x: -30 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.roles-list',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        }
+      }
+    );
+  }, { scope: sectionRef });
 
   return (
-    <section 
-      id="about" 
-      className="page-section bg-black about-section-wrapper" 
-      ref={container}
-      style={{ '--roles-count': ROLES_DATA.length } as React.CSSProperties}
-    >
-      {/* Sticky container that locks to the screen */}
-      <div className="about-sticky-container">
-        <div className="container about-minimal-container">
-          
-          <div className="about-split-layout">
-            {/* LEFT COLUMN: INDEX (Static inside sticky) */}
-            <div className="about-index-col">
-              <span className="minimal-list-title reveal-item">Roles & Expertise</span>
-              <div className="about-index-wrapper">
-                <div className="about-progress-track"></div>
-                <div className="about-progress-bar"></div>
-                <ul className="about-index-list">
-                  {ROLES_DATA.map((item, index) => (
-                    <li 
-                      key={item.id} 
-                      id={`index-item-${index}`} 
-                      className={`reveal-item ${index === 0 ? 'active' : ''}`}
-                      onClick={() => scrollToRole(index)}
-                    >
-                      <span className="index-number">0{index + 1}</span>
-                      <span className="index-role">{item.role}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: CONTENT (GSAP Translated) */}
-            <div className="about-content-col">
-              <div className="roles-scroll-container">
-                {ROLES_DATA.map((item, index) => (
-                  <div key={item.id} className="role-scroll-block" id={`role-block-${index}`}>
-                    <div className="role-block-content">
-                      <span className="role-block-company">{item.company}</span>
-                      <h3 className="role-block-title">{item.role}</h3>
-                      <div className="role-block-meta">
-                        <span className="role-block-timeline">{item.timeline}</span>
-                        <span className="meta-divider">/</span>
-                        <span className="role-block-duration">{item.duration}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-          </div>
-
+    <section id="about" className="page-section bg-black roles-section" ref={sectionRef}>
+      <div className="container roles-container">
+        
+        <div className="roles-header">
+          <span className="minimal-list-title roles-header-anim">Roles & Expertise</span>
+          <h2 className="roles-headline roles-header-anim">
+            Professional <br /> <span className="text-highlight">Experience</span>
+          </h2>
         </div>
+
+        <div className="roles-list">
+          {ROLES_DATA.map((item, index) => (
+            <div key={item.id} className="role-list-item role-item-anim">
+              <div className="role-item-content">
+                <div className="role-item-header">
+                  <div className="role-item-left">
+                    <span className="role-index">0{index + 1}</span>
+                    <h3 className="role-title">{item.role}</h3>
+                  </div>
+                  
+                  <div className="role-item-right">
+                    <span className="role-company">{item.company}</span>
+                    <span className="role-timeline">{item.timeline} <span className="meta-divider">/</span> {item.duration}</span>
+                  </div>
+                </div>
+                
+                <div className="role-item-description">
+                  <p>{item.description}</p>
+                </div>
+              </div>
+              <div className="role-item-bg-hover"></div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
