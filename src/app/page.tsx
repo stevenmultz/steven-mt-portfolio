@@ -38,12 +38,11 @@ export default function Home() {
     if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    
-    // Aggressive scroll to top instantly on mount to beat Next.js caching
-    window.scrollTo(0, 0);
-    const scrollTimeout = setTimeout(() => {
+
+    // Force scroll to top just before page unloads/refreshes
+    window.onbeforeunload = function () {
       window.scrollTo(0, 0);
-    }, 50);
+    };
 
     // Initialize Lenis for smooth scrolling
     const lenis = new Lenis({
@@ -54,6 +53,15 @@ export default function Home() {
       smoothWheel: true,
       touchMultiplier: 1.5,
     });
+
+    // Aggressive scroll to top instantly on mount to beat Next.js caching and mobile browsers
+    window.scrollTo(0, 0);
+    lenis.scrollTo(0, { immediate: true });
+    
+    const scrollTimeout = setTimeout(() => {
+      window.scrollTo(0, 0);
+      lenis.scrollTo(0, { immediate: true });
+    }, 150);
 
     lenis.on('scroll', ScrollTrigger.update);
 
