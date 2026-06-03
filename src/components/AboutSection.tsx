@@ -45,12 +45,12 @@ export default function AboutSection() {
   const container = useRef<HTMLDivElement>(null);
 
   const scrollToRole = (index: number) => {
-    if (container.current) {
-      const rect = container.current.getBoundingClientRect();
+    const block = document.getElementById(`role-block-${index}`);
+    if (block) {
+      const rect = block.getBoundingClientRect();
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      // Because the wrapper is 400vh tall, scrolling down 100vh = 1 role slide.
-      // So target = Top of wrapper + (index * 100vh)
-      const targetY = rect.top + scrollTop + (index * window.innerHeight);
+      // Scroll so the center of the block is perfectly in the center of the screen
+      const targetY = rect.top + scrollTop + (rect.height / 2) - (window.innerHeight / 2);
       
       window.scrollTo({
         top: targetY,
