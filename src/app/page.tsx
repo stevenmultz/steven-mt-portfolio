@@ -8,7 +8,9 @@ import Lenis from 'lenis';
 import HeroSection from '@/components/HeroSection';
 import YellowSection from '@/components/YellowSection';
 import AboutSection from '@/components/AboutSection';
+import EducationSection from '@/components/EducationSection';
 import SelectedWorksSection from '@/components/SelectedWorksSection';
+import SkillsSection from '@/components/SkillsSection';
 
 import './home.css';
 
@@ -30,6 +32,7 @@ export default function Home() {
       end: '+=250%',
       pin: true,
       pinSpacing: true, // Adds scrollable space for the transition
+      refreshPriority: 10, // Ensures this pin calculates BEFORE child triggers, fixing all timings
     });
   });
 
@@ -80,20 +83,27 @@ export default function Home() {
     <div className="home-fluid-body">
       <div className="portal-master-pin" ref={masterPinRef} style={{ position: 'relative', width: '100vw', height: '100vh' }}>
         {/* Hero takes exactly 100vh so it scrolls away naturally when pin releases, without empty gaps */}
-        <div style={{ position: 'relative', width: '100%', height: '100%', zIndex: 1, overflow: 'hidden' }}>
+        <div style={{ position: 'relative', width: '100%', height: '100%', zIndex: 1, overflow: 'hidden', backgroundColor: '#000' }}>
           <HeroSection masterPinRef={masterPinRef} />
         </div>
       </div>
       
-      <YellowSection />
+      {/* Pull YellowSection up to create a smooth 'curtain reveal' transition over the Hero section */}
+      <div style={{ position: 'relative', zIndex: 2, marginTop: '-60vh' }}>
+        <YellowSection />
+      </div>
       
       {/* About is now OUTSIDE the pin so it scrolls naturally and native sticky works */}
       <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
         <AboutSection />
+        <EducationSection />
       </div>
       
       {/* New Selected Works Section */}
       <SelectedWorksSection />
+
+      {/* New Skills Section */}
+      <SkillsSection />
     </div>
   );
 }

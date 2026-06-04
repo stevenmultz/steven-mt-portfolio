@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,111 +14,167 @@ if (typeof window !== 'undefined') {
 const ROLES_DATA = [
   {
     id: 1,
-    company: "Freelance",
-    role: "Freelance Full-Stack Developer",
-    duration: "1 Year",
-    timeline: "2024 - Present",
-    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
+    company: "Panca Budi",
+    role: "Backend Engineer (Java)",
+    duration: "Present",
+    timeline: "Dec 2025 - Present",
+    description: "Focused on the end-to-end development of robust backend systems. Responsibilities include building Java microservices, ensuring code reliability through rigorous unit testing, managing version control via Git, and streamlining deployments with CI/CD pipeline automation.",
+    icon: "/logo-pancabudi.png"
   },
   {
     id: 2,
-    company: "NTT DATA",
-    role: "Software Engineering Intern (Python)",
-    duration: "6 Months",
-    timeline: "2024",
-    description: "Developed an automated Python solution to parse complex network device logs and generate streamlined PDF reports. This initiative optimized internal operations, turning a 3-day manual reporting task into an automated process completed in minutes"
+    company: "Freelance",
+    role: "Freelance Full-Stack Developer",
+    duration: "1 Year",
+    timeline: "Feb 2025 - Present",
+    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
   },
   {
     id: 3,
     company: "NTT DATA",
-    role: "Network Engineer Intern",
+    role: "Software Engineering Intern (Python)",
     duration: "6 Months",
-    timeline: "2023 - 2024",
-    description: "Responsible for the staging, testing, and quality assurance of incoming and outgoing enterprise network devices, including servers, switches, and routers. Conducted on-site visits to client data centers for hardware deployment, system updates, and active troubleshooting"
+    timeline: "Aug 2024 - Jan 2025",
+    description: "Developed an automated Python solution to parse complex network device logs and generate streamlined PDF reports. This initiative optimized internal operations, turning a 3-day manual reporting task into an automated process completed in minutes.",
+    icon: "/logo-ntt.png"
   },
   {
     id: 4,
-    company: "Panca Budi",
-    role: "Backend Engineer (Java)",
-    duration: "1 Year",
-    timeline: "2022 - 2023",
-    description: "Focused on the end-to-end development of robust backend systems. Responsibilities include building Java microservices, ensuring code reliability through rigorous unit testing, managing version control via Git, and streamlining deployments with CI/CD pipeline automation"
+    company: "NTT DATA",
+    role: "Network Engineer Intern",
+    duration: "6 Months",
+    timeline: "Feb 2024 - Jul 2024",
+    description: "Responsible for the staging, testing, and quality assurance of incoming and outgoing enterprise network devices, including servers, switches, and routers. Conducted on-site visits to client data centers for hardware deployment, system updates, and active troubleshooting.",
+    icon: "/logo-ntt.png"
   }
 ];
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(() => {
-    // Section Header Entrance
-    gsap.fromTo('.roles-header-anim', 
+    // Animate section header
+    gsap.fromTo('.about-header-anim', 
       { opacity: 0, y: 50 },
       { 
         opacity: 1, 
         y: 0, 
         duration: 1.2, 
-        stagger: 0.1, 
+        stagger: 0.15, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
-          toggleActions: 'play none none reverse'
         }
       }
     );
 
-    // List Items Entrance
-    gsap.fromTo('.role-item-anim',
-      { opacity: 0, x: -30 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.roles-list',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
+    // Immersive ScrollTrigger for right side content boxes
+    const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
+    boxes.forEach((box) => {
+      gsap.fromTo(box,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: box,
+            start: 'top 85%',
+            end: 'bottom 15%',
+            toggleActions: 'play reverse play reverse'
+          }
         }
-      }
-    );
+      );
+    });
   }, { scope: sectionRef });
 
-  return (
-    <section id="about" className="page-section bg-black roles-section" ref={sectionRef}>
-      <div className="container roles-container">
-        
-        <div className="roles-header">
-          <span className="minimal-list-title roles-header-anim">Roles & Expertise</span>
-          <h2 className="roles-headline roles-header-anim">
-            Professional <br /> <span className="text-highlight">Experience</span>
-          </h2>
-        </div>
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    const items = document.querySelectorAll('.role-scroll-item');
+    
+    items.forEach((item, index) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              setActiveIndex(index);
+            }
+          });
+        },
+        {
+          rootMargin: '-40% 0px -40% 0px',
+          threshold: 0
+        }
+      );
+      observer.observe(item);
+      observers.push(observer);
+    });
 
-        <div className="roles-list">
-          {ROLES_DATA.map((item, index) => (
-            <div key={item.id} className="role-list-item role-item-anim">
-              <div className="role-item-content">
-                <div className="role-item-header">
-                  <div className="role-item-left">
-                    <span className="role-index">0{index + 1}</span>
-                    <h3 className="role-title">{item.role}</h3>
-                  </div>
-                  
-                  <div className="role-item-right">
-                    <span className="role-company">{item.company}</span>
-                    <span className="role-timeline">{item.timeline} <span className="meta-divider">/</span> {item.duration}</span>
+    return () => {
+      observers.forEach(obs => obs.disconnect());
+    };
+  }, []);
+
+  return (
+    <section id="about" className="page-section bg-black immersive-about-section" ref={sectionRef}>
+      <div className="container immersive-about-container">
+        
+        <div className="immersive-about-layout">
+          {/* Left Column: Header + Index List (Sticky) */}
+          <div className="about-left-col">
+            <div className="about-left-sticky">
+              <div className="immersive-about-header" style={{ marginBottom: '0.5rem' }}>
+                <h2 className="roles-headline about-header-anim" style={{ fontSize: '1.5rem', fontWeight: 500, color: '#fff' }}>
+                  Professional Experience
+                </h2>
+              </div>
+
+              <div className="index-list-container">
+              {ROLES_DATA.map((item, index) => (
+                <div 
+                  key={item.id} 
+                  className={`index-item ${activeIndex === index ? 'active' : ''}`}
+                  onClick={() => {
+                    document.getElementById(`role-content-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }}
+                >
+                  <span className="index-number" style={{ fontSize: '0.85rem', marginBottom: '0.25rem' }}>{item.timeline}</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    <h3 className="index-title">{item.role}</h3>
                   </div>
                 </div>
-                
-                <div className="role-item-description">
-                  <p>{item.description}</p>
+              ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Detailed Explanation (Scrolling) */}
+          <div className="about-right-col">
+            {ROLES_DATA.map((item, index) => (
+              <div 
+                key={item.id} 
+                id={`role-content-${index}`}
+                className="role-scroll-item"
+              >
+                <div className="role-content-box">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                    {item.icon && <Image src={item.icon} alt={item.company} width={40} height={40} style={{ borderRadius: '8px', objectFit: 'contain', backgroundColor: 'white', padding: '4px' }} />}
+                    <h3 className="content-company" style={{ marginBottom: 0 }}>
+                      {item.role} <span style={{ opacity: 0.5 }}>- {item.company}</span>
+                    </h3>
+                  </div>
+                  <div className="content-meta">
+                    <span className="meta-pill">{item.timeline}</span>
+                    <span className="meta-pill outline">{item.duration}</span>
+                  </div>
+                  <p className="content-description">{item.description}</p>
                 </div>
               </div>
-              <div className="role-item-bg-hover"></div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>

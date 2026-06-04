@@ -13,6 +13,10 @@
   --spacing-lg: 2rem;
   --spacing-xl: 4rem;
   --spacing-xxl: 8rem;
+
+  --font-body: 'Outfit', sans-serif;
+  --font-heading: 'Syne', sans-serif;
+  --font-display: 'Syne', sans-serif;
 }
 
 * {
@@ -31,12 +35,21 @@ html {
 }
 
 body {
-  font-family: 'Satoshi', sans-serif;
+  font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .roles-headline, .hero-title, .landing-title, .footer-title, .nav-logo {
+  font-family: var(--font-heading);
+}
+
+.hero-title, .edu-university, h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
 }
 
 a {

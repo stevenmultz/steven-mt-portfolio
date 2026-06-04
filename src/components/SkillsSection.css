@@ -1,0 +1,116 @@
+/* SkillsSection.css */
+
+.skills-section {
+  padding: 8rem 0 12rem 0;
+  background-color: #000;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skills-header {
+  margin-bottom: 4rem;
+  max-width: 800px;
+}
+
+.skills-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: white;
+  line-height: 1.2;
+  margin-top: 1.5rem;
+}
+
+/* --- Layout Grid --- */
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@media (min-width: 992px) {
+  .skills-grid {
+    flex-direction: row;
+    align-items: center;
+    gap: 6rem;
+  }
+}
+
+/* --- Radar Chart Col --- */
+.skills-chart-col {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .skills-chart-col {
+    width: 50%;
+  }
+}
+
+.chart-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 500px;
+  margin: 0 auto;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Recharts overrides to fit custom font */
+.recharts-polar-angle-axis-tick-value {
+  font-family: var(--font-body);
+}
+
+/* --- Tags Col --- */
+.skills-lists-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@media (min-width: 992px) {
+  .skills-lists-col {
+    width: 50%;
+  }
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-group-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.skill-tag {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: white;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.8rem 1.5rem;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skill-tag:hover {
+  background-color: white;
+  color: black;
+  transform: translateY(-2px);
+}

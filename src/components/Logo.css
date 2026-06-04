@@ -42,9 +42,11 @@
 }
 
 .logo-text {
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 
 @keyframes shrinkBounce {

@@ -1,0 +1,218 @@
+/* EducationSection.css - Pinned Horizontal Mixed Media Gallery */
+
+.education-section {
+  position: relative;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* --- Gallery Container --- */
+.edu-gallery-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-gallery-header {
+  position: absolute;
+  top: max(4vh, 2rem);
+  left: 6vw;
+  z-index: 50;
+}
+
+.minimal-list-title {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* --- Scroll Track --- */
+.edu-gallery-scroll {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.edu-gallery-item {
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 5vw;
+}
+
+.edu-gallery-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 800px; /* Reduced max-width for smaller cards */
+  margin-top: 5vh;
+}
+
+@media (min-width: 768px) {
+  .edu-gallery-card-wrapper {
+    margin-top: 0;
+  }
+}
+
+.edu-gallery-card {
+  width: 100%;
+  height: 40vh; /* Reduced height to make videos/images smaller */
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  background-color: #111;
+}
+
+@media (min-width: 768px) {
+  .edu-gallery-card {
+    height: 50vh;
+  }
+}
+
+.edu-media-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.edu-gallery-media {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* --- Card Info (External Caption) --- */
+.edu-item-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.edu-item-index {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.edu-item-label {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 500;
+  color: white;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* --- Typography at the Bottom --- */
+.education-typography-container {
+  padding: 8rem 4vw 12rem 4vw;
+  background-color: #000;
+}
+
+.education-typography {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 4rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+  .education-typography {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.edu-university {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 500;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+  max-width: 600px;
+}
+
+.edu-typography-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .edu-typography-details {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 4rem;
+  }
+}
+
+.edu-degree-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edu-major {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  color: white;
+}
+
+.edu-specialization {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.edu-year-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.edu-year-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.edu-year {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+}

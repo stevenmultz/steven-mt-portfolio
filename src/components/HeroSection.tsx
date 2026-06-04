@@ -58,11 +58,11 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.mobile-hero-subtitle', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.mobile-hero-title', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.hero-bottom-col:nth-child(1), .hero-bottom-col:nth-child(2)', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.hero-bottom-col:nth-child(3), .hero-bottom-col:nth-child(4)', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.mobile-hero-bottom-bar', { opacity: 0, y: -20, ease: 'power2.inOut', duration: 6 }, "<")
-      // Add empty space for the final 40% so the screen is blank while AboutSection zooms in
-      .to({}, { duration: 4 });
+      .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
+      .to('.mobile-hero-bottom-bar', { opacity: 0, y: -20, ease: 'power3.in', duration: 1.5 }, "<")
+      // Fade out the hero background video smoothly to pure black
+      .to('.hero-bg-video', { opacity: 0, duration: 4, ease: 'power2.inOut' })
+      .to({}, { duration: 4 }, "<");
   }, { scope: container });
 
   return (

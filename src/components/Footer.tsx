@@ -1,9 +1,17 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Footer.css';
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const [wibTime, setWibTime] = useState<string>('');
 
   useEffect(() => {
@@ -21,46 +29,70 @@ export default function Footer() {
     return () => clearInterval(interval);
   }, []);
 
+  useGSAP(() => {
+    if (!footerRef.current) return;
+
+    // Simple fade up for the footer content
+    gsap.fromTo('.footer-anim', 
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 90%',
+        }
+      }
+    );
+  }, { scope: footerRef });
+
   return (
-    <footer className="footer-minimal bg-black" id="contact">
-      <div className="footer-container">
+    <footer className="clean-footer bg-black" id="contact" ref={footerRef}>
+      <div className="container">
         
-        {/* Massive Call to Action */}
-        <div className="footer-massive-cta">
-          <a href="mailto:stevenmulya@gmail.com" className="cta-link">
-            LET'S WORK
-            <span className="cta-link-hover"> TOGETHER</span>
-          </a>
+        {/* Top: Large Statement */}
+        <div className="footer-top">
+          <h2 className="footer-statement footer-anim">
+            Ready to bring your next idea to life? <br/>
+            <a href="mailto:stevenmulya@gmail.com" className="footer-email-link">Let's talk.</a>
+          </h2>
         </div>
 
-        <div className="footer-divider"></div>
-
-        {/* Info & Links */}
-        <div className="footer-info-row">
-          <div className="footer-info-col">
-            <span className="footer-label">Local Time</span>
-            <span className="footer-value">{wibTime}</span>
-            <span className="footer-value" style={{color: 'rgba(255,255,255,0.4)', marginTop: '4px'}}>Jakarta, Indonesia</span>
-          </div>
-
-          <div className="footer-info-col">
-            <span className="footer-label">Socials</span>
-            <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-value link-hover">LinkedIn</a>
-            <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-value link-hover">GitHub</a>
-            <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="footer-value link-hover">WhatsApp</a>
-          </div>
-
-          <div className="footer-info-col">
+        {/* Middle: Links Grid */}
+        <div className="footer-grid">
+          
+          <div className="footer-col footer-anim">
             <span className="footer-label">Contact</span>
-            <a href="mailto:stevenmulya@gmail.com" className="footer-value link-hover">stevenmulya@gmail.com</a>
-            <a href="tel:+6287773298907" className="footer-value link-hover">+6287773298907</a>
+            <a href="mailto:stevenmulya@gmail.com" className="footer-link">stevenmulya@gmail.com</a>
+            <a href="tel:+6287773298907" className="footer-link">+6287773298907</a>
           </div>
+
+          <div className="footer-col footer-anim">
+            <span className="footer-label">Socials</span>
+            <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link">LinkedIn</a>
+            <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
+            <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp</a>
+          </div>
+
+          <div className="footer-col footer-anim">
+            <span className="footer-label">Local Time</span>
+            <span className="footer-time">{wibTime}</span>
+            <span className="footer-time-sub">Jakarta, Indonesia</span>
+          </div>
+
         </div>
 
-        <div className="footer-copyright">
-          <span>&copy; {new Date().getFullYear()} Steven Tjendratama. All rights reserved.</span>
-          <span className="back-to-top" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>Back to Top &uarr;</span>
+        {/* Bottom: Copyright & Back to Top */}
+        <div className="footer-bottom footer-anim">
+          <span className="footer-copyright">&copy; {new Date().getFullYear()} Steven Tjendratama. All rights reserved.</span>
+          <button className="back-to-top-btn" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+            Back to Top &uarr;
+          </button>
         </div>
+
       </div>
     </footer>
   );

@@ -3,36 +3,19 @@
   color: white;
 }
 
-.roles-section {
+.immersive-about-section {
   position: relative;
-  overflow: hidden;
+  padding: 8rem 0 12rem 0; 
 }
 
-.roles-container {
+.immersive-about-container {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 6rem;
 }
 
-@media (min-width: 1024px) {
-  .roles-container {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 8rem;
-  }
-}
-
-/* Header */
-.roles-header {
-  flex-shrink: 0;
-}
-
-@media (min-width: 1024px) {
-  .roles-header {
-    width: 30%;
-    position: sticky;
-    top: 8rem;
-  }
+.immersive-about-header {
+  margin-bottom: 1rem;
 }
 
 .minimal-list-title {
@@ -41,15 +24,15 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.4);
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .roles-headline {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.4);
   margin: 0;
 }
 
@@ -58,160 +41,180 @@
   font-weight: 500;
 }
 
-/* List Items */
-.roles-list {
+/* Layout */
+.immersive-about-layout {
   display: flex;
   flex-direction: column;
+  gap: 4rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .immersive-about-layout {
+    flex-direction: row;
+    /* CRUCIAL FIX: Do NOT use align-items: flex-start here, 
+       otherwise .about-left-col will collapse and sticky won't work!
+       By default, it is align-items: stretch, which is correct. */
+    align-items: stretch;
+    gap: 8rem;
+  }
+}
+
+/* Left Column (Sticky Container) */
+.about-left-col {
   width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .roles-list {
-    width: 70%;
+@media (min-width: 768px) {
+  .about-left-col {
+    width: 40%;
+  }
+  
+  .about-left-sticky {
+    position: sticky;
+    top: 22vh; /* Lowered slightly to hit the exact visual center */
+  }
+  
+  .index-list-container {
+    padding-left: 2rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 
-.role-list-item {
+.index-item {
   position: relative;
-  display: block;
-  padding: 3rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  text-decoration: none;
-  color: inherit;
-  cursor: default;
-}
-
-.role-list-item:first-child {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.role-item-content {
-  position: relative;
-  z-index: 2;
+  padding: 1.5rem 0;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  gap: 0.5rem;
+  opacity: 0.3;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.role-list-item:hover .role-item-content {
+@media (min-width: 768px) {
+  .index-item {
+    padding: 1.2rem 0; /* Reduced from 2rem so the list doesn't stretch too far down */
+  }
+}
+
+@media (hover: hover) {
+  .index-item:hover {
+    opacity: 0.7;
+    transform: translateX(10px);
+  }
+}
+
+.index-item.active {
+  opacity: 1;
   transform: translateX(20px);
 }
 
-.role-item-header {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .role-item-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-  }
-}
-
-.role-item-description {
-  padding-left: 0;
-  margin-top: -0.5rem;
-}
-
-@media (min-width: 768px) {
-  .role-item-description {
-    padding-left: 3.5rem; /* Aligns with the role title, accounting for index width */
-    max-width: 85%;
-  }
-}
-
-.role-item-description p {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.4);
-  line-height: 1.6;
-  margin: 0;
-  transition: color 0.4s ease;
-}
-
-.role-list-item:hover .role-item-description p {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Background Hover Effect */
-.role-item-bg-hover {
+.index-item.active::before {
+  content: '';
   position: absolute;
-  top: 0;
-  left: -20px;
-  right: -20px;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.03);
-  z-index: 1;
-  opacity: 0;
-  border-radius: 12px;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
+  left: -2rem; /* Align with the border */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background-color: #fff;
+  transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.role-list-item:hover .role-item-bg-hover {
-  opacity: 1;
+@media (min-width: 768px) {
+  .index-item.active::before {
+    left: -2rem;
+    height: 60%;
+  }
 }
 
-/* Left side content */
-.role-item-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-.role-index {
+.index-number {
   font-family: monospace;
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.3);
-  margin-top: 0.5rem;
+  color: #a8a8a8;
+  letter-spacing: 0.1em;
 }
 
-.role-title {
-  font-size: clamp(1.2rem, 2vw, 1.8rem);
+.index-title {
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
   font-weight: 400;
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
-  transition: color 0.4s ease;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-.role-list-item:hover .role-title {
-  color: white;
-}
 
-/* Right side content */
-.role-item-right {
+/* Right Column (Scrolling) */
+.about-right-col {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
 }
 
 @media (min-width: 768px) {
-  .role-item-right {
-    align-items: flex-end;
-    text-align: right;
+  .about-right-col {
+    width: 60%;
   }
 }
 
-.role-company {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 500;
+.role-scroll-item {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0;
 }
 
-.role-timeline {
+@media (min-width: 768px) {
+  .role-scroll-item {
+    min-height: 70vh; /* Takes up most of the viewport per item */
+    padding: 0;
+  }
+}
+
+.role-content-box {
+  position: relative;
+}
+
+.content-company {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.content-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.meta-pill {
   font-family: monospace;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
-.meta-divider {
-  color: rgba(255, 255, 255, 0.2);
-  margin: 0 0.5rem;
+.meta-pill.outline {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.content-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 90%;
+  margin: 0;
 }
