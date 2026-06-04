@@ -14,7 +14,7 @@ if (typeof window !== 'undefined') {
 const WORKS_DATA = [
   {
     id: 1,
-    title: "Andrew Gohte Architecture",
+    title: "Gohte Architecture",
     logo: "/logo-gohte.png",
     invertLogo: true,
     category: "Architecture & Interior Design",
@@ -27,7 +27,7 @@ const WORKS_DATA = [
   },
   {
     id: 2,
-    title: "Daune Brand Experience",
+    title: "Daune",
     logo: "/logo-daune.png",
     invertLogo: true,
     category: "Body Oil Brand — Malaysia",
@@ -98,13 +98,54 @@ export default function SelectedWorksSection() {
       )
     });
 
+    // Add snapping for the entire section
+    ScrollTrigger.create({
+      trigger: '.sticky-cards-wrapper',
+      start: 'top top',
+      end: 'bottom bottom',
+      snap: {
+        snapTo: 1 / (cards.length - 1),
+        duration: { min: 0.6, max: 1.2 },
+        delay: 0.2, // increased delay to allow Lenis inertia to finish completely before snapping
+        ease: 'power3.inOut'
+      }
+    });
+
+    // Unique entrance animation for the section title
+    gsap.fromTo('.section-title-anim',
+      { opacity: 0, y: 60, rotationX: -20, transformPerspective: 500 },
+      {
+        opacity: 1,
+        y: 0,
+        rotationX: 0,
+        duration: 1.2,
+        ease: 'back.out(1.2)',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.works-title-container',
+          start: 'top 85%',
+        }
+      }
+    );
+
   }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="works" className="sticky-works-section bg-black">
       
-      <div className="sticky-header">
-        <span className="minimal-list-title">Selected Works</span>
+      <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative' }}>
+        <span className="minimal-list-title section-title-anim" style={{ marginBottom: '1.5rem', display: 'block' }}>Selected Projects</span>
+        <h2 className="section-title-anim" style={{ 
+          fontFamily: 'var(--font-heading)', 
+          fontSize: 'clamp(1.8rem, 5vw, 3.5rem)', 
+          fontWeight: 600, 
+          color: 'white', 
+          lineHeight: 1.1, 
+          margin: 0,
+          textTransform: 'uppercase'
+        }}>
+          Recent Freelance Works.
+        </h2>
       </div>
 
       <div className="sticky-cards-wrapper">
@@ -148,7 +189,18 @@ export default function SelectedWorksSection() {
                       />
                     </div>
                   )}
-                  <h2 className="sticky-title">{work.title}</h2>
+                  <h2 className="sticky-title">
+                    {work.title}
+                    <span style={{ 
+                      display: 'block', 
+                      fontSize: 'clamp(1rem, 2vw, 1.5rem)', 
+                      color: 'rgba(255,255,255,0.7)', 
+                      marginTop: '0.4rem', 
+                      fontWeight: 400 
+                    }}>
+                      — {work.role}
+                    </span>
+                  </h2>
                 </div>
 
                 <p className="sticky-desc card-anim-element">{work.description}</p>

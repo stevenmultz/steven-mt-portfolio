@@ -20,12 +20,13 @@ const SKILL_DATA = [
   { subject: 'DevOps', A: 75, fullMark: 100 },
 ];
 
-const LANGUAGES = [
-  "TypeScript / JS", "Python", "Java", "PHP", "C / C++", "SQL"
-];
-
-const TECHNOLOGIES = [
-  "Next.js / React", "Laravel", "Node.js", "Supabase", "WordPress", "Git & CI/CD"
+const SKILL_DETAILS = [
+  { category: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'GSAP'] },
+  { category: 'Backend', items: ['Node.js', 'Laravel', 'PHP', 'REST APIs'] },
+  { category: 'UI/UX Design', items: ['Figma', 'Wireframing', 'Prototyping'] },
+  { category: 'Embedded', items: ['C / C++', 'Microcontrollers', 'IoT'] },
+  { category: 'Database', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
+  { category: 'DevOps', items: ['Git', 'CI/CD', 'Vercel', 'Linux'] },
 ];
 
 export default function SkillsSection() {
@@ -69,6 +70,48 @@ export default function SkillsSection() {
         }
       }
     );
+
+    // Breathing effect for the chart
+    gsap.to('.chart-wrapper', {
+      scale: 1.03,
+      duration: 3,
+      yoyo: true,
+      repeat: -1,
+      ease: 'sine.inOut'
+    });
+
+    // 3D Parallax Hover Effect
+    const wrapper = sectionRef.current.querySelector('.skills-chart-col') as HTMLElement;
+    const chart = sectionRef.current.querySelector('.chart-wrapper') as HTMLElement;
+    
+    if (wrapper && chart) {
+      wrapper.addEventListener('mousemove', (e) => {
+        const rect = wrapper.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        gsap.to(chart, {
+          rotationY: x * 0.05,
+          rotationX: -y * 0.05,
+          x: x * 0.05,
+          y: y * 0.05,
+          ease: 'power2.out',
+          duration: 0.5
+        });
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        gsap.to(chart, {
+          rotationY: 0,
+          rotationX: 0,
+          x: 0,
+          y: 0,
+          ease: 'power3.out',
+          duration: 1
+        });
+      });
+    }
+
   }, { scope: sectionRef });
 
   return (
@@ -92,8 +135,18 @@ export default function SkillsSection() {
                     <PolarAngleAxis dataKey="subject" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12, fontFamily: 'Inter, sans-serif' }} />
                     <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#111', borderColor: 'rgba(255,255,255,0.1)', color: '#fff', borderRadius: '8px' }}
-                      itemStyle={{ color: '#fff' }}
+                      cursor={false}
+                      contentStyle={{ 
+                        backgroundColor: 'rgba(10, 10, 10, 0.8)', 
+                        backdropFilter: 'blur(10px)',
+                        borderColor: 'rgba(255,255,255,0.1)', 
+                        color: '#fff', 
+                        borderRadius: '12px',
+                        boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+                        padding: '12px 20px'
+                      }}
+                      itemStyle={{ color: '#fff', fontWeight: 600 }}
+                      labelStyle={{ color: 'rgba(255,255,255,0.5)', marginBottom: '4px' }}
                     />
                     <Radar 
                       name="Proficiency" 
@@ -101,7 +154,8 @@ export default function SkillsSection() {
                       stroke="#ffffff" 
                       strokeWidth={2}
                       fill="#ffffff" 
-                      fillOpacity={0.15} 
+                      fillOpacity={0.2} 
+                      activeDot={{ r: 6, fill: '#fff', stroke: '#000', strokeWidth: 2 }}
                     />
                   </RadarChart>
                 </ResponsiveContainer>
@@ -109,27 +163,24 @@ export default function SkillsSection() {
             </div>
           </div>
 
-          {/* Right: Languages & Technologies */}
+          {/* Right: Detailed Breakdown */}
           <div className="skills-lists-col skills-lists">
-            
-            <div className="skill-group">
-              <h3 className="skill-group-title">Languages</h3>
-              <div className="skill-tags">
-                {LANGUAGES.map((lang, idx) => (
-                  <span key={idx} className="skill-tag">{lang}</span>
-                ))}
-              </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '2.5rem' }}>
+              {SKILL_DETAILS.map((group, idx) => (
+                <div key={idx} className="skill-group">
+                  <h3 className="skill-group-title" style={{ color: 'white', fontWeight: 500, fontSize: '0.85rem', marginBottom: '0.8rem', letterSpacing: '0.05em' }}>
+                    {group.category}
+                  </h3>
+                  <div className="skill-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {group.items.map((item, itemIdx) => (
+                      <span key={itemIdx} className="skill-tag" style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem', borderRadius: '6px' }}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-
-            <div className="skill-group">
-              <h3 className="skill-group-title">Frameworks & Tools</h3>
-              <div className="skill-tags">
-                {TECHNOLOGIES.map((tech, idx) => (
-                  <span key={idx} className="skill-tag">{tech}</span>
-                ))}
-              </div>
-            </div>
-
           </div>
 
         </div>
