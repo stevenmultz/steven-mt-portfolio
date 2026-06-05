@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
+import AnimatedText from './AnimatedText';
 import './SelectedWorksSection.css';
 
 if (typeof window !== 'undefined') {
@@ -113,13 +114,12 @@ export default function SelectedWorksSection() {
 
     // Unique entrance animation for the section title
     gsap.fromTo('.section-title-anim',
-      { opacity: 0, y: 60, rotationX: -20, transformPerspective: 500 },
+      { opacity: 0, y: 100 },
       {
         opacity: 1,
         y: 0,
-        rotationX: 0,
-        duration: 1.2,
-        ease: 'back.out(1.2)',
+        duration: 1.5,
+        ease: 'power4.out',
         stagger: 0.1,
         scrollTrigger: {
           trigger: '.works-title-container',
@@ -133,19 +133,22 @@ export default function SelectedWorksSection() {
   return (
     <section ref={containerRef} id="works" className="sticky-works-section bg-black">
       
-      <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative' }}>
-        <span className="minimal-list-title section-title-anim" style={{ marginBottom: '1.5rem', display: 'block' }}>Selected Projects</span>
-        <h2 className="section-title-anim" style={{ 
-          fontFamily: 'var(--font-heading)', 
-          fontSize: 'clamp(1.8rem, 5vw, 3.5rem)', 
-          fontWeight: 600, 
-          color: 'white', 
-          lineHeight: 1.1, 
-          margin: 0,
-          textTransform: 'uppercase'
-        }}>
-          Recent Freelance Works.
-        </h2>
+      <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
+        <div>
+          <div className="section-header-top section-title-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+            <span className="section-header-label type-label">Selected Projects</span>
+          </div>
+          <h2 className="hs-intro-title type-title section-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
+            <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+          </h2>
+        </div>
+        <div className="works-quick-links section-title-anim">
+          <a href="https://www.andrewgohte.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">GOHTE</a>
+          <span className="works-link-separator">/</span>
+          <a href="https://daune.my/" target="_blank" rel="noopener noreferrer" className="works-quick-link">DAUNE</a>
+          <span className="works-link-separator">/</span>
+          <a href="https://hutamamajusukses.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">HUTAMAMAJUSUKSES</a>
+        </div>
       </div>
 
       <div className="sticky-cards-wrapper">
@@ -193,9 +196,9 @@ export default function SelectedWorksSection() {
                         />
                       </div>
                     )}
-                    <h2 className="sticky-title">
+                    <h2 className="sticky-title type-heading-md" style={{ margin: 0 }}>
                       {work.title}
-                      <span className="sticky-role">— {work.role}</span>
+                      <span className="sticky-role type-body">— {work.role}</span>
                     </h2>
                   </div>
 
@@ -207,7 +210,7 @@ export default function SelectedWorksSection() {
 
                 {/* Middle Column: Description */}
                 <div className="sticky-col-mid card-anim-element">
-                  <p className="sticky-desc">{work.description}</p>
+                  <p className="sticky-desc type-body">{work.description}</p>
                 </div>
                 
                 {/* Right Column: Actions */}

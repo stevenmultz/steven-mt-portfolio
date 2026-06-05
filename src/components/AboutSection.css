@@ -72,18 +72,13 @@
   
   .about-left-sticky {
     position: sticky;
-    top: 22vh; /* Lowered slightly to hit the exact visual center */
+    top: 10vh; /* Raised to visually center */
   }
   
   .index-list-container {
-    display: block;
     padding-left: 2rem;
     border-left: 1px solid rgba(255, 255, 255, 0.1);
   }
-}
-
-.index-list-container {
-  display: none; /* Hide index list on mobile to save space */
 }
 
 .index-item {
@@ -222,4 +217,29 @@
   color: rgba(255, 255, 255, 0.6);
   max-width: 90%;
   margin: 0;
+}
+
+@media (max-width: 991px) {
+  .immersive-about-layout {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  
+  .about-left-sticky {
+    position: relative;
+    top: 0;
+  }
+  
+  .immersive-about-header {
+    text-align: center;
+  }
+  
+  .index-list-container {
+    display: none;
+  }
+
+  .role-scroll-item {
+    min-height: auto;
+    margin-bottom: 2rem;
+  }
 }

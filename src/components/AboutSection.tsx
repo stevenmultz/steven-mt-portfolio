@@ -5,6 +5,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import AnimatedText from './AnimatedText';
 import './AboutSection.css';
 
 if (typeof window !== 'undefined') {
@@ -54,15 +55,15 @@ export default function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(() => {
-    // Animate section header
+    // Animate section header to match hero effect (y: 100 -> 0, power4.out)
     gsap.fromTo('.about-header-anim', 
-      { opacity: 0, y: 50 },
+      { opacity: 0, y: 100 },
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
-        stagger: 0.15, 
-        ease: 'power3.out',
+        duration: 1.5, 
+        stagger: 0.1, 
+        ease: 'power4.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
@@ -74,12 +75,12 @@ export default function AboutSection() {
     const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
     boxes.forEach((box) => {
       gsap.fromTo(box,
-        { opacity: 0, y: 50 },
+        { opacity: 0, y: 100 },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.5,
+          ease: 'power4.out',
           scrollTrigger: {
             trigger: box,
             start: 'top 85%',
@@ -126,9 +127,12 @@ export default function AboutSection() {
           {/* Left Column: Header + Index List (Sticky) */}
           <div className="about-left-col">
             <div className="about-left-sticky">
-              <div className="immersive-about-header" style={{ marginBottom: '0.5rem' }}>
-                <h2 className="roles-headline about-header-anim" style={{ fontSize: '1.5rem', fontWeight: 500, color: '#fff' }}>
-                  Professional Experience
+              <div className="immersive-about-header" style={{ marginBottom: '1.5rem' }}>
+                <div className="section-header-top about-header-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+                  <span className="section-header-label type-label">Work Experience</span>
+                </div>
+                <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+                  <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
                 </h2>
               </div>
 
@@ -162,7 +166,7 @@ export default function AboutSection() {
                 <div className="role-content-box">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                     {item.icon && <Image src={item.icon} alt={item.company} width={40} height={40} style={{ borderRadius: '8px', objectFit: 'contain', backgroundColor: 'white', padding: '4px' }} />}
-                    <h3 className="content-company" style={{ marginBottom: 0 }}>
+                    <h3 className="content-company type-heading-md" style={{ marginBottom: 0 }}>
                       {item.role} <span style={{ opacity: 0.5 }}>- {item.company}</span>
                     </h3>
                   </div>
@@ -170,7 +174,7 @@ export default function AboutSection() {
                     <span className="meta-pill">{item.timeline}</span>
                     <span className="meta-pill outline">{item.duration}</span>
                   </div>
-                  <p className="content-description">{item.description}</p>
+                  <p className="content-description type-body">{item.description}</p>
                 </div>
               </div>
             ))}

@@ -106,6 +106,93 @@ const BoxlessGallery = ({ item }: { item: any }) => {
   );
 };
 
+const ProjectAccordion = ({ item }: { item: any }) => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // 0 = Problem, 1 = Skills, 2 = Overview
+  
+  const blocks = [
+    { title: "Problem Solved", content: item.problem },
+    { title: "Skills & Tools", content: item.skills, isHighlight: true },
+    { title: "Overview", content: item.overview }
+  ];
+
+  return (
+    <div className="hs-accordion-wrapper">
+      {blocks.map((block, i) => (
+        <div key={i} className={`hs-accordion-item ${openIndex === i ? 'open' : ''}`}>
+          <div 
+            className="hs-accordion-header" 
+            onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '0.5rem', marginBottom: '1rem' }}
+          >
+            <h4 className="hs-heading" style={{ margin: 0 }}>{block.title}</h4>
+            <span className="hs-accordion-icon" style={{ transition: 'transform 0.3s ease', transform: openIndex === i ? 'rotate(90deg)' : 'rotate(0deg)' }}>
+              {'>'}
+            </span>
+          </div>
+          <div 
+            className="hs-accordion-content" 
+            style={{ 
+              display: 'grid', 
+              gridTemplateRows: openIndex === i ? '1fr' : '0fr', 
+              transition: 'grid-template-rows 0.3s ease' 
+            }}
+          >
+            <div style={{ overflow: 'hidden' }}>
+              <p className={`hs-paragraph ${block.isHighlight ? 'hs-highlight' : ''}`} style={{ marginBottom: '1.5rem', marginTop: 0 }}>
+                {block.content}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const CertificateList = ({ item }: { item: any }) => {
+  return (
+    <div className="hs-cert-list">
+      <h4 className="type-heading-sm" style={{ marginBottom: '1.5rem', color: 'rgba(255,255,255,0.7)' }}>Certificates Earned</h4>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+        {item.images.map((cert: any, i: number) => (
+          <span key={i} className="type-body" style={{ 
+            display: 'inline-flex', 
+            alignItems: 'center', 
+            padding: '0.6rem 1.2rem', 
+            border: '1px solid rgba(255,255,255,0.2)', 
+            borderRadius: '100px', 
+            backgroundColor: 'rgba(255,255,255,0.05)',
+            backdropFilter: 'blur(4px)'
+          }}>
+            {cert.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const SplitTextWrapper = ({ text, className }: { text: string, className?: string }) => {
+  return (
+    <span className={className} style={{ display: 'inline-block' }}>
+      {text.split(' ').map((word, wIdx, wordsArr) => (
+        <span key={wIdx} style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: wIdx === wordsArr.length - 1 ? '0' : '0.25em' }}>
+          {word.split('').map((char, cIdx) => (
+            <span key={cIdx} style={{ overflow: 'hidden', display: 'inline-block' }}>
+              <span 
+                className="hs-char-anim" 
+                style={{ display: 'inline-block' }}
+              >
+                {char}
+              </span>
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 export default function EducationSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -117,15 +204,16 @@ export default function EducationSection() {
   useGSAP(() => {
     if (!containerRef.current || !trackRef.current) return;
 
-    let mm = gsap.matchMedia();
+    const getScrollAmount = () => {
+      let trackWidth = trackRef.current ? trackRef.current.scrollWidth : 0;
+      return -(trackWidth - window.innerWidth);
+    };
+
+    const totalPanels = MEDIA_ITEMS.length + 2;
+
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 992px)", () => {
-      // We calculate how far the track needs to slide to the left.
-      const getScrollAmount = () => {
-        let trackWidth = trackRef.current ? trackRef.current.scrollWidth : 0;
-        return -(trackWidth - window.innerWidth);
-      };
-
       const tween = gsap.to(trackRef.current, {
         x: getScrollAmount,
         ease: "none",
@@ -139,6 +227,7 @@ export default function EducationSection() {
             delay: 0.02, // Extremely sensitive, snaps almost immediately
             ease: "power2.out"
           },
+          // Reduce the scroll duration to make the "height" per project feel smaller/faster
           end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 0.6 : 0}`,
           invalidateOnRefresh: true
         }
@@ -159,20 +248,24 @@ export default function EducationSection() {
         const textSide = panel.querySelector('.hs-text-side');
         const imgSide = panel.querySelector('.hs-image-side');
         const outroContent = panel.querySelector('.hs-outro-content');
+        const introText = panel.querySelector('.hs-intro-text');
 
         const elementsToAnimate = [];
         if (textSide) elementsToAnimate.push(textSide);
         if (imgSide) elementsToAnimate.push(imgSide);
         if (outroContent) elementsToAnimate.push(outroContent);
+        if (introText) elementsToAnimate.push(introText);
 
         if (elementsToAnimate.length > 0) {
-          gsap.set(elementsToAnimate, { opacity: 0, y: 40, x: 0 });
+          // Initial hidden state: slightly pushed down (y: 100)
+          gsap.set(elementsToAnimate, { opacity: 0, y: 100, x: 0 });
 
+          // Entrance animation matching Hero effect (y: 100 -> 0, power4.out)
           gsap.to(elementsToAnimate, {
             opacity: 1,
             y: 0,
-            stagger: 0.05,
-            ease: "none",
+            stagger: 0.1,
+            ease: "power4.out",
             scrollTrigger: {
               trigger: panel,
               containerAnimation: tween,
@@ -182,10 +275,76 @@ export default function EducationSection() {
             }
           });
         }
-      });
-    });
 
-    return () => mm.revert();
+        const chars = panel.querySelectorAll('.hs-char-anim');
+        if (chars.length > 0) {
+          gsap.set(chars, { yPercent: 100, opacity: 0 });
+          
+          // Separate Intro panel logic so it triggers vertically, not via horizontal containerAnimation
+          const isIntro = panel.classList.contains('hs-intro-panel');
+
+          gsap.to(chars, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.03,
+            ease: "power4.out",
+            scrollTrigger: isIntro ? {
+              trigger: sectionRef.current,
+              start: "top 70%",
+              toggleActions: "play none none reverse"
+            } : {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left 85%",
+              toggleActions: "play none none reverse"
+            }
+          });
+
+          const colors = ['#2563eb', '#eab308', '#16a34a', '#dc2626'];
+          chars.forEach((el: any, j: number) => {
+            const color = colors[j % 4];
+            gsap.to(el, {
+              color: color,
+              textShadow: `0 10px 20px ${color}80`,
+              duration: 0.4,
+              delay: j * 0.03,
+              scrollTrigger: isIntro ? {
+                trigger: sectionRef.current,
+                start: "top 70%",
+                toggleActions: "play none none reverse"
+              } : {
+                trigger: panel,
+                containerAnimation: tween,
+                start: "left 85%",
+                toggleActions: "play none none reverse"
+              }
+            });
+            gsap.to(el, {
+              color: 'white',
+              textShadow: 'none',
+              duration: 0.6,
+              delay: (j * 0.03) + 0.8,
+              clearProps: 'color,textShadow',
+              scrollTrigger: isIntro ? {
+                trigger: sectionRef.current,
+                start: "top 70%",
+                toggleActions: "play none none reverse"
+              } : {
+                trigger: panel,
+                containerAnimation: tween,
+                start: "left 85%",
+                toggleActions: "play none none reverse"
+              }
+            });
+          });
+        }
+      });
+
+      return () => {
+        tween.kill();
+      };
+    }); // End matchMedia
   }, { scope: sectionRef });
 
   return (
@@ -198,10 +357,14 @@ export default function EducationSection() {
           <div className="hs-panel hs-intro-panel">
             <div className="hs-intro-content">
               <div className="hs-intro-text">
-                <h2 className="hs-intro-title" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', marginBottom: '1.5rem', lineHeight: 1.2 }}>
-                  Hi, I'm Steven Mulya Tjendratama.<br/>Welcome to my digital portfolio.
+                <div className="section-header-top" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+                  <span className="section-header-label type-label">Introduction</span>
+                </div>
+                <h2 className="hs-intro-title type-title" style={{ marginBottom: '1.5rem' }}>
+                  <SplitTextWrapper text="Hi, I'm Steven Mulya Tjendratama." /><br/>
+                  <SplitTextWrapper text="Welcome to my digital portfolio." />
                 </h2>
-                <p className="hs-intro-paragraph" style={{ fontSize: '1.2rem', lineHeight: 1.8, maxWidth: '700px', opacity: 0.8 }}>
+                <p className="hs-intro-paragraph type-intro" style={{ maxWidth: '700px', opacity: 0.8 }}>
                   A full-stack developer bridging robust software architecture with immersive digital experiences. Let's explore my journey, starting with my foundational projects.
                 </p>
                 <div className="hs-scroll-indicator" style={{ marginTop: '3rem' }}>
@@ -226,25 +389,16 @@ export default function EducationSection() {
                 {/* Right Side: Typography completely borderless */}
                 <div className="hs-text-side">
                   <div className="hs-text-header">
-                    <span className="hs-year">{item.timeline}</span>
-                    <h2 className="hs-title">{item.label}</h2>
+                    <span className="hs-year type-label" style={{ display: 'block', marginBottom: '0.5rem', opacity: 0.6 }}>{item.timeline}</span>
+                    <h2 className="hs-title type-heading-lg">{item.label}</h2>
                   </div>
 
                   <div className="hs-text-body">
-                    <div className="hs-text-block">
-                      <h4 className="hs-heading">Problem Solved</h4>
-                      <p className="hs-paragraph">{item.problem}</p>
-                    </div>
-
-                    <div className="hs-text-block">
-                      <h4 className="hs-heading">Skills & Tools</h4>
-                      <p className="hs-paragraph hs-highlight">{item.skills}</p>
-                    </div>
-
-                    <div className="hs-text-block">
-                      <h4 className="hs-heading">Overview</h4>
-                      <p className="hs-paragraph">{item.overview}</p>
-                    </div>
+                    {item.label === 'Certifications' ? (
+                      <CertificateList item={item} />
+                    ) : (
+                      <ProjectAccordion item={item} />
+                    )}
                   </div>
                 </div>
 
@@ -259,9 +413,15 @@ export default function EducationSection() {
               <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}>
                 <Image src="/logo-binus.png" alt="Bina Nusantara" width={80} height={80} style={{ borderRadius: '16px', objectFit: 'contain', backgroundColor: 'white', padding: '12px' }} />
               </div>
-              <span className="hs-outro-year">Graduated in 2025</span>
-              <h2 className="hs-outro-title">Bachelor of Engineering</h2>
-              <h3 className="hs-outro-subtitle">Bina Nusantara University</h3>
+              <div className="section-header-top" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+                <span className="section-header-label type-label">Graduated in 2025</span>
+              </div>
+              <h2 className="hs-intro-title type-title" style={{ marginBottom: '1.5rem' }}>
+                <SplitTextWrapper text="Bachelor of Engineering" />
+              </h2>
+              <div className="section-header-top" style={{ opacity: 0.5, marginTop: '-0.5rem' }}>
+                <span className="section-header-label type-label">Bina Nusantara University • Computer Engineering</span>
+              </div>
               <div className="hs-outro-decorator"></div>
             </div>
           </div>

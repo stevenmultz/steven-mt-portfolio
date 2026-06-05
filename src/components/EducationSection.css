@@ -9,36 +9,35 @@
 /* --- GSAP Horizontal Scroll Container Setup --- */
 .hs-container {
   width: 100vw;
-  height: auto;
-  overflow: visible;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
   position: relative;
 }
 
 .hs-track {
   display: flex;
-  flex-direction: column;
-  height: auto;
-  width: 100%;
-  gap: 4rem;
-  padding: 4rem 0;
+  height: 100%;
+  width: max-content; /* Critical for horizontal scroll */
+  will-change: transform;
 }
 
 /* --- Base Panel --- */
 .hs-panel {
   width: 100vw;
-  height: auto;
+  height: 100vh;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 5%;
+  padding: 4vw;
   flex-shrink: 0;
 }
 
 /* --- Intro Panel --- */
 .hs-intro-panel {
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding-top: 4rem;
+  justify-content: center;
+  align-items: center;
 }
 
 .hs-intro-content {
@@ -50,29 +49,6 @@
 }
 
 @media (min-width: 992px) {
-  .hs-container {
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-  }
-  .hs-track {
-    flex-direction: row;
-    width: max-content;
-    height: 100%;
-    gap: 0;
-    padding: 0;
-    will-change: transform;
-  }
-  .hs-panel {
-    height: 100vh;
-    height: 100svh;
-    padding: 4vw;
-  }
-  .hs-intro-panel {
-    justify-content: center;
-    align-items: center;
-    padding-top: 4vw;
-  }
   .hs-intro-content {
     flex-direction: row;
     align-items: center;
@@ -147,33 +123,26 @@
   width: 100%;
   max-width: 1600px;
   height: auto;
-  justify-content: flex-start;
+  max-height: 70vh;
+  justify-content: center;
 }
 
 @media (min-width: 992px) {
   .hs-project-content {
     flex-direction: row;
     align-items: center;
-    max-height: 70vh;
-    justify-content: center;
     gap: 4rem;
   }
 }
 
 /* Left Side: Typography (Now Right Side conceptually, but flex order handled in HTML) */
 .hs-text-side {
-  width: 100%;
+  width: 60%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2rem;
-}
-
-@media (min-width: 992px) {
-  .hs-text-side {
-    width: 60%;
-    padding-left: 2rem;
-  }
+  padding-left: 2rem;
 }
 
 .hs-text-header {
@@ -234,20 +203,13 @@
 
 /* Image Side (Boxless) */
 .hs-image-side {
-  width: 100%;
+  width: 40%;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   height: auto;
-  min-height: 400px;
-}
-
-@media (min-width: 992px) {
-  .hs-image-side {
-    width: 40%;
-    max-height: 60vh;
-  }
+  max-height: 60vh;
 }
 
 .boxless-gallery {
@@ -263,22 +225,15 @@
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 250px;
+  min-height: 300px;
   /* NO borders, NO background, just the image */
-}
-
-@media (min-width: 992px) {
-  .boxless-main-img {
-    min-height: 300px;
-  }
 }
 
 .boxless-thumbs {
   display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
   margin-top: 1rem;
 }
 
@@ -305,19 +260,13 @@
 
 /* --- Timeline Navigation --- */
 .hs-timeline-nav {
-  display: none; /* Hide entirely on mobile */
-}
-
-@media (min-width: 992px) {
-  .hs-timeline-nav {
-    position: absolute;
-    bottom: 5vh;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    z-index: 100;
-  }
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 100;
 }
 
 .hs-timeline-dot {
@@ -352,17 +301,9 @@
   align-items: center;
   justify-content: center;
   width: 100vw;
-  height: auto;
-  padding: 6rem 1rem;
+  height: 100vh;
   flex-shrink: 0;
   position: relative;
-}
-
-@media (min-width: 992px) {
-  .hs-outro-panel {
-    height: 100vh;
-    padding: 0;
-  }
 }
 
 .hs-outro-content {

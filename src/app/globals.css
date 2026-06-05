@@ -17,6 +17,16 @@
   --font-body: 'Outfit', sans-serif;
   --font-heading: 'Syne', sans-serif;
   --font-display: 'Syne', sans-serif;
+
+  /* Global Typography Scale */
+  --text-label: clamp(0.75rem, 1vw, 0.85rem);
+  --text-body: clamp(0.95rem, 1.2vw, 1.1rem);
+  --text-intro: clamp(1.1rem, 1.5vw, 1.3rem);
+  --text-heading-sm: clamp(1.3rem, 2vw, 1.6rem);
+  --text-heading-md: clamp(1.8rem, 3vw, 2.4rem);
+  --text-heading-lg: clamp(2.5rem, 4vw, 3.5rem);
+  --text-title: clamp(3rem, 6vw, 6rem);
+  --text-hero: clamp(3.5rem, 8vw, 8rem);
 }
 
 * {
@@ -71,7 +81,7 @@ a {
 
 /* Typography */
 h1 {
-  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-size: var(--text-title);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -79,17 +89,64 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: var(--text-heading-lg);
   font-weight: 500;
   letter-spacing: -0.01em;
   margin-bottom: var(--spacing-md);
 }
 
 p {
-  font-size: 1rem;
+  font-size: var(--text-body);
   color: var(--color-text-light);
   margin-bottom: var(--spacing-md);
   max-width: 60ch;
+}
+
+/* Typography Utility Classes */
+.type-label {
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.type-intro {
+  font-size: var(--text-intro);
+  line-height: 1.6;
+}
+
+.type-heading-sm {
+  font-size: var(--text-heading-sm);
+  font-weight: 600;
+}
+
+.type-heading-md {
+  font-size: var(--text-heading-md);
+  font-weight: 600;
+}
+
+.type-heading-lg {
+  font-size: var(--text-heading-lg);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.type-title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.type-hero {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 /* Animations */
