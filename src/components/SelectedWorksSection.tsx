@@ -106,9 +106,9 @@ export default function SelectedWorksSection() {
       end: 'bottom bottom',
       snap: {
         snapTo: 1 / (cards.length - 1),
-        duration: { min: 0.2, max: 0.4 }, // Faster snap
-        delay: 0.05, // Much more sensitive, triggers almost immediately after scrolling stops
-        ease: 'power2.out' // Smooth deceleration
+        duration: { min: 0.3, max: 0.6 }, // Smoother snap for mobile
+        delay: 0.15, // Less sensitive to slight touch lifts
+        ease: 'power3.inOut' // Very smooth ease
       }
     });
 

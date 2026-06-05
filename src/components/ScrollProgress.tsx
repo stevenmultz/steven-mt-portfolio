@@ -32,7 +32,7 @@ export default function ScrollProgress() {
         top: 0,
         left: 0,
         width: '100%',
-        height: '4px',
+        height: '3px',
         background: 'linear-gradient(to right, var(--color-blue), var(--color-green), var(--color-yellow), var(--color-red))',
         transformOrigin: 'left',
         transform: 'scaleX(0)',

@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from 'recharts';
+import AnimatedText from './AnimatedText';
 import './SkillsSection.css';
 
 if (typeof window !== 'undefined') {
@@ -158,7 +159,16 @@ export default function SkillsSection() {
         
         <div className="skills-header">
           <span className="minimal-list-title skills-header-anim">Get In Touch</span>
-          <h2 className="skills-headline skills-header-anim">I am always open to new opportunities, exciting projects, and great collaborations.</h2>
+          <h2 className="skills-headline" style={{ overflow: 'hidden' }}>
+            <AnimatedText 
+              text="I am always open to new opportunities, exciting projects, and great collaborations." 
+              splitType="words" 
+              colorfulAppearance={true} 
+              duration={1} 
+              stagger={0.03} 
+              as="span"
+            />
+          </h2>
         </div>
 
         <div className="skills-grid">
