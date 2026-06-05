@@ -13,21 +13,13 @@ if (typeof window !== 'undefined') {
 
 const ROLES_DATA = [
   {
-    id: 1,
-    company: "Panca Budi",
-    role: "Backend Engineer (Java)",
-    duration: "Present",
-    timeline: "Dec 2025 - Present",
-    description: "Focused on the end-to-end development of robust backend systems. Responsibilities include building Java microservices, ensuring code reliability through rigorous unit testing, managing version control via Git, and streamlining deployments with CI/CD pipeline automation.",
-    icon: "/logo-pancabudi.png"
-  },
-  {
-    id: 2,
-    company: "Freelance",
-    role: "Freelance Full-Stack Developer",
-    duration: "1 Year",
-    timeline: "Feb 2025 - Present",
-    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
+    id: 4,
+    company: "NTT DATA",
+    role: "Network Engineer Intern",
+    duration: "6 Months",
+    timeline: "Feb 2024 - Jul 2024",
+    description: "Responsible for the staging, testing, and quality assurance of incoming and outgoing enterprise network devices, including servers, switches, and routers. Conducted on-site visits to client data centers for hardware deployment, system updates, and active troubleshooting.",
+    icon: "/logo-ntt.png"
   },
   {
     id: 3,
@@ -39,13 +31,21 @@ const ROLES_DATA = [
     icon: "/logo-ntt.png"
   },
   {
-    id: 4,
-    company: "NTT DATA",
-    role: "Network Engineer Intern",
-    duration: "6 Months",
-    timeline: "Feb 2024 - Jul 2024",
-    description: "Responsible for the staging, testing, and quality assurance of incoming and outgoing enterprise network devices, including servers, switches, and routers. Conducted on-site visits to client data centers for hardware deployment, system updates, and active troubleshooting.",
-    icon: "/logo-ntt.png"
+    id: 2,
+    company: "Freelance",
+    role: "Freelance Full-Stack Developer",
+    duration: "1 Year",
+    timeline: "Feb 2025 - Present",
+    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
+  },
+  {
+    id: 1,
+    company: "Panca Budi",
+    role: "Backend Engineer (Java)",
+    duration: "Present",
+    timeline: "Dec 2025 - Present",
+    description: "Focused on the end-to-end development of robust backend systems. Responsibilities include building Java microservices, ensuring code reliability through rigorous unit testing, managing version control via Git, and streamlining deployments with CI/CD pipeline automation.",
+    icon: "/logo-pancabudi.png"
   }
 ];
 

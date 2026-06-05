@@ -76,9 +76,14 @@
   }
   
   .index-list-container {
+    display: block;
     padding-left: 2rem;
     border-left: 1px solid rgba(255, 255, 255, 0.1);
   }
+}
+
+.index-list-container {
+  display: none; /* Hide index list on mobile to save space */
 }
 
 .index-item {

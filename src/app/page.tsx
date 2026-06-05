@@ -95,8 +95,8 @@ export default function Home() {
       
       {/* About is now OUTSIDE the pin so it scrolls naturally and native sticky works */}
       <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
-        <AboutSection />
         <EducationSection />
+        <AboutSection />
       </div>
       
       {/* New Selected Works Section */}

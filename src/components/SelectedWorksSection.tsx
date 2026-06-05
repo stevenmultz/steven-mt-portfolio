@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,7 +23,7 @@ const WORKS_DATA = [
     tech: "Next.js, Supabase, Vercel",
     description: "A sleek, high-performance portfolio website built for a premium Indonesian architecture and interior design firm, featuring a custom admin panel.",
     link: "https://www.andrewgohte.com/",
-    image: "/project1.jpg"
+    video: "/video-gohte.mp4"
   },
   {
     id: 2,
@@ -34,9 +34,9 @@ const WORKS_DATA = [
     role: "Web Developer",
     collab: "UI/UX Design by Davinc Studio",
     tech: "WordPress, PHP",
-    description: "A responsive, visually striking WordPress website developed for a Malaysian body oil brand, translating high-fidelity UI/UX designs.",
+    description: "A responsive, visually striking WordPress website developed for a Malaysian body oil brand, translating high-fidelity UI/UX designs into a premium digital storefront.",
     link: "https://daune.my/",
-    image: "/project2.jpg"
+    video: "/video-daune.mp4"
   },
   {
     id: 3,
@@ -47,9 +47,9 @@ const WORKS_DATA = [
     role: "Full-Stack Engineer",
     collab: "UI/UX Design by Airyne Liu",
     tech: "Laravel, PHP, React",
-    description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system and admin suite.",
+    description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system, an advanced admin suite, and robust supply chain integration features.",
     link: "https://hutamamajusukses.com/",
-    image: "/project3.jpg"
+    video: "/video-hms.mp4"
   }
 ];
 
@@ -105,9 +105,9 @@ export default function SelectedWorksSection() {
       end: 'bottom bottom',
       snap: {
         snapTo: 1 / (cards.length - 1),
-        duration: { min: 0.6, max: 1.2 },
-        delay: 0.2, // increased delay to allow Lenis inertia to finish completely before snapping
-        ease: 'power3.inOut'
+        duration: { min: 0.2, max: 0.4 }, // Faster snap
+        delay: 0.05, // Much more sensitive, triggers almost immediately after scrolling stops
+        ease: 'power2.out' // Smooth deceleration
       }
     });
 
@@ -152,15 +152,16 @@ export default function SelectedWorksSection() {
         {WORKS_DATA.map((work, index) => (
           <div key={work.id} className="sticky-card">
             
-            {/* Full background image with gradient overlay */}
+            {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg">
-              <Image 
-                src={work.image} 
-                alt={work.title} 
-                fill 
-                style={{ objectFit: 'cover' }}
-                priority={index === 0}
+              <video 
+                src={work.video}
+                autoPlay
+                loop
+                muted
+                playsInline
                 className="sticky-image"
+                style={{ objectFit: 'cover', width: '100%', height: '100%' }}
               />
               <div className="sticky-overlay"></div>
             </div>
@@ -169,62 +170,60 @@ export default function SelectedWorksSection() {
             <div className="sticky-card-content container">
               
               <div className="sticky-content-inner">
-                <div className="sticky-meta card-anim-element">
-                  <span className="sticky-index">0{index + 1}</span>
-                  <span className="sticky-category">{work.category}</span>
-                </div>
-
-                <div className="sticky-title-wrapper card-anim-element">
-                  {work.logo && (
-                    <div className="sticky-logo-box">
-                      <Image 
-                        src={work.logo} 
-                        alt={work.title} 
-                        width={40} 
-                        height={40} 
-                        style={{ 
-                          objectFit: 'contain', 
-                          filter: work.invertLogo ? 'brightness(0)' : 'none'
-                        }} 
-                      />
-                    </div>
-                  )}
-                  <h2 className="sticky-title">
-                    {work.title}
-                    <span style={{ 
-                      display: 'block', 
-                      fontSize: 'clamp(1rem, 2vw, 1.5rem)', 
-                      color: 'rgba(255,255,255,0.7)', 
-                      marginTop: '0.4rem', 
-                      fontWeight: 400 
-                    }}>
-                      — {work.role}
-                    </span>
-                  </h2>
-                </div>
-
-                <p className="sticky-desc card-anim-element">{work.description}</p>
                 
-                <div className="sticky-tags card-anim-element">
-                  <span className="sticky-tag">{work.role}</span>
-                  <span className="sticky-tag">{work.tech}</span>
+                {/* Left Column: Identity & Tags */}
+                <div className="sticky-col-left card-anim-element">
+                  <div className="sticky-meta">
+                    <span className="sticky-index">0{index + 1}</span>
+                    <span className="sticky-category">{work.category}</span>
+                  </div>
+
+                  <div className="sticky-title-wrapper">
+                    {work.logo && (
+                      <div className="sticky-logo-box">
+                        <Image 
+                          src={work.logo} 
+                          alt={work.title} 
+                          width={40} 
+                          height={40} 
+                          style={{ 
+                            objectFit: 'contain', 
+                            filter: work.invertLogo ? 'brightness(0)' : 'none'
+                          }} 
+                        />
+                      </div>
+                    )}
+                    <h2 className="sticky-title">
+                      {work.title}
+                      <span className="sticky-role">— {work.role}</span>
+                    </h2>
+                  </div>
+
+                  <div className="sticky-tags">
+                    <span className="sticky-tag">{work.role}</span>
+                    <span className="sticky-tag">{work.tech}</span>
+                  </div>
                 </div>
 
-                <div className="sticky-actions card-anim-element">
-                  <button className="btn-read-more">
-                    Read More
-                  </button>
+                {/* Middle Column: Description */}
+                <div className="sticky-col-mid card-anim-element">
+                  <p className="sticky-desc">{work.description}</p>
+                </div>
+                
+                {/* Right Column: Actions */}
+                <div className="sticky-col-right card-anim-element">
                   <a href={work.link} target="_blank" rel="noopener noreferrer" className="btn-visit-site">
                     Visit Site <span className="arrow">↗</span>
                   </a>
                 </div>
+
               </div>
 
             </div>
           </div>
         ))}
       </div>
-      
+
     </section>
   );
 }
