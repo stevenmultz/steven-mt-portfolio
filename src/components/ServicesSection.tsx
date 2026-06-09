@@ -91,11 +91,11 @@ export default function ServicesSection() {
         
         {/* Header */}
         <div className="services-header" style={{ paddingBottom: '3rem', paddingTop: '2rem' }}>
-          <div className="section-header-top" style={{ marginBottom: '1rem', opacity: 0.5 }}>
-            <span className="section-header-label type-label" style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.15em', color: '#fff' }}>How I Work</span>
+          <div className="section-header-top about-header-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+            <span className="section-header-label type-label">How I Work</span>
           </div>
-          <h2 className="hs-intro-title type-title" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden', fontSize: 'clamp(2.5rem, 4vw, 4rem)', lineHeight: 1.1, fontFamily: 'var(--font-heading)' }}>
-            <AnimatedText text="Services & Capabilities." as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+          <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+            <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
           </h2>
           <p className="services-subtitle" style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0, maxWidth: '750px' }}>
             A structured approach to bringing digital products to life. <br/>

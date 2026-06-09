@@ -433,6 +433,10 @@
   }
   .hs-project-content {
     gap: 1rem;
+    margin-top: 4vh;
+  }
+  .hs-intro-content {
+    margin-top: 4vh;
   }
   .hs-text-side {
     gap: 0.5rem;
