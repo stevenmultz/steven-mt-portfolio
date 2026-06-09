@@ -99,4 +99,14 @@
   .service-card-desc {
     font-size: 0.9rem;
   }
+  .service-grid-card {
+    padding: 1.5rem 0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+  }
+  .services-compact-grid {
+    gap: 0;
+  }
 }
