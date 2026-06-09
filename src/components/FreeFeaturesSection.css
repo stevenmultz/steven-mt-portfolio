@@ -95,3 +95,16 @@
   opacity: 1;
   transform: translateX(10px);
 }
+
+@media (max-width: 767px) {
+  .ff-grid {
+    gap: 0;
+  }
+  .ff-grid-item {
+    padding: 1.5rem 0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+  }
+}

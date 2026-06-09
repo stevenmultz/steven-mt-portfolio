@@ -35,11 +35,13 @@ export default function RootLayout({
         <LandingExperience />
         <ScrollProgress />
         <SmoothScroll>
-          <Navbar />
-          <main className="main-content">
-            {children}
-          </main>
-          <Footer />
+          <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>
+            <Navbar />
+            <main className="main-content">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </SmoothScroll>
         <ContactModal />
       </body>
