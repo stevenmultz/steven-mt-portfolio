@@ -57,7 +57,7 @@ export default function AnimatedText({
     );
 
     if (colorfulAppearance) {
-      const colors = ['#2563eb', '#eab308', '#16a34a', '#dc2626']; // Blue, Yellow, Green, Red
+      const colors = ['#ffffff', '#cccccc', '#999999', '#666666']; // Shades of white/silver/gray
       elements.forEach((el, i) => {
         const color = colors[i % 4];
         

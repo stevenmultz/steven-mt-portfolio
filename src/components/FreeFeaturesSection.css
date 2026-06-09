@@ -21,6 +21,12 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .ff-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .ff-grid-item {
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);

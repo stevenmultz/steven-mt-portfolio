@@ -31,8 +31,20 @@ const FEATURES = [
     isComingSoon: true
   },
   {
-    title: "Request",
-    desc: "Request a feature!",
+    title: "Coming Soon",
+    desc: "More exciting features are on the way.",
+    link: "#",
+    isComingSoon: true
+  },
+  {
+    title: "Coming Soon",
+    desc: "More exciting features are on the way.",
+    link: "#",
+    isComingSoon: true
+  },
+  {
+    title: "Coming Soon",
+    desc: "More exciting features are on the way.",
     link: "#",
     isComingSoon: true
   }
@@ -59,7 +71,7 @@ export default function FreeFeaturesSection() {
   }, { scope: sectionRef });
 
   return (
-    <section className="section" id="features" ref={sectionRef}>
+    <section className="section bg-black" id="features" ref={sectionRef} style={{ backgroundColor: '#000' }}>
       <div className="container">
         <div style={{ marginBottom: '4rem', textAlign: 'center' }}>
           <AnimatedText text="FREE FEATURES." className="type-title" />

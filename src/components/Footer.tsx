@@ -62,53 +62,27 @@ export default function Footer() {
       </div>
 
       <div className="footer-v3-content">
-        <div className="container">
+        <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
           
-          <div className="footer-v3-grid">
-            {/* Column 1: Logo & Time */}
-            <div className="footer-v3-col footer-brand">
-              <div style={{ transform: 'scale(0.8)', transformOrigin: 'left top', marginBottom: '2rem' }}>
-                <Logo />
-              </div>
-              <div className="footer-v3-time-box">
-                <span className="fv3-label">Local Time</span>
-                <span className="fv3-value">{wibTime}</span>
-                <span className="fv3-sub">Jakarta, Indonesia</span>
-              </div>
-            </div>
-
-            {/* Column 2: Navigation */}
-            <div className="footer-v3-col">
-              <span className="fv3-label">Navigation</span>
-              <nav className="fv3-nav">
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#works">Projects</a>
-                <a href="#features">Features</a>
-              </nav>
-            </div>
-
-            {/* Column 3: Contact & Socials */}
-            <div className="footer-v3-col">
-              <span className="fv3-label">Contact</span>
-              <a href="mailto:stevenmulya@gmail.com" className="fv3-email">stevenmulya@gmail.com</a>
-              
-              <span className="fv3-label" style={{ marginTop: '2.5rem' }}>Socials</span>
-              <div className="fv3-socials">
-                <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-              </div>
-            </div>
+          {/* Huge CTA */}
+          <div className="immersive-footer-cta">
+            <span className="fv3-label" style={{ display: 'block', marginBottom: '1.5rem', color: 'rgba(255,255,255,0.5)' }}>Got a project in mind?</span>
+            <a href="mailto:stevenmulya@gmail.com" className="immersive-email-link">stevenmulya@gmail.com</a>
           </div>
 
-          {/* Bottom Row */}
-          <div className="footer-v3-bottom">
+          {/* Simple Bottom Row */}
+          <div className="immersive-footer-bottom">
             <div className="fv3-copyright">
-              &copy; {new Date().getFullYear()} Steven Tjendratama. All rights reserved.
+              &copy; {new Date().getFullYear()} Steven Tjendratama
             </div>
-            <div className="fv3-updated">
-              Last updated: {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+            
+            <div className="fv3-socials-row">
+              <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            
+            <div className="fv3-time">
+              {wibTime} Jakarta
             </div>
           </div>
 

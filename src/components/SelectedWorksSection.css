@@ -243,7 +243,7 @@
 }
 
 .btn-visit-site:hover {
-  background-color: #f0f0f0;
+  background-color: #cccccc;
   transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.3);
 }

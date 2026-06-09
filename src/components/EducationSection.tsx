@@ -354,7 +354,7 @@ export default function EducationSection() {
             }
           });
 
-          const colors = ['#2563eb', '#eab308', '#16a34a', '#dc2626'];
+          const colors = ['#ffffff', '#cccccc', '#999999', '#666666'];
           chars.forEach((el: any, j: number) => {
             const color = colors[j % 4];
             gsap.to(el, {

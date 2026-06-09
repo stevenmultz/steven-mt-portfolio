@@ -131,10 +131,10 @@
   transition: all 0.3s ease;
 }
 
-.hero-bottom-value.hover-blue:hover { color: var(--color-blue); text-shadow: 0 0 10px rgba(37, 99, 235, 0.4); }
-.hero-bottom-value.hover-yellow:hover { color: var(--color-yellow); text-shadow: 0 0 10px rgba(234, 179, 8, 0.4); }
-.hero-bottom-value.hover-green:hover { color: var(--color-green); text-shadow: 0 0 10px rgba(22, 163, 74, 0.4); }
-.hero-bottom-value.hover-red:hover { color: var(--color-red); text-shadow: 0 0 10px rgba(220, 38, 38, 0.4); }
+.hero-bottom-value.hover-blue:hover { color: var(--color-blue); text-shadow: 0 0 10px rgba(204, 204, 204, 0.4); }
+.hero-bottom-value.hover-yellow:hover { color: var(--color-yellow); text-shadow: 0 0 10px rgba(230, 230, 230, 0.4); }
+.hero-bottom-value.hover-green:hover { color: var(--color-green); text-shadow: 0 0 10px rgba(153, 153, 153, 0.4); }
+.hero-bottom-value.hover-red:hover { color: var(--color-red); text-shadow: 0 0 10px rgba(187, 187, 187, 0.4); }
 
 /* Intro Section Restructure - Huge Typography */
 .intro-huge-layout {
@@ -279,7 +279,7 @@
 }
 
 .bento-card {
-  background-color: #fafafa;
+  background-color: #111111;
   border-radius: 24px;
   padding: 2.5rem;
   display: flex;
@@ -287,14 +287,14 @@
   justify-content: space-between;
   min-height: 320px;
   transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), background-color 0.4s ease;
-  border: 1px solid transparent;
+  border: 1px solid #222222;
 }
 
 .bento-card:hover {
   transform: translateY(-8px);
-  background-color: var(--color-bg);
+  background-color: #1a1a1a;
   border-color: var(--color-border);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
 
 .bento-icon {
@@ -414,36 +414,36 @@
   display: inline-block; /* Ensure transforms apply */
 }
 
-/* Blue */
+/* Silver */
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item.active-color { 
   color: var(--color-blue); 
   transform: scale(1.15) translateY(-8px) rotate(-2deg); 
-  text-shadow: 0 15px 25px rgba(37, 99, 235, 0.4);
+  text-shadow: 0 15px 25px rgba(204, 204, 204, 0.4);
 }
 
-/* Yellow */
+/* Light Silver */
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item.active-color { 
   color: var(--color-yellow); 
   transform: scale(1.15) translateY(-8px) rotate(2deg); 
-  text-shadow: 0 15px 25px rgba(234, 179, 8, 0.4);
+  text-shadow: 0 15px 25px rgba(230, 230, 230, 0.4);
 }
 
-/* Green */
+/* Dark Silver */
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item.active-color { 
   color: var(--color-green); 
   transform: scale(1.15) translateY(-8px) rotate(-1deg); 
-  text-shadow: 0 15px 25px rgba(22, 163, 74, 0.4);
+  text-shadow: 0 15px 25px rgba(153, 153, 153, 0.4);
 }
 
-/* Red */
+/* Mid Silver */
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item.active-color { 
   color: var(--color-red); 
   transform: scale(1.15) translateY(-8px) rotate(1deg); 
-  text-shadow: 0 15px 25px rgba(220, 38, 38, 0.4);
+  text-shadow: 0 15px 25px rgba(187, 187, 187, 0.4);
 }
 
 .mobile-hero-text {

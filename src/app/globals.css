@@ -1,12 +1,12 @@
 :root {
-  --color-bg: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-light: #666666;
-  --color-blue: #2563eb;
-  --color-yellow: #eab308;
-  --color-green: #16a34a;
-  --color-red: #dc2626;
-  --color-border: #eaeaea;
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-text-light: #a0a0a0;
+  --color-blue: #cccccc;
+  --color-yellow: #e6e6e6;
+  --color-green: #999999;
+  --color-red: #bbbbbb;
+  --color-border: #333333;
   
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;

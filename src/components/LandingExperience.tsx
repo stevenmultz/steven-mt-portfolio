@@ -11,6 +11,12 @@ export default function LandingExperience() {
   const [progress, setProgress] = useState(0);
 
   useGSAP(() => {
+    // Force scroll to top on reload/refresh
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     // Number counter animation
     gsap.to({ val: 0 }, {
       val: 100,

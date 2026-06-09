@@ -92,15 +92,15 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <div className="hero-bottom-bar desktop-only-bottom">
-        <div className="hero-bottom-col"><a href="#services" className="hero-bottom-value link-hover hover-blue">Freelance Developer</a></div>
-        <div className="hero-bottom-col"><a href="https://www.linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="hero-bottom-value link-hover hover-yellow">Open to Work</a></div>
+        <div className="hero-bottom-col"><span className="hero-bottom-value link-hover hover-blue" style={{ cursor: 'default' }}>Jakarta, Indonesia</span></div>
+        <div className="hero-bottom-col"><a href="#services" className="hero-bottom-value link-hover hover-yellow">Freelance Developer</a></div>
         <div className="hero-bottom-col"><a href="mailto:stevenmulya@gmail.com" className="hero-bottom-value link-hover hover-green">stevenmulya@gmail.com</a></div>
         <div className="hero-bottom-col"><a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="hero-bottom-value link-hover hover-red">+6287773298907</a></div>
       </div>
 
       <div className="mobile-hero-bottom-bar">
-        <a href="#services" className="mobile-bottom-value hover-blue">Freelance Developer</a>
-        <a href="https://www.linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-yellow">Open to Work</a>
+        <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">Email Me</a>
+        <a href="https://www.linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-red">LinkedIn</a>
       </div>
     </div>
   );
