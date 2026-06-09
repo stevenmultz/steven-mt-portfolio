@@ -40,6 +40,22 @@ export default function ServicesSection() {
   useGSAP(() => {
     if (!sectionRef.current) return;
 
+    // Header animation
+    gsap.fromTo('.about-header-anim', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        stagger: 0.2, 
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%'
+        }
+      }
+    );
+
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
@@ -97,7 +113,7 @@ export default function ServicesSection() {
           <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
             <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
           </h2>
-          <p className="services-subtitle" style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0, maxWidth: '750px' }}>
+          <p className="services-subtitle about-header-anim" style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0, maxWidth: '750px' }}>
             A structured approach to bringing digital products to life. <br/>
             <span style={{ opacity: 0.6 }}>Hire me for an entire project from start to finish, or bring me in for a specific role like frontend or testing.</span>
           </p>

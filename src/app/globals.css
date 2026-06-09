@@ -19,7 +19,7 @@
   --font-display: 'Sora', sans-serif;
 
   /* Global Typography Scale */
-  --text-label: clamp(0.75rem, 1vw, 0.85rem);
+  --text-label: clamp(0.9rem, 2.5vw, 1rem);
   --text-body: clamp(0.95rem, 1.2vw, 1.1rem);
   --text-intro: clamp(1.1rem, 1.5vw, 1.3rem);
   --text-heading-sm: clamp(1.3rem, 2vw, 1.6rem);

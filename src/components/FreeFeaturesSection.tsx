@@ -54,6 +54,22 @@ export default function FreeFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    // Header animation
+    gsap.fromTo('.about-header-anim-ff', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        stagger: 0.2, 
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%'
+        }
+      }
+    );
+
     gsap.fromTo('.ff-grid-item', 
       { opacity: 0, y: 40 },
       { 
@@ -74,16 +90,16 @@ export default function FreeFeaturesSection() {
     <section className="section bg-black" id="features" ref={sectionRef} style={{ backgroundColor: '#000' }}>
       <div className="container">
         <div className="services-header" style={{ marginBottom: '4rem', textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
-          <div className="section-header-top about-header-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+          <div className="section-header-top about-header-anim-ff" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">Resources</span>
           </div>
-          <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+          <h2 className="hs-intro-title type-title about-header-anim-ff" style={{ marginBottom: '1.5rem', color: '#fff' }}>
             <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
           </h2>
-          <p className="type-body animate-fade-in" style={{ margin: 0, opacity: 0.7 }}>
+          <p className="type-body about-header-anim-ff" style={{ margin: 0, opacity: 0.7 }}>
             A collection of handy mini-tools and utilities built to solve everyday problems. Completely free to use.
           </p>
-          <p className="type-body animate-fade-in" style={{ margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
+          <p className="type-body about-header-anim-ff" style={{ margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
             Last updated: June 2026
           </p>
         </div>
