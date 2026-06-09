@@ -8,136 +8,83 @@
   margin-bottom: 4rem;
 }
 
-.stacked-cards-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 100vh; /* Will be overridden by pinning, but provides scroll space */
-  padding-top: 2rem;
+.ff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 4rem;
 }
 
-.stacked-card {
-  width: 100%;
-  height: 70vh; /* Takes up most of the screen */
-  max-height: 800px;
-  min-height: 400px;
-  position: relative;
-  border-radius: 2rem;
-  overflow: hidden;
-  background-color: rgba(25, 25, 25, 0.6);
-  backdrop-filter: blur(20px);
+@media (min-width: 768px) {
+  .ff-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ff-grid-item {
+  background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-  transform-origin: top center;
-  will-change: transform, opacity;
-}
-
-.stacked-card-inner {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: flex;
-  flex-direction: column;
   padding: 3rem;
-}
-
-.stacked-bg-image {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  z-index: 0;
-}
-
-.stacked-bg-image img {
-  width: 100%; height: 100%; object-fit: cover;
-}
-
-.stacked-overlay {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%);
-}
-
-.stacked-content {
-  position: relative;
-  z-index: 1;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #fff;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.stacked-top {
+.ff-grid-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px);
+}
+
+.ff-item-top {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
 }
 
-.stacked-badge {
+.ff-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ff-badge {
   background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  padding: 0.5rem 1.2rem;
-  border-radius: 30px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
   font-family: var(--font-body);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.2);
 }
 
-.stacked-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 600px;
-}
-
-.stacked-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  font-weight: 800;
-  line-height: 1;
-  color: #fff;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.stacked-desc {
+.ff-desc {
   font-family: var(--font-body);
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.6;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 2rem 0;
+  flex-grow: 1;
 }
 
-.stacked-link {
+.ff-arrow {
   font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  color: #000;
-  background-color: #fff;
-  padding: 1rem 2rem;
-  border-radius: 50px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  text-decoration: none;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  font-size: 1.5rem;
+  font-weight: 800;
+  align-self: flex-end;
+  opacity: 0.5;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.stacked-link:hover {
-  transform: translateY(-3px);
-  background-color: var(--color-blue);
-  color: #fff;
-}
-
-@media (max-width: 768px) {
-  .stacked-card {
-    height: 60vh;
-  }
-  .stacked-card-inner {
-    padding: 2rem;
-  }
+.ff-grid-item:hover .ff-arrow {
+  opacity: 1;
+  transform: translateX(10px);
 }

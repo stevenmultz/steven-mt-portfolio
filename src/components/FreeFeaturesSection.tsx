@@ -16,28 +16,24 @@ const FEATURES = [
     title: "Split Bill",
     desc: "Fairly divide expenses, tax, and tips among friends with ease.",
     link: "https://splitbill-rust.vercel.app/",
-    thumbnail: "/split-bill.jpg",
     isComingSoon: false
   },
   {
     title: "Time Zone",
     desc: "Find the perfect meeting time across the globe.",
     link: "#",
-    thumbnail: "",
     isComingSoon: true
   },
   {
     title: "PassGen",
     desc: "Generate secure passwords.",
     link: "#",
-    thumbnail: "",
     isComingSoon: true
   },
   {
     title: "Request",
     desc: "Request a feature!",
     link: "#",
-    thumbnail: "",
     isComingSoon: true
   }
 ];
@@ -46,71 +42,42 @@ export default function FreeFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (!sectionRef.current) return;
-
-    // Stacked Cards Animation
-    const cards = gsap.utils.toArray('.stacked-card') as HTMLElement[];
-    
-    cards.forEach((card, i) => {
-      ScrollTrigger.create({
-        trigger: card,
-        start: `top top+=${100 + i * 40}`, // Stagger the pinning point
-        endTrigger: '.stacked-cards-wrapper',
-        end: `bottom bottom-=${(cards.length - i - 1) * 40}`,
-        pin: true,
-        pinSpacing: false, // Allows the next card to scroll up and cover it
-        id: `card-${i}`
-      });
-      
-      // Scale down previous cards slightly as new ones stack on top
-      if (i > 0) {
-        gsap.to(cards[i - 1], {
-          scale: 0.95 - (0.02 * i),
-          opacity: 0.6,
-          scrollTrigger: {
-            trigger: card,
-            start: `top top+=${100 + i * 40}`,
-            end: `top top+=${100 + (i-1) * 40}`,
-            scrub: true
-          }
-        });
+    gsap.fromTo('.ff-grid-item', 
+      { opacity: 0, y: 40 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 0.8, 
+        stagger: 0.1, 
+        ease: 'power3.out', 
+        scrollTrigger: { 
+          trigger: '.ff-grid', 
+          start: 'top 85%' 
+        } 
       }
-    });
-
+    );
   }, { scope: sectionRef });
 
   return (
-    <section className="section" id="features" ref={sectionRef} style={{ paddingBottom: '20vh' }}>
+    <section className="section" id="features" ref={sectionRef}>
       <div className="container">
-        <div style={{ marginBottom: '4rem' }}>
+        <div style={{ marginBottom: '4rem', textAlign: 'center' }}>
           <AnimatedText text="FREE FEATURES." className="type-title" />
           <p className="type-body animate-fade-in" style={{ animationDelay: '0.2s', marginTop: '1rem', opacity: 0.7 }}>
             A collection of handy tools and utilities, free to use.
           </p>
         </div>
 
-        <div className="stacked-cards-wrapper" style={{ position: 'relative' }}>
+        <div className="ff-grid">
           {FEATURES.map((feature, idx) => (
-            <div key={idx} className="stacked-card">
-              <div className="stacked-card-inner">
-                {feature.thumbnail && (
-                  <div className="stacked-bg-image">
-                    <img src={feature.thumbnail} alt={feature.title} />
-                    <div className="stacked-overlay"></div>
-                  </div>
-                )}
-                <div className="stacked-content">
-                  <div className="stacked-top">
-                    {feature.isComingSoon && <span className="stacked-badge">Labs</span>}
-                  </div>
-                  <div className="stacked-bottom">
-                    <h3 className="stacked-title">{feature.title}</h3>
-                    <p className="stacked-desc">{feature.desc}</p>
-                    <a href={feature.link} className="stacked-link">EXPLORE ↗</a>
-                  </div>
-                </div>
+            <a key={idx} href={feature.link} className="ff-grid-item">
+              <div className="ff-item-top">
+                <h3 className="ff-title">{feature.title}</h3>
+                {feature.isComingSoon && <span className="ff-badge">Labs</span>}
               </div>
-            </div>
+              <p className="ff-desc">{feature.desc}</p>
+              <div className="ff-arrow">→</div>
+            </a>
           ))}
         </div>
       </div>

@@ -8,31 +8,30 @@ import './LandingExperience.css';
 export default function LandingExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isComplete, setIsComplete] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      onComplete: () => setIsComplete(true)
+    // Number counter animation
+    gsap.to({ val: 0 }, {
+      val: 100,
+      duration: 1.5,
+      ease: 'power3.inOut',
+      onUpdate: function() {
+        setProgress(Math.round(this.targets()[0].val));
+      },
+      onComplete: () => {
+        const tl = gsap.timeline({
+          onComplete: () => setIsComplete(true)
+        });
+        
+        // Counter flies up and fades
+        tl.to('.le-counter', { y: -50, opacity: 0, duration: 0.5, ease: 'power2.in' })
+          // Background slides up
+          .to('.le-bg', { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, "-=0.2")
+          // Cleanup
+          .to(containerRef.current, { opacity: 0, duration: 0.1 });
+      }
     });
-    
-    // Laser line shoots across
-    tl.to('.le-tech-line', {
-      scaleX: 1,
-      duration: 1.2,
-      ease: 'expo.inOut'
-    })
-    // Line pulses intensely
-    .to('.le-tech-line', {
-      boxShadow: '0 0 40px 10px rgba(37, 99, 235, 1)', // var(--color-blue) roughly
-      duration: 0.2,
-      yoyo: true,
-      repeat: 1
-    })
-    // Screen splits open vertically from the laser
-    .to('.le-split-top', { yPercent: -100, duration: 0.8, ease: 'power4.inOut' })
-    .to('.le-split-bottom', { yPercent: 100, duration: 0.8, ease: 'power4.inOut' }, "<")
-    .to('.le-tech-line', { opacity: 0, duration: 0.2 }, "<")
-    // Container cleanup
-    .to(containerRef.current, { opacity: 0, duration: 0.1 });
 
   }, { scope: containerRef });
 
@@ -40,9 +39,11 @@ export default function LandingExperience() {
 
   return (
     <div className="le-overlay" ref={containerRef}>
-      <div className="le-split-top"></div>
-      <div className="le-split-bottom"></div>
-      <div className="le-tech-line"></div>
+      <div className="le-bg"></div>
+      <div className="le-counter">
+        <span className="le-number">{progress}</span>
+        <span className="le-percent">%</span>
+      </div>
     </div>
   );
 }

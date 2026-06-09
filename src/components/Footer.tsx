@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Logo from './Logo';
 import './Footer.css';
 
 if (typeof window !== 'undefined') {
@@ -16,58 +17,43 @@ export default function Footer() {
 
   useEffect(() => {
     const updateTime = () => {
-      const options = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-      try {
-        const formatter = new Intl.DateTimeFormat('en-US', options as any);
-        setWibTime(formatter.format(new Date()) + ' WIB');
-      } catch (e) {
-        setWibTime('Jakarta Time');
-      }
+      const now = new Date();
+      const options: Intl.DateTimeFormatOptions = { 
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit', 
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      setWibTime(now.toLocaleTimeString('en-GB', options) + ' WIB');
     };
+
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
   }, []);
 
   useGSAP(() => {
-    if (!footerRef.current) return;
-
-    // The text scales down slightly as it comes into view to create depth
-    gsap.fromTo('.massive-footer-text',
-      { scale: 1.1, opacity: 0, y: 100 },
-      {
-        scale: 1,
-        opacity: 1,
-        y: 0,
-        duration: 1.5,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 80%',
-        }
-      }
-    );
-
-    gsap.fromTo('.footer-link-group',
-      { y: 20, opacity: 0 },
+    // Parallax effect for the footer
+    gsap.fromTo(footerRef.current, 
+      { y: 50 },
       {
         y: 0,
-        opacity: 1,
-        duration: 1,
-        stagger: 0.1,
-        delay: 0.5,
-        ease: 'power3.out',
+        ease: 'none',
         scrollTrigger: {
           trigger: footerRef.current,
-          start: 'top 80%',
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: true
         }
       }
     );
   }, { scope: footerRef });
 
   return (
-    <footer className="sleek-footer" id="contact" ref={footerRef}>
+    <footer className="footer-v3" id="contact" ref={footerRef}>
       
+      {/* Marquee */}
       <div className="footer-marquee-container">
         <div style={{ display: 'flex', width: 'fit-content' }}>
           <span className="footer-marquee-text">OPEN FOR WORK • HIRE ME • LET'S TALK • AVAILABLE FOR FREELANCE • </span>
@@ -75,42 +61,57 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="sleek-footer-bottom">
+      <div className="footer-v3-content">
         <div className="container">
-          <div className="sleek-row">
-            
-            <div className="sleek-col">
-              <span className="sleek-label">Drop a line</span>
-              <a href="mailto:stevenmulya@gmail.com" className="sleek-main-link">stevenmulya@gmail.com</a>
-            </div>
-
-            <div className="sleek-col">
-              <span className="sleek-label">Socials</span>
-              <div className="sleek-links">
-                <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          
+          <div className="footer-v3-grid">
+            {/* Column 1: Logo & Time */}
+            <div className="footer-v3-col footer-brand">
+              <div style={{ transform: 'scale(0.8)', transformOrigin: 'left top', marginBottom: '2rem' }}>
+                <Logo />
+              </div>
+              <div className="footer-v3-time-box">
+                <span className="fv3-label">Local Time</span>
+                <span className="fv3-value">{wibTime}</span>
+                <span className="fv3-sub">Jakarta, Indonesia</span>
               </div>
             </div>
 
-            <div className="sleek-col">
-              <span className="sleek-label">Local Time</span>
-              <span className="sleek-time">{wibTime}</span>
-              <span className="sleek-subtext">Jakarta, Indonesia</span>
-            </div>
-            
-            <div className="sleek-col sleek-right">
-              <button className="sleek-back-top" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
-                Back to top ↑
-              </button>
+            {/* Column 2: Navigation */}
+            <div className="footer-v3-col">
+              <span className="fv3-label">Navigation</span>
+              <nav className="fv3-nav">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#works">Projects</a>
+                <a href="#features">Features</a>
+              </nav>
             </div>
 
+            {/* Column 3: Contact & Socials */}
+            <div className="footer-v3-col">
+              <span className="fv3-label">Contact</span>
+              <a href="mailto:stevenmulya@gmail.com" className="fv3-email">stevenmulya@gmail.com</a>
+              
+              <span className="fv3-label" style={{ marginTop: '2.5rem' }}>Socials</span>
+              <div className="fv3-socials">
+                <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+              </div>
+            </div>
           </div>
-          
-          <div className="sleek-copyright">
-            <span>&copy; {new Date().getFullYear()} Steven Tjendratama.</span>
-            <span>All rights reserved.</span>
+
+          {/* Bottom Row */}
+          <div className="footer-v3-bottom">
+            <div className="fv3-copyright">
+              &copy; {new Date().getFullYear()} Steven Tjendratama. All rights reserved.
+            </div>
+            <div className="fv3-updated">
+              Last updated: {new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+            </div>
           </div>
+
         </div>
       </div>
       

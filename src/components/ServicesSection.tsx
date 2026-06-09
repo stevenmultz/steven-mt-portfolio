@@ -52,31 +52,33 @@ export default function ServicesSection() {
           rotationX: 0,
           rotationY: 0,
           z: 0,
-          stagger: 0.5, // Sequence them more noticeably
+          stagger: 0.5,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 60%', 
             end: 'bottom 85%',
-            scrub: 1, // Tie it directly to the scrollbar
+            scrub: 1,
           }
         }
       );
     });
 
     mm.add("(max-width: 1023px)", () => {
-      // Mobile/Tablet: Standard entrance animation
+      // Mobile: Immersive Pop & Stack
       gsap.fromTo('.service-grid-card',
-        { opacity: 0, y: 30 },
+        { opacity: 0, scale: 0.8, y: 80, rotationX: 10 },
         {
           opacity: 1,
+          scale: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
+          rotationX: 0,
+          duration: 1,
+          stagger: 0.2,
+          ease: 'back.out(1.2)',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
+            trigger: '.services-compact-grid',
+            start: 'top 85%',
           }
         }
       );
