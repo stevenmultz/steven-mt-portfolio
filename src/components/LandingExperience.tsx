@@ -11,70 +11,28 @@ export default function LandingExperience() {
 
   useGSAP(() => {
     const tl = gsap.timeline({
-      onComplete: () => {
-        setIsComplete(true);
-      }
+      onComplete: () => setIsComplete(true)
     });
-
-    // 1. Drop down and form a square cluster
-    tl.fromTo('.le-symbol', 
-      { 
-        opacity: 0, 
-        y: -100,
-        scale: 0,
-        rotation: -90
-      },
-      { 
-        opacity: 1, 
-        y: (i) => [-14, -14, 14, 14][i],
-        x: (i) => [-14, 14, -14, 14][i],
-        scale: 1,
-        rotation: 0,
-        duration: 0.8, 
-        ease: 'back.out(1.5)',
-        stagger: 0.1
-      }
-    )
-    // 2. Spin the whole cluster together
-    .to('.le-symbols-layer', {
-      rotation: 360,
-      duration: 1,
-      ease: 'power4.inOut'
-    }, "+=0.1")
-    // 3. Expand from the square into the horizontal logo line
-    .to('.le-symbol', {
-      x: (i) => [-42, -14, 14, 42][i],
-      y: 0,
-      duration: 0.8,
-      ease: 'elastic.out(1, 0.7)'
-    }, "-=0.2")
-    // 4. Pause to appreciate the assembled logo
-    .to({}, { duration: 0.4 })
-    // 5. Create its own distinct ending - Clean and Fast
-    .add(() => {
-      // Elegant fade out of symbols
-      gsap.to('.le-symbols-layer', {
-        scale: 0.8,
-        y: -30,
-        opacity: 0,
-        duration: 0.5,
-        ease: 'power2.inOut'
-      });
-      
-      // Fast, snappy slide out for the background
-      gsap.to('.le-curtain-bg', {
-        yPercent: -100,
-        duration: 0.9,
-        delay: 0.15, 
-        ease: 'expo.inOut'
-      });
+    
+    // Laser line shoots across
+    tl.to('.le-tech-line', {
+      scaleX: 1,
+      duration: 1.2,
+      ease: 'expo.inOut'
     })
-    .to({}, { duration: 1.1 })
-    // 6. Clean up completely
-    .to(containerRef.current, {
-      opacity: 0,
-      duration: 0.1
-    });
+    // Line pulses intensely
+    .to('.le-tech-line', {
+      boxShadow: '0 0 40px 10px rgba(37, 99, 235, 1)', // var(--color-blue) roughly
+      duration: 0.2,
+      yoyo: true,
+      repeat: 1
+    })
+    // Screen splits open vertically from the laser
+    .to('.le-split-top', { yPercent: -100, duration: 0.8, ease: 'power4.inOut' })
+    .to('.le-split-bottom', { yPercent: 100, duration: 0.8, ease: 'power4.inOut' }, "<")
+    .to('.le-tech-line', { opacity: 0, duration: 0.2 }, "<")
+    // Container cleanup
+    .to(containerRef.current, { opacity: 0, duration: 0.1 });
 
   }, { scope: containerRef });
 
@@ -82,15 +40,9 @@ export default function LandingExperience() {
 
   return (
     <div className="le-overlay" ref={containerRef}>
-      <div className="le-curtain-bg"></div>
-      <div className="le-content">
-        <div className="le-symbols-layer">
-          <div className="logo-box le-symbol logo-blue">[]</div>
-          <div className="logo-box le-symbol logo-yellow">&amp;</div>
-          <div className="logo-box le-symbol logo-green">+</div>
-          <div className="logo-box le-symbol logo-red">&gt;</div>
-        </div>
-      </div>
+      <div className="le-split-top"></div>
+      <div className="le-split-bottom"></div>
+      <div className="le-tech-line"></div>
     </div>
   );
 }

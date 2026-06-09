@@ -123,15 +123,15 @@ export default function Navbar() {
                 <span className="nav-icon">&amp;</span>
               </span>
             </a>
-            <a href="#projects" className="nav-link hover-green" onClick={(e) => handleNavClick(e, '#projects')}>
+            <a href="#works" className="nav-link hover-green" onClick={(e) => handleNavClick(e, '#works')}>
               <span className="nav-link-content">
                 <span className="nav-text">Projects</span>
                 <span className="nav-icon">+</span>
               </span>
             </a>
-            <a href="#archive" className="nav-link hover-red" onClick={(e) => handleNavClick(e, '#archive')}>
+            <a href="#features" className="nav-link hover-red" onClick={(e) => handleNavClick(e, '#features')}>
               <span className="nav-link-content">
-                <span className="nav-text">Archive</span>
+                <span className="nav-text">Features</span>
                 <span className="nav-icon">&gt;</span>
               </span>
             </a>
@@ -157,8 +157,8 @@ export default function Navbar() {
         <div className="mobile-menu-content">
           <a href="#about" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#about')}>About</a>
           <a href="#services" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#services')}>Services</a>
-          <a href="#projects" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#projects')}>Projects</a>
-          <a href="#archive" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#archive')}>Archive</a>
+          <a href="#works" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#works')}>Projects</a>
+          <a href="#features" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#features')}>Features</a>
           
           <div className="mobile-menu-footer">
             <div className="mobile-menu-footer-title" style={{ marginBottom: '1rem' }}>CONTACT</div>

@@ -48,68 +48,71 @@ export default function FreeFeaturesSection() {
   useGSAP(() => {
     if (!sectionRef.current) return;
 
-    gsap.fromTo('.bento-item',
-      { opacity: 0, y: 30, scale: 0.95 },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        }
+    // Stacked Cards Animation
+    const cards = gsap.utils.toArray('.stacked-card') as HTMLElement[];
+    
+    cards.forEach((card, i) => {
+      ScrollTrigger.create({
+        trigger: card,
+        start: `top top+=${100 + i * 40}`, // Stagger the pinning point
+        endTrigger: '.stacked-cards-wrapper',
+        end: `bottom bottom-=${(cards.length - i - 1) * 40}`,
+        pin: true,
+        pinSpacing: false, // Allows the next card to scroll up and cover it
+        id: `card-${i}`
+      });
+      
+      // Scale down previous cards slightly as new ones stack on top
+      if (i > 0) {
+        gsap.to(cards[i - 1], {
+          scale: 0.95 - (0.02 * i),
+          opacity: 0.6,
+          scrollTrigger: {
+            trigger: card,
+            start: `top top+=${100 + i * 40}`,
+            end: `top top+=${100 + (i-1) * 40}`,
+            scrub: true
+          }
+        });
       }
-    );
+    });
+
   }, { scope: sectionRef });
 
   return (
-    <section className="free-features-section" ref={sectionRef}>
+    <section className="section" id="features" ref={sectionRef} style={{ paddingBottom: '20vh' }}>
       <div className="container">
-        
-        <div className="features-header">
-          <div className="section-header-top" style={{ marginBottom: '1rem', opacity: 0.5 }}>
-            <span className="section-header-label type-label" style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Playground & Labs</span>
-          </div>
-          <h2 className="hs-intro-title type-title" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden', fontSize: 'clamp(2.5rem, 4vw, 4rem)', lineHeight: 1.1, fontFamily: 'var(--font-heading)' }}>
-            <AnimatedText text="Free Features." as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
-          </h2>
-          <p className="features-subtitle">
-            Little tools and apps, free for everyone. <br/>
-            <span style={{ opacity: 0.6 }}>You can request a feature, I'll do it in my free time.</span>
+        <div style={{ marginBottom: '4rem' }}>
+          <AnimatedText text="FREE FEATURES." className="type-title" />
+          <p className="type-body animate-fade-in" style={{ animationDelay: '0.2s', marginTop: '1rem', opacity: 0.7 }}>
+            A collection of handy tools and utilities, free to use.
           </p>
         </div>
 
-        <div className="bento-grid">
+        <div className="stacked-cards-wrapper" style={{ position: 'relative' }}>
           {FEATURES.map((feature, idx) => (
-            <a 
-              key={idx} 
-              href={feature.link} 
-              className={`bento-item bento-item-${idx} ${feature.isComingSoon ? 'coming-soon' : ''}`}
-            >
-              {/* If it's the first large item and has an image, render image background */}
-              {idx === 0 && feature.thumbnail && (
-                <div className="bento-image-bg">
-                  <img src={feature.thumbnail} alt={feature.title} />
-                  <div className="bento-image-overlay"></div>
-                </div>
-              )}
-
-              <div className="bento-content">
-                <div className="bento-top">
-                  {feature.isComingSoon && <span className="bento-badge">Labs</span>}
-                </div>
-                <div className="bento-bottom">
-                  <h3 className="bento-title">{feature.title}</h3>
-                  <p className="bento-desc">{feature.desc}</p>
+            <div key={idx} className="stacked-card">
+              <div className="stacked-card-inner">
+                {feature.thumbnail && (
+                  <div className="stacked-bg-image">
+                    <img src={feature.thumbnail} alt={feature.title} />
+                    <div className="stacked-overlay"></div>
+                  </div>
+                )}
+                <div className="stacked-content">
+                  <div className="stacked-top">
+                    {feature.isComingSoon && <span className="stacked-badge">Labs</span>}
+                  </div>
+                  <div className="stacked-bottom">
+                    <h3 className="stacked-title">{feature.title}</h3>
+                    <p className="stacked-desc">{feature.desc}</p>
+                    <a href={feature.link} className="stacked-link">EXPLORE ↗</a>
+                  </div>
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
-
       </div>
     </section>
   );

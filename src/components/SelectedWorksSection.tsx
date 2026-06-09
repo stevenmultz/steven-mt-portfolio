@@ -100,18 +100,6 @@ export default function SelectedWorksSection() {
       )
     });
 
-    // Add snapping for the entire section
-    ScrollTrigger.create({
-      trigger: '.sticky-cards-wrapper',
-      start: 'top top',
-      end: 'bottom bottom',
-      snap: {
-        snapTo: 1 / (cards.length - 1),
-        duration: { min: 0.3, max: 0.6 }, // Smoother snap for mobile
-        delay: 0.15, // Less sensitive to slight touch lifts
-        ease: 'power3.inOut' // Very smooth ease
-      }
-    });
 
     // Unique entrance animation for the section title
     gsap.fromTo('.section-title-anim',

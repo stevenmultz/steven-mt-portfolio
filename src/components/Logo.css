@@ -1,61 +1,39 @@
-.logo-container {
+.brutalist-logo {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   text-decoration: none;
+  font-family: var(--font-heading);
+  color: #fff;
+  transition: all 0.3s ease;
 }
 
-.logo-box {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: bold;
-  transition: transform 0.2s ease;
+.logo-symbol {
+  font-size: 1.5rem;
+  color: var(--color-blue);
+  animation: spin 4s linear infinite;
+  display: inline-block;
+  line-height: 1;
 }
 
-.logo-container:hover .logo-box {
-  /* Removed static scale and rotate */
-}
-
-.logo-blue {
-  background-color: var(--color-blue);
-  color: white;
-}
-
-.logo-yellow {
-  background-color: var(--color-yellow);
-  color: white;
-}
-
-.logo-green {
-  background-color: var(--color-green);
-  color: white;
-}
-
-.logo-red {
-  background-color: var(--color-red);
-  color: white;
+.brutalist-logo:hover .logo-symbol {
+  color: var(--color-red);
+  animation: spin 0.5s linear infinite;
 }
 
 .logo-text {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes shrinkBounce {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(0.75); }
+.brutalist-logo:hover .logo-text {
+  letter-spacing: 0.1em;
+  color: var(--color-yellow);
 }
 
-/* Sequential shrink animation */
-.logo-container:hover .logo-blue { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0s; }
-.logo-container:hover .logo-yellow { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.1s; }
-.logo-container:hover .logo-green { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.2s; }
-.logo-container:hover .logo-red { animation: shrinkBounce 0.8s infinite ease-in-out; animation-delay: 0.3s; }
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}

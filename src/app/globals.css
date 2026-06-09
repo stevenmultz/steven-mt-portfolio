@@ -14,9 +14,9 @@
   --spacing-xl: 4rem;
   --spacing-xxl: 8rem;
 
-  --font-body: 'Outfit', sans-serif;
-  --font-heading: 'Syne', sans-serif;
-  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-heading: 'Sora', sans-serif;
+  --font-display: 'Sora', sans-serif;
 
   /* Global Typography Scale */
   --text-label: clamp(0.75rem, 1vw, 0.85rem);

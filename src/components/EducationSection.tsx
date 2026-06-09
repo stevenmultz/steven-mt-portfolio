@@ -280,12 +280,6 @@ export default function EducationSection() {
           trigger: containerRef.current,
           pin: true,
           scrub: 1, // Soften the main track scroll slightly
-          snap: {
-            snapTo: 1 / (totalPanels - 1),
-            duration: { min: 0.2, max: 0.5 }, // Snappy but smooth
-            delay: 0.02, // Extremely sensitive, snaps almost immediately
-            ease: "power2.out"
-          },
           // Reduce the scroll duration to make the "height" per project feel smaller/faster
           end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 0.6 : 0}`,
           invalidateOnRefresh: true
@@ -487,14 +481,18 @@ export default function EducationSection() {
 
         </div>
 
-        {/* Timeline Navigation: o---o---o---o */}
+        {/* Timeline Navigation */}
         <div className="hs-timeline-nav">
-          {Array.from({ length: totalPanels }).map((_, i) => (
-            <React.Fragment key={i}>
-              <div className={`hs-timeline-dot hs-dot-${i}`}></div>
-              {i < totalPanels - 1 && <div className="hs-timeline-line"></div>}
-            </React.Fragment>
-          ))}
+          {Array.from({ length: totalPanels }).map((_, i) => {
+            return (
+              <React.Fragment key={i}>
+                <div className="hs-timeline-item">
+                  <div className={`hs-timeline-dot hs-dot-${i}`}></div>
+                </div>
+                {i < totalPanels - 1 && <div className="hs-timeline-line"></div>}
+              </React.Fragment>
+            );
+          })}
         </div>
 
       </div>

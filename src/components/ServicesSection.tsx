@@ -40,20 +40,47 @@ export default function ServicesSection() {
   useGSAP(() => {
     if (!sectionRef.current) return;
 
-    gsap.fromTo('.service-grid-card',
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      // Desktop: 3D Immersive Staggered Entrance
+      gsap.fromTo('.service-grid-card',
+        { opacity: 0, y: 150, rotationX: 45, rotationY: 15, z: -200, transformPerspective: 1000 },
+        {
+          opacity: 1,
+          y: 0,
+          rotationX: 0,
+          rotationY: 0,
+          z: 0,
+          stagger: 0.5, // Sequence them more noticeably
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 60%', 
+            end: 'bottom 85%',
+            scrub: 1, // Tie it directly to the scrollbar
+          }
         }
-      }
-    );
+      );
+    });
+
+    mm.add("(max-width: 1023px)", () => {
+      // Mobile/Tablet: Standard entrance animation
+      gsap.fromTo('.service-grid-card',
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+          }
+        }
+      );
+    });
   }, { scope: sectionRef });
 
   return (

@@ -34,21 +34,7 @@ export default function YellowSection() {
         }
       );
 
-      // 2. Cinematic parallax effect (vertical movement only)
-      gsap.fromTo(imageRef.current,
-        { y: -100 },
-        {
-          y: 100,
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
+
     }
   }, { scope: containerRef });
 
@@ -60,7 +46,7 @@ export default function YellowSection() {
       <div className="profile-image-container">
         <img 
           ref={imageRef}
-          src="/profile.jpg" 
+          src="/profile-me.jpg" 
           alt="Profile Portrait" 
           className="profile-full-img"
         />

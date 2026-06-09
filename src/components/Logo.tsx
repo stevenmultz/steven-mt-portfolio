@@ -10,12 +10,9 @@ export default function Logo() {
   };
 
   return (
-    <a href="/" onClick={handleClick} className="logo-container" aria-label="Mulatama Studio">
-      <div className="logo-box logo-blue">[]</div>
-      <div className="logo-box logo-yellow">&amp;</div>
-      <div className="logo-box logo-green">+</div>
-      <div className="logo-box logo-red">&gt;</div>
-      <span className="logo-text">Mulatama Studio</span>
+    <a href="/" onClick={handleClick} className="brutalist-logo" aria-label="Mulatama Studio">
+      <span className="logo-symbol">✱</span>
+      <span className="logo-text">MULATAMA</span>
     </a>
   );
 }
