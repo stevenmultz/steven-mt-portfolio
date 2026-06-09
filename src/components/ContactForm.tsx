@@ -56,7 +56,7 @@ export default function ContactForm() {
           </div>
           <div className="form-group contact-animate">
             <label htmlFor="email">Email</label>
-            <input type="email" id="email" required placeholder="john@example.com" />
+            <input type="email" id="email" required placeholder="stevenmulya@gmail.com" />
           </div>
           <div className="form-group contact-animate">
             <label htmlFor="message">Message</label>

@@ -77,14 +77,14 @@ export default function ContactModal() {
               </div>
               <div className="form-group">
                 <label htmlFor="number">Phone Number</label>
-                <input type="tel" id="number" placeholder="+1 234 567 890" />
+                <input type="tel" id="number" placeholder="+62 877 7329 8907" />
               </div>
             </div>
             
             <div className="form-row">
               <div className="form-group">
                 <label htmlFor="email">Email</label>
-                <input type="email" id="email" required placeholder="hello@mulatama.com" />
+                <input type="email" id="email" required placeholder="stevenmulya@gmail.com" />
               </div>
               <div className="form-group">
                 <label htmlFor="country">Country</label>

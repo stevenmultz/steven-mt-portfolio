@@ -10,6 +10,8 @@ import YellowSection from '@/components/YellowSection';
 import AboutSection from '@/components/AboutSection';
 import EducationSection from '@/components/EducationSection';
 import SelectedWorksSection from '@/components/SelectedWorksSection';
+import ServicesSection from '@/components/ServicesSection';
+import FreeFeaturesSection from '@/components/FreeFeaturesSection';
 import SkillsSection from '@/components/SkillsSection';
 
 import './home.css';
@@ -99,8 +101,14 @@ export default function Home() {
         <AboutSection />
       </div>
       
+      {/* Services Section */}
+      <ServicesSection />
+      
       {/* New Selected Works Section */}
       <SelectedWorksSection />
+
+      {/* New Free Features Section */}
+      <FreeFeaturesSection />
 
       {/* New Skills Section */}
       <SkillsSection />

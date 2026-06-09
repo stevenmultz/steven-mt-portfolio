@@ -222,7 +222,7 @@
 @media (max-width: 991px) {
   .immersive-about-layout {
     flex-direction: column;
-    gap: 3rem;
+    gap: 1.5rem;
   }
   
   .about-left-sticky {
@@ -231,7 +231,7 @@
   }
   
   .immersive-about-header {
-    text-align: center;
+    text-align: left;
   }
   
   .index-list-container {
@@ -241,5 +241,17 @@
   .role-scroll-item {
     min-height: auto;
     margin-bottom: 2rem;
+  }
+
+  .content-company {
+    font-size: 1.2rem;
+  }
+  
+  .content-description {
+    font-size: 0.85rem;
+  }
+  
+  .meta-pill {
+    font-size: 0.75rem;
   }
 }

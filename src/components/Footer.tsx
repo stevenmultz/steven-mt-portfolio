@@ -32,68 +32,81 @@ export default function Footer() {
   useGSAP(() => {
     if (!footerRef.current) return;
 
-    // Simple fade up for the footer content
-    gsap.fromTo('.footer-anim', 
-      { y: 30, opacity: 0 },
+    // The text scales down slightly as it comes into view to create depth
+    gsap.fromTo('.massive-footer-text',
+      { scale: 1.1, opacity: 0, y: 100 },
+      {
+        scale: 1,
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 80%',
+        }
+      }
+    );
+
+    gsap.fromTo('.footer-link-group',
+      { y: 20, opacity: 0 },
       {
         y: 0,
         opacity: 1,
         duration: 1,
         stagger: 0.1,
+        delay: 0.5,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: footerRef.current,
-          start: 'top 90%',
+          start: 'top 80%',
         }
       }
     );
   }, { scope: footerRef });
 
   return (
-    <footer className="clean-footer bg-black" id="contact" ref={footerRef}>
-      <div className="container">
-        
-        {/* Top: Large Statement */}
-        <div className="footer-top">
-          <h2 className="footer-statement footer-anim">
-            Ready to bring your next idea to life? <br/>
-            <a href="mailto:stevenmulya@gmail.com" className="footer-email-link">Let's talk.</a>
-          </h2>
-        </div>
-
-        {/* Middle: Links Grid */}
-        <div className="footer-grid">
-          
-          <div className="footer-col footer-anim">
-            <span className="footer-label">Contact</span>
-            <a href="mailto:stevenmulya@gmail.com" className="footer-link">stevenmulya@gmail.com</a>
-            <a href="tel:+6287773298907" className="footer-link">+6287773298907</a>
-          </div>
-
-          <div className="footer-col footer-anim">
-            <span className="footer-label">Socials</span>
-            <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link">LinkedIn</a>
-            <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
-            <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="footer-link">WhatsApp</a>
-          </div>
-
-          <div className="footer-col footer-anim">
-            <span className="footer-label">Local Time</span>
-            <span className="footer-time">{wibTime}</span>
-            <span className="footer-time-sub">Jakarta, Indonesia</span>
-          </div>
-
-        </div>
-
-        {/* Bottom: Copyright & Back to Top */}
-        <div className="footer-bottom footer-anim">
-          <span className="footer-copyright">&copy; {new Date().getFullYear()} Steven Tjendratama. All rights reserved.</span>
-          <button className="back-to-top-btn" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
-            Back to Top &uarr;
-          </button>
-        </div>
-
+    <footer className="immersive-simple-footer" id="contact" ref={footerRef}>
+      
+      {/* Massive Typographical Centerpiece */}
+      <div className="footer-huge-hero">
+        <a href="mailto:stevenmulya@gmail.com" className="massive-footer-text">
+          SAY HELLO.
+        </a>
       </div>
+
+      <div className="container">
+        {/* Minimal Bottom Grid */}
+        <div className="footer-bottom-section">
+          
+          <div className="footer-link-group">
+            <span className="link-label">Contact</span>
+            <a href="mailto:stevenmulya@gmail.com">stevenmulya@gmail.com</a>
+            <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">+6287773298907</a>
+          </div>
+
+          <div className="footer-link-group">
+            <span className="link-label">Socials</span>
+            <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/stevenmulya" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <div className="footer-link-group">
+            <span className="link-label">Local Time</span>
+            <span className="time-display">{wibTime}</span>
+            <span className="time-sub">Jakarta, ID</span>
+          </div>
+          
+          <div className="footer-link-group align-right">
+            <button className="minimal-back-top" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+              Back to Top ↑
+            </button>
+            <span className="copyright">&copy; {new Date().getFullYear()} Steven Tjendratama</span>
+          </div>
+
+        </div>
+      </div>
+      
     </footer>
   );
 }

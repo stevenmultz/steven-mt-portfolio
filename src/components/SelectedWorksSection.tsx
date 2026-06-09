@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import AnimatedText from './AnimatedText';
+import MobileDropdownText from './MobileDropdownText';
 import './SelectedWorksSection.css';
 
 if (typeof window !== 'undefined') {
@@ -210,7 +211,7 @@ export default function SelectedWorksSection() {
 
                 {/* Middle Column: Description */}
                 <div className="sticky-col-mid card-anim-element">
-                  <p className="sticky-desc type-body">{work.description}</p>
+                  <MobileDropdownText text={work.description} className="sticky-desc type-body" maxLength={80} />
                 </div>
                 
                 {/* Right Column: Actions */}

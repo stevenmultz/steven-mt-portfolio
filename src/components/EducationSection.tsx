@@ -79,18 +79,37 @@ const MEDIA_ITEMS = [
 const BoxlessGallery = ({ item }: { item: any }) => {
   const [activeThumb, setActiveThumb] = useState(0);
 
+  const handleNext = () => {
+    setActiveThumb((prev) => (prev + 1) % item.images.length);
+  };
+
+  const handlePrev = () => {
+    setActiveThumb((prev) => (prev - 1 + item.images.length) % item.images.length);
+  };
+
   return (
     <div className="boxless-gallery">
-      <div className="boxless-main-img">
+      <div className="boxless-main-img" style={{ position: 'relative' }}>
         <Image 
           src={item.images[activeThumb].src} 
           alt={item.images[activeThumb].label} 
           fill 
           style={{ objectFit: 'contain' }} 
         />
+        {item.images.length > 1 && (
+          <div className="slideshow-controls mobile-only">
+            <button onClick={handlePrev} className="slideshow-btn prev-btn">‹</button>
+            <button onClick={handleNext} className="slideshow-btn next-btn">›</button>
+            <div className="slideshow-dots">
+              {item.images.map((_: any, idx: number) => (
+                <span key={idx} className={`dot ${idx === activeThumb ? 'active' : ''}`} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
-      <div className="boxless-thumbs">
+      <div className="boxless-thumbs desktop-only">
         {item.images.map((img: any, idx: number) => (
           <div 
             key={img.id}
@@ -107,7 +126,7 @@ const BoxlessGallery = ({ item }: { item: any }) => {
 };
 
 const ProjectAccordion = ({ item }: { item: any }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0); // 0 = Problem, 1 = Skills, 2 = Overview
+  const [openIndex, setOpenIndex] = useState<number | null>(null); // Start closed on mobile to save space
   
   const blocks = [
     { title: "Problem Solved", content: item.problem },
@@ -150,23 +169,63 @@ const ProjectAccordion = ({ item }: { item: any }) => {
 };
 
 const CertificateList = ({ item }: { item: any }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth <= 991;
+      setIsMobile(mobile);
+      if (!mobile) {
+        setIsOpen(true);
+      }
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
-    <div className="hs-cert-list">
-      <h4 className="type-heading-sm" style={{ marginBottom: '1.5rem', color: 'rgba(255,255,255,0.7)' }}>Certificates Earned</h4>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-        {item.images.map((cert: any, i: number) => (
-          <span key={i} className="type-body" style={{ 
-            display: 'inline-flex', 
+    <div className="hs-accordion-wrapper hs-cert-list">
+      <div className={`hs-accordion-item ${isOpen || !isMobile ? 'open' : ''}`}>
+        <div 
+          className="hs-accordion-header" 
+          onClick={() => { if (isMobile) setIsOpen(!isOpen) }}
+          style={{ 
+            cursor: isMobile ? 'pointer' : 'default', 
+            display: 'flex', 
+            justifyContent: 'space-between', 
             alignItems: 'center', 
-            padding: '0.6rem 1.2rem', 
-            border: '1px solid rgba(255,255,255,0.2)', 
-            borderRadius: '100px', 
-            backgroundColor: 'rgba(255,255,255,0.05)',
-            backdropFilter: 'blur(4px)'
-          }}>
-            {cert.label}
-          </span>
-        ))}
+            borderBottom: isMobile ? '1px solid rgba(255,255,255,0.2)' : 'none', 
+            paddingBottom: '0.5rem', 
+            marginBottom: '1rem' 
+          }}
+        >
+          <h4 className="type-heading-sm hs-heading" style={{ margin: 0, color: 'rgba(255,255,255,0.7)' }}>Certificates Earned</h4>
+          {isMobile && (
+            <span className="hs-accordion-icon" style={{ transition: 'transform 0.3s ease', transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}>
+              {'>'}
+            </span>
+          )}
+        </div>
+        <div 
+          className="hs-accordion-content" 
+          style={{ 
+            display: 'grid', 
+            gridTemplateRows: (isOpen || !isMobile) ? '1fr' : '0fr', 
+            transition: 'grid-template-rows 0.3s ease' 
+          }}
+        >
+          <div style={{ overflow: 'hidden' }}>
+            <ul style={{ listStyleType: 'disc', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingBottom: isMobile ? '1rem' : '0', margin: 0 }}>
+              {item.images.map((cert: any, i: number) => (
+                <li key={i} className="type-body" style={{ color: 'rgba(255,255,255,0.9)' }}>
+                  {cert.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -213,7 +272,7 @@ export default function EducationSection() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 992px)", () => {
+    mm.add("(min-width: 0px)", () => {
       const tween = gsap.to(trackRef.current, {
         x: getScrollAmount,
         ease: "none",

@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedText from './AnimatedText';
+import MobileDropdownText from './MobileDropdownText';
 import './AboutSection.css';
 
 if (typeof window !== 'undefined') {
@@ -174,7 +175,7 @@ export default function AboutSection() {
                     <span className="meta-pill">{item.timeline}</span>
                     <span className="meta-pill outline">{item.duration}</span>
                   </div>
-                  <p className="content-description type-body">{item.description}</p>
+                  <MobileDropdownText text={item.description} className="content-description type-body" maxLength={100} />
                 </div>
               </div>
             ))}

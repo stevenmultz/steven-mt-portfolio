@@ -4,7 +4,6 @@
   align-items: flex-start;
   gap: 4rem;
   margin-bottom: 5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 4rem;
   flex-wrap: wrap;
 }
@@ -111,6 +110,14 @@
   font-size: 1.05rem;
   color: rgba(255, 255, 255, 0.6);
   line-height: 1.6;
+}
+
+.features-section {
+  padding: 8rem 0;
+  background-color: #000;
+  color: white;
+  position: relative;
+  overflow: hidden;
 }
 
 .feature-card-bottom {

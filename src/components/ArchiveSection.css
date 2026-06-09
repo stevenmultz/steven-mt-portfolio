@@ -4,16 +4,18 @@
 }
 
 .archive-section {
+  padding: 8rem 0;
+  background-color: #000;
+  color: white;
   position: relative;
-  z-index: 2;
-}
-
-.archive-header {
-  border-bottom: 1px solid rgba(255,255,255,0.2);
 }
 
 .text-white-light {
   color: rgba(255,255,255,0.8) !important;
+}
+
+.archive-header {
+  margin-bottom: 2rem;
 }
 
 .archive-wrapper {

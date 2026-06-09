@@ -36,9 +36,9 @@ const SKILL_CATEGORIES = [
 const CHAT_TEMPLATES = [
   { label: 'Job Interview', text: 'Hi Steven, I am interested in your profile and would like to invite you for an interview.' },
   { label: 'Website Project', text: 'Hi Steven, I need help creating a website for my business/project.' },
+  { label: 'Request Feature', text: 'Hi Steven, I have an idea for a free feature: [Describe your feature here]. Would love to see you build it!' },
   { label: 'Collaboration', text: 'Hello Steven, I have an idea and would love to collaborate with you.' },
   { label: 'Give Feedback', text: 'Hi Steven, I saw your work and wanted to give you some feedback.' },
-  { label: 'Just Saying Hi', text: 'Hi Steven, I just wanted to connect and say hello!' },
 ];
 
 export default function SkillsSection() {
@@ -275,7 +275,7 @@ export default function SkillsSection() {
                   onClick={() => {
                     if(!message.trim()) return alert('Please enter a message first!');
                     // Replace with actual WA number later
-                    window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(message)}`, '_blank');
+                    window.open(`https://wa.me/6287773298907?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-elegant"
                   style={{ flex: '1 1 auto', padding: '0.8rem 1.5rem', borderRadius: '100px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-heading)', fontSize: '0.9rem', fontWeight: 600, backgroundColor: 'white', color: 'black' }}
@@ -286,7 +286,7 @@ export default function SkillsSection() {
                   onClick={() => {
                     if(!message.trim()) return alert('Please enter a message first!');
                     // Replace with actual Email later
-                    window.open(`mailto:stevenmulyatjendratama@gmail.com?subject=Inquiry from Portfolio&body=${encodeURIComponent(message)}`, '_blank');
+                    window.open(`mailto:stevenmulya@gmail.com?subject=Inquiry from Portfolio&body=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-elegant"
                   style={{ flex: '1 1 auto', padding: '0.8rem 1.5rem', borderRadius: '100px', border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', fontFamily: 'var(--font-heading)', fontSize: '0.9rem', fontWeight: 600, backgroundColor: 'transparent', color: 'white' }}
