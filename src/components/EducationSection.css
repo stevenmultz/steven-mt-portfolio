@@ -414,6 +414,7 @@
   }
   .hs-paragraph {
     font-size: 0.85rem;
+    margin-bottom: 0.8rem !important;
   }
   .hs-heading {
     font-size: 0.75rem;
@@ -429,6 +430,18 @@
   }
   .hs-outro-subtitle {
     font-size: 1.2rem;
+  }
+  .hs-project-content {
+    gap: 1rem;
+  }
+  .hs-text-side {
+    gap: 0.5rem;
+  }
+  .hs-text-body {
+    gap: 0.8rem;
+  }
+  .hs-accordion-header {
+    margin-bottom: 0.5rem !important;
   }
 }
 

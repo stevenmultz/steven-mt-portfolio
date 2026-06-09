@@ -73,10 +73,13 @@ export default function FreeFeaturesSection() {
   return (
     <section className="section bg-black" id="features" ref={sectionRef} style={{ backgroundColor: '#000' }}>
       <div className="container">
-        <div style={{ marginBottom: '4rem', textAlign: 'center' }}>
+        <div style={{ marginBottom: '4rem', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <AnimatedText text="FREE FEATURES." className="type-title" />
-          <p className="type-body animate-fade-in" style={{ animationDelay: '0.2s', marginTop: '1rem', opacity: 0.7 }}>
-            A collection of handy tools and utilities, free to use.
+          <p className="type-body animate-fade-in" style={{ animationDelay: '0.2s', margin: 0, opacity: 0.7 }}>
+            A collection of handy mini-tools and utilities built to solve everyday problems. Completely free to use.
+          </p>
+          <p className="type-body animate-fade-in" style={{ animationDelay: '0.3s', margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
+            Last updated: June 2026
           </p>
         </div>
 
