@@ -49,7 +49,17 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Hero entrance animation (runs once on load)
     gsap.fromTo('.hero-bg-text', 
       { opacity: 0, scale: 0.8 },
-      { opacity: 0.2, scale: 1, duration: 1.5, ease: 'power3.out' }
+      { opacity: 0.2, scale: 1, duration: 1.5, delay: 3, ease: 'power3.out' }
+    );
+
+    gsap.fromTo('.hero-bottom-bar', 
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 1.5, delay: 4.5, ease: 'power3.out' }
+    );
+
+    gsap.fromTo('.mobile-hero-bottom-bar', 
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 1.5, delay: 4.5, ease: 'power3.out' }
     );
 
     // Scroll Depth Exit Animations (executes over the first 60% of scrub distance)
