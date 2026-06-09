@@ -23,7 +23,7 @@
 }
 
 .navbar-light {
-  color: var(--color-text);
+  color: #000000;
   background-color: rgba(255, 255, 255, 0.98);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(10px);
@@ -142,9 +142,9 @@
 
 /* Dynamic inversion so it never clashes with the background */
 .navbar-light .lets-talk-btn:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  border-color: var(--color-text);
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
 }
 
 .navbar-dark .lets-talk-btn:hover {
@@ -182,7 +182,7 @@
 }
 
 .navbar-light .strip {
-  background-color: var(--color-text) !important;
+  background-color: #000000 !important;
 }
 
 .menu-open-mode .strip {
