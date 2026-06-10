@@ -205,7 +205,7 @@ export default function SelectedWorksSection() {
                 {/* Right Column: Actions */}
                 <div className="sticky-col-right card-anim-element">
                   <a href={work.link} target="_blank" rel="noopener noreferrer" className="btn-visit-site">
-                    Visit Site <span className="arrow">↗</span>
+                    Visit Site
                   </a>
                 </div>
 

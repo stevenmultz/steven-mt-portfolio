@@ -100,7 +100,7 @@
     font-size: 0.9rem;
   }
   .service-grid-card {
-    padding: 1.5rem 0;
+    padding: 0.75rem 0;
     background-color: transparent;
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -108,5 +108,10 @@
   }
   .services-compact-grid {
     gap: 0;
+  }
+  .services-subtitle {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    margin-top: 0.5rem !important;
   }
 }

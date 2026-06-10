@@ -109,8 +109,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <div className="mobile-hero-bottom-bar">
-        <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">Email</a>
-        <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-green">WhatsApp</a>
+        <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">stevenmulya@gmail.com</a>
+        <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-green">+6287773298907</a>
       </div>
     </div>
   );
