@@ -102,19 +102,19 @@ export default function SelectedWorksSection() {
 
 
     // Unique entrance animation for the section title
-    gsap.fromTo('.section-title-anim',
-      { opacity: 0, y: 100 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.5,
-        ease: 'power4.out',
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: '.works-title-container',
-          start: 'top 85%',
-        }
-      }
+    gsap.fromTo('.works-label-anim', 
+      { opacity: 0, y: 50 },
+      { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
+    );
+
+    gsap.fromTo('.works-title-anim', 
+      { opacity: 0, y: 50 },
+      { opacity: 1, y: 0, duration: 1.2, delay: 0.5, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
+    );
+
+    gsap.fromTo('.works-links-anim', 
+      { opacity: 0, y: 50 },
+      { opacity: 1, y: 0, duration: 1.2, delay: 1.5, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
     );
 
   }, { scope: containerRef });
@@ -124,14 +124,14 @@ export default function SelectedWorksSection() {
       
       <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
         <div>
-          <div className="section-header-top section-title-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+          <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">Selected Projects</span>
           </div>
-          <h2 className="hs-intro-title type-title section-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
-            <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+          <h2 className="hs-intro-title type-title works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
+            <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
           </h2>
         </div>
-        <div className="works-quick-links section-title-anim">
+        <div className="works-quick-links works-links-anim">
           <a href="https://www.andrewgohte.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">GOHTE</a>
           <span className="works-link-separator">/</span>
           <a href="https://daune.my/" target="_blank" rel="noopener noreferrer" className="works-quick-link">DAUNE</a>

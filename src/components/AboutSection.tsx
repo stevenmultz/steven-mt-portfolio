@@ -99,13 +99,14 @@ export default function AboutSection() {
     });
     mm.add("(min-width: 992px)", () => {
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
-      boxes.forEach((box) => {
+      boxes.forEach((box, i) => {
         gsap.fromTo(box,
           { opacity: 0, y: 100 },
           {
             opacity: 1,
             y: 0,
             duration: 1.5,
+            delay: i === 0 ? 1.5 : 0,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: box,

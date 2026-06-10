@@ -97,13 +97,13 @@ export default function ServicesSection() {
           rotationX: 0,
           rotationY: 0,
           z: 0,
-          stagger: 0.5,
+          stagger: 0.2,
+          delay: 1.8,
+          duration: 1.2,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 60%', 
-            end: 'bottom 85%',
-            scrub: 1,
+            start: 'top 85%',
           }
         }
       );
