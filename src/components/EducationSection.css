@@ -32,6 +32,11 @@
   justify-content: center;
   padding: 4vw;
   flex-shrink: 0;
+  margin-right: 15vw;
+}
+
+.hs-panel:last-child {
+  margin-right: 0;
 }
 
 /* --- Intro Panel --- */

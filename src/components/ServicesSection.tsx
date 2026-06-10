@@ -41,13 +41,27 @@ export default function ServicesSection() {
     if (!sectionRef.current) return;
 
     // Header animation
-    gsap.fromTo('.about-header-anim', 
+    gsap.fromTo('.services-label-anim', 
       { opacity: 0, y: 50 },
       { 
         opacity: 1, 
         y: 0, 
         duration: 1.2, 
-        stagger: 0.2, 
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%'
+        }
+      }
+    );
+
+    gsap.fromTo('.services-title-anim', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        delay: 0.5, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -62,7 +76,7 @@ export default function ServicesSection() {
         opacity: 1, 
         y: 0, 
         duration: 1.2, 
-        delay: 0.8, 
+        delay: 1.5, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -106,9 +120,10 @@ export default function ServicesSection() {
           rotationX: 0,
           duration: 1,
           stagger: 0.2,
+          delay: 1.8,
           ease: 'back.out(1.2)',
           scrollTrigger: {
-            trigger: '.services-compact-grid',
+            trigger: sectionRef.current,
             start: 'top 85%',
           }
         }
@@ -122,11 +137,11 @@ export default function ServicesSection() {
         
         {/* Header */}
         <div className="services-header" style={{ paddingBottom: '3rem', paddingTop: '2rem' }}>
-          <div className="section-header-top about-header-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+          <div className="section-header-top services-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">How I Work</span>
           </div>
-          <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-            <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+          <h2 className="hs-intro-title type-title services-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+            <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
           </h2>
           <p className="services-subtitle services-subtitle-anim" style={{ fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0, maxWidth: '750px' }}>
             A structured approach to bringing digital products to life. <br/>

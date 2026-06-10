@@ -66,10 +66,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 6 })
       .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.mobile-hero-subtitle', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.mobile-hero-title', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
+      .to('.mobile-hero-subtitle', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
+      .to('.mobile-hero-title', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
-      .to('.mobile-hero-bottom-bar', { opacity: 0, y: -20, ease: 'power3.in', duration: 1.5 }, "<")
+      .to('.mobile-hero-bottom-bar', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 6 }, "<")
       // Fade out the hero background video smoothly to pure black
       .to('.hero-bg-video', { opacity: 0, duration: 4, ease: 'power2.inOut' })
       .to({}, { duration: 4 }, "<");
@@ -99,6 +99,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <div className="mobile-hero-title">
           <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
+        <div className="mobile-hero-bottom-bar">
+          <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">stevenmulya@gmail.com</a>
+          <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-green">+6287773298907</a>
+        </div>
       </div>
 
       <div className="hero-bottom-bar desktop-only-bottom">
@@ -106,11 +110,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <div className="hero-bottom-col"><a href="#services" className="hero-bottom-value link-hover hover-yellow">Freelance Developer</a></div>
         <div className="hero-bottom-col"><a href="mailto:stevenmulya@gmail.com" className="hero-bottom-value link-hover hover-green">stevenmulya@gmail.com</a></div>
         <div className="hero-bottom-col"><a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="hero-bottom-value link-hover hover-red">+6287773298907</a></div>
-      </div>
-
-      <div className="mobile-hero-bottom-bar">
-        <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">stevenmulya@gmail.com</a>
-        <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-green">+6287773298907</a>
       </div>
     </div>
   );
