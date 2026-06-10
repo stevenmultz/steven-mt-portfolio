@@ -60,7 +60,7 @@ export default function FreeFeaturesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
+        duration: 0.8, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -74,8 +74,8 @@ export default function FreeFeaturesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
-        delay: 0.5,
+        duration: 0.8, 
+        delay: 0.2,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -89,8 +89,8 @@ export default function FreeFeaturesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
-        delay: 1.5,
+        duration: 0.8, 
+        delay: 0.6,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -105,8 +105,8 @@ export default function FreeFeaturesSection() {
         opacity: 1, 
         y: 0, 
         duration: 0.8, 
-        stagger: 0.1, 
-        delay: 2.0,
+        stagger: 0.15, 
+        delay: 0.8,
         ease: 'power3.out', 
         scrollTrigger: { 
           trigger: sectionRef.current, 
@@ -124,7 +124,7 @@ export default function FreeFeaturesSection() {
             <span className="section-header-label type-label">Resources</span>
           </div>
           <h2 className="hs-intro-title type-title ff-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-            <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
+            <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
           <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7 }}>
             A collection of handy mini-tools and utilities built to solve everyday problems. Completely free to use.

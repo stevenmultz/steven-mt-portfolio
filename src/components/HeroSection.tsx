@@ -100,8 +100,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
         <div className="mobile-hero-bottom-bar">
-          <a href="mailto:stevenmulya@gmail.com" className="mobile-bottom-value hover-blue">stevenmulya@gmail.com</a>
-          <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="mobile-bottom-value hover-green">+6287773298907</a>
+          <span className="mobile-bottom-value" style={{ textTransform: 'uppercase', letterSpacing: '0.2em', opacity: 0.5, fontSize: '0.6rem' }}>Scroll to discover ↓</span>
         </div>
       </div>
 

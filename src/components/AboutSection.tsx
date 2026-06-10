@@ -62,7 +62,7 @@ export default function AboutSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
+        duration: 0.8, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -76,8 +76,8 @@ export default function AboutSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.2, 
-        delay: 0.5,
+        duration: 0.8, 
+        delay: 0.2,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -92,7 +92,7 @@ export default function AboutSection() {
       gsap.fromTo('.role-content-box',
         { opacity: 0, y: 50 },
         { 
-          opacity: 1, y: 0, duration: 1, stagger: 0.2, delay: 1.5, ease: 'power3.out', 
+          opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 0.6, ease: 'power3.out', 
           scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' } 
         }
       );
@@ -105,8 +105,8 @@ export default function AboutSection() {
           {
             opacity: 1,
             y: 0,
-            duration: 1.5,
-            delay: i === 0 ? 1.5 : 0,
+            duration: 1,
+            delay: i === 0 ? 0.6 : 0,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: box,
@@ -160,7 +160,7 @@ export default function AboutSection() {
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
                 <h2 className="hs-intro-title type-title about-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-                  <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
+                  <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
                 </h2>
               </div>
 

@@ -62,28 +62,35 @@ export default function Footer() {
       </div>
 
       <div className="footer-v3-content">
-        <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <div className="container">
           
-          {/* Huge CTA */}
-          <div className="immersive-footer-cta">
-            <span className="fv3-label" style={{ display: 'block', marginBottom: '1.5rem', color: 'rgba(255,255,255,0.5)' }}>Got a project in mind?</span>
-            <a href="mailto:stevenmulya@gmail.com" className="immersive-email-link">stevenmulya@gmail.com</a>
+          <div className="footer-top-row">
+            <h1 className="footer-huge-logo">MULATAMA</h1>
           </div>
 
-          {/* Simple Bottom Row */}
-          <div className="immersive-footer-bottom">
-            <div className="fv3-copyright">
-              &copy; {new Date().getFullYear()} Steven Tjendratama
+          <div className="footer-grid">
+            <div className="footer-col">
+              <span className="footer-label">Contact</span>
+              <a href="mailto:stevenmulya@gmail.com" className="footer-link hover-blue">stevenmulya@gmail.com</a>
+              <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="footer-link hover-green">+6287773298907</a>
             </div>
-            
-            <div className="fv3-socials-row">
-              <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+            <div className="footer-col">
+              <span className="footer-label">Location</span>
+              <span className="footer-text">Jakarta, Indonesia</span>
+              <span className="footer-text font-mono">{wibTime}</span>
             </div>
-            
-            <div className="fv3-time">
-              {wibTime} Jakarta
+
+            <div className="footer-col">
+              <span className="footer-label">Socials</span>
+              <a href="https://linkedin.com/in/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link hover-yellow">LinkedIn</a>
+              <a href="https://instagram.com/stevenmulya" target="_blank" rel="noopener noreferrer" className="footer-link hover-red">Instagram</a>
             </div>
+          </div>
+
+          <div className="footer-bottom-row">
+            <span className="footer-copy">&copy; {new Date().getFullYear()} Steven Mulya. All rights reserved.</span>
+            <span className="footer-update">Website last update at June 2026</span>
           </div>
 
         </div>
