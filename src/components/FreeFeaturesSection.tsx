@@ -55,13 +55,42 @@ export default function FreeFeaturesSection() {
 
   useGSAP(() => {
     // Header animation
-    gsap.fromTo('.about-header-anim-ff', 
+    gsap.fromTo('.ff-label-anim', 
       { opacity: 0, y: 50 },
       { 
         opacity: 1, 
         y: 0, 
         duration: 1.2, 
-        stagger: 0.2, 
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%'
+        }
+      }
+    );
+
+    gsap.fromTo('.ff-title-anim', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        delay: 0.5,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%'
+        }
+      }
+    );
+
+    gsap.fromTo('.ff-desc-anim', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        delay: 1.5,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -77,9 +106,10 @@ export default function FreeFeaturesSection() {
         y: 0, 
         duration: 0.8, 
         stagger: 0.1, 
+        delay: 2.0,
         ease: 'power3.out', 
         scrollTrigger: { 
-          trigger: '.ff-grid', 
+          trigger: sectionRef.current, 
           start: 'top 85%' 
         } 
       }
@@ -90,16 +120,16 @@ export default function FreeFeaturesSection() {
     <section className="section bg-black" id="features" ref={sectionRef} style={{ backgroundColor: '#000' }}>
       <div className="container">
         <div className="services-header" style={{ marginBottom: '4rem', textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
-          <div className="section-header-top about-header-anim-ff" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+          <div className="section-header-top ff-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">Resources</span>
           </div>
-          <h2 className="hs-intro-title type-title about-header-anim-ff" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-            <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+          <h2 className="hs-intro-title type-title ff-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+            <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
           </h2>
-          <p className="type-body about-header-anim-ff" style={{ margin: 0, opacity: 0.7 }}>
+          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7 }}>
             A collection of handy mini-tools and utilities built to solve everyday problems. Completely free to use.
           </p>
-          <p className="type-body about-header-anim-ff" style={{ margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
+          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
             Last updated: June 2026
           </p>
         </div>

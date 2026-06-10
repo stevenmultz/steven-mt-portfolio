@@ -100,6 +100,12 @@
   .ff-grid {
     gap: 0;
   }
+  .ff-title {
+    font-size: 1.05rem;
+  }
+  .ff-desc {
+    font-size: 0.85rem;
+  }
   .ff-grid-item {
     padding: 1.5rem 0;
     background-color: transparent;

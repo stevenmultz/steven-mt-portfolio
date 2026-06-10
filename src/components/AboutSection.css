@@ -242,11 +242,11 @@
   .role-scroll-item {
     min-height: auto;
     padding: 0;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
   }
 
   .content-company {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   
   .content-description {

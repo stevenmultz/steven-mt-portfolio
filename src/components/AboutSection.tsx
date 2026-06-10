@@ -57,39 +57,65 @@ export default function AboutSection() {
 
   useGSAP(() => {
     // Animate section header to match hero effect (y: 100 -> 0, power4.out)
-    gsap.fromTo('.about-header-anim', 
-      { opacity: 0, y: 100 },
+    gsap.fromTo('.about-label-anim', 
+      { opacity: 0, y: 50 },
       { 
         opacity: 1, 
         y: 0, 
-        duration: 1.5, 
-        stagger: 0.1, 
-        ease: 'power4.out',
+        duration: 1.2, 
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 85%',
+        }
+      }
+    );
+
+    gsap.fromTo('.about-title-anim', 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        delay: 0.5,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%',
         }
       }
     );
 
     // Immersive ScrollTrigger for right side content boxes
-    const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
-    boxes.forEach((box) => {
-      gsap.fromTo(box,
-        { opacity: 0, y: 100 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.5,
-          ease: 'power4.out',
-          scrollTrigger: {
-            trigger: box,
-            start: 'top 85%',
-            end: 'bottom 15%',
-            toggleActions: 'play reverse play reverse'
-          }
+    const mm = gsap.matchMedia();
+    mm.add("(max-width: 991px)", () => {
+      gsap.fromTo('.role-content-box',
+        { opacity: 0, y: 50 },
+        { 
+          opacity: 1, y: 0, duration: 1, stagger: 0.2, delay: 1.5, ease: 'power3.out', 
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' } 
         }
       );
+    });
+    mm.add("(min-width: 992px)", () => {
+      const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
+      boxes.forEach((box) => {
+        gsap.fromTo(box,
+          { opacity: 0, y: 100 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.5,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: box,
+              start: 'top 85%',
+              end: 'bottom 15%',
+              toggleActions: 'play reverse play reverse'
+            }
+          }
+        );
+      });
     });
   }, { scope: sectionRef });
 
@@ -129,11 +155,11 @@ export default function AboutSection() {
           <div className="about-left-col">
             <div className="about-left-sticky">
               <div className="immersive-about-header" style={{ marginBottom: '1.5rem' }}>
-                <div className="section-header-top about-header-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+                <div className="section-header-top about-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
-                <h2 className="hs-intro-title type-title about-header-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-                  <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} />
+                <h2 className="hs-intro-title type-title about-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+                  <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.03} delay={0.5} />
                 </h2>
               </div>
 

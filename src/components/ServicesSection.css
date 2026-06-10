@@ -94,13 +94,13 @@
 
 @media (max-width: 991px) {
   .service-card-title {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
   }
   .service-card-desc {
     font-size: 0.9rem;
   }
   .service-grid-card {
-    padding: 0.75rem 0;
+    padding: 1.25rem 0;
     background-color: transparent;
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
