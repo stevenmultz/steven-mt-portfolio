@@ -46,7 +46,7 @@ export default function ServicesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 0.8, 
+        duration: 1.2, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -60,7 +60,7 @@ export default function ServicesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 0.8, 
+        duration: 1.2, 
         delay: 0.2, 
         ease: 'power3.out',
         scrollTrigger: {
@@ -75,8 +75,8 @@ export default function ServicesSection() {
       { 
         opacity: 1, 
         y: 0, 
-        duration: 0.8, 
-        delay: 0.6, 
+        duration: 1.2, 
+        delay: 0.4, 
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -98,8 +98,8 @@ export default function ServicesSection() {
           rotationY: 0,
           z: 0,
           stagger: 0.15,
-          delay: 0.8,
-          duration: 1,
+          delay: 0.6,
+          duration: 1.2,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -118,9 +118,9 @@ export default function ServicesSection() {
           scale: 1,
           y: 0,
           rotationX: 0,
-          duration: 0.8,
+          duration: 1.2,
           stagger: 0.15,
-          delay: 0.8,
+          delay: 0.6,
           ease: 'back.out(1.2)',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -141,7 +141,7 @@ export default function ServicesSection() {
             <span className="section-header-label type-label">How I Work</span>
           </div>
           <h2 className="hs-intro-title type-title services-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
-            <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+            <AnimatedText text="Services & Capabilities" as="span" splitType="chars" colorfulAppearance={true} duration={1.2} stagger={0.02} delay={0.2} />
           </h2>
           <p className="services-subtitle services-subtitle-anim" style={{ fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0, maxWidth: '750px' }}>
             A structured approach to bringing digital products to life. <br/>

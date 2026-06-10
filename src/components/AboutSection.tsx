@@ -38,7 +38,8 @@ const ROLES_DATA = [
     role: "Freelance Full-Stack Developer",
     duration: "1 Year",
     timeline: "Feb 2025 - Present",
-    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment."
+    description: "Collaborated with creative agencies and diverse businesses to bring UI/UX designs to life. Demonstrated high technical adaptability by engineering bespoke web solutions tailored to client specifications across multiple ecosystems, including JavaScript, PHP, Shopify, and WordPress. Handled the entire project lifecycle independently, ensuring seamless execution from initial development to final deployment.",
+    icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'><text x='50%' y='50%' font-family='sans-serif' font-weight='900' font-size='20' fill='%23000' dominant-baseline='middle' text-anchor='middle'>MULATAMA</text></svg>"
   },
   {
     id: 1,

@@ -192,6 +192,10 @@
     display: none !important;
   }
 
+  .mobile-touch-hint {
+    display: none !important;
+  }
+
   .mobile-hero-bottom-bar {
     display: flex !important;
     justify-content: center !important;

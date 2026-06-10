@@ -69,7 +69,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to('.mobile-hero-subtitle', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.mobile-hero-title', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
-      .to('.mobile-hero-bottom-bar', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 6 }, "<")
+      .to('.mobile-hero-bottom-bar', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       // Fade out the hero background video smoothly to pure black
       .to('.hero-bg-video', { opacity: 0, duration: 4, ease: 'power2.inOut' })
       .to({}, { duration: 4 }, "<");
@@ -84,6 +84,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         className="hero-bg-video"
       />
       <HeroWebGLBackground />
+      <div className="mobile-touch-hint" style={{ position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 5, pointerEvents: 'none', textAlign: 'center', opacity: 0.5, letterSpacing: '0.2em', fontSize: '0.65rem', textTransform: 'uppercase' }}>
+        <AnimatedText text="TOUCH & DRAG TO INTERACT" splitType="chars" as="div" delay={5} duration={1.2} stagger={0.05} colorfulAppearance={true} />
+      </div>
       
       <div className="hero-floating-text hero-text-left desktop-hero-text" onMouseEnter={handleHeroEnter} onMouseLeave={handleHeroLeave}>
         <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={3.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
