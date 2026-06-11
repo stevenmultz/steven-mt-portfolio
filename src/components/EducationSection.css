@@ -37,8 +37,9 @@
 
 @media (max-width: 991px) {
   .hs-panel.hs-project-panel {
-    width: auto;
-    padding: 0 5vw;
+    width: 200vw;
+    padding: 0;
+    justify-content: flex-start;
   }
 }
 
@@ -131,9 +132,9 @@
 .hs-project-content {
   display: flex;
   flex-direction: row;
-  gap: 10vw;
-  width: auto;
-  max-width: 1600px;
+  gap: 0;
+  width: 200vw;
+  max-width: none;
   height: auto;
   align-items: center;
 }
@@ -145,18 +146,19 @@
     gap: 4rem;
     max-height: 70vh;
     width: 100%;
+    max-width: 1600px;
     justify-content: center;
   }
 }
 
 /* Left Side: Typography (Now Right Side conceptually, but flex order handled in HTML) */
 .hs-text-side {
-  width: 85vw;
+  width: 100vw;
+  padding: 0 5vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1rem;
-  padding-left: 0;
 }
 
 .hs-text-header {
@@ -217,7 +219,8 @@
 
 /* Image Side (Boxless) */
 .hs-image-side {
-  width: 85vw;
+  width: 100vw;
+  padding: 0 5vw;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,6 +233,7 @@
   .hs-text-side {
     width: 60%;
     gap: 2rem;
+    padding: 0;
     padding-left: 2rem;
   }
   .hs-text-body {
@@ -237,6 +241,7 @@
   }
   .hs-image-side {
     width: 40%;
+    padding: 0;
     max-height: 60vh;
   }
 }
@@ -445,7 +450,7 @@
     font-size: 1.2rem;
   }
   .hs-project-content {
-    gap: 10vw;
+    gap: 0;
     margin-top: 0;
   }
   .hs-intro-content {
