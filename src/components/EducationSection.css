@@ -35,6 +35,13 @@
   margin-right: 15vw;
 }
 
+@media (max-width: 991px) {
+  .hs-panel.hs-project-panel {
+    width: auto;
+    padding: 0 5vw;
+  }
+}
+
 .hs-panel:last-child {
   margin-right: 0;
 }
@@ -123,13 +130,12 @@
 /* --- Project Panel Layout --- */
 .hs-project-content {
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  width: 100%;
+  flex-direction: row;
+  gap: 10vw;
+  width: auto;
   max-width: 1600px;
   height: auto;
-  max-height: 85vh;
-  justify-content: center;
+  align-items: center;
 }
 
 @media (min-width: 992px) {
@@ -138,12 +144,14 @@
     align-items: center;
     gap: 4rem;
     max-height: 70vh;
+    width: 100%;
+    justify-content: center;
   }
 }
 
 /* Left Side: Typography (Now Right Side conceptually, but flex order handled in HTML) */
 .hs-text-side {
-  width: 100%;
+  width: 85vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -209,13 +217,13 @@
 
 /* Image Side (Boxless) */
 .hs-image-side {
-  width: 100%;
+  width: 85vw;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   height: auto;
-  max-height: 35vh;
+  max-height: 60vh;
 }
 
 @media (min-width: 992px) {
@@ -246,7 +254,7 @@
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 300px;
+  min-height: 50vh;
   /* NO borders, NO background, just the image */
 }
 
@@ -437,8 +445,8 @@
     font-size: 1.2rem;
   }
   .hs-project-content {
-    gap: 2rem;
-    margin-top: 4vh;
+    gap: 10vw;
+    margin-top: 0;
   }
   .hs-intro-content {
     margin-top: 4vh;
@@ -478,28 +486,7 @@
 }
 
 .slideshow-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(4px);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.2rem;
-  cursor: pointer;
-  pointer-events: auto;
-  z-index: 10;
-  transition: background 0.3s ease;
-}
-
-.slideshow-btn:active {
-  background: rgba(255, 255, 255, 0.2);
+  display: none;
 }
 
 .prev-btn {

@@ -66,6 +66,26 @@ export default function Navbar() {
     );
   }, { scope: navRef });
 
+  useGSAP(() => {
+    if (isMenuOpen) {
+      // Menu Entrance Animation
+      gsap.to('.mobile-menu-overlay', { opacity: 1, duration: 0.4, ease: 'power2.out' });
+      gsap.fromTo('.mobile-nav-link', 
+        { y: 60, opacity: 0, rotationX: -20 },
+        { y: 0, opacity: 1, rotationX: 0, duration: 0.8, stagger: 0.08, ease: 'back.out(1.2)', delay: 0.1 }
+      );
+      gsap.fromTo('.mobile-menu-footer',
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.4 }
+      );
+    } else {
+      // Menu Exit Animation
+      gsap.to('.mobile-nav-link', { y: -30, opacity: 0, duration: 0.3, stagger: 0.03, ease: 'power2.in' });
+      gsap.to('.mobile-menu-footer', { y: -20, opacity: 0, duration: 0.3, ease: 'power2.in' });
+      gsap.to('.mobile-menu-overlay', { opacity: 0, duration: 0.4, ease: 'power2.in', delay: 0.2 });
+    }
+  }, [isMenuOpen]);
+
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -110,55 +130,36 @@ export default function Navbar() {
       <nav ref={navRef} className={`navbar ${isHidden ? 'navbar-hidden' : ''} ${isScrolled ? 'navbar-light' : 'navbar-dark'} ${isMenuOpen ? 'menu-open-mode' : ''}`}>
         <div className="navbar-left">
           <Logo />
-          <div className="nav-links">
-            <a href="#about" className="nav-link hover-blue" onClick={(e) => handleNavClick(e, '#about')}>
-              <span className="nav-link-content">
-                <span className="nav-text">About</span>
-                <span className="nav-icon">[]</span>
-              </span>
-            </a>
-            <a href="#services" className="nav-link hover-yellow" onClick={(e) => handleNavClick(e, '#services')}>
-              <span className="nav-link-content">
-                <span className="nav-text">Services</span>
-                <span className="nav-icon">&amp;</span>
-              </span>
-            </a>
-            <a href="#works" className="nav-link hover-green" onClick={(e) => handleNavClick(e, '#works')}>
-              <span className="nav-link-content">
-                <span className="nav-text">Projects</span>
-                <span className="nav-icon">+</span>
-              </span>
-            </a>
-            <a href="#features" className="nav-link hover-red" onClick={(e) => handleNavClick(e, '#features')}>
-              <span className="nav-link-content">
-                <span className="nav-text">Features</span>
-                <span className="nav-icon">&gt;</span>
-              </span>
-            </a>
-          </div>
         </div>
         <div className="navbar-right">
           <button 
-            onClick={() => import('@/lib/events').then(m => m.openContactModal())} 
-            className="lets-talk-btn"
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} 
+            className="icon-btn"
+            aria-label="Let's Talk"
           >
-            <span className="lets-talk-text">Let's Talk</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
           </button>
           
-          <button className={`hamburger-btn ${isMenuOpen ? 'active' : ''}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <span className="strip strip-blue"></span>
-            <span className="strip strip-yellow"></span>
-            <span className="strip strip-red"></span>
+          <button 
+            className={`icon-btn ${isMenuOpen ? 'active' : ''}`} 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Menu"
+          >
+            {isMenuOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            )}
           </button>
         </div>
       </nav>
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-content">
-          <a href="#about" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#about')}>About</a>
-          <a href="#services" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#services')}>Services</a>
-          <a href="#works" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#works')}>Projects</a>
-          <a href="#features" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#features')}>Features</a>
+          <a href="#about" className="mobile-nav-link hover-text-blue" onClick={(e) => handleNavClick(e, '#about')}>About</a>
+          <a href="#services" className="mobile-nav-link hover-text-yellow" onClick={(e) => handleNavClick(e, '#services')}>Services</a>
+          <a href="#works" className="mobile-nav-link hover-text-green" onClick={(e) => handleNavClick(e, '#works')}>Projects</a>
+          <a href="#features" className="mobile-nav-link hover-text-red" onClick={(e) => handleNavClick(e, '#features')}>Features</a>
           
           <div className="mobile-menu-footer">
             <div className="mobile-menu-footer-title" style={{ marginBottom: '1rem' }}>CONTACT</div>

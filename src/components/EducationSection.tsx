@@ -89,7 +89,12 @@ const BoxlessGallery = ({ item }: { item: any }) => {
 
   return (
     <div className="boxless-gallery">
-      <div className="boxless-main-img" style={{ position: 'relative' }}>
+      <div 
+        className="boxless-main-img" 
+        style={{ position: 'relative', cursor: 'pointer' }}
+        onClick={handleNext}
+        title="Click for next image"
+      >
         <Image 
           src={item.images[activeThumb].src} 
           alt={item.images[activeThumb].label} 
@@ -98,8 +103,6 @@ const BoxlessGallery = ({ item }: { item: any }) => {
         />
         {item.images.length > 1 && (
           <div className="slideshow-controls mobile-only">
-            <button onClick={handlePrev} className="slideshow-btn prev-btn">‹</button>
-            <button onClick={handleNext} className="slideshow-btn next-btn">›</button>
             <div className="slideshow-dots">
               {item.images.map((_: any, idx: number) => (
                 <span key={idx} className={`dot ${idx === activeThumb ? 'active' : ''}`} />
@@ -280,8 +283,8 @@ export default function EducationSection() {
           trigger: containerRef.current,
           pin: true,
           scrub: 1, // Soften the main track scroll slightly
-          // Reduce the scroll duration to make the "height" per project feel smaller/faster
-          end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 0.6 : 0}`,
+          // Reduce sensitivity of scroll so the text is easier to read
+          end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 1.5 : 0}`,
           invalidateOnRefresh: true
         }
       });

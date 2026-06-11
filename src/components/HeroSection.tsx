@@ -12,28 +12,6 @@ import './HeroSection.css';
 
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleHeroEnter = () => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-      gsap.to(videoRef.current, { opacity: 0.4, duration: 0.8, ease: 'power2.out' });
-    }
-  };
-
-  const handleHeroLeave = () => {
-    if (videoRef.current) {
-      gsap.to(videoRef.current, { 
-        opacity: 0, 
-        duration: 0.8, 
-        ease: 'power2.out',
-        onComplete: () => {
-          if (videoRef.current) videoRef.current.pause();
-        }
-      });
-    }
-  };
-
   useGSAP(() => {
     const triggerElement = masterPinRef?.current || '.portal-master-pin';
 
@@ -70,28 +48,17 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to('.mobile-hero-title', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
       .to('.mobile-hero-bottom-bar', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      // Fade out the hero background video smoothly to pure black
-      .to('.hero-bg-video', { opacity: 0, duration: 4, ease: 'power2.inOut' })
       .to({}, { duration: 4 }, "<");
   }, { scope: container });
 
   return (
     <div className="hero-fluid" ref={container} id="home">
-      <video 
-        ref={videoRef}
-        src="/video001.mp4" 
-        muted loop playsInline
-        className="hero-bg-video"
-      />
       <HeroWebGLBackground />
-      <div className="mobile-touch-hint" style={{ position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 5, pointerEvents: 'none', textAlign: 'center', opacity: 0.5, letterSpacing: '0.2em', fontSize: '0.65rem', textTransform: 'uppercase' }}>
-        <AnimatedText text="TOUCH & DRAG TO INTERACT" splitType="chars" as="div" delay={5} duration={1.2} stagger={0.05} colorfulAppearance={true} />
-      </div>
       
-      <div className="hero-floating-text hero-text-left desktop-hero-text" onMouseEnter={handleHeroEnter} onMouseLeave={handleHeroLeave}>
+      <div className="hero-floating-text hero-text-left desktop-hero-text">
         <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={3.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
       </div>
-      <div className="hero-floating-text hero-text-right desktop-hero-text" onMouseEnter={handleHeroEnter} onMouseLeave={handleHeroLeave}>
+      <div className="hero-floating-text hero-text-right desktop-hero-text">
         <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
       </div>
       
@@ -108,8 +75,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <div className="hero-bottom-bar desktop-only-bottom">
-        <div className="hero-bottom-col"><span className="hero-bottom-value link-hover hover-blue" style={{ cursor: 'default' }}>Jakarta, Indonesia</span></div>
         <div className="hero-bottom-col"><a href="#services" className="hero-bottom-value link-hover hover-yellow">Freelance Developer</a></div>
+        <div className="hero-bottom-col"><span className="hero-bottom-value link-hover hover-blue" style={{ cursor: 'default' }}>Jakarta, Indonesia</span></div>
         <div className="hero-bottom-col"><a href="mailto:stevenmulya@gmail.com" className="hero-bottom-value link-hover hover-green">stevenmulya@gmail.com</a></div>
         <div className="hero-bottom-col"><a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="hero-bottom-value link-hover hover-red">+6287773298907</a></div>
       </div>

@@ -31,7 +31,7 @@
 }
 
 .menu-open-mode {
-  color: var(--color-text) !important;
+  color: var(--color-bg) !important;
 }
 
 .navbar-left {
@@ -111,43 +111,35 @@
   color: white;
 }
 
-/* Let's Talk Button - Simple, Immersive, No Border Radius */
-.lets-talk-btn {
+/* Icon Buttons - Simple, Immersive, Square */
+.icon-btn {
   position: relative;
   overflow: hidden;
-  padding: 0.75rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border-radius: 0;
   border: 1px solid currentColor;
   background-color: transparent;
   color: inherit;
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.lets-talk-text {
-  position: relative;
-  z-index: 2;
-  transition: transform 0.3s ease;
-  display: inline-block;
-}
-
-.lets-talk-btn:hover .lets-talk-text {
+.icon-btn:hover {
   transform: scale(1.05);
 }
 
 /* Dynamic inversion so it never clashes with the background */
-.navbar-light .lets-talk-btn:hover {
+.navbar-light .icon-btn:hover {
   background-color: #000000;
   color: #ffffff;
   border-color: #000000;
 }
 
-.navbar-dark .lets-talk-btn:hover {
+.navbar-dark .icon-btn:hover {
   background-color: white;
   color: black;
   border-color: white;
@@ -160,71 +152,26 @@
   gap: var(--spacing-md);
 }
 
-.hamburger-btn {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 36px;
-  height: 24px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  z-index: 1000;
-  padding: 0;
-}
-
-.strip {
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  background-color: white !important;
-}
-
-.navbar-light .strip {
-  background-color: #000000 !important;
-}
-
-.menu-open-mode .strip {
-  background-color: var(--color-text) !important;
-}
-
-.strip-blue { }
-.strip-yellow { }
-.strip-red { }
-
-/* Hamburger active 'X' state - Immersive Transformation */
-.hamburger-btn.active .strip-blue {
-  transform: translateY(10px) rotate(45deg);
-}
-.hamburger-btn.active .strip-yellow {
-  opacity: 0;
-  transform: translateX(-20px) scaleX(0);
-}
-.hamburger-btn.active .strip-red {
-  transform: translateY(-10px) rotate(-45deg);
-}
-
-/* Mobile Menu Overlay */
+/* Menu overlay */
 .mobile-menu-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: var(--color-bg);
+  top: 90px;
+  right: 4vw;
+  left: auto;
+  width: 300px;
+  height: auto;
+  background-color: var(--color-text);
   z-index: 90;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 2rem;
+  border-radius: 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.5s ease;
 }
 
 .mobile-menu-overlay.open {
-  opacity: 1;
   pointer-events: auto;
 }
 
@@ -232,27 +179,30 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  transform: translateY(50px);
-  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
-}
-
-.mobile-menu-overlay.open .mobile-menu-content {
-  transform: translateY(0);
 }
 
 .mobile-nav-link {
-  font-size: clamp(2rem, 8vw, 3rem);
+  font-size: 1.8rem;
   font-weight: 700;
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--color-bg);
   letter-spacing: -0.03em;
-  transition: color 0.3s, transform 0.3s;
-  transform-origin: left;
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+  transform-origin: left center;
 }
 
+.mobile-nav-link:hover {
+  transform: translateX(10px);
+}
+
+.hover-text-blue:hover { color: var(--color-blue); }
+.hover-text-yellow:hover { color: var(--color-yellow); }
+.hover-text-green:hover { color: var(--color-green); }
+.hover-text-red:hover { color: var(--color-red); }
+
 .mobile-nav-link:active {
-  color: var(--color-blue);
-  transform: scale(0.95);
+  transform: scale(0.95) translateX(10px);
 }
 
 .mobile-lets-talk {
@@ -283,7 +233,8 @@
 }
 
 .mobile-menu-footer-title {
-  color: var(--color-text-light);
+  color: var(--color-bg);
+  opacity: 0.5;
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   font-weight: 600;
@@ -298,7 +249,7 @@
 .mobile-social-link-text {
   font-weight: 500;
   font-size: 0.9rem;
-  color: var(--color-text);
+  color: var(--color-bg);
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s ease, color 0.2s ease;
@@ -309,16 +260,10 @@
   color: var(--color-blue);
 }
 
-/* Media Queries for Mobile Header */
+/* Mobile Queries */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
-  }
-  .lets-talk-btn {
-    display: none; /* Hide the standard button on mobile navbar, move it to menu */
-  }
-  .hamburger-btn {
-    display: flex;
+  .mobile-menu-overlay {
+    width: calc(100vw - 8vw); /* Responsive width on mobile, respecting 4vw right margin */
   }
   .navbar {
     padding: 1rem 5vw;
