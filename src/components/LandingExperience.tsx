@@ -20,7 +20,7 @@ export default function LandingExperience() {
     // Number counter animation
     gsap.to({ val: 0 }, {
       val: 100,
-      duration: 1.5,
+      duration: 2.5,
       ease: 'power3.inOut',
       onUpdate: function() {
         setProgress(Math.round(this.targets()[0].val));
