@@ -50,11 +50,20 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       delay: 5 // Start pulsing after entrance animation finishes
     });
 
+    const mobileChars = gsap.utils.toArray('.mobile-hero-text .animate-item');
+
     // Scroll Depth Exit Animations (executes over the first 60% of scrub distance)
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 6 })
       .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to(['.mobile-hero-subtitle', '.mobile-hero-title'], { opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
+      .to(mobileChars, { 
+        opacity: 0, 
+        scale: 0.5, 
+        y: -20,
+        ease: 'power2.inOut', 
+        duration: 6,
+        stagger: { amount: 2, from: 'center' } // Staggers outward from center
+      }, "<")
       .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
       .to('.mobile-hero-bottom-bar', { opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to({}, { duration: 4 }, "<");
@@ -79,7 +88,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
         <div className="mobile-hero-bottom-bar">
-          <span className="mobile-bottom-value" style={{ textTransform: 'uppercase', letterSpacing: '0.2em', opacity: 0.5, fontSize: '0.6rem' }}>Scroll to discover ↓</span>
+          <span className="mobile-bottom-value" style={{ textTransform: 'uppercase', letterSpacing: '0.2em', opacity: 0.5, fontSize: '0.6rem' }}>↓ Scroll to discover ↓</span>
         </div>
       </div>
 

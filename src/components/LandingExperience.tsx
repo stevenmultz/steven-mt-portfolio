@@ -31,7 +31,7 @@ export default function LandingExperience() {
         });
         
         // Counter flies up and fades
-        tl.to('.le-counter', { y: -50, opacity: 0, duration: 0.5, ease: 'power2.in' })
+        tl.to('.le-content', { y: -50, opacity: 0, duration: 0.5, ease: 'power2.in' })
           // Background slides up
           .to('.le-bg', { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, "-=0.2")
           // Cleanup
@@ -46,9 +46,14 @@ export default function LandingExperience() {
   return (
     <div className="le-overlay" ref={containerRef}>
       <div className="le-bg"></div>
-      <div className="le-counter">
-        <span className="le-number">{progress}</span>
-        <span className="le-percent">%</span>
+      <div className="le-content">
+        <div className="le-logo-container">
+          <div className="le-spinning-logo">✱</div>
+        </div>
+        <div className="le-progress-bar-container">
+          <div className="le-progress-bar" style={{ width: `${progress}%` }}></div>
+        </div>
+        <div className="le-subtitle">A portfolio by steven mulya</div>
       </div>
     </div>
   );
