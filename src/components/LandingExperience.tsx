@@ -50,10 +50,12 @@ export default function LandingExperience() {
         <div className="le-logo-container">
           <div className="le-spinning-logo">✱</div>
         </div>
-        <div className="le-progress-bar-container">
-          <div className="le-progress-bar" style={{ width: `${progress}%` }}></div>
+        <div 
+          className="le-subtitle" 
+          style={{ backgroundPosition: `${100 - progress}% 0` }}
+        >
+          A portfolio by steven mulya
         </div>
-        <div className="le-subtitle">A portfolio by steven mulya</div>
       </div>
     </div>
   );
