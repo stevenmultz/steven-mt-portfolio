@@ -15,11 +15,8 @@ if (typeof window !== 'undefined') {
 const MEDIA_ITEMS = [
   { 
     id: 1, 
-    label: "IoT Weather Station & Companion App",
-    timeline: "2024",
-    problem: "The lack of highly localized, integrated weather monitoring systems that combine real-time sensor data with global news and forecasting in a single accessible platform.",
-    skills: "Hardware Engineering (PCB Design, 3D CAD), Embedded Systems (ESP32, Sensor Integration), Mobile Development (Flutter), Backend & API (Firebase, REST API).",
-    overview: "Developed an end-to-end IoT ecosystem. Engineered the physical hardware from scratch—including custom PCB and 3D-printed casing—and built a full-featured Flutter mobile app to visualize live local environmental metrics, fetch weather APIs for global searches, and aggregate weather news.",
+    label: "End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter",
+    brief: "Engineered a complete hardware-to-software pipeline. Built custom ESP32 sensor nodes to capture live environmental metrics (temperature, humidity, light), syncing seamlessly to a responsive Flutter mobile dashboard via Firebase for real-time visualization.",
     images: [
       { id: 'fw2', src: '/flutter-homepage.png', label: "Home Page", description: "Current weather overview" },
       { id: 'fw1', src: '/flutter-landingpage.png', label: "Landing Page", description: "App intro & branding" },
@@ -31,11 +28,8 @@ const MEDIA_ITEMS = [
   },
   { 
     id: 3, 
-    label: "Autonomous Mechanical Blinds",
-    timeline: "2023",
-    problem: "Over-reliance on complex, expensive microcontrollers and software for simple, routine household automation.",
-    skills: "Pure Electronics, Electromechanical Logic, Circuit Design, Sensor Integration (LDR), Motor Control (DC Gear Motor, Limit Switches).",
-    overview: "Designed a purely mechanical and electronic automation system without the use of an MCU (like ESP32 or Arduino). Built an autonomous circuit using light sensors and limit switches to intelligently drive a gear motor, automatically opening the blinds at dawn and closing them at dusk.",
+    label: "Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB",
+    brief: "Engineered a purely analog automation system driven entirely by raw hardware logic. Designed a custom PCB utilizing light sensors and mechanical limit switches to actuate a motorized curtain mechanism, translating natural day-night cycles into direct mechanical action without the use of microcontrollers.",
     images: [
       { id: 'mt2', src: '/mechanical-trigger-1.jpg', label: "Component Detail", description: "Close-up of parts" },
       { id: 'mt1', src: '/mechanical-trigger.jpg', label: "Trigger Mechanism", description: "Main structure design" },
@@ -43,11 +37,8 @@ const MEDIA_ITEMS = [
   },
   { 
     id: 4, 
-    label: "Edge AI Videotron Defect Detector",
-    timeline: "2024",
-    problem: "The inefficient, manual, and visually straining process of inspecting large-scale LED videotrons for dead pixels or malfunctioning panels, which delays crucial maintenance.",
-    skills: "Computer Vision, Edge Computing, Machine Learning Model Training (Roboflow), System Integration (NVIDIA Jetson Nano), Automated Alerting (Telegram API).",
-    overview: "Deployed an automated edge AI inspection system. Trained an object detection model to identify dead LED panels using a standard webcam processed through a Jetson Nano. Integrated the detection pipeline with the Telegram API to immediately dispatch automated maintenance reports when defects are identified.",
+    label: "Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram",
+    brief: "Developed an edge-computing quality assurance pipeline for commercial LED displays. Built and trained a custom computer vision model using Roboflow deployed on a Jetson Nano. The system performs continuous 15-second interval analyses, instantly dispatching Telegram alerts to maintenance teams upon detecting dead panels or visual anomalies.",
     images: [
       { id: 'vt5', src: '/videotron-deadpanel-detect.jpg', label: "AI Detection", description: "Computer vision defect detection" },
       { id: 'vt1', src: '/videotron-jetson.jpg', label: "Hardware Setup", description: "NVIDIA Jetson Nano deployment" },
@@ -61,112 +52,49 @@ const MEDIA_ITEMS = [
   { 
     id: 5, 
     label: "Certifications",
-    timeline: "Various",
-    problem: "Validation of continuous learning and technical proficiency across multiple professional domains.",
-    skills: "Cloud Architecture, Programming Languages, Web Development.",
-    overview: "A curated collection of professional certifications and achievements validating my continuous learning and technical proficiency across multiple domains, including Cloud Architecture (AWS), programming languages (Python), and modern web development practices.",
+    brief: "A curated collection of professional certifications validating continuous learning across multiple domains, including Cloud Architecture (AWS), programming languages, and modern web development practices.",
     images: [
-      { id: 'c1', src: '/certificate-internship.jpg', label: "Internship Certificate", description: "Internship Completion" },
-      { id: 'c2', src: '/certificate-aws-fundamentals.jpg', label: "AWS Fundamentals", description: "Cloud Concepts & Foundations" },
-      { id: 'c3', src: '/certificate-aws-beginner.jpg', label: "AWS Beginner", description: "Intro to AWS Services" },
-      { id: 'c4', src: '/certificate-python.png', label: "Python Programming", description: "Mastering Python Basics" },
-      { id: 'c5', src: '/certificate-intro-programming.png', label: "Intro to Programming", description: "Programming Foundations" },
-      { id: 'c6', src: '/certificate-web-responsive-design.jpg', label: "Responsive Web Design", description: "Building Responsive Layouts" },
+      { id: 'c1', src: '/certificate-internship.jpg', label: '"Certificate of Internship" by NTT DATA', description: "Internship Completion" },
+      { id: 'c2', src: '/certificate-aws-fundamentals.jpg', label: '"Getting Started with AWS Services Fundamentals for Beginners" by SimpleLearn', description: "Cloud Concepts & Foundations" },
+      { id: 'c3', src: '/certificate-aws-beginner.jpg', label: '"AWS for Beginners" by SimpleLearn', description: "Intro to AWS Services" },
+      { id: 'c4', src: '/certificate-python.png', label: '"Python" by Kaggle', description: "Mastering Python Basics" },
+      { id: 'c5', src: '/certificate-intro-programming.png', label: '"Intro to Programming" by Kaggle', description: "Programming Foundations" },
+      { id: 'c6', src: '/certificate-web-responsive-design.jpg', label: '"Responsive Web Design" by FreeCodeCamp', description: "Building Responsive Layouts" },
     ]
   }
 ];
 
 const BoxlessGallery = ({ item }: { item: any }) => {
-  const [activeThumb, setActiveThumb] = useState(0);
-
-  const handleNext = () => {
-    setActiveThumb((prev) => (prev + 1) % item.images.length);
-  };
-
-  const handlePrev = () => {
-    setActiveThumb((prev) => (prev - 1 + item.images.length) % item.images.length);
-  };
-
   return (
     <div className="boxless-gallery">
       <div 
         className="boxless-main-img" 
-        style={{ position: 'relative', cursor: 'pointer' }}
-        onClick={handleNext}
-        title="Click for next image"
+        style={{ position: 'relative' }}
       >
-        <Image 
-          src={item.images[activeThumb].src} 
-          alt={item.images[activeThumb].label} 
-          fill 
-          style={{ objectFit: 'contain' }} 
-        />
-        {item.images.length > 1 && (
-          <div className="slideshow-controls mobile-only">
-            <div className="slideshow-dots">
-              {item.images.map((_: any, idx: number) => (
-                <span key={idx} className={`dot ${idx === activeThumb ? 'active' : ''}`} />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="boxless-thumbs desktop-only">
         {item.images.map((img: any, idx: number) => (
           <div 
-            key={img.id}
-            className={`boxless-thumb-icon ${idx === activeThumb ? 'active' : ''}`}
-            onClick={() => setActiveThumb(idx)}
-            title={img.label}
+            key={idx} 
+            className="boxless-img-layer" 
+            style={{ 
+              position: 'absolute', 
+              top: 0, 
+              left: 0, 
+              width: '100%', 
+              height: '100%', 
+              opacity: idx === 0 ? 1 : 0,
+              zIndex: item.images.length - idx,
+              willChange: 'opacity'
+            }}
           >
-            <Image src={img.src} alt={img.label} fill style={{ objectFit: 'cover' }} />
+            <Image 
+              src={img.src} 
+              alt={img.label} 
+              fill 
+              style={{ objectFit: 'contain' }} 
+            />
           </div>
         ))}
       </div>
-    </div>
-  );
-};
-
-const ProjectAccordion = ({ item }: { item: any }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null); // Start closed on mobile to save space
-  
-  const blocks = [
-    { title: "Problem Solved", content: item.problem },
-    { title: "Skills & Tools", content: item.skills, isHighlight: true },
-    { title: "Overview", content: item.overview }
-  ];
-
-  return (
-    <div className="hs-accordion-wrapper">
-      {blocks.map((block, i) => (
-        <div key={i} className={`hs-accordion-item ${openIndex === i ? 'open' : ''}`}>
-          <div 
-            className="hs-accordion-header" 
-            onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '0.5rem', marginBottom: '1rem' }}
-          >
-            <h4 className="hs-heading" style={{ margin: 0 }}>{block.title}</h4>
-            <span className="hs-accordion-icon" style={{ transition: 'transform 0.3s ease', transform: openIndex === i ? 'rotate(90deg)' : 'rotate(0deg)' }}>
-              {'>'}
-            </span>
-          </div>
-          <div 
-            className="hs-accordion-content" 
-            style={{ 
-              display: 'grid', 
-              gridTemplateRows: openIndex === i ? '1fr' : '0fr', 
-              transition: 'grid-template-rows 0.3s ease' 
-            }}
-          >
-            <div style={{ overflow: 'hidden' }}>
-              <p className={`hs-paragraph ${block.isHighlight ? 'hs-highlight' : ''}`} style={{ marginBottom: '1.5rem', marginTop: 0 }}>
-                {block.content}
-              </p>
-            </div>
-          </div>
-        </div>
-      ))}
     </div>
   );
 };
@@ -332,6 +260,29 @@ export default function EducationSection() {
           });
         }
 
+        // --- Image Scroll Animation (Slideshow on scrub) ---
+        const imageLayers = panel.querySelectorAll('.boxless-img-layer');
+        if (imageLayers.length > 1) {
+          const imgTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left 75%", // Starts animating when the panel enters well into view
+              end: "right 25%",  // Finishes when panel is leaving view
+              scrub: true,
+            }
+          });
+
+          // Create a seamless crossfade sequence as the user scrolls
+          imageLayers.forEach((img: any, idx: number) => {
+            if (idx > 0) {
+              imgTl.to(img, { opacity: 1, duration: 1, ease: 'none' }, `stage${idx}`)
+                   .to(imageLayers[idx - 1], { opacity: 0, duration: 1, ease: 'none' }, `stage${idx}`)
+                   .to({}, { duration: 0.5 }); // hold the frame briefly
+            }
+          });
+        }
+
         const chars = panel.querySelectorAll('.hs-char-anim');
         if (chars.length > 0) {
           gsap.set(chars, { yPercent: 100, opacity: 0 });
@@ -417,14 +368,13 @@ export default function EducationSection() {
                   <span className="section-header-label type-label">Introduction</span>
                 </div>
                 <h2 className="hs-intro-title type-title" style={{ marginBottom: '1.5rem' }}>
-                  <SplitTextWrapper text="Hi, I'm Steven Mulya Tjendratama." /><br/>
-                  <SplitTextWrapper text="Welcome to my digital portfolio." />
+                  <SplitTextWrapper text="steven mulya tjendratama" />
                 </h2>
                 <p className="hs-intro-paragraph type-intro" style={{ maxWidth: '700px', opacity: 0.8 }}>
-                  A full-stack developer bridging robust software architecture with immersive digital experiences. Let's explore my journey, starting with my foundational projects.
+                  A full-stack engineer available for new opportunities, driven by a continuous desire to learn. I am currently exploring the deeper layers of the software ecosystem, including AI, CI/CD, and security, to build more robust and efficient digital solutions.
                 </p>
                 <div className="hs-scroll-indicator" style={{ marginTop: '3rem' }}>
-                  <span>Scroll to explore</span>
+                  <span>my academic projects</span>
                   <div className="hs-line"></div>
                 </div>
               </div>
@@ -445,7 +395,6 @@ export default function EducationSection() {
                 {/* Right Side: Typography completely borderless */}
                 <div className="hs-text-side">
                   <div className="hs-text-header">
-                    <span className="hs-year type-label" style={{ display: 'block', marginBottom: '0.5rem', opacity: 0.6 }}>{item.timeline}</span>
                     <h2 className="hs-title type-heading-lg">{item.label}</h2>
                   </div>
 
@@ -453,7 +402,9 @@ export default function EducationSection() {
                     {item.label === 'Certifications' ? (
                       <CertificateList item={item} />
                     ) : (
-                      <ProjectAccordion item={item} />
+                      <p className="hs-paragraph" style={{ marginBottom: '1.5rem', marginTop: 0 }}>
+                        {item.brief}
+                      </p>
                     )}
                   </div>
                 </div>

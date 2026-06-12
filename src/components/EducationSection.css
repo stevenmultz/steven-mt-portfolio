@@ -112,14 +112,15 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  opacity: 0.6;
+  opacity: 0.9;
 }
 
 .hs-scroll-indicator span {
   font-family: monospace;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .hs-line {
@@ -467,59 +468,4 @@
   }
 }
 
-/* Slideshow on Mobile */
-.mobile-only {
-  display: none;
-}
-
-@media (max-width: 991px) {
-  .desktop-only {
-    display: none !important;
-  }
-  .mobile-only {
-    display: block;
-  }
-}
-
-.slideshow-controls {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.slideshow-btn {
-  display: none;
-}
-
-.prev-btn {
-  left: 10px;
-}
-
-.next-btn {
-  right: 10px;
-}
-
-.slideshow-dots {
-  position: absolute;
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 6px;
-  pointer-events: auto;
-}
-
-.slideshow-dots .dot {
-  width: 6px;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  transition: background 0.3s ease;
-}
-
-.slideshow-dots .dot.active {
-  background: white;
-}
+/* Removed unused slideshow controls */
