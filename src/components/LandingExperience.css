@@ -24,37 +24,46 @@
 }
 
 .le-logo-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
   perspective: 1000px;
 }
 
-.le-spinning-logo {
-  font-size: 3rem;
-  color: #fff;
-  animation: le-spin 2s linear infinite;
+.le-spinning {
+  font-size: 4rem;
+  animation: le-spin 2.5s linear infinite;
   transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0; left: 0; 
+  width: 100%; height: 100%;
+}
+
+.le-logo-faint {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.le-logo-fill-container {
+  position: absolute;
+  top: 0; left: 0; 
+  width: 100%; height: 100%;
+  /* clip-path transitions smoothly as progress changes */
+  transition: clip-path 0.1s linear;
+}
+
+.le-logo-solid {
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
 }
 
 @keyframes le-spin {
   0% { transform: rotateY(0deg) rotateZ(0deg); }
   50% { transform: rotateY(180deg) rotateZ(90deg); }
   100% { transform: rotateY(360deg) rotateZ(180deg); }
-}
-
-.le-subtitle {
-  font-family: monospace;
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  
-  /* Gradient trick to fill text from left to right */
-  background: linear-gradient(to right, #ffffff 50%, rgba(255, 255, 255, 0.2) 50%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent; /* Fallback */
 }

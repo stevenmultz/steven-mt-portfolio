@@ -48,13 +48,13 @@ export default function LandingExperience() {
       <div className="le-bg"></div>
       <div className="le-content">
         <div className="le-logo-container">
-          <div className="le-spinning-logo">✱</div>
-        </div>
-        <div 
-          className="le-subtitle" 
-          style={{ backgroundPosition: `${100 - progress}% 0` }}
-        >
-          mulatama studio
+          <div className="le-logo-faint le-spinning">✱</div>
+          <div 
+            className="le-logo-fill-container" 
+            style={{ clipPath: `inset(${100 - progress}% 0 0 0)` }}
+          >
+            <div className="le-logo-solid le-spinning">✱</div>
+          </div>
         </div>
       </div>
     </div>
