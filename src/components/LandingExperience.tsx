@@ -54,7 +54,7 @@ export default function LandingExperience() {
           className="le-subtitle" 
           style={{ backgroundPosition: `${100 - progress}% 0` }}
         >
-          A portfolio by steven mulya
+          mulatama studio
         </div>
       </div>
     </div>
