@@ -40,12 +40,33 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 1, y: 0, duration: 1.5, delay: 4.5, ease: 'power3.out' }
     );
 
+    // Scroll to discover bounce animation
+    gsap.to('.mobile-bottom-value', {
+      y: 10,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut',
+      duration: 1,
+      delay: 5 // Start bouncing after entrance animation finishes
+    });
+
+    const mobileChars = gsap.utils.toArray('.mobile-hero-text .animate-item');
+
     // Scroll Depth Exit Animations (executes over the first 60% of scrub distance)
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 6 })
       .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.mobile-hero-subtitle', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
-      .to('.mobile-hero-title', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
+      .to(mobileChars, { 
+        opacity: 0, 
+        scale: () => 1 + Math.random(),
+        x: () => (Math.random() - 0.5) * 150,
+        y: () => (Math.random() - 0.5) * 150 + 50,
+        rotationZ: () => (Math.random() - 0.5) * 90,
+        rotationX: () => (Math.random() - 0.5) * 180,
+        ease: 'power3.inOut', 
+        duration: 6,
+        stagger: { amount: 3, from: 'random' }
+      }, "<")
       .to('.hero-bottom-col', { yPercent: 150, opacity: 0, ease: 'power3.in', duration: 1.5 }, "<")
       .to('.mobile-hero-bottom-bar', { yPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 6 }, "<")
       .to({}, { duration: 4 }, "<");
