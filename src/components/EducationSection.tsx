@@ -217,8 +217,7 @@ export default function EducationSection() {
           trigger: containerRef.current,
           pin: true,
           scrub: 1, // Soften the main track scroll slightly
-          // Reduce sensitivity of scroll so the text is easier to read
-          end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 1.5 : 0}`,
+          end: () => `+=${trackRef.current ? trackRef.current.scrollWidth : 0}`,
           invalidateOnRefresh: true
         }
       });
@@ -233,7 +232,7 @@ export default function EducationSection() {
           scrollTrigger: {
             trigger: containerRef.current,
             scrub: 1, // exact same scrub as the track tween
-            end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 1.5 : 0}`,
+            end: () => `+=${trackRef.current ? trackRef.current.scrollWidth : 0}`,
             invalidateOnRefresh: true
           }
         });
