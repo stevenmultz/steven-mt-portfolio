@@ -31,6 +31,13 @@
 }
 
 .menu-open-mode {
+  background-color: var(--color-text) !important;
+  color: var(--color-bg) !important;
+}
+
+/* Ensure logo symbol color adapts to white backgrounds */
+.navbar-light .logo-symbol,
+.menu-open-mode .logo-symbol {
   color: var(--color-bg) !important;
 }
 
@@ -111,38 +118,30 @@
   color: white;
 }
 
-/* Icon Buttons - Simple, Immersive, Square */
+/* Icon Buttons - Clean, Borderless */
 .icon-btn {
   position: relative;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 0;
-  border: 1px solid currentColor;
+  border: none;
   background-color: transparent;
   color: inherit;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
 .icon-btn:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
+  opacity: 0.7;
 }
 
-/* Dynamic inversion so it never clashes with the background */
-.navbar-light .icon-btn:hover {
-  background-color: #000000;
-  color: #ffffff;
-  border-color: #000000;
-}
-
+/* No background inversion since border is removed */
+.navbar-light .icon-btn:hover,
 .navbar-dark .icon-btn:hover {
-  background-color: white;
-  color: black;
-  border-color: white;
+  background-color: transparent;
 }
 
 /* Hamburger & Mobile Menu Styles */

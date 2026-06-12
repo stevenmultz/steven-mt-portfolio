@@ -11,8 +11,13 @@
   font-size: 1.5rem;
   color: var(--color-blue);
   animation: spin 4s linear infinite;
-  display: inline-block;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 0;
+  transform-origin: center center;
 }
 
 .logo-text {
@@ -20,6 +25,9 @@
   font-weight: 900;
   letter-spacing: -0.05em;
   color: inherit;
+  line-height: 1;
+  display: flex;
+  align-items: center;
 }
 
 @keyframes spin {
