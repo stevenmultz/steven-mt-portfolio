@@ -162,10 +162,22 @@ export default function Navbar() {
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-content">
-          <a href="#about" className="mobile-nav-link hover-text-blue" onClick={(e) => handleNavClick(e, '#about')}>About</a>
-          <a href="#services" className="mobile-nav-link hover-text-yellow" onClick={(e) => handleNavClick(e, '#services')}>Services</a>
-          <a href="#works" className="mobile-nav-link hover-text-green" onClick={(e) => handleNavClick(e, '#works')}>Projects</a>
-          <a href="#features" className="mobile-nav-link hover-text-red" onClick={(e) => handleNavClick(e, '#features')}>Features</a>
+          <a href="#about" className="mobile-nav-link hover-text-blue" onClick={(e) => handleNavClick(e, '#about')}>
+            <span className="nav-hover-icon">✱</span>
+            <span className="nav-link-text">About</span>
+          </a>
+          <a href="#services" className="mobile-nav-link hover-text-yellow" onClick={(e) => handleNavClick(e, '#services')}>
+            <span className="nav-hover-icon">✱</span>
+            <span className="nav-link-text">Services</span>
+          </a>
+          <a href="#works" className="mobile-nav-link hover-text-green" onClick={(e) => handleNavClick(e, '#works')}>
+            <span className="nav-hover-icon">✱</span>
+            <span className="nav-link-text">Projects</span>
+          </a>
+          <a href="#features" className="mobile-nav-link hover-text-red" onClick={(e) => handleNavClick(e, '#features')}>
+            <span className="nav-hover-icon">✱</span>
+            <span className="nav-link-text">Features</span>
+          </a>
           
           <div className="mobile-menu-footer">
             <div className="mobile-menu-footer-title" style={{ marginBottom: '1rem' }}>CONTACT</div>

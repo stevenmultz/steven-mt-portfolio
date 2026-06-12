@@ -14,25 +14,25 @@ if (typeof window !== 'undefined') {
 // Removed Air Purifier as requested
 const MEDIA_ITEMS = [
   { 
-    id: 1, 
-    label: "End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter",
-    brief: "Engineered a complete hardware-to-software pipeline. Built custom ESP32 sensor nodes to capture live environmental metrics (temperature, humidity, light), syncing seamlessly to a responsive Flutter mobile dashboard via Firebase for real-time visualization.",
-    images: [
-      { id: 'fw2', src: '/flutter-homepage.png', label: "Home Page", description: "Current weather overview" },
-      { id: 'fw1', src: '/flutter-landingpage.png', label: "Landing Page", description: "App intro & branding" },
-      { id: 'fw3', src: '/flutter-searchcitypage.png', label: "Search City", description: "Search weather by location" },
-      { id: 'fw4', src: '/flutter-detailpage.png', label: "Detail Page", description: "Detailed forecast" },
-      { id: 'fw5', src: '/flutter-newspage.png', label: "News Page", description: "Climate & weather news" },
-      { id: 'fw6', src: '/weatherstation.jpg', label: "Hardware Setup", description: "Physical ESP32 station" },
-    ]
-  },
-  { 
-    id: 3, 
+    id: 2, 
     label: "Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB",
     brief: "Engineered a purely analog automation system driven entirely by raw hardware logic. Designed a custom PCB utilizing light sensors and mechanical limit switches to actuate a motorized curtain mechanism, translating natural day-night cycles into direct mechanical action without the use of microcontrollers.",
     images: [
       { id: 'mt2', src: '/mechanical-trigger-1.jpg', label: "Component Detail", description: "Close-up of parts" },
       { id: 'mt1', src: '/mechanical-trigger.jpg', label: "Trigger Mechanism", description: "Main structure design" },
+    ]
+  },
+  { 
+    id: 3, 
+    label: "End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter",
+    brief: "Engineered a complete hardware-to-software pipeline. Built custom ESP32 sensor nodes to capture live environmental metrics (temperature, humidity, light), syncing seamlessly to a responsive Flutter mobile dashboard via Firebase for real-time visualization.",
+    images: [
+      { id: 'w1', src: '/flutter-homepage.png', label: "Mobile Dashboard", description: "Real-time metrics view" },
+      { id: 'w2', src: '/flutter-history.png', label: "Data History", description: "Historical data charts" },
+      { id: 'w3', src: '/flutter-maps.png', label: "Location Tracking", description: "Map integration" },
+      { id: 'w4', src: '/flutter-profile.png', label: "User Profile", description: "Account management" },
+      { id: 'w5', src: '/iot-esp32.jpg', label: "Hardware Setup", description: "ESP32 sensor node" },
+      { id: 'w6', src: '/iot-esp32-2.jpg', label: "Deployment", description: "Field testing" },
     ]
   },
   { 
@@ -42,11 +42,11 @@ const MEDIA_ITEMS = [
     images: [
       { id: 'vt5', src: '/videotron-deadpanel-detect.jpg', label: "AI Detection", description: "Computer vision defect detection" },
       { id: 'vt1', src: '/videotron-jetson.jpg', label: "Hardware Setup", description: "NVIDIA Jetson Nano deployment" },
-      { id: 'vt2', src: '/videotron-webcam.jpg', label: "Camera Setup", description: "Webcam monitoring installation" },
-      { id: 'vt3', src: '/videotron-training-asset.jpg', label: "Data Training", description: "AI Model training dataset" },
-      { id: 'vt4', src: '/videotron-deadpanel.jpg', label: "Defect Example", description: "Dead panel issue on display" },
-      { id: 'vt6', src: '/videotron-notif-telegram.jpg', label: "Alert System", description: "Telegram notification bot" },
-      { id: 'vt7', src: '/videotron-monitor-jetson.jpg', label: "Monitoring", description: "Jetson performance tracking" },
+      { id: 'vt2', src: '/videotron-telegram.jpg', label: "Alert System", description: "Automated Telegram notifications" },
+      { id: 'vt3', src: '/videotron-webcam.jpg', label: "Camera Feed", description: "Live monitoring setup" },
+      { id: 'vt4', src: '/videotron-webcam-1.jpg', label: "Edge Processing", description: "On-device inference" },
+      { id: 'vt6', src: '/videotron-system.jpg', label: "System Architecture", description: "End-to-end flow" },
+      { id: 'vt7', src: '/videotron-system-1.jpg', label: "Dashboard", description: "Monitoring interface" },
     ]
   },
   { 
@@ -69,31 +69,37 @@ const BoxlessGallery = ({ item }: { item: any }) => {
     <div className="boxless-gallery">
       <div 
         className="boxless-main-img" 
-        style={{ position: 'relative' }}
+        style={{ position: 'relative', width: '100%', minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       >
-        {item.images.map((img: any, idx: number) => (
-          <div 
-            key={idx} 
-            className="boxless-img-layer" 
-            style={{ 
-              position: 'absolute', 
-              top: 0, 
-              left: 0, 
-              width: '100%', 
-              height: '100%', 
-              opacity: idx === 0 ? 1 : 0,
-              zIndex: item.images.length - idx,
-              willChange: 'opacity'
-            }}
-          >
-            <Image 
-              src={img.src} 
-              alt={img.label} 
-              fill 
-              style={{ objectFit: 'contain' }} 
-            />
-          </div>
-        ))}
+        <div className="gallery-rotator" style={{ position: 'relative', width: '100%', maxWidth: '450px', aspectRatio: '4/3', transformStyle: 'preserve-3d' }}>
+          {item.images.map((img: any, idx: number) => (
+            <div 
+              key={idx} 
+              className="boxless-img-layer" 
+              style={{ 
+                position: 'absolute', 
+                top: 0, 
+                left: 0, 
+                width: '100%', 
+                height: '100%', 
+                opacity: 1, /* Initial opacity is 1 for all, stacked via zIndex */
+                zIndex: item.images.length - idx,
+                willChange: 'transform, opacity',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+                backgroundColor: '#111'
+              }}
+            >
+              <Image 
+                src={img.src} 
+                alt={img.label} 
+                fill 
+                style={{ objectFit: 'contain' }} 
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -217,6 +223,22 @@ export default function EducationSection() {
         }
       });
 
+      // Animate the logo marker across the timeline dots
+      const marker = document.querySelector('.hs-timeline-marker');
+      const navContainer = document.querySelector('.hs-timeline-nav');
+      if (marker && navContainer) {
+        gsap.to(marker, {
+          x: () => navContainer.clientWidth - 6, // 6px is the width of a single dot
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            scrub: 1, // exact same scrub as the track tween
+            end: () => `+=${trackRef.current ? trackRef.current.scrollWidth * 1.5 : 0}`,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+
       // Add Appearance Animations for each project panel
       gsap.utils.toArray('.hs-panel').forEach((panel: any, i: number) => {
         
@@ -260,9 +282,16 @@ export default function EducationSection() {
           });
         }
 
-        // --- Image Scroll Animation (Slideshow on scrub) ---
+        // --- Image Scroll Animation (Simple Crossfade Slideshow) ---
         const imageLayers = panel.querySelectorAll('.boxless-img-layer');
-        if (imageLayers.length > 1) {
+        const numImages = imageLayers.length;
+
+        if (numImages > 1) {
+          gsap.set(imageLayers, {
+            opacity: (i) => i === 0 ? 1 : 0,
+            zIndex: (i) => numImages - i
+          });
+
           const imgTl = gsap.timeline({
             scrollTrigger: {
               trigger: panel,
@@ -276,8 +305,8 @@ export default function EducationSection() {
           // Create a seamless crossfade sequence as the user scrolls
           imageLayers.forEach((img: any, idx: number) => {
             if (idx > 0) {
-              imgTl.to(img, { opacity: 1, duration: 1, ease: 'none' }, `stage${idx}`)
-                   .to(imageLayers[idx - 1], { opacity: 0, duration: 1, ease: 'none' }, `stage${idx}`)
+              imgTl.to(imageLayers[idx - 1], { opacity: 0, duration: 1, ease: 'none' }, `stage${idx}`)
+                   .to(img, { opacity: 1, duration: 1, ease: 'none' }, `stage${idx}`)
                    .to({}, { duration: 0.5 }); // hold the frame briefly
             }
           });
@@ -437,6 +466,7 @@ export default function EducationSection() {
 
         {/* Timeline Navigation */}
         <div className="hs-timeline-nav">
+          <div className="hs-timeline-marker">✱</div>
           {Array.from({ length: totalPanels }).map((_, i) => {
             return (
               <React.Fragment key={i}>

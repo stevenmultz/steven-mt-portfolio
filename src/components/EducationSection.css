@@ -232,7 +232,7 @@
 
 @media (min-width: 992px) {
   .hs-text-side {
-    width: 60%;
+    width: 50%;
     gap: 2rem;
     padding: 0;
     padding-left: 2rem;
@@ -241,9 +241,9 @@
     gap: 2rem;
   }
   .hs-image-side {
-    width: 40%;
+    width: 50%;
     padding: 0;
-    max-height: 60vh;
+    max-height: 80vh;
   }
 }
 
@@ -254,6 +254,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
+  perspective: 1200px;
 }
 
 .boxless-main-img {
@@ -341,32 +342,46 @@
 }
 
 .hs-timeline-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
   background: rgba(255,255,255,0.3);
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   position: relative;
 }
 
+/* The active dot just disappears so the marker can take its place */
 .hs-timeline-dot.active {
-  width: 24px;
-  background: white;
-  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  opacity: 0;
 }
 
 .hs-timeline-line {
-  width: 15px;
+  width: 20px;
   height: 1px;
   background: rgba(255,255,255,0.1);
-  margin: 0 5px;
+  margin: 0 8px;
 }
 
 @media (min-width: 992px) {
   .hs-timeline-line {
-    width: 30px;
-    margin: 0 8px;
+    width: 40px;
+    margin: 0 12px;
   }
+}
+
+.hs-timeline-marker {
+  position: absolute;
+  top: 50%;
+  left: 3px; /* Center of the 6px dot */
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.2rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 15px rgba(255,255,255,0.8);
+  will-change: transform;
 }
 
 /* --- Outro Panel --- */
