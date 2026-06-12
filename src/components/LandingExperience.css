@@ -1,54 +1,34 @@
 .le-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 0; left: 0; width: 100vw; height: 100vh;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
-
 .le-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #030303; /* Match the pitch black aesthetic */
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: #000;
+  z-index: 1;
 }
-
-/* Container for the greeting words */
-.le-greetings {
+.le-counter {
   position: relative;
   z-index: 2;
+  color: #fff;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100px;
-  width: 100%;
-  overflow: hidden; /* clip the slide up */
+  align-items:baseline;
 }
-
-.le-greeting-word {
-  position: absolute;
-  font-family: var(--font-heading), sans-serif;
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 500;
-  color: white;
-  opacity: 0;
-  display: flex;
-  align-items: center;
-  gap: 15px;
+.le-number {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
 }
-
-.le-greeting-word::before {
-  content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  background-color: white;
-  border-radius: 50%;
+.le-percent {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 600;
+  margin-left: 0.5rem;
 }
