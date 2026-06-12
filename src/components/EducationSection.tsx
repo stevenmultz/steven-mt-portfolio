@@ -27,12 +27,12 @@ const MEDIA_ITEMS = [
     label: "End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter",
     brief: "Engineered a complete hardware-to-software pipeline. Built custom ESP32 sensor nodes to capture live environmental metrics (temperature, humidity, light), syncing seamlessly to a responsive Flutter mobile dashboard via Firebase for real-time visualization.",
     images: [
-      { id: 'w1', src: '/flutter-homepage.png', label: "Mobile Dashboard", description: "Real-time metrics view" },
-      { id: 'w2', src: '/flutter-history.png', label: "Data History", description: "Historical data charts" },
-      { id: 'w3', src: '/flutter-maps.png', label: "Location Tracking", description: "Map integration" },
-      { id: 'w4', src: '/flutter-profile.png', label: "User Profile", description: "Account management" },
-      { id: 'w5', src: '/iot-esp32.jpg', label: "Hardware Setup", description: "ESP32 sensor node" },
-      { id: 'w6', src: '/iot-esp32-2.jpg', label: "Deployment", description: "Field testing" },
+      { id: 'fw2', src: '/flutter-homepage.png', label: "Home Page", description: "Current weather overview" },
+      { id: 'fw1', src: '/flutter-landingpage.png', label: "Landing Page", description: "App intro & branding" },
+      { id: 'fw3', src: '/flutter-searchcitypage.png', label: "Search City", description: "Search weather by location" },
+      { id: 'fw4', src: '/flutter-detailpage.png', label: "Detail Page", description: "Detailed forecast" },
+      { id: 'fw5', src: '/flutter-newspage.png', label: "News Page", description: "Climate & weather news" },
+      { id: 'fw6', src: '/weatherstation.jpg', label: "Hardware Setup", description: "Physical ESP32 station" },
     ]
   },
   { 
@@ -42,11 +42,11 @@ const MEDIA_ITEMS = [
     images: [
       { id: 'vt5', src: '/videotron-deadpanel-detect.jpg', label: "AI Detection", description: "Computer vision defect detection" },
       { id: 'vt1', src: '/videotron-jetson.jpg', label: "Hardware Setup", description: "NVIDIA Jetson Nano deployment" },
-      { id: 'vt2', src: '/videotron-telegram.jpg', label: "Alert System", description: "Automated Telegram notifications" },
-      { id: 'vt3', src: '/videotron-webcam.jpg', label: "Camera Feed", description: "Live monitoring setup" },
-      { id: 'vt4', src: '/videotron-webcam-1.jpg', label: "Edge Processing", description: "On-device inference" },
-      { id: 'vt6', src: '/videotron-system.jpg', label: "System Architecture", description: "End-to-end flow" },
-      { id: 'vt7', src: '/videotron-system-1.jpg', label: "Dashboard", description: "Monitoring interface" },
+      { id: 'vt2', src: '/videotron-webcam.jpg', label: "Camera Setup", description: "Webcam monitoring installation" },
+      { id: 'vt3', src: '/videotron-training-asset.jpg', label: "Data Training", description: "AI Model training dataset" },
+      { id: 'vt4', src: '/videotron-deadpanel.jpg', label: "Defect Example", description: "Dead panel issue on display" },
+      { id: 'vt6', src: '/videotron-notif-telegram.jpg', label: "Alert System", description: "Telegram notification bot" },
+      { id: 'vt7', src: '/videotron-monitor-jetson.jpg', label: "Monitoring", description: "Jetson performance tracking" },
     ]
   },
   { 
