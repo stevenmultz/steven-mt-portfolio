@@ -115,10 +115,10 @@ function DynamicLights() {
 
   return (
     <group ref={groupRef}>
-      <pointLight position={[3.5, 2, 2.5]} color="#2563eb" intensity={60} distance={15} />
-      <pointLight position={[-3.5, -2, 2.5]} color="#eab308" intensity={60} distance={15} />
-      <pointLight position={[2, -3.5, -2.5]} color="#16a34a" intensity={60} distance={15} />
-      <pointLight position={[-2, 3.5, -2.5]} color="#dc2626" intensity={60} distance={15} />
+      <pointLight position={[3.5, 2, 2.5]} color="#ffffff" intensity={60} distance={15} />
+      <pointLight position={[-3.5, -2, 2.5]} color="#cccccc" intensity={60} distance={15} />
+      <pointLight position={[2, -3.5, -2.5]} color="#999999" intensity={60} distance={15} />
+      <pointLight position={[-2, 3.5, -2.5]} color="#dddddd" intensity={60} distance={15} />
     </group>
   );
 }
@@ -198,7 +198,7 @@ function InteractiveScene() {
   const handlePointerDown = () => {
     const newSymbols: FloatingSymbolData[] = [];
     const symList = ['[]', '&', '+', '>'];
-    const colors = ['#2563eb', '#eab308', '#16a34a', '#dc2626'];
+    const colors = ['#ffffff', '#cccccc', '#999999', '#dddddd'];
     
     const count = 6 + Math.floor(Math.random() * 4); // more symbols per burst
     
@@ -247,8 +247,7 @@ export default function HeroWebGLBackground() {
   return (
     <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'auto' }}>
       <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
-        <color attach="background" args={['#050505']} />
-        <fog attach="fog" args={['#050505', 5, 20]} />
+        {/* Transparent background to show aurora */}
         
         <ambientLight intensity={0.2} />
         <DynamicLights />

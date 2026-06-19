@@ -9,7 +9,13 @@
   width: 100%;
   z-index: 100;
   background-color: transparent;
+  color: white;
+  mix-blend-mode: difference;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+
+.navbar-scrolled {
+  /* Removed background and shadow */
 }
 
 .navbar-hidden {
@@ -22,27 +28,20 @@
 }
 
 .navbar-light {
-  color: #000000;
-  background-color: #ffffff;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
   padding: 0.8rem 4vw; /* Shrinks compactly when scrolled */
 }
 
 .menu-open-mode {
-  background-color: var(--color-text) !important;
-  color: var(--color-bg) !important;
+  /* Removed background to keep header transparent */
 }
 
-/* Ensure logo symbol color adapts to white backgrounds */
-.navbar-light .logo-symbol,
-.menu-open-mode .logo-symbol {
-  color: var(--color-bg) !important;
-}
+
 
 .navbar-left {
   display: flex;
   align-items: center;
   gap: var(--spacing-xl);
+  color: white;
 }
 
 .nav-links {
@@ -147,25 +146,45 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  color: white;
 }
 
 /* Menu overlay */
 .mobile-menu-overlay {
   position: fixed;
-  top: 90px;
-  right: 4vw;
-  left: auto;
-  width: 300px;
-  height: auto;
-  background-color: var(--color-text);
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
   z-index: 90;
   display: flex;
   flex-direction: column;
-  padding: 2rem;
-  border-radius: 0;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  justify-content: flex-start;
+  align-items: center;
+  padding: 100px 2rem 2rem 2rem;
   opacity: 0;
   pointer-events: none;
+  overflow-y: auto;
+}
+
+/* Blur header elements when menu is open */
+body.menu-is-open .header-info-container,
+body.menu-is-open .grid-button,
+body.menu-is-open .scroll-progress-nav,
+body.menu-is-open .global-clock {
+  filter: blur(10px);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.header-info-container,
+.grid-button,
+.scroll-progress-nav,
+.global-clock {
+  transition: filter 0.5s ease, opacity 0.5s ease;
 }
 
 .mobile-menu-overlay.open {
@@ -175,15 +194,19 @@
 .mobile-menu-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: min(1.5rem, 3vh);
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin-top: 4vh;
 }
 
 .mobile-nav-link {
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: clamp(1.2rem, 4vh, 2rem);
+  font-weight: 800;
   text-decoration: none;
-  color: var(--color-bg);
-  letter-spacing: -0.03em;
+  color: white;
+  letter-spacing: -0.02em;
   transition: color 0.3s ease;
   display: flex;
   align-items: center;
@@ -202,29 +225,28 @@
   justify-content: center;
 }
 
-.mobile-nav-link:hover .nav-hover-icon {
+.mobile-nav-link {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dim all links when the container is hovered */
+.mobile-menu-content:hover .mobile-nav-link {
+  opacity: 0.3;
+  transform: scale(0.95);
+}
+
+/* Brighten, scale, and glow the currently hovered link */
+.mobile-menu-content .mobile-nav-link:hover {
   opacity: 1;
-  max-width: 1em;
-  margin-right: 0.4rem;
-  transform: translateX(0) rotate(0deg);
-}
-
-.nav-link-text {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.mobile-nav-link:hover .nav-link-text {
-  transform: translateX(5px);
+  transform: scale(1.1);
+  text-shadow: 0 0 20px currentColor;
 }
 
 .hover-text-blue:hover { color: var(--color-blue); }
 .hover-text-yellow:hover { color: var(--color-yellow); }
 .hover-text-green:hover { color: var(--color-green); }
 .hover-text-red:hover { color: var(--color-red); }
-
-.mobile-nav-link:active {
-  transform: scale(0.95) translateX(10px);
-}
+.hover-text-purple:hover { color: var(--color-purple); }
 
 .mobile-lets-talk {
   margin-top: 1rem;
@@ -245,16 +267,17 @@
 }
 
 .mobile-menu-footer {
-  margin-top: 2rem;
+  margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  align-items: center;
 }
 
 .mobile-menu-footer-title {
-  color: var(--color-bg);
+  color: white;
   opacity: 0.5;
   font-size: 0.65rem;
   letter-spacing: 0.15em;
@@ -265,12 +288,13 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  align-items: center;
 }
 
 .mobile-social-link-text {
   font-weight: 500;
   font-size: 0.9rem;
-  color: var(--color-bg);
+  color: white;
   text-decoration: none;
   opacity: 0.8;
   transition: opacity 0.2s ease, color 0.2s ease;
@@ -281,15 +305,51 @@
   color: var(--color-blue);
 }
 
+/* Header Text Styles */
+.header-info-container {
+  display: flex;
+  gap: 8rem;
+  margin-left: 15vw;
+  opacity: 0.8;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.header-info-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grid Overlay Styles */
+.design-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 /* Mobile Queries */
 @media (max-width: 768px) {
-  .mobile-menu-overlay {
-    width: calc(100vw - 8vw); /* Responsive width on mobile, respecting 4vw right margin */
+  .header-info-container {
+    display: none;
   }
   .navbar {
     padding: 1rem 5vw;
   }
   .navbar-light {
     padding: 0.75rem 5vw;
+  }
+  .mobile-nav-link {
+    font-size: 2.2rem;
   }
 }

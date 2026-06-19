@@ -26,16 +26,12 @@ export default function LandingExperience() {
         setProgress(Math.round(this.targets()[0].val));
       },
       onComplete: () => {
-        const tl = gsap.timeline({
+        gsap.to(containerRef.current, {
+          opacity: 0,
+          duration: 1.5, // Smooth and slow fadeout
+          ease: 'power2.inOut',
           onComplete: () => setIsComplete(true)
         });
-        
-        // Counter flies up and fades
-        tl.to('.le-content', { y: -50, opacity: 0, duration: 0.5, ease: 'power2.in' })
-          // Background slides up
-          .to('.le-bg', { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, "-=0.2")
-          // Cleanup
-          .to(containerRef.current, { opacity: 0, duration: 0.1 });
       }
     });
 
@@ -46,15 +42,21 @@ export default function LandingExperience() {
   return (
     <div className="le-overlay" ref={containerRef}>
       <div className="le-bg"></div>
-      <div className="le-content">
-        <div className="le-logo-container">
-          <div className="le-logo-faint le-spinning">✱</div>
+      <div className="le-content" style={{ width: '100vw', padding: '0 15vw' }}>
+        {/* Abstract Horizontal Line Progress */}
+        <div style={{ position: 'relative', width: '100%', height: '1px', backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden' }}>
           <div 
-            className="le-logo-fill-container" 
-            style={{ clipPath: `inset(${100 - progress}% 0 0 0)` }}
-          >
-            <div className="le-logo-solid le-spinning">✱</div>
-          </div>
+            style={{ 
+              position: 'absolute', 
+              top: 0, 
+              left: 0, 
+              height: '100%', 
+              backgroundColor: 'rgba(255,255,255,0.9)', 
+              width: `${progress}%`,
+              transition: 'width 0.1s linear',
+              boxShadow: '0 0 10px rgba(255,255,255,0.5)'
+            }} 
+          />
         </div>
       </div>
     </div>

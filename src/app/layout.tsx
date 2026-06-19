@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import LandingExperience from "@/components/LandingExperience";
-import ScrollProgress from "@/components/ScrollProgress";
 import ContactModal from "@/components/ContactModal";
 
 export const metadata: Metadata = {
@@ -33,7 +32,6 @@ export default function RootLayout({
       </head>
       <body>
         <LandingExperience />
-        <ScrollProgress />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>
             <Navbar />

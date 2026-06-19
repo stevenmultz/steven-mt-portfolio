@@ -85,10 +85,10 @@
   flex: 1;
 }
 
-.hero-bottom-col:nth-child(1) { justify-content: flex-start; text-align: left; }
+.hero-bottom-col:nth-child(1) { justify-content: flex-end; text-align: right; }
 .hero-bottom-col:nth-child(2) { justify-content: center; text-align: center; }
 .hero-bottom-col:nth-child(3) { justify-content: center; text-align: center; }
-.hero-bottom-col:nth-child(4) { justify-content: flex-end; text-align: right; }
+.hero-bottom-col:nth-child(4) { justify-content: flex-start; text-align: left; }
 
 .hero-bottom-value {
   font-size: 0.7rem;
@@ -222,5 +222,272 @@
     line-height: 1.2 !important;
     word-break: break-word !important;
     transition: all 0.3s ease;
+  }
+}
+
+/* --- New Shrink, Glitch & Scatter Styles --- */
+
+.hero-media-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  background-color: black;
+}
+
+.hero-profile-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* starts hidden */
+  z-index: 10;
+}
+
+.glitch-active {
+  animation: glitch-anim 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+  filter: hue-rotate(90deg) contrast(200%) invert(20%);
+}
+
+@keyframes glitch-anim {
+  0% { transform: translate(-50%, -50%) }
+  20% { transform: translate(calc(-50% - 10px), calc(-50% + 10px)) }
+  40% { transform: translate(calc(-50% - 10px), calc(-50% - 10px)) }
+  60% { transform: translate(calc(-50% + 10px), calc(-50% + 10px)) }
+  80% { transform: translate(calc(-50% + 10px), calc(-50% - 10px)) }
+  100% { transform: translate(-50%, -50%) }
+}
+
+/* Scattered images */
+.scatter-wrapper {
+  position: absolute;
+  opacity: 0;
+  scale: 0;
+  z-index: 4;
+  cursor: grab;
+}
+
+.scatter-wrapper:active {
+  cursor: grabbing;
+}
+
+.scatter-wrapper:active .scatter-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scatter-img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  object-fit: cover;
+  pointer-events: none; /* Let wrapper handle drag */
+  display: block;
+}
+
+.scatter-label {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: normal;
+  text-align: center;
+  width: max-content;
+  max-width: 220px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Grid Layout for Projects */
+.project-grid-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  max-width: 1400px;
+  height: 80vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 15px;
+  z-index: 4;
+}
+
+.project-grid-item {
+  width: clamp(80px, 12vw, 160px);
+  position: relative;
+  opacity: 0;
+  scale: 0;
+  cursor: grab;
+}
+
+.project-grid-item:active {
+  cursor: grabbing;
+}
+
+.project-grid-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  display: block;
+}
+
+.project-grid-label {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: normal;
+  text-align: center;
+  width: max-content;
+  max-width: 220px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.project-grid-item:active .project-grid-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.graduation-reveal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  opacity: 0;
+  width: 100%;
+  max-width: 1200px;
+  pointer-events: none;
+}
+
+.grad-badge-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 3rem;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.grad-logo-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(0, 162, 233, 0.3); /* Binus blue glow */
+}
+
+.grad-binus-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.grad-text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.grad-year-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #000;
+  background-color: var(--color-blue);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  display: inline-block;
+}
+
+.grad-clean-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.3rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.grad-clean-sub {
+  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .scatter-img {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  }
+  .scatter-wrapper {
+    max-width: 130px !important;
+  }
+  .scatter-label {
+    font-size: 0.65rem;
+    padding: 4px 6px;
+    bottom: -25px;
+  }
+  .grad-badge-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1.5rem;
+    gap: 1.2rem;
+  }
+  .grad-text-content {
+    align-items: center;
+    text-align: center;
+  }
+  .grad-clean-sub {
+    text-align: center;
   }
 }

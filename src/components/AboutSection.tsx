@@ -57,62 +57,71 @@ export default function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(() => {
-    // Animate section header to match hero effect (y: 100 -> 0, power4.out)
+    // Smooth pure fade-in for section headers
     gsap.fromTo('.about-label-anim', 
-      { opacity: 0, y: 50 },
+      { opacity: 0 },
       { 
         opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        ease: 'power3.out',
+        duration: 1.2, 
+        ease: 'power2.inOut',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse'
         }
       }
     );
 
     gsap.fromTo('.about-title-anim', 
-      { opacity: 0, y: 50 },
+      { opacity: 0 },
       { 
         opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
+        duration: 1.2, 
         delay: 0.2,
-        ease: 'power3.out',
+        ease: 'power2.inOut',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse'
         }
       }
     );
 
-    // Immersive ScrollTrigger for right side content boxes
+    // Immersive fade-in/out for right side content texts
     const mm = gsap.matchMedia();
     mm.add("(max-width: 991px)", () => {
-      gsap.fromTo('.role-content-box',
-        { opacity: 0, y: 50 },
-        { 
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 0.6, ease: 'power3.out', 
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' } 
-        }
-      );
+      const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
+      boxes.forEach((box) => {
+        const elements = box.querySelectorAll('.content-company, .content-meta, .content-description');
+        gsap.fromTo(elements,
+          { opacity: 0 },
+          { 
+            opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.inOut', 
+            scrollTrigger: { trigger: box, start: 'top 85%', end: 'bottom 15%', toggleActions: 'play reverse play reverse' } 
+          }
+        );
+      });
     });
+    
     mm.add("(min-width: 992px)", () => {
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
       boxes.forEach((box, i) => {
-        gsap.fromTo(box,
-          { opacity: 0, y: 100 },
+        // Target all text elements inside the box for a staggered fade effect
+        const elements = box.querySelectorAll('.content-company, .content-meta, .content-description');
+        gsap.fromTo(elements,
+          { opacity: 0 },
           {
             opacity: 1,
-            y: 0,
-            duration: 1,
-            delay: i === 0 ? 0.6 : 0,
-            ease: 'power4.out',
+            duration: 1.2,
+            stagger: 0.2,
+            delay: i === 0 ? 0.3 : 0,
+            ease: 'power2.inOut',
             scrollTrigger: {
               trigger: box,
-              start: 'top 85%',
-              end: 'bottom 15%',
+              start: 'top 75%',
+              end: 'bottom 25%',
               toggleActions: 'play reverse play reverse'
             }
           }
@@ -160,7 +169,7 @@ export default function AboutSection() {
                 <div className="section-header-top about-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
-                <h2 className="hs-intro-title type-title about-title-anim" style={{ marginBottom: '1.5rem', color: '#fff' }}>
+                <h2 className="about-title-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
                   <AnimatedText text="Professional Journey" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
                 </h2>
               </div>
