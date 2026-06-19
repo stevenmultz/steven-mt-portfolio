@@ -57,13 +57,14 @@ export default function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(() => {
-    // Smooth pure fade-in for section headers
+    // Smooth fade-in and slide-up for section headers
     gsap.fromTo('.about-label-anim', 
-      { opacity: 0 },
+      { opacity: 0, y: 20 },
       { 
         opacity: 1, 
+        y: 0,
         duration: 1.2, 
-        ease: 'power2.inOut',
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 85%',
@@ -74,12 +75,13 @@ export default function AboutSection() {
     );
 
     gsap.fromTo('.about-title-anim', 
-      { opacity: 0 },
+      { opacity: 0, y: 20 },
       { 
         opacity: 1, 
+        y: 0,
         duration: 1.2, 
         delay: 0.2,
-        ease: 'power2.inOut',
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 85%',
@@ -89,16 +91,34 @@ export default function AboutSection() {
       }
     );
 
-    // Immersive fade-in/out for right side content texts
+    // Fade in the entire index list
+    gsap.fromTo('.index-list-container', 
+      { opacity: 0, x: -20 },
+      { 
+        opacity: 1, 
+        x: 0,
+        duration: 1.2, 
+        delay: 0.4,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse'
+        }
+      }
+    );
+
+    // Immersive fade-in/out and slide for right side content texts
     const mm = gsap.matchMedia();
     mm.add("(max-width: 991px)", () => {
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
       boxes.forEach((box) => {
         const elements = box.querySelectorAll('.content-company, .content-meta, .content-description');
         gsap.fromTo(elements,
-          { opacity: 0 },
+          { opacity: 0, y: 30 },
           { 
-            opacity: 1, duration: 1, stagger: 0.15, ease: 'power2.inOut', 
+            opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power2.out', 
             scrollTrigger: { trigger: box, start: 'top 85%', end: 'bottom 15%', toggleActions: 'play reverse play reverse' } 
           }
         );
@@ -108,16 +128,17 @@ export default function AboutSection() {
     mm.add("(min-width: 992px)", () => {
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
       boxes.forEach((box, i) => {
-        // Target all text elements inside the box for a staggered fade effect
+        // Target all text elements inside the box for a staggered fade and slide effect
         const elements = box.querySelectorAll('.content-company, .content-meta, .content-description');
         gsap.fromTo(elements,
-          { opacity: 0 },
+          { opacity: 0, y: 30 },
           {
             opacity: 1,
+            y: 0,
             duration: 1.2,
             stagger: 0.2,
             delay: i === 0 ? 0.3 : 0,
-            ease: 'power2.inOut',
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: box,
               start: 'top 75%',

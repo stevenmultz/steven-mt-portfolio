@@ -28,10 +28,10 @@ export default function Home() {
     ScrollTrigger.create({
       trigger: masterPinRef.current,
       start: 'top top',
-      end: '+=800%',
+      end: '+=500%', // Increased slightly to accommodate the longer hold time for project images
       pin: true,
-      pinSpacing: true, // Adds scrollable space for the transition
-      refreshPriority: 10, // Ensures this pin calculates BEFORE child triggers, fixing all timings
+      pinSpacing: true,
+      refreshPriority: 10, 
     });
   });
 

@@ -491,3 +491,24 @@
     text-align: center;
   }
 }
+
+/* Center Logo Watermark / Inversion */
+.hero-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100; /* On top of everything to apply inversion */
+  pointer-events: none; /* So it doesn't block dragging */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  mix-blend-mode: difference; /* Inverts colors of elements beneath it */
+}
+
+.logo-symbol-huge {
+  font-family: Arial, sans-serif; /* fallback */
+  font-size: clamp(8rem, 25vw, 20rem);
+  color: #fff; /* Pure white creates perfect color inversion */
+  opacity: 1; /* Full opacity for strong inversion */
+}

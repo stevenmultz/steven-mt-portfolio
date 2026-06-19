@@ -5,29 +5,43 @@ import { useState, useRef, useEffect } from 'react';
 const projects = [
   { video: "/video-gohte.mp4", logo: "/logo-gohte.png", name: "GOHTE ARCHITECT", url: "https://instagram.com/gohte.architect" },
   { video: "/video-daune.mp4", logo: "/logo-daune.png", name: "DAUNE", url: "#" },
-  { video: "/video-hms.mp4", logo: "/logo-hms.png", name: "HUTAMA MAJU SUKSES", url: "#" }
+  { video: "/video-hms.mp4", logo: "/logo-hms.png", name: "HUTAMA MAJU SUKSES", url: "#" },
+  { video: "/video-assurenex.mp4", logo: "", name: "ASSURENEX TRUSTEE", url: "#" },
+  { video: "/video-dama.mp4", logo: "", name: "DAMA STUDIO", url: "#" }
 ];
 
 export default function HeroVideoBackground() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
+    let fadeOutTimeoutId: NodeJS.Timeout;
+    let changeIndexTimeoutId: NodeJS.Timeout;
 
     if (videoRef.current) {
       videoRef.current.src = projects[currentIndex].video;
       videoRef.current.play().catch(err => console.log("Video play failed:", err));
       
-      timeoutId = setTimeout(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
+      // Fade in
+      setIsFading(false);
+      
+      // Schedule next video
+      changeIndexTimeoutId = setTimeout(() => {
+        // Start fading out
+        setIsFading(true);
+        
+        // Change index after fade out completes (800ms)
+        fadeOutTimeoutId = setTimeout(() => {
+          setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
+        }, 800);
+        
       }, 5000);
     }
 
     return () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
+      clearTimeout(changeIndexTimeoutId);
+      clearTimeout(fadeOutTimeoutId);
     };
   }, [currentIndex]);
 
@@ -44,12 +58,12 @@ export default function HeroVideoBackground() {
     }}>
       <style>{`
         @keyframes fadeInSmooth {
-          0% {
-            opacity: 0;
-          }
-          100% {
-            opacity: 1;
-          }
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        @keyframes slideUpIn {
+          0% { opacity: 0; transform: translateY(30px); }
+          100% { opacity: 1; transform: translateY(0); }
         }
       `}</style>
       
@@ -63,8 +77,8 @@ export default function HeroVideoBackground() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          opacity: 0.7,
-          transition: 'opacity 0.5s ease'
+          opacity: isFading ? 0 : 0.7,
+          transition: 'opacity 0.8s ease-in-out'
         }}
       />
       
@@ -91,6 +105,7 @@ export default function HeroVideoBackground() {
         textTransform: 'uppercase',
         lineHeight: 1.3,
         color: 'white',
+        animation: 'slideUpIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both', // Delay 1s to match other hero text
       }}>
         {/* chosen by */}
         <div style={{ 
@@ -106,7 +121,6 @@ export default function HeroVideoBackground() {
 
         {/* Link Text */}
         <a 
-          key={`link-${currentIndex}`}
           href={projects[currentIndex].url}
           target="_blank"
           rel="noopener noreferrer"
@@ -119,10 +133,10 @@ export default function HeroVideoBackground() {
             letterSpacing: '0.05em',
             color: 'white',
             textDecoration: 'none',
-            transition: 'color 0.3s ease, transform 0.3s ease',
+            transition: 'color 0.3s ease, transform 0.3s ease, opacity 0.8s ease-in-out',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            animation: 'fadeInSmooth 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            opacity: isFading ? 0 : 1,
             textAlign: 'right'
           }}
           onMouseOver={(e) => {

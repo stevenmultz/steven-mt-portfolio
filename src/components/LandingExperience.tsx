@@ -43,20 +43,18 @@ export default function LandingExperience() {
     <div className="le-overlay" ref={containerRef}>
       <div className="le-bg"></div>
       <div className="le-content" style={{ width: '100vw', padding: '0 15vw' }}>
-        {/* Abstract Horizontal Line Progress */}
-        <div style={{ position: 'relative', width: '100%', height: '1px', backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden' }}>
-          <div 
-            style={{ 
-              position: 'absolute', 
-              top: 0, 
-              left: 0, 
-              height: '100%', 
-              backgroundColor: 'rgba(255,255,255,0.9)', 
-              width: `${progress}%`,
-              transition: 'width 0.1s linear',
-              boxShadow: '0 0 10px rgba(255,255,255,0.5)'
-            }} 
-          />
+        {/* 5 Logo Icons Filling Progress */}
+        <div style={{ position: 'relative', display: 'flex', gap: '0.8rem', fontSize: '1.2rem', color: 'rgba(255,255,255,0.15)', justifyContent: 'center' }}>
+          <span>✱</span><span>✱</span><span>✱</span><span>✱</span><span>✱</span>
+          
+          {/* Filled overlay */}
+          <div style={{
+            position: 'absolute', top: 0, left: 0, width: '100%', display: 'flex', gap: '0.8rem', fontSize: '1.2rem', color: 'rgba(255,255,255,1)', justifyContent: 'center',
+            clipPath: `polygon(0 0, ${progress}% 0, ${progress}% 100%, 0 100%)`,
+            transition: 'clip-path 0.1s linear'
+          }}>
+            <span>✱</span><span>✱</span><span>✱</span><span>✱</span><span>✱</span>
+          </div>
         </div>
       </div>
     </div>

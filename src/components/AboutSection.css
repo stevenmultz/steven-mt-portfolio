@@ -72,7 +72,7 @@
   
   .about-left-sticky {
     position: sticky;
-    top: 15vh; /* Pushed further upwards to be perfectly centered */
+    top: 22vh; /* Adjusted to be perfectly centered as requested */
   }
   
   .index-list-container {
@@ -84,7 +84,7 @@
 .index-item {
   position: relative;
   padding: 0.5rem 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.2rem;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -153,17 +153,17 @@
 }
 
 .role-scroll-item {
-  min-height: 40vh;
+  min-height: 25vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 3rem 0;
+  padding: 2rem 0;
 }
 
 @media (min-width: 768px) {
   .role-scroll-item {
-    min-height: 70vh; /* Takes up most of the viewport per item */
-    padding: 0;
+    min-height: 45vh; /* Greatly reduced to bring items closer */
+    padding: 2rem 0;
   }
 }
 

@@ -47,6 +47,7 @@ const ALL_PROJECT_IMAGES = [
 
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
+  const [selectedImage, setSelectedImage] = useState<{src: string, title: string} | null>(null);
   useGSAP(() => {
     const triggerElement = masterPinRef?.current || '.portal-master-pin';
 
@@ -110,6 +111,14 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       duration: 3
     });
 
+    // Phase 2.5: Fade in University Text before images pop out
+    tl.to('.hero-university-text', {
+      opacity: 1,
+      y: -10,
+      ease: 'power2.out',
+      duration: 1
+    }, "-=1");
+
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
     // Sort them by their left style property so they pop in from left to right
@@ -123,39 +132,21 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       duration: 1
     });
 
-    // Phase 4: Sweep ALL scatter images to the right
-    tl.to('.scatter-wrapper', {
-      x: window.innerWidth * 1.5, // All sweep right
-      y: (i) => (Math.random() - 0.5) * 500, // slightly random vertical sweep
+    // Phase 4: Shrink scattered images back to nothing (reverse of entrance)
+    tl.to(scatteredImgs, {
+      scale: 0,
       opacity: 0,
-      ease: 'power3.inOut',
-      stagger: 0.02, // Add slight stagger for a sweeping wave effect
-      duration: 1.5
-    }, "+=1");
-    // End of timeline    
-    // Animate the entire content block appearing immersively
-    tl.fromTo('.grad-slide-content', 
-      { opacity: 0, scale: 0.8, filter: 'blur(10px)' },
-      {
-        opacity: 1,
-        scale: 1,
-        filter: 'blur(0px)',
-        ease: 'power3.out',
-        duration: 1.5
-      }
-    );
-
-    // Hold again
-    tl.to({}, { duration: 1.5 });
-
-    // Animate leaving the screen immersively
-    tl.to('.grad-slide-content', {
+      ease: 'back.in(1.5)',
+      stagger: 0.05, 
+      duration: 1
+    }, "+=3.5")
+    .to('.hero-university-text', {
       opacity: 0,
-      scale: 1.5,
-      filter: 'blur(10px)',
+      y: -20,
       ease: 'power2.in',
-      duration: 1.5
-    });
+      duration: 1
+    }, "<");
+    // End of timeline
 
     // Make scattered image wrappers draggable, raising z-index on drag
     Draggable.create('.scatter-wrapper', {
@@ -169,29 +160,102 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       onRelease: function() {
         // Return to normal zIndex (but slightly higher so it stays above others it passed)
         gsap.set(this.target, { zIndex: 10 });
+      },
+      onClick: function() {
+        const indexStr = this.target.getAttribute('data-index');
+        if (indexStr !== null) {
+          setSelectedImage(ALL_PROJECT_IMAGES[parseInt(indexStr)]);
+        }
       }
+    });
+
+    // Center logo subtle infinite rotation and fade in
+    gsap.fromTo('.hero-center-logo', 
+      { opacity: 0, scale: 0, rotation: -90 },
+      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1 }
+    );
+    gsap.to('.logo-symbol-huge', {
+      rotation: 360,
+      duration: 60,
+      repeat: -1,
+      ease: 'none'
     });
 
   }, { scope: container });
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    // Calculate normalized mouse position (-1 to 1)
+    const { clientX, clientY } = e;
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const normalizedX = (clientX - centerX) / centerX;
+    const normalizedY = (clientY - centerY) / centerY;
+    
+    // Tilt the center logo based on mouse position
+    gsap.to('.hero-center-logo', {
+      rotationX: -normalizedY * 35, // max 35 deg tilt
+      rotationY: normalizedX * 35,
+      transformPerspective: 1000,
+      duration: 0.8,
+      ease: 'power3.out'
+    });
+  };
+
+  const handleMouseLeave = () => {
+    // Reset tilt when mouse leaves the hero section
+    gsap.to('.hero-center-logo', {
+      rotationX: 0,
+      rotationY: 0,
+      duration: 1.5,
+      ease: 'elastic.out(1, 0.5)' // Bounce back to center
+    });
+  };
+
   return (
-    <div className="hero-fluid" ref={container} id="home">
+    <div className="hero-fluid" ref={container} id="home" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
       <div className="hero-media-container">
         <div className="hero-video-wrapper" style={{ width: '100%', height: '100%' }}>
           <HeroVideoBackground />
         </div>
       </div>
 
+      <div className="hero-university-text" style={{
+        position: 'absolute',
+        top: '25vh',
+        left: '5vw',
+        zIndex: 20,
+        color: '#fff',
+        fontSize: '12px',
+        textAlign: 'left',
+        lineHeight: 2,
+        letterSpacing: '0.05em',
+        opacity: 0, // Initial state for GSAP
+        transform: 'translateY(10px)',
+        pointerEvents: 'none'
+      }}>
+        <div style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '1.2em', marginBottom: '0.8rem', color: 'var(--color-blue)' }}>Education & Certifications</div>
+        <div style={{ fontWeight: 600 }}>Bina Nusantara University (2025)</div>
+        <div style={{ opacity: 0.8 }}>Bachelor's Degree in Computer Engineering</div>
+        <div style={{ opacity: 0.5, marginTop: '0.2rem' }}>Focus/Specialization: Embedded Systems</div>
+      </div>
+
       {ALL_PROJECT_IMAGES.map((item, i) => {
-        // Generate pseudo-random layout based on index
-        const angle = (i * 137.5) * (Math.PI / 180); // Golden angle distribution
-        const radius = 10 + (i * 1.2); // Tight radius to stay on screen (Max ~35%)
+        // Organic pseudo-random scatter layout (Golden angle)
+        const angle = (i * 137.5) * (Math.PI / 180);
+        const radius = 8 + (i * 1.5); // Spread them out organically
         
-        // Elliptical mapping:
-        // Center at 50% / 50%
-        const top = 50 + (Math.sin(angle) * (radius * 0.8)); // Max dev ~28% (Top: 22% to 78%)
-        const left = 50 + (Math.cos(angle) * (radius * 1.2)); // Max dev ~42% (Left: 8% to 92%)
+        let top = 50 + (Math.sin(angle) * (radius * 0.8)); 
+        const left = 50 + (Math.cos(angle) * (radius * 1.2)); 
         
+        // Portrait (Flutter) images tend to look bad if cut off at the bottom. 
+        // Force them into the upper/middle half of the screen.
+        if (item.src.includes('flutter')) {
+          if (top > 55) {
+            top = 100 - top; // Mirror it upwards
+          }
+          top = Math.min(top, 55); // Hard clamp just in case
+        }
+
         // Randomize sizes but keep them modest so they don't hit edges
         const width = 120 + (Math.abs(Math.sin(i)) * 60); // 120px to 180px
         const rotation = (Math.sin(i * 10) * 35); // -35deg to 35deg
@@ -206,6 +270,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         return (
           <div 
             key={i}
+            data-index={i}
             className="scatter-wrapper" 
             style={{
               top: `${finalTop}%`,
@@ -223,6 +288,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           </div>
         );
       })}
+
+      <div className="hero-center-logo">
+        <span className="logo-symbol-huge">✱</span>
+      </div>
 
       <div className="hero-floating-text hero-text-left desktop-hero-text">
         <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={3.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
@@ -242,6 +311,44 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           <span className="mobile-bottom-value" style={{ textTransform: 'uppercase', letterSpacing: '0.2em', opacity: 0.5, fontSize: '0.6rem' }}>↓ Scroll to discover ↓</span>
         </div>
       </div>
+
+      {selectedImage && (
+        <div 
+          style={{
+            position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
+            backgroundColor: 'rgba(0,0,0,0.9)', zIndex: 9999999, // extremely high z-index to cover navbar
+            display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
+            backdropFilter: 'blur(10px)', opacity: 0, animation: 'fadeInSmooth 0.3s forwards',
+            pointerEvents: 'auto'
+          }}
+          // Removed onClick here so clicking the background DOES NOT close it, as requested
+        >
+          <button 
+            style={{
+              position: 'absolute', top: '2rem', right: '2rem',
+              background: 'none', border: 'none', color: 'white', fontSize: '3rem', cursor: 'pointer',
+              zIndex: 99999999, fontWeight: 300, lineHeight: 1
+            }}
+            onClick={() => setSelectedImage(null)}
+          >×</button>
+          <img 
+            src={selectedImage.src} 
+            alt={selectedImage.title} 
+            style={{
+              maxWidth: '90%', maxHeight: '80%', objectFit: 'contain',
+              boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+              borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)'
+            }}
+          />
+          <div style={{
+            color: 'white', marginTop: '1.5rem', fontSize: 'clamp(1rem, 1.5vw, 1.5rem)',
+            fontWeight: 500, letterSpacing: '0.05em', textAlign: 'center', maxWidth: '80%',
+            textShadow: '0 2px 10px rgba(0,0,0,0.5)'
+          }}>
+            {selectedImage.title}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
