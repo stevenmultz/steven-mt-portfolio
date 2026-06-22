@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, Fragment } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Draggable } from 'gsap/Draggable';
@@ -14,10 +14,23 @@ import AnimatedText from './AnimatedText';
 import './HeroSection.css';
 
 const splitTextToChars = (text: string) => {
-  return text.split('').map((char, i) => (
-    <span key={i} className="grad-char" style={{ display: 'inline-block', opacity: 0, whiteSpace: char === ' ' ? 'pre' : 'normal' }}>
-      {char}
-    </span>
+  const words = text.split(' ');
+  
+  return words.map((word, wordIndex) => (
+    <React.Fragment key={wordIndex}>
+      <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+        {word.split('').map((char, charIndex) => (
+          <span key={`${wordIndex}-${charIndex}`} className="grad-char" style={{ display: 'inline-block', opacity: 0 }}>
+            {char}
+          </span>
+        ))}
+      </span>
+      {wordIndex < words.length - 1 && (
+        <span className="grad-char" style={{ display: 'inline-block', opacity: 0, whiteSpace: 'pre' }}>
+          {' '}
+        </span>
+      )}
+    </React.Fragment>
   ));
 };
 
