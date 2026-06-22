@@ -68,7 +68,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=1000%',
+        end: '+=600%',
         scrub: 1.5
       }
     });
@@ -157,20 +157,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       duration: 1.5
     });
 
-    // Phase 4: Shrink scattered images back to nothing (reverse of entrance)
-    tl.to(scatteredImgs, {
-      scale: 0,
-      opacity: 0,
-      ease: 'back.in(1.5)',
-      stagger: 0.05, 
-      duration: 1
-    }, "+=8")
-    .to('.hero-intro-texts', {
-      opacity: 0,
-      y: -20,
-      ease: 'power2.in',
-      duration: 1
-    }, "<");
     // End of timeline
 
     // Make scattered image wrappers draggable, raising z-index on drag
