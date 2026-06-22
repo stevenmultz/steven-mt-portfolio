@@ -285,6 +285,13 @@
     font-size: 0.85rem !important;
   }
 
+  .hero-intro-texts {
+    top: auto !important;
+    bottom: 12vh !important;
+    font-size: 0.85rem !important;
+    width: 90vw !important;
+  }
+
   .hero-center-logo {
     top: 40% !important;
   }

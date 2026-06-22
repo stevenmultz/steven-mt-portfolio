@@ -116,13 +116,20 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       duration: 3
     });
 
-    // Phase 2.5: Fade in University Text before images pop out
-    tl.to('.hero-university-text', {
-      opacity: 1,
-      y: -10,
-      ease: 'power2.out',
-      duration: 1
-    }, "-=1");
+    // Phase 2.5: Type Intro Texts line by line and fade out sequentially
+    const chars1 = gsap.utils.toArray('.hero-intro-text-1 .grad-char');
+    const chars2 = gsap.utils.toArray('.hero-intro-text-2 .grad-char');
+    const chars3 = gsap.utils.toArray('.hero-intro-text-3 .grad-char');
+    const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
+
+    tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
+      .to('.hero-intro-text-1', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to(chars2, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-2', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to(chars3, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-3', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-4', { opacity: 0, duration: 0.2 }, "+=0.2");
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
@@ -145,7 +152,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       stagger: 0.05, 
       duration: 1
     }, "+=3.5")
-    .to('.hero-university-text', {
+    .to('.hero-intro-texts', {
       opacity: 0,
       y: -20,
       ease: 'power2.in',
@@ -224,24 +231,42 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
-      <div className="hero-university-text" style={{
+      <div className="hero-intro-texts" style={{
         position: 'absolute',
-        top: '25vh',
-        left: '5vw',
+        top: '60%',
+        left: '50%',
+        transform: 'translate(-50%, 0)',
         zIndex: 20,
         color: '#fff',
-        fontSize: '12px',
-        textAlign: 'left',
-        lineHeight: 2,
-        letterSpacing: '0.05em',
-        opacity: 0, // Initial state for GSAP
-        transform: 'translateY(10px)',
-        pointerEvents: 'none'
+        fontSize: 'clamp(0.9rem, 2vw, 1.3rem)',
+        textAlign: 'center',
+        lineHeight: 1.6,
+        letterSpacing: '0.02em',
+        width: '90vw',
+        maxWidth: '800px',
+        pointerEvents: 'none',
+        display: 'block',
+        height: '100px',
+        textShadow: '0 2px 10px rgba(0,0,0,0.5)'
       }}>
-        <div style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '1.2em', marginBottom: '0.8rem', color: 'var(--color-blue)' }}>Education & Certifications</div>
-        <div style={{ fontWeight: 600 }}>Bina Nusantara University (2025)</div>
-        <div style={{ opacity: 0.8 }}>Bachelor's Degree in Computer Engineering</div>
-        <div style={{ opacity: 0.5, marginTop: '0.2rem' }}>Focus/Specialization: Embedded Systems</div>
+        <div className="hero-intro-text-line hero-intro-text-1" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
+          <span style={{ color: 'var(--color-blue)', fontWeight: 700, fontSize: '1.2em' }}>
+            {splitTextToChars("Hi, I'm Steven.")}
+          </span>
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-2" style={{ fontWeight: 500, position: 'absolute', width: '100%', top: 0, left: 0 }}>
+          {splitTextToChars("I am a Full-Stack Developer based in Jakarta, open for full-time remote roles and freelance collaborations.")}
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
+          <span style={{ opacity: 0.8 }}>
+            {splitTextToChars("A 2025 Computer Engineering (Embedded Systems) graduate from Bina Nusantara University.")}
+          </span>
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
+          <span style={{ opacity: 0.6, fontSize: '0.9em' }}>
+            {splitTextToChars("Next, explore a curated selection of projects and technical certifications from my university years")}
+          </span>
+        </div>
       </div>
 
       {ALL_PROJECT_IMAGES.map((item, i) => {
