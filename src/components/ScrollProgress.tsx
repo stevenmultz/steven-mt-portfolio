@@ -82,7 +82,7 @@ export default function ScrollProgress() {
         <div 
           className={isScrolling ? 'running-anim' : ''}
           style={{
-            transform: `scaleX(${-scrollDirection})`,
+            transform: `scaleX(${scrollDirection})`,
             transition: 'transform 0.2s ease',
             display: 'flex'
           }}
