@@ -68,7 +68,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=1200%',
+        end: '+=1000%',
         scrub: 1.5
       }
     });

@@ -28,7 +28,7 @@ export default function Home() {
     ScrollTrigger.create({
       trigger: masterPinRef.current,
       start: 'top top',
-      end: '+=500%', // Increased slightly to accommodate the longer hold time for project images
+      end: '+=1000%', // Sync with HeroSection to keep pinned during entire timeline
       pin: true,
       pinSpacing: true,
       refreshPriority: 10, 
