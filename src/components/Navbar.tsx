@@ -11,7 +11,6 @@ import './Navbar.css';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showGrid, setShowGrid] = useState(false);
   const [timeStr, setTimeStr] = useState<string>('');
   const navRef = useRef<HTMLElement>(null);
 
@@ -152,15 +151,6 @@ export default function Navbar() {
           {/* Contact moved to menu */}
           <ScrollProgress />
           <button 
-            className={`icon-btn grid-button ${showGrid ? 'active' : ''}`} 
-            onClick={() => setShowGrid(!showGrid)}
-            aria-label="Toggle Grid"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M3 3h18v18H3z M9 3v18 M15 3v18 M3 9h18 M3 15h18" />
-            </svg>
-          </button>
-          <button 
             className={`icon-btn ${isMenuOpen ? 'active' : ''}`} 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Menu"
@@ -178,7 +168,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {showGrid && <div className="design-grid-overlay" />}
+
 
       {/* Global Fixed Clock - Bottom Right */}
       <div className="global-clock" style={{

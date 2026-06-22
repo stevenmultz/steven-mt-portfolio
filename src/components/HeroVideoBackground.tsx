@@ -92,6 +92,24 @@ export default function HeroVideoBackground() {
         zIndex: 1
       }} />
 
+      {/* Welcome Text Block */}
+      <div className="editorial-welcome-text" style={{
+        position: 'absolute',
+        bottom: '15vh',
+        left: '5vw',
+        zIndex: 2,
+        maxWidth: '350px',
+        color: 'rgba(255,255,255,0.7)',
+        fontSize: '12px',
+        lineHeight: 1.6,
+        letterSpacing: '0.02em',
+        animation: 'slideUpIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both',
+      }}>
+        Welcome to my digital space. <br />
+        Explore my portfolio, view my resume, <br />
+        and let’s collaborate on your next project.
+      </div>
+
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by" style={{
         position: 'absolute',
