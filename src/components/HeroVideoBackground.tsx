@@ -93,7 +93,7 @@ export default function HeroVideoBackground() {
       }} />
 
       {/* Welcome Text Block */}
-      <div className="editorial-welcome-text" style={{
+      <div className="editorial-welcome-text welcome-text-anim" style={{
         position: 'absolute',
         bottom: '15vh',
         left: '5vw',
@@ -103,7 +103,7 @@ export default function HeroVideoBackground() {
         fontSize: '12px',
         lineHeight: 1.6,
         letterSpacing: '0.02em',
-        animation: 'slideUpIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both',
+        opacity: 0, // Let GSAP handle opacity
       }}>
         Welcome to my digital space. <br />
         Explore my portfolio, view my resume, <br />
@@ -111,7 +111,7 @@ export default function HeroVideoBackground() {
       </div>
 
       {/* Editorial Style "chosen by" block */}
-      <div className="editorial-trusted-by" style={{
+      <div className="editorial-trusted-by chosen-by-anim" style={{
         position: 'absolute',
         bottom: '15vh',
         right: '5vw',
@@ -123,7 +123,7 @@ export default function HeroVideoBackground() {
         textTransform: 'uppercase',
         lineHeight: 1.3,
         color: 'white',
-        animation: 'slideUpIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both', // Delay 1s to match other hero text
+        opacity: 0, // Let GSAP handle opacity
       }}>
         {/* chosen by */}
         <div style={{ 

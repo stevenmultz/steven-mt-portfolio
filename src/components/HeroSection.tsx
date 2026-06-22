@@ -66,6 +66,11 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 0.2, scale: 1, duration: 1.5, delay: 3, ease: 'power3.out' }
     );
 
+    gsap.fromTo(['.welcome-text-anim', '.chosen-by-anim'],
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 1.5, delay: 1, ease: 'power3.out' }
+    );
+
     gsap.fromTo('.hero-bottom-bar', 
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 1.5, delay: 4.5, ease: 'power3.out' }
@@ -86,7 +91,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       delay: 5 // Start pulsing after entrance animation finishes
     });
 
-    const mobileChars = gsap.utils.toArray('.mobile-hero-text .animate-item');
+    const mobileChars = gsap.utils.toArray('.mobile-only-hero-title .animate-item');
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
@@ -101,7 +106,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         stagger: { amount: 1, from: 'center' } 
       }, "<")
       .to('.mobile-hero-bottom-bar', { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to('.trusted-by-container', { opacity: 0, scale: 0.8, y: -50, ease: 'power2.in', duration: 2 }, "<");
+      .to('.welcome-text-anim, .chosen-by-anim', { opacity: 0, scale: 0.8, y: -50, ease: 'power2.in', duration: 2 }, "<");
 
     // Phase 2: Shrink video box until it disappears
     tl.to('.hero-media-container', {
@@ -300,15 +305,13 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
       </div>
       
-      <div className="hero-floating-text mobile-hero-text">
-        <div className="mobile-hero-subtitle">
-          <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={3.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
+      {/* EXCLUSIVE MOBILE TITLE (Strictly positioned at the top) */}
+      <div className="mobile-absolute-title mobile-only-hero-title">
+        <div className="mobile-absolute-subtitle">
+          <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={1.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
         </div>
-        <div className="mobile-hero-title">
-          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
-        </div>
-        <div className="mobile-hero-bottom-bar">
-          <span className="mobile-bottom-value" style={{ textTransform: 'uppercase', letterSpacing: '0.2em', opacity: 0.5, fontSize: '0.6rem' }}>↓ Scroll to discover ↓</span>
+        <div className="mobile-absolute-name">
+          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={2.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
       </div>
 
