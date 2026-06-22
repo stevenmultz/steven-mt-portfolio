@@ -134,6 +134,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars2 = gsap.utils.toArray('.hero-intro-text-2 .grad-char');
     const chars3 = gsap.utils.toArray('.hero-intro-text-3 .grad-char');
     const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
+    const chars5 = gsap.utils.toArray('.hero-intro-text-5 .grad-char');
+    const chars6 = gsap.utils.toArray('.hero-intro-text-6 .grad-char');
+    const chars7 = gsap.utils.toArray('.hero-intro-text-7 .grad-char');
+    const chars8 = gsap.utils.toArray('.hero-intro-text-8 .grad-char');
 
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
       .to('.hero-intro-text-1', { opacity: 0, duration: 0.5 }, "+=2") // hold longer
@@ -142,7 +146,15 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to(chars3, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=2")
       .to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=2"); // hold before images pop out
+      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=2")
+      .to(chars5, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-5', { opacity: 0, duration: 0.5 }, "+=2")
+      .to(chars6, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-6', { opacity: 0, duration: 0.5 }, "+=2")
+      .to(chars7, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=2")
+      .to(chars8, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
+      .to('.hero-intro-text-8', { opacity: 0, duration: 0.5 }, "+=2"); // hold before images pop out
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
@@ -248,23 +260,29 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         height: '100px',
         textShadow: '0 2px 10px rgba(0,0,0,0.5)'
       }}>
-        <div className="hero-intro-text-line hero-intro-text-1" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
-          <span style={{ color: 'var(--color-blue)', fontWeight: 700, fontSize: '1.2em' }}>
-            {splitTextToChars("Hi, I'm Steven.")}
-          </span>
+        <div className="hero-intro-text-line hero-intro-text-1" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("Hi, I'm Steven.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-2" style={{ fontWeight: 500, position: 'absolute', width: '100%', top: 0, left: 0 }}>
-          {splitTextToChars("I am a Full-Stack Developer based in Jakarta, open for full-time remote roles and freelance collaborations.")}
+        <div className="hero-intro-text-line hero-intro-text-2" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("A full-stack developer based in Jakarta.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
-          <span style={{ opacity: 0.8 }}>
-            {splitTextToChars("A 2025 Computer Engineering (Embedded Systems) graduate from Bina Nusantara University.")}
-          </span>
+        <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("I hold a degree in Computer Engineering (Embedded Systems)")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: 0, left: 0 }}>
-          <span style={{ opacity: 0.6, fontSize: '0.9em' }}>
-            {splitTextToChars("Next, explore a curated selection of projects and technical certifications from my university years")}
-          </span>
+        <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("from Bina Nusantara University.")}
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("Currently open to full-time remote roles worldwide,")}
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("as well as freelance collaborations.")}
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("Feel free to look around my portfolio.")}
+        </div>
+        <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+          {splitTextToChars("academic projects and certificates")}
         </div>
       </div>
 

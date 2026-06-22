@@ -285,6 +285,14 @@
     font-size: 0.85rem !important;
   }
 
+  .editorial-welcome-text > div {
+    align-items: center !important;
+  }
+
+  .editorial-trusted-by > div {
+    justify-content: flex-start !important;
+  }
+
   .hero-intro-texts {
     top: auto !important;
     bottom: 12vh !important;

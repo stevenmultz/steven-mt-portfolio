@@ -108,6 +108,44 @@ export default function HeroVideoBackground() {
         Welcome to my digital space. <br />
         Explore my portfolio, view my resume, <br />
         and let’s collaborate on your next project.
+
+        <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', alignItems: 'flex-start' }}>
+          <a 
+            href="#contact" 
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              padding: '0.6rem 1.2rem',
+              border: '1px solid rgba(255,255,255,0.3)',
+              borderRadius: '2rem',
+              color: 'white',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+              fontSize: '0.7rem',
+              letterSpacing: '0.1em',
+              fontWeight: 600,
+              transition: 'all 0.3s ease',
+              backdropFilter: 'blur(5px)',
+              background: 'rgba(255,255,255,0.05)'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = 'white';
+              e.currentTarget.style.color = 'black';
+              e.currentTarget.style.borderColor = 'white';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+              e.currentTarget.style.color = 'white';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+            }}
+          >
+            Let's Talk
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
       </div>
 
       {/* Editorial Style "chosen by" block */}
@@ -182,6 +220,13 @@ export default function HeroVideoBackground() {
           textAlign: 'right'
         }}>
           to elevate their digital presence
+        </div>
+
+        {/* Circular Flags */}
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '1rem', opacity: 0.8, justifyContent: 'flex-end' }}>
+          <img src="https://flagcdn.com/id.svg" title="Indonesia" alt="Indonesia" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
+          <img src="https://flagcdn.com/my.svg" title="Malaysia" alt="Malaysia" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
+          <img src="https://flagcdn.com/sg.svg" title="Singapore" alt="Singapore" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
         </div>
       </div>
     </div>
