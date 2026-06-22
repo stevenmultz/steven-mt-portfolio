@@ -182,7 +182,7 @@
   }
 
   .mobile-absolute-subtitle {
-    font-size: clamp(0.6rem, 2.5vw, 0.9rem) !important;
+    font-size: clamp(0.5rem, 2vw, 0.75rem) !important;
     letter-spacing: 0.25em !important;
     font-weight: 600 !important;
     color: white !important;
@@ -190,7 +190,7 @@
   }
 
   .mobile-absolute-name {
-    font-size: clamp(2rem, 8vw, 3rem) !important;
+    font-size: clamp(2.5rem, 12vw, 4.5rem) !important;
     letter-spacing: -0.03em !important;
     line-height: 1 !important;
     font-weight: 900 !important;
@@ -290,7 +290,7 @@
   }
 
   .logo-symbol-huge {
-    font-size: clamp(6rem, 20vw, 12rem) !important;
+    font-size: clamp(8rem, 30vw, 16rem) !important;
   }
 }
 
