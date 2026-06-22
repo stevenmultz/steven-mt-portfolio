@@ -48,39 +48,67 @@ export default function Navbar() {
   };
 
   useGSAP(() => {
-    // Immersive entrance animation, delayed to sync with LandingExperience
-    const tl = gsap.timeline({ delay: 3.4 });
-    
-    tl.fromTo(navRef.current, 
-      {
-        yPercent: -50,
-        opacity: 0,
-      },
-      {
-        yPercent: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: 'power3.out',
-        clearProps: 'all'
-      }
-    )
-    .fromTo(['.logo-container', '.nav-link', '.lets-talk-btn', '.hamburger-btn'],
-      { 
-        y: -30, 
-        opacity: 0,
-        rotationX: -45
-      },
-      { 
-        y: 0, 
-        opacity: 1, 
-        rotationX: 0,
-        duration: 0.9, 
-        stagger: 0.08, 
-        ease: 'back.out(1.5)', 
-        clearProps: 'all' 
-      },
-      "-=0.5"
-    );
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+      // Immersive entrance animation, delayed to sync with LandingExperience
+      const tl = gsap.timeline({ delay: 3.4 });
+      
+      tl.fromTo(navRef.current, 
+        {
+          yPercent: -50,
+          opacity: 0,
+        },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'all'
+        }
+      )
+      .fromTo(['.logo-container', '.nav-link', '.lets-talk-btn', '.hamburger-btn'],
+        { 
+          y: -30, 
+          opacity: 0,
+          rotationX: -45
+        },
+        { 
+          y: 0, 
+          opacity: 1, 
+          rotationX: 0,
+          duration: 0.9, 
+          stagger: 0.08, 
+          ease: 'back.out(1.5)', 
+          clearProps: 'all' 
+        },
+        "-=0.5"
+      );
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      // For mobile, we don't animate the navRef.current to prevent the scroll progress from sliding in.
+      const tl = gsap.timeline({ delay: 3.4 });
+      
+      tl.fromTo(['.logo-container', '.hamburger-btn', '.header-info-container'],
+        { 
+          y: -30, 
+          opacity: 0,
+          rotationX: -45
+        },
+        { 
+          y: 0, 
+          opacity: 1, 
+          rotationX: 0,
+          duration: 0.9, 
+          stagger: 0.08, 
+          ease: 'back.out(1.5)', 
+          clearProps: 'all' 
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, { scope: navRef });
 
   useGSAP(() => {
