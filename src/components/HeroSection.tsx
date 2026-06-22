@@ -68,7 +68,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=600%',
+        end: '+=1200%',
         scrub: 1.5
       }
     });
@@ -136,13 +136,13 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
 
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
-      .to('.hero-intro-text-1', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to('.hero-intro-text-1', { opacity: 0, duration: 0.5 }, "+=2") // hold longer
       .to(chars2, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-2', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to('.hero-intro-text-2', { opacity: 0, duration: 0.5 }, "+=2")
       .to(chars3, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-3', { opacity: 0, duration: 0.2 }, "+=0.2")
+      .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=2")
       .to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-4', { opacity: 0, duration: 0.2 }, "+=0.2");
+      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=2"); // hold before images pop out
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
@@ -152,9 +152,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to(scatteredImgs, {
       scale: 1,
       opacity: 1,
-      stagger: 0.05, 
+      stagger: 0.1, 
       ease: 'back.out(1.5)',
-      duration: 1
+      duration: 1.5
     });
 
     // Phase 4: Shrink scattered images back to nothing (reverse of entrance)
@@ -164,7 +164,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       ease: 'back.in(1.5)',
       stagger: 0.05, 
       duration: 1
-    }, "+=3.5")
+    }, "+=8")
     .to('.hero-intro-texts', {
       opacity: 0,
       y: -20,
