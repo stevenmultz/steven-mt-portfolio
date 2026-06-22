@@ -167,7 +167,7 @@
   .mobile-absolute-title {
     display: flex !important;
     position: absolute !important;
-    top: 28vh !important;
+    top: 18vh !important;
     left: 0 !important;
     width: 100vw !important;
     flex-direction: column !important;
@@ -182,7 +182,7 @@
   }
 
   .mobile-absolute-subtitle {
-    font-size: clamp(0.7rem, 3vw, 1rem) !important;
+    font-size: clamp(0.6rem, 2.5vw, 0.9rem) !important;
     letter-spacing: 0.25em !important;
     font-weight: 600 !important;
     color: white !important;
@@ -190,7 +190,7 @@
   }
 
   .mobile-absolute-name {
-    font-size: clamp(2.5rem, 10vw, 4rem) !important;
+    font-size: clamp(2rem, 8vw, 3rem) !important;
     letter-spacing: -0.03em !important;
     line-height: 1 !important;
     font-weight: 900 !important;
@@ -240,7 +240,7 @@
 
   .editorial-trusted-by {
     position: absolute !important;
-    top: 80vh !important;
+    top: 70vh !important;
     bottom: auto !important;
     left: 5vw !important;
     right: auto !important;
@@ -253,18 +253,18 @@
   }
 
   .editorial-trusted-by > div:first-child {
-    font-size: 0.8rem !important;
+    font-size: 0.7rem !important;
     text-align: left !important;
   }
 
   .editorial-trusted-by > a {
-    font-size: 1.2rem !important;
+    font-size: 1rem !important;
     text-align: left !important;
     justify-content: flex-start !important;
   }
 
   .editorial-trusted-by > div:last-child {
-    font-size: 0.8rem !important;
+    font-size: 0.7rem !important;
     text-align: left !important;
   }
 
@@ -275,14 +275,22 @@
 
   .editorial-welcome-text {
     position: absolute !important;
-    top: 65vh !important;
+    top: 55vh !important;
     bottom: auto !important;
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%) !important;
     text-align: center !important;
     width: 90vw !important;
-    font-size: 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  .hero-center-logo {
+    top: 40% !important;
+  }
+
+  .logo-symbol-huge {
+    font-size: clamp(6rem, 20vw, 12rem) !important;
   }
 }
 
