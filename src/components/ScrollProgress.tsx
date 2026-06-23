@@ -4,9 +4,10 @@ import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Draggable } from 'gsap/Draggable';
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, Draggable);
 }
 
 export default function ScrollProgress() {
@@ -16,14 +17,32 @@ export default function ScrollProgress() {
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
 
   useGSAP(() => {
+    let isDragging = false;
+
+    Draggable.create(manRef.current, {
+      type: "x",
+      bounds: { minX: 0, maxX: 80 },
+      onPress: () => {
+        isDragging = true;
+      },
+      onRelease: () => {
+        isDragging = false;
+      },
+      onDrag: function() {
+        const progress = this.x / 80;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: progress * maxScroll, behavior: 'instant' });
+      }
+    });
+
     ScrollTrigger.create({
       trigger: document.documentElement,
       start: "top top",
       end: "max", 
       onUpdate: (self) => {
-        // Move the man horizontally across a 80px track (container is 120px)
-        gsap.to(manRef.current, { x: self.progress * 80, duration: 0.1, ease: 'none', overwrite: 'auto' });
-
+        if (!isDragging) {
+          gsap.to(manRef.current, { x: self.progress * 80, duration: 0.1, ease: 'none', overwrite: 'auto' });
+        }
         setScrollDirection(self.direction);
         setIsScrolling(true);
         if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
@@ -45,12 +64,10 @@ export default function ScrollProgress() {
         height: '40px', 
         display: 'flex',
         alignItems: 'center',
-        cursor: 'pointer',
         borderBottom: '1px solid rgba(255,255,255,0.2)',
         zIndex: 50
       }}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      title="Scroll to top"
+      title="Drag to scroll"
     >
       <style>{`
         .running-anim svg {
@@ -77,6 +94,8 @@ export default function ScrollProgress() {
           alignItems: 'center',
           justifyContent: 'center',
           color: 'inherit',
+          cursor: 'grab',
+          touchAction: 'none' // Important for draggable
         }}
       >
         <div 
