@@ -28,7 +28,7 @@ export default function Home() {
     ScrollTrigger.create({
       trigger: masterPinRef.current,
       start: 'top top',
-      end: '+=600%', // Sync with HeroSection to keep pinned during entire timeline
+      end: '+=800%', // Sync with HeroSection to keep pinned during entire timeline
       pin: true,
       pinSpacing: true,
       refreshPriority: 10, 

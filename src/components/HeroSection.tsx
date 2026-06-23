@@ -68,7 +68,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=1000%',
+        end: '+=800%', // Reduced from 1000% so images at the end are reachable
         scrub: 3
       }
     });
@@ -107,7 +107,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
 
     // Add a pause before animations start so the hero stays in place for a bit when scrolling begins (requires a few scrolls)
-    tl.to({}, { duration: 5 });
+    tl.to({}, { duration: 8 }); // Increased from 5 to make hero text stay much longer
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
@@ -141,22 +141,23 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars7 = gsap.utils.toArray('.hero-intro-text-7 .grad-char');
     const chars8 = gsap.utils.toArray('.hero-intro-text-8 .grad-char');
 
+    // Increased hold time for all text lines from +=2 to +=4
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
-      .to('.hero-intro-text-1', { opacity: 0, duration: 0.5 }, "+=2") // hold longer
+      .to('.hero-intro-text-1', { opacity: 0, duration: 0.5 }, "+=4") 
       .to(chars2, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-2', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-2', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars3, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars5, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-5', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-5', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars6, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-6', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-6', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars7, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=2")
+      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars8, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-8', { opacity: 0, duration: 0.5 }, "+=2"); // hold before images pop out
+      .to('.hero-intro-text-8', { opacity: 0, duration: 0.5 }, "+=4"); 
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
