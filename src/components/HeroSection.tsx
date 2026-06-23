@@ -68,8 +68,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=600%',
-        scrub: 1.5
+        end: '+=1000%',
+        scrub: 3
       }
     });
 
@@ -110,18 +110,18 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to({}, { duration: 5 });
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
-    tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
-      .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to('.mobile-only-hero-title', { 
+    tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
+      .fromTo('.hero-text-left', { xPercent: 0, opacity: 1 }, { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
+      .fromTo('.hero-text-right', { xPercent: 0, opacity: 1 }, { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
+      .fromTo('.mobile-only-hero-title', { opacity: 1, scale: 1, y: 0 }, { 
         opacity: 0, 
         scale: 0.8, 
         y: -30,
         ease: 'power2.inOut', 
         duration: 2
       }, "<")
-      .to('.mobile-hero-bottom-bar', { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to('.welcome-text-anim, .chosen-by-anim', { opacity: 0, ease: 'power2.in', duration: 2 }, "<");
+      .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
+      .fromTo('.welcome-text-anim, .chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2 }, "<");
 
     // Phase 2: Shrink video box until it disappears
     tl.to('.hero-media-container', {
