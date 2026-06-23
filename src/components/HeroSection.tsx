@@ -106,8 +106,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     const mobileChars = gsap.utils.toArray('.mobile-only-hero-title .animate-item');
 
-    // Add a pause before animations start so the hero stays in place for a bit when scrolling begins
-    tl.to({}, { duration: 1.5 });
+    // Add a pause before animations start so the hero stays in place for a bit when scrolling begins (requires a few scrolls)
+    tl.to({}, { duration: 5 });
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
