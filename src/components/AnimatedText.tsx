@@ -19,6 +19,7 @@ interface AnimatedTextProps {
   splitType?: 'words' | 'lines' | 'chars';
   style?: React.CSSProperties;
   colorfulAppearance?: boolean;
+  toggleActions?: string;
 }
 
 export default function AnimatedText({
@@ -30,7 +31,8 @@ export default function AnimatedText({
   stagger = 0.03,
   splitType = 'words',
   style,
-  colorfulAppearance = false
+  colorfulAppearance = false,
+  toggleActions = "play none none reverse"
 }: AnimatedTextProps) {
   const containerRef = useRef<HTMLElement>(null);
 
@@ -51,7 +53,7 @@ export default function AnimatedText({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top 85%",
-          toggleActions: "play none none reverse"
+          toggleActions: toggleActions
         }
       }
     );

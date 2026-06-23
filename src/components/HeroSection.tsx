@@ -68,7 +68,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=800%', // Reduced from 1000% so images at the end are reachable
+        end: '+=1000%', // Increased back to 1000% to accommodate the hold duration at the end
         scrub: 3
       }
     });
@@ -171,6 +171,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       ease: 'back.out(1.5)',
       duration: 1.5
     });
+
+    // Hold the scattered images on screen for a while before unpinning
+    tl.to({}, { duration: 10 });
 
     // End of timeline
 
