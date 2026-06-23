@@ -48,12 +48,13 @@ export default function Home() {
 
     // Initialize Lenis for smooth scrolling
     const lenis = new Lenis({
-      duration: 1.8,
+      duration: 2.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.8,
+      touchMultiplier: 1.2,
     });
 
     // Aggressive scroll to top instantly on mount to beat Next.js caching and mobile browsers

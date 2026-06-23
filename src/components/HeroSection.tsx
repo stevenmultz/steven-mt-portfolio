@@ -104,7 +104,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       delay: 5 // Start pulsing after entrance animation finishes
     });
 
-    const mobileChars = gsap.utils.toArray('.mobile-only-hero-title .animate-item');
+
 
     // Add a pause before animations start so the hero stays in place for a bit when scrolling begins (requires a few scrolls)
     tl.to({}, { duration: 5 });
@@ -113,13 +113,12 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
       .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
       .to('.hero-text-right', { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to(mobileChars, { 
+      .to('.mobile-only-hero-title', { 
         opacity: 0, 
-        scale: 0.5, 
-        y: -20,
+        scale: 0.8, 
+        y: -30,
         ease: 'power2.inOut', 
-        duration: 2,
-        stagger: { amount: 1, from: 'center' } 
+        duration: 2
       }, "<")
       .to('.mobile-hero-bottom-bar', { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
       .to('.welcome-text-anim, .chosen-by-anim', { opacity: 0, ease: 'power2.in', duration: 2 }, "<");
