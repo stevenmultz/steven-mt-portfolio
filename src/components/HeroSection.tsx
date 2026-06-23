@@ -106,6 +106,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     const mobileChars = gsap.utils.toArray('.mobile-only-hero-title .animate-item');
 
+    // Add a pause before animations start so the hero stays in place for a bit when scrolling begins
+    tl.to({}, { duration: 1.5 });
+
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.to('.hero-bg-text', { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
       .to('.hero-text-left', { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
@@ -119,7 +122,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         stagger: { amount: 1, from: 'center' } 
       }, "<")
       .to('.mobile-hero-bottom-bar', { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .to('.welcome-text-anim, .chosen-by-anim', { opacity: 0, scale: 0.8, y: -50, ease: 'power2.in', duration: 2 }, "<");
+      .to('.welcome-text-anim, .chosen-by-anim', { opacity: 0, ease: 'power2.in', duration: 2 }, "<");
 
     // Phase 2: Shrink video box until it disappears
     tl.to('.hero-media-container', {
