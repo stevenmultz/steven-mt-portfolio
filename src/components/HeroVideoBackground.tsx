@@ -95,7 +95,7 @@ export default function HeroVideoBackground() {
       {/* Welcome Text Block */}
       <div className="editorial-welcome-text welcome-text-anim" style={{
         position: 'absolute',
-        bottom: '15vh',
+        bottom: '13.5vh', // Adjusted down slightly to visually align with flags
         left: '5vw',
         zIndex: 2,
         maxWidth: '350px',
@@ -118,7 +118,7 @@ export default function HeroVideoBackground() {
               gap: '0.5rem',
               padding: '0.6rem 1.2rem',
               border: '1px solid rgba(255,255,255,0.3)',
-              borderRadius: '2rem',
+              borderRadius: '0',
               color: 'white',
               textDecoration: 'none',
               textTransform: 'uppercase',
@@ -222,11 +222,11 @@ export default function HeroVideoBackground() {
           to elevate their digital presence
         </div>
 
-        {/* Circular Flags */}
+        {/* Circular Flags (Now Rectangular) */}
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '1rem', opacity: 0.8, justifyContent: 'flex-end' }}>
-          <img src="https://flagcdn.com/id.svg" title="Indonesia" alt="Indonesia" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
-          <img src="https://flagcdn.com/my.svg" title="Malaysia" alt="Malaysia" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
-          <img src="https://flagcdn.com/sg.svg" title="Singapore" alt="Singapore" style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
+          <img src="https://flagcdn.com/id.svg" title="Indonesia" alt="Indonesia" style={{ width: '18px', height: '18px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
+          <img src="https://flagcdn.com/my.svg" title="Malaysia" alt="Malaysia" style={{ width: '18px', height: '18px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
+          <img src="https://flagcdn.com/sg.svg" title="Singapore" alt="Singapore" style={{ width: '18px', height: '18px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.5)' }} />
         </div>
       </div>
     </div>
