@@ -17,13 +17,13 @@ export default function Navbar() {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      const formatter = new Intl.DateTimeFormat('id-ID', {
+      const formatter = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Jakarta',
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false
+        hour12: true
       });
-      setTimeStr(`${formatter.format(now).replace('.', ':')} WIB`);
+      setTimeStr(`${formatter.format(now).toUpperCase()} • GMT+7`);
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);
