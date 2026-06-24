@@ -57,15 +57,12 @@ export default function ScrollProgress() {
     <div 
       className="scroll-progress-nav"
       style={{ 
-        position: 'fixed', 
-        bottom: '2rem',
-        left: '4vw',
+        position: 'relative',
         width: '120px', 
         height: '40px', 
         display: 'flex',
         alignItems: 'center',
-        borderBottom: '1px solid rgba(255,255,255,0.2)',
-        zIndex: 50
+        borderBottom: '1px solid rgba(255,255,255,0.2)'
       }}
       title="Drag to scroll"
     >

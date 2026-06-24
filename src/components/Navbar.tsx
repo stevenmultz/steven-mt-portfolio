@@ -158,7 +158,8 @@ export default function Navbar() {
   return (
     <>
       <nav ref={navRef} className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${isMenuOpen ? 'menu-open-mode' : ''}`}>
-        <div className="navbar-left">
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 4vw' }}>
+          <div className="navbar-left">
           <Logo />
           <div className="header-info-container">
             <div className="header-info-block">
@@ -177,7 +178,6 @@ export default function Navbar() {
         </div>
         <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           {/* Contact moved to menu */}
-          <ScrollProgress />
           <button 
             className={`icon-btn ${isMenuOpen ? 'active' : ''}`} 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -194,23 +194,36 @@ export default function Navbar() {
             )}
           </button>
         </div>
+        </div>
       </nav>
 
 
 
-      {/* Global Fixed Clock - Bottom Right */}
-      <div className="global-clock" style={{
+      {/* Global Fixed Bottom Navigation (Scroll Progress & Clock) */}
+      <div style={{
         position: 'fixed',
         bottom: '2rem',
-        right: '4vw',
+        left: 0,
+        width: '100%',
         zIndex: 50,
-        fontFamily: 'monospace',
-        fontSize: '0.7rem',
-        color: 'rgba(255, 255, 255, 0.8)',
         pointerEvents: 'none',
-        mixBlendMode: 'difference'
+        display: 'flex',
+        justifyContent: 'center'
       }}>
-        {timeStr || '...'}
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 5vw' }}>
+          <div style={{ pointerEvents: 'auto' }}>
+            <ScrollProgress />
+          </div>
+          <div className="global-clock" style={{
+            fontFamily: 'monospace',
+            fontSize: '0.7rem',
+            color: 'rgba(255, 255, 255, 0.8)',
+            pointerEvents: 'auto',
+            mixBlendMode: 'difference'
+          }}>
+            {timeStr || '...'}
+          </div>
+        </div>
       </div>
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>

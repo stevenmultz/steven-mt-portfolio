@@ -35,32 +35,31 @@ const splitTextToChars = (text: string) => {
 };
 
 const ALL_PROJECT_IMAGES = [
-  { src: '/mechanical-trigger-1.jpg', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
-  { src: '/mechanical-trigger.jpg', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
-  { src: '/flutter-homepage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/flutter-landingpage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/flutter-searchcitypage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/flutter-detailpage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/flutter-newspage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/weatherstation.jpg', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/videotron-deadpanel-detect.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-jetson.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-webcam.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-training-asset.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-deadpanel.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-notif-telegram.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/videotron-monitor-jetson.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/flutter-homepage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/certificate-internship.jpg', title: '"Certificate of Internship" by NTT DATA' },
+  { src: '/mechanical-trigger-1.jpg', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
+  { src: '/videotron-jetson.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/flutter-landingpage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/certificate-aws-fundamentals.jpg', title: '"AWS Services Fundamentals" by SimpleLearn' },
+  { src: '/videotron-webcam.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/flutter-searchcitypage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/certificate-aws-beginner.jpg', title: '"AWS for Beginners" by SimpleLearn' },
+  { src: '/videotron-training-asset.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/flutter-detailpage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/certificate-python.png', title: '"Python" by Kaggle' },
+  { src: '/mechanical-trigger.jpg', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
+  { src: '/videotron-deadpanel.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/flutter-newspage.png', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
   { src: '/certificate-intro-programming.png', title: '"Intro to Programming" by Kaggle' },
-  { src: '/certificate-web-responsive-design.jpg', title: '"Responsive Web Design" by FreeCodeCamp' }
+  { src: '/videotron-notif-telegram.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
+  { src: '/weatherstation.jpg', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
+  { src: '/certificate-web-responsive-design.jpg', title: '"Responsive Web Design" by FreeCodeCamp' },
+  { src: '/videotron-monitor-jetson.jpg', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' }
 ];
 
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
-  const [selectedImage, setSelectedImage] = useState<{src: string, title: string} | null>(null);
   useGSAP(() => {
     const triggerElement = masterPinRef?.current || '.portal-master-pin';
 
@@ -189,12 +188,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       onRelease: function() {
         // Return to normal zIndex (but slightly higher so it stays above others it passed)
         gsap.set(this.target, { zIndex: 10 });
-      },
-      onClick: function() {
-        const indexStr = this.target.getAttribute('data-index');
-        if (indexStr !== null) {
-          setSelectedImage(ALL_PROJECT_IMAGES[parseInt(indexStr)]);
-        }
       }
     });
 
@@ -288,35 +281,54 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           {splitTextToChars("Feel free to look around my portfolio.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
-          {splitTextToChars("academic projects and certificates")}
+          {splitTextToChars("Academic projects and certificates")}
         </div>
       </div>
 
       {ALL_PROJECT_IMAGES.map((item, i) => {
-        // Organic pseudo-random scatter layout (Golden angle)
-        const angle = (i * 137.5) * (Math.PI / 180);
-        const radius = 8 + (i * 1.5); // Spread them out organically
+        // To guarantee they never go off screen and are distributed perfectly evenly, 
+        // we map the 21 items to a 7 column x 3 row conceptual grid covering the safe area (20% to 80%).
+        const cols = 7;
+        const rows = 3;
         
-        let top = 50 + (Math.sin(angle) * (radius * 0.8)); 
-        const left = 50 + (Math.cos(angle) * (radius * 1.2)); 
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        
+        // Base positions evenly spaced. Shift slightly left (15 to 75) to counter visual right-heaviness.
+        // Base top compressed (25 to 70) to prevent bottom overflow.
+        const baseLeft = 15 + (col * (60 / (cols - 1))); // 15% to 75%
+        const baseTop = 25 + (row * (45 / (rows - 1))); // 25% to 70%
+        
+        // Add random jitter within the cell to make it look scattered instead of like a strict table
+        // We use a high frequency multiplier to ensure uniform distribution of jitter
+        const pseudoRandom1 = Math.abs(Math.sin(i * 123.456)) % 1;
+        const pseudoRandom2 = Math.abs(Math.cos(i * 987.654)) % 1;
+        const pseudoRandom3 = Math.abs(Math.sin(i * 333.333)) % 1;
+        const pseudoRandom4 = Math.abs(Math.cos(i * 555.555)) % 1;
+        
+        const leftJitter = (pseudoRandom1 - 0.5) * (60 / cols); // +/- half cell width
+        const topJitter = (pseudoRandom2 - 0.5) * (45 / rows); // +/- half cell height
+        
+        let left = baseLeft + leftJitter;
+        let top = baseTop + topJitter;
         
         // Portrait (Flutter) images tend to look bad if cut off at the bottom. 
         // Force them into the upper/middle half of the screen.
         if (item.src.includes('flutter')) {
-          if (top > 55) {
+          if (top > 50) {
             top = 100 - top; // Mirror it upwards
           }
-          top = Math.min(top, 55); // Hard clamp just in case
+          top = Math.min(top, 50); // Hard clamp just in case
         }
 
-        // Randomize sizes but keep them modest so they don't hit edges
-        const width = 120 + (Math.abs(Math.sin(i)) * 60); // 120px to 180px
-        const rotation = (Math.sin(i * 10) * 35); // -35deg to 35deg
+        // Randomize sizes completely to prevent any grid-based visual weight bias
+        const width = 120 + (pseudoRandom3 * 60); // 120px to 180px
+        const rotation = ((pseudoRandom4 - 0.5) * 70); // -35deg to +35deg
         
         // Convert to fixed decimal strings to prevent React hydration mismatch between Node and Browser
         // Strict clamps to absolutely guarantee they never go off screen
-        const finalTop = Math.max(15, Math.min(85, top)).toFixed(2); 
-        const finalLeft = Math.max(12, Math.min(88, left)).toFixed(2); 
+        const finalTop = Math.max(15, Math.min(75, top)).toFixed(2); 
+        const finalLeft = Math.max(10, Math.min(85, left)).toFixed(2); 
         const finalWidth = width.toFixed(2);
         const finalRotation = rotation.toFixed(2);
         
@@ -328,7 +340,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
             style={{
               top: `${finalTop}%`,
               left: `${finalLeft}%`,
-              width: `${finalWidth}px`,
+              width: `clamp(80px, 20vw, ${finalWidth}px)`,
               transform: `translate(-50%, -50%) rotate(${finalRotation}deg)`
             }}
           >
@@ -362,44 +374,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={2.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
       </div>
-
-      {selectedImage && (
-        <div 
-          style={{
-            position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
-            backgroundColor: 'rgba(0,0,0,0.9)', zIndex: 9999999, // extremely high z-index to cover navbar
-            display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
-            backdropFilter: 'blur(10px)', opacity: 0, animation: 'fadeInSmooth 0.3s forwards',
-            pointerEvents: 'auto'
-          }}
-          // Removed onClick here so clicking the background DOES NOT close it, as requested
-        >
-          <button 
-            style={{
-              position: 'absolute', top: '2rem', right: '2rem',
-              background: 'none', border: 'none', color: 'white', fontSize: '3rem', cursor: 'pointer',
-              zIndex: 99999999, fontWeight: 300, lineHeight: 1
-            }}
-            onClick={() => setSelectedImage(null)}
-          >×</button>
-          <img 
-            src={selectedImage.src} 
-            alt={selectedImage.title} 
-            style={{
-              maxWidth: '90%', maxHeight: '80%', objectFit: 'contain',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-              borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)'
-            }}
-          />
-          <div style={{
-            color: 'white', marginTop: '1.5rem', fontSize: 'clamp(1rem, 1.5vw, 1.5rem)',
-            fontWeight: 500, letterSpacing: '0.05em', textAlign: 'center', maxWidth: '80%',
-            textShadow: '0 2px 10px rgba(0,0,0,0.5)'
-          }}>
-            {selectedImage.title}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
