@@ -18,6 +18,7 @@ const WORKS_DATA = [
     id: 1,
     title: "Gohte Architecture",
     logo: "/logo-gohte.png",
+    logoSize: 60,
     invertLogo: true,
     category: "Architecture & Interior Design",
     role: "Full-Stack Engineer",
@@ -31,6 +32,7 @@ const WORKS_DATA = [
     id: 2,
     title: "Daune",
     logo: "/logo-daune.png",
+    logoSize: 60,
     invertLogo: true,
     category: "Body Oil Brand — Malaysia",
     role: "Web Developer",
@@ -44,6 +46,7 @@ const WORKS_DATA = [
     id: 3,
     title: "Hutama Maju Sukses",
     logo: "/logo-hms.png",
+    logoSize: 40,
     invertLogo: false,
     category: "Industrial Steel Corporation",
     role: "Full-Stack Engineer",
@@ -57,9 +60,28 @@ const WORKS_DATA = [
 
 export default function SelectedWorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [hoveredLogo, setHoveredLogo] = useState<{src: string, size: number} | null>(null);
+  const [invertCursor, setInvertCursor] = useState(false);
 
   useGSAP(() => {
     if (!containerRef.current) return;
+
+    // Custom Cursor tracking for ghost snake effect
+    const cursors = gsap.utils.toArray('.cursor-ghost');
+    
+    // Initialize centering
+    gsap.set(cursors, { xPercent: -50, yPercent: -50 });
+    
+    // Create quickTo functions for each ghost element, increasing the duration to create a trailing lag
+    const xTos = cursors.map((c: any, i) => gsap.quickTo(c, "x", { duration: 0.15 + i * 0.08, ease: "power3.out" }));
+    const yTos = cursors.map((c: any, i) => gsap.quickTo(c, "y", { duration: 0.15 + i * 0.08, ease: "power3.out" }));
+
+    const moveCursor = (e: MouseEvent) => {
+      xTos.forEach(fn => fn(e.clientX));
+      yTos.forEach(fn => fn(e.clientY));
+    };
+
+    window.addEventListener("mousemove", moveCursor);
 
     const cards = gsap.utils.toArray('.sticky-card');
     
@@ -117,11 +139,51 @@ export default function SelectedWorksSection() {
       { opacity: 1, y: 0, duration: 0.8, delay: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
     );
 
+    return () => window.removeEventListener("mousemove", moveCursor);
+
   }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="works" className="sticky-works-section bg-black">
       
+      {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
+      <div style={{ pointerEvents: 'none', zIndex: 9999 }}>
+        {[...Array(6)].map((_, i) => (
+          <div 
+            key={i}
+            className="cursor-ghost"
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: hoveredLogo ? `${hoveredLogo.size}px` : '0px',
+              height: hoveredLogo ? `${hoveredLogo.size}px` : '0px',
+              opacity: hoveredLogo ? Math.max(0, 1 - (i * 0.2)) : 0,
+              transition: 'opacity 0.3s ease, width 0.3s ease, height 0.3s ease',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              pointerEvents: 'none',
+              zIndex: 9999 - i
+            }}
+          >
+            {hoveredLogo && (
+              <Image 
+                src={hoveredLogo.src} 
+                alt="Cursor Logo" 
+                width={hoveredLogo.size} 
+                height={hoveredLogo.size} 
+                style={{ 
+                  objectFit: 'contain', 
+                  filter: 'brightness(0) invert(0.8) sepia(0.1) saturate(0) contrast(1.5) drop-shadow(0px 10px 15px rgba(0,0,0,0.6))',
+                  transform: `scale(${1 - i * 0.08})`
+                }} 
+              />
+            )}
+          </div>
+        ))}
+      </div>
+
       <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
         <div>
           <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
@@ -142,7 +204,20 @@ export default function SelectedWorksSection() {
 
       <div className="sticky-cards-wrapper">
         {WORKS_DATA.map((work, index) => (
-          <div key={work.id} className="sticky-card">
+          <div 
+            key={work.id} 
+            className="sticky-card"
+            onClick={() => window.open(work.link, '_blank')}
+            onMouseEnter={() => {
+              if (work.logo) {
+                setHoveredLogo({ src: work.logo, size: work.logoSize || 60 });
+                setInvertCursor(work.invertLogo);
+              }
+            }}
+            onMouseLeave={() => {
+              setHoveredLogo(null);
+            }}
+          >
             
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg">
@@ -171,20 +246,6 @@ export default function SelectedWorksSection() {
                   </div>
 
                   <div className="sticky-title-wrapper">
-                    {work.logo && (
-                      <div className="sticky-logo-box">
-                        <Image 
-                          src={work.logo} 
-                          alt={work.title} 
-                          width={40} 
-                          height={40} 
-                          style={{ 
-                            objectFit: 'contain', 
-                            filter: work.invertLogo ? 'brightness(0)' : 'none'
-                          }} 
-                        />
-                      </div>
-                    )}
                     <h2 className="sticky-title type-heading-md" style={{ margin: 0 }}>
                       {work.title}
                       <span className="sticky-role type-body">— {work.role}</span>
@@ -200,13 +261,6 @@ export default function SelectedWorksSection() {
                 {/* Middle Column: Description */}
                 <div className="sticky-col-mid card-anim-element">
                   <MobileDropdownText text={work.description} className="sticky-desc type-body" maxLength={80} />
-                </div>
-                
-                {/* Right Column: Actions */}
-                <div className="sticky-col-right card-anim-element">
-                  <a href={work.link} target="_blank" rel="noopener noreferrer" className="btn-visit-site">
-                    Visit Site
-                  </a>
                 </div>
 
               </div>

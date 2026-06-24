@@ -37,11 +37,17 @@
   height: 100svh;
   overflow: hidden;
   box-shadow: 0 -20px 40px rgba(0,0,0,0.8);
+  margin-bottom: 120vh; /* Keeps the card on screen MUCH longer before the next one arrives */
+  cursor: none; /* Hide default cursor so custom cursor shines */
 }
 
 /* Ensure the first card doesn't cast a shadow on the section above it */
 .sticky-card:first-child {
   box-shadow: none;
+}
+
+.sticky-card:last-child {
+  margin-bottom: 0;
 }
 
 .sticky-card-bg {
