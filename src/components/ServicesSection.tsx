@@ -19,8 +19,8 @@ const SERVICES = [
     title: "End-to-End Development",
     desc: "Taking ideas from concept to deployment. Building bespoke, interactive web apps tailored to your business needs.",
     image: "/web-service-one.jpg",
-    leftText: "Website",
-    rightText: "Development"
+    leftText: "Technical",
+    rightText: "Planning"
   },
   {
     id: 2,
@@ -28,7 +28,7 @@ const SERVICES = [
     title: "Scalable Architecture",
     desc: "Designing robust, maintainable backend systems and microservices built for enterprise scale.",
     image: "/web-service-two.jpg",
-    leftText: "UI / UX",
+    leftText: "Concept",
     rightText: "Design"
   },
   {
@@ -37,8 +37,8 @@ const SERVICES = [
     title: "Frontend Excellence",
     desc: "Crafting pixel-perfect, highly animated, and responsive UI/UX using modern frameworks like React and Next.js.",
     image: "/web-service-three.jpg",
-    leftText: "Maintenance",
-    rightText: "SEO"
+    leftText: "Website",
+    rightText: "Development"
   },
   {
     id: 4,
@@ -46,8 +46,8 @@ const SERVICES = [
     title: "E-Commerce & CMS",
     desc: "Custom Shopify and WordPress solutions that drive conversions and offer seamless content management.",
     image: "/web-service-four.jpg",
-    leftText: "System",
-    rightText: "Analyst"
+    leftText: "Deployment",
+    rightText: "Support"
   },
   {
     id: 5,
@@ -55,8 +55,8 @@ const SERVICES = [
     title: "Team Integration & QA",
     desc: "Adapting quickly to agile workflows, writing rigorous tests, and managing CI/CD pipelines for reliable delivery.",
     image: "/web-service-five.jpg",
-    leftText: "Quality",
-    rightText: "Assurance"
+    leftText: "System",
+    rightText: "Maintenance"
   }
 ];
 
