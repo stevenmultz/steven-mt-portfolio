@@ -5,50 +5,12 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedText from './AnimatedText';
+import Image from 'next/image';
 import './FreeFeaturesSection.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const FEATURES = [
-  {
-    title: "Split Bill",
-    desc: "Fairly divide expenses, tax, and tips among friends with ease.",
-    link: "https://splitbill-rust.vercel.app/",
-    isComingSoon: false
-  },
-  {
-    title: "Time Zone",
-    desc: "Find the perfect meeting time across the globe.",
-    link: "#",
-    isComingSoon: true
-  },
-  {
-    title: "PassGen",
-    desc: "Generate secure passwords.",
-    link: "#",
-    isComingSoon: true
-  },
-  {
-    title: "Coming Soon",
-    desc: "More exciting features are on the way.",
-    link: "#",
-    isComingSoon: true
-  },
-  {
-    title: "Coming Soon",
-    desc: "More exciting features are on the way.",
-    link: "#",
-    isComingSoon: true
-  },
-  {
-    title: "Coming Soon",
-    desc: "More exciting features are on the way.",
-    link: "#",
-    isComingSoon: true
-  }
-];
 
 export default function FreeFeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -58,14 +20,14 @@ export default function FreeFeaturesSection() {
     gsap.fromTo('.ff-label-anim', 
       { opacity: 0, y: 50 },
       { 
-        opacity: 1, 
+        opacity: 0.5, 
         y: 0, 
         duration: 0.8, 
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 85%'
-        }
+        ease: 'power3.out', 
+        scrollTrigger: { 
+          trigger: sectionRef.current, 
+          start: 'top 85%' 
+        } 
       }
     );
 
@@ -76,37 +38,6 @@ export default function FreeFeaturesSection() {
         y: 0, 
         duration: 0.8, 
         delay: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 85%'
-        }
-      }
-    );
-
-    gsap.fromTo('.ff-desc-anim', 
-      { opacity: 0, y: 50 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        delay: 0.6,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 85%'
-        }
-      }
-    );
-
-    gsap.fromTo('.ff-grid-item', 
-      { opacity: 0, y: 40 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        stagger: 0.15, 
-        delay: 0.8,
         ease: 'power3.out', 
         scrollTrigger: { 
           trigger: sectionRef.current, 
@@ -114,12 +45,48 @@ export default function FreeFeaturesSection() {
         } 
       }
     );
+
+    gsap.fromTo('.ff-desc-anim', 
+      { opacity: 0, y: 40 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 0.8, 
+        stagger: 0.2, 
+        delay: 0.4,
+        ease: 'power3.out', 
+        scrollTrigger: { 
+          trigger: sectionRef.current, 
+          start: 'top 85%' 
+        } 
+      }
+    );
+
+    // TV Curtain Animation for the images, individually triggered
+    const imageCols = gsap.utils.toArray('.ff-image-col');
+    imageCols.forEach((col: any, i) => {
+      gsap.to(col, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.5,
+        ease: 'power3.inOut',
+        scrollTrigger: {
+          trigger: col,
+          start: 'top 85%',
+        }
+      });
+    });
   }, { scope: sectionRef });
 
+  const featuresList = [
+    { src: '/web-service-one.jpg', title: 'Splitbill', isLocked: false, link: 'https://splitbill-rust.vercel.app/' },
+    { src: '/web-service-two.jpg', title: 'Time Zone', isLocked: true, link: '#' },
+    { src: '/web-service-three.jpg', title: 'PassGen', isLocked: true, link: '#' }
+  ];
+
   return (
-    <section className="section bg-black" id="features" ref={sectionRef} style={{ backgroundColor: '#000' }}>
+    <section className="section free-features-section" id="features" ref={sectionRef}>
       <div className="container">
-        <div className="services-header" style={{ marginBottom: '4rem', textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
+        <div className="services-header" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
           <div className="section-header-top ff-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">Resources</span>
           </div>
@@ -127,24 +94,47 @@ export default function FreeFeaturesSection() {
             <AnimatedText text="Free Features" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
           <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7 }}>
-            A collection of handy mini-tools and utilities built to solve everyday problems. Completely free to use.
-          </p>
-          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.4, fontSize: '0.85rem', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '1rem' }}>
-            Last updated: June 2026
+            A visual showcase of experimental layouts and concepts. More features coming soon.
           </p>
         </div>
 
-        <div className="ff-grid">
-          {FEATURES.map((feature, idx) => (
-            <a key={idx} href={feature.link} className="ff-grid-item">
-              <div className="ff-item-top">
-                <h3 className="ff-title">{feature.title}</h3>
-                {feature.isComingSoon && <span className="ff-badge">Labs</span>}
+        <div className="ff-image-columns">
+          {featuresList.map((item, idx) => {
+            const content = (
+              <>
+                <Image 
+                  src={item.src} 
+                  alt={item.title} 
+                  fill 
+                  className={`ff-image-inner ${item.isLocked ? 'locked-img' : ''}`}
+                />
+                
+                <div className="ff-item-overlay">
+                  <h3 className="ff-item-title">{item.title}</h3>
+                </div>
+
+                {item.isLocked && (
+                  <div className="ff-locked-overlay">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                    </svg>
+                    <span>Coming Soon</span>
+                  </div>
+                )}
+              </>
+            );
+
+            return item.isLocked ? (
+              <div key={idx} className="ff-image-col is-locked">
+                {content}
               </div>
-              <p className="ff-desc">{feature.desc}</p>
-              <div className="ff-arrow">→</div>
-            </a>
-          ))}
+            ) : (
+              <a key={idx} href={item.link} target="_blank" rel="noopener noreferrer" className="ff-image-col is-unlocked">
+                {content}
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -16,47 +16,42 @@ const SERVICES = [
   {
     id: 1,
     target: "Freelance Focus",
-    title: "End-to-End Development",
-    desc: "Taking ideas from concept to deployment. Building bespoke, interactive web apps tailored to your business needs.",
+    title: "Tech Strategy",
     image: "/web-service-one.jpg",
-    leftText: "Technical",
-    rightText: "Planning"
+    leftText: "Tech",
+    rightText: "Strategy"
   },
   {
     id: 2,
     target: "Full-Time Focus",
-    title: "Scalable Architecture",
-    desc: "Designing robust, maintainable backend systems and microservices built for enterprise scale.",
+    title: "Creative Concept",
     image: "/web-service-two.jpg",
-    leftText: "Concept",
-    rightText: "Design"
+    leftText: "Creative",
+    rightText: "Concept"
   },
   {
     id: 3,
     target: "Core Strength",
-    title: "Frontend Excellence",
-    desc: "Crafting pixel-perfect, highly animated, and responsive UI/UX using modern frameworks like React and Next.js.",
+    title: "Web Development",
     image: "/web-service-three.jpg",
-    leftText: "Website",
+    leftText: "Web",
     rightText: "Development"
   },
   {
     id: 4,
     target: "Freelance Focus",
-    title: "E-Commerce & CMS",
-    desc: "Custom Shopify and WordPress solutions that drive conversions and offer seamless content management.",
+    title: "Deployment & QA",
     image: "/web-service-four.jpg",
     leftText: "Deployment",
-    rightText: "Support"
+    rightText: "QA"
   },
   {
     id: 5,
     target: "Full-Time Focus",
-    title: "Team Integration & QA",
-    desc: "Adapting quickly to agile workflows, writing rigorous tests, and managing CI/CD pipelines for reliable delivery.",
+    title: "System Support",
     image: "/web-service-five.jpg",
     leftText: "System",
-    rightText: "Maintenance"
+    rightText: "Support"
   }
 ];
 
@@ -149,6 +144,12 @@ export default function ServicesSection() {
                   sizes="(max-width: 991px) 90vw, 60vw" 
                   priority={index === 0}
                 />
+                <div className="service-image-overlay">
+                  <div className="service-info">
+                    <span className="service-target">{service.target}</span>
+                    <h3 className="service-title">{service.title}</h3>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

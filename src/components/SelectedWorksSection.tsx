@@ -16,14 +16,20 @@ if (typeof window !== 'undefined') {
 const WORKS_DATA = [
   {
     id: 1,
-    title: "Gohte Architecture",
+    title: "Gohte Architects",
+    country: "Indonesia",
     logo: "/logo-gohte.png",
     logoSize: 60,
     invertLogo: true,
     category: "Architecture & Interior Design",
-    role: "Full-Stack Engineer",
-    collab: "UI/UX Design by Jeremy Aditya",
-    tech: "Next.js, Supabase, Vercel",
+    services: ["Tech Strategy", "Web Development", "Deployment & QA"],
+    tech: ["Next.js", "Vercel", "Supabase"],
+    credits: [
+      { key: "UI/UX Design", value: "Jeremy Aditya" },
+      { key: "Website Develop", value: "Steven Mulya" },
+      { key: "Project Manager", value: "Steven Mulya and Jeremy Aditya" },
+      { key: "Tech Stack", value: "Next.js, Vercel, Supabase" }
+    ],
     description: "A sleek, high-performance portfolio website built for a premium Indonesian architecture and interior design firm, featuring a custom admin panel.",
     link: "https://www.andrewgohte.com/",
     video: "/video-gohte.mp4"
@@ -31,13 +37,19 @@ const WORKS_DATA = [
   {
     id: 2,
     title: "Daune",
+    country: "Malaysia",
     logo: "/logo-daune.png",
     logoSize: 60,
     invertLogo: true,
     category: "Body Oil Brand — Malaysia",
-    role: "Web Developer",
-    collab: "UI/UX Design by Davinc Studio",
-    tech: "WordPress, PHP",
+    services: ["Web Development", "Deployment & QA"],
+    tech: ["WordPress", "WooCommerce"],
+    credits: [
+      { key: "UI/UX Design", value: "Davinc Studio" },
+      { key: "Website Develop", value: "Steven Mulya" },
+      { key: "Project Manager", value: "Davinc Studio" },
+      { key: "Tech Stack", value: "WordPress, WooCommerce" }
+    ],
     description: "A responsive, visually striking WordPress website developed for a Malaysian body oil brand, translating high-fidelity UI/UX designs into a premium digital storefront.",
     link: "https://daune.my/",
     video: "/video-daune.mp4"
@@ -45,17 +57,31 @@ const WORKS_DATA = [
   {
     id: 3,
     title: "Hutama Maju Sukses",
+    country: "Indonesia",
     logo: "/logo-hms.png",
     logoSize: 40,
     invertLogo: false,
     category: "Industrial Steel Corporation",
-    role: "Full-Stack Engineer",
-    collab: "UI/UX Design by Airyne Liu",
-    tech: "Laravel, PHP, React",
+    services: ["Tech Strategy", "Web Development", "Deployment & QA"],
+    tech: ["Laravel", "PHP", "React", "TypeScript", "MySQL"],
+    credits: [
+      { key: "UI/UX Design", value: "Airyne Liu" },
+      { key: "Website Develop", value: "Steven Mulya" },
+      { key: "Project Manager", value: "Steven Mulya" },
+      { key: "Tech Stack", value: "Laravel, PHP, React, TypeScript, MySQL" }
+    ],
     description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system, an advanced admin suite, and robust supply chain integration features.",
     link: "https://hutamamajusukses.com/",
     video: "/video-hms.mp4"
   }
+];
+
+const ALL_SERVICES = [
+  "Tech Strategy",
+  "Creative Concept",
+  "Web Development",
+  "Deployment & QA",
+  "System Support"
 ];
 
 export default function SelectedWorksSection() {
@@ -148,7 +174,7 @@ export default function SelectedWorksSection() {
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
       <div style={{ pointerEvents: 'none', zIndex: 9999 }}>
-        {[...Array(6)].map((_, i) => (
+        {[...Array(3)].map((_, i) => (
           <div 
             key={i}
             className="cursor-ghost"
@@ -156,9 +182,9 @@ export default function SelectedWorksSection() {
               position: 'fixed',
               top: 0,
               left: 0,
-              width: hoveredLogo ? `${hoveredLogo.size}px` : '0px',
-              height: hoveredLogo ? `${hoveredLogo.size}px` : '0px',
-              opacity: hoveredLogo ? Math.max(0, 1 - (i * 0.2)) : 0,
+              width: hoveredLogo ? `${hoveredLogo.size * 1.5}px` : '0px',
+              height: hoveredLogo ? `${hoveredLogo.size * 1.5}px` : '0px',
+              opacity: hoveredLogo ? Math.max(0, 1 - (i * 0.3)) : 0,
               transition: 'opacity 0.3s ease, width 0.3s ease, height 0.3s ease',
               display: 'flex',
               justifyContent: 'center',
@@ -171,12 +197,12 @@ export default function SelectedWorksSection() {
               <Image 
                 src={hoveredLogo.src} 
                 alt="Cursor Logo" 
-                width={hoveredLogo.size} 
-                height={hoveredLogo.size} 
+                width={hoveredLogo.size * 1.5} 
+                height={hoveredLogo.size * 1.5} 
                 style={{ 
                   objectFit: 'contain', 
                   filter: 'brightness(0) invert(0.8) sepia(0.1) saturate(0) contrast(1.5) drop-shadow(0px 10px 15px rgba(0,0,0,0.6))',
-                  transform: `scale(${1 - i * 0.08})`
+                  transform: `scale(${1 - i * 0.15})`
                 }} 
               />
             )}
@@ -189,9 +215,18 @@ export default function SelectedWorksSection() {
           <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
             <span className="section-header-label type-label">Selected Projects</span>
           </div>
-          <h2 className="hs-intro-title type-title works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
+          <h2 className="hs-intro-title type-title works-title-anim" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden' }}>
             <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
+          
+          {/* Labels for all services */}
+          <div className="works-services-labels works-links-anim" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+            {ALL_SERVICES.map((service, index) => (
+              <span key={index} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1rem', borderColor: 'rgba(255,255,255,0.3)', backgroundColor: 'transparent' }}>
+                {service}
+              </span>
+            ))}
+          </div>
         </div>
         <div className="works-quick-links works-links-anim">
           <a href="https://www.andrewgohte.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">GOHTE</a>
@@ -239,28 +274,45 @@ export default function SelectedWorksSection() {
               <div className="sticky-content-inner">
                 
                 {/* Left Column: Identity & Tags */}
-                <div className="sticky-col-left card-anim-element">
-                  <div className="sticky-meta">
-                    <span className="sticky-index">0{index + 1}</span>
-                    <span className="sticky-category">{work.category}</span>
+                <div className="sticky-col-left card-anim-element" style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', flex: 1 }}>
+                  <div className="sticky-meta" style={{ marginBottom: '-0.5rem' }}>
+                    <span className="sticky-category" style={{ fontSize: '0.85rem', letterSpacing: '0.15em' }}>{work.category}</span>
                   </div>
 
-                  <div className="sticky-title-wrapper">
-                    <h2 className="sticky-title type-heading-md" style={{ margin: 0 }}>
-                      {work.title}
-                      <span className="sticky-role type-body">— {work.role}</span>
-                    </h2>
+                  {/* Strict 2-line layout: Brand+Logo on top, Country below */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                      <h2 style={{ margin: 0, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', lineHeight: 1.15, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-heading)' }}>
+                        {work.title}
+                      </h2>
+                      {work.logo && (
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', backgroundColor: work.invertLogo ? 'white' : 'transparent', borderRadius: '50%', padding: work.invertLogo ? '5px' : '0', flexShrink: 0 }}>
+                          <Image src={work.logo} alt="logo" width={26} height={26} style={{ objectFit: 'contain', filter: work.invertLogo ? 'brightness(0)' : 'none' }} />
+                        </div>
+                      )}
+                    </div>
+                    <span style={{ margin: 0, opacity: 0.6, fontSize: '0.95rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 500, fontFamily: 'var(--font-heading)', color: '#fff', display: 'block' }}>
+                      {work.country}
+                    </span>
                   </div>
 
-                  <div className="sticky-tags">
-                    <span className="sticky-tag">{work.role}</span>
-                    <span className="sticky-tag">{work.tech}</span>
+                  <div className="sticky-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.5rem' }}>
+                    {work.services.map((svc, i) => (
+                      <span key={i} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1.2rem' }}>{svc}</span>
+                    ))}
                   </div>
                 </div>
 
-                {/* Middle Column: Description */}
-                <div className="sticky-col-mid card-anim-element">
-                  <MobileDropdownText text={work.description} className="sticky-desc type-body" maxLength={80} />
+
+
+                {/* Right Column: Credits */}
+                <div className="sticky-col-right card-anim-element" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem 2rem', width: '100%', maxWidth: '500px' }}>
+                  {work.credits && work.credits.map((credit, i) => (
+                    <div key={i} className="sticky-credit-item" style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                      <span className="sticky-credit-key" style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.05em' }}>{credit.key}</span>
+                      <span className="sticky-credit-value" style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.95)', fontWeight: 500, lineHeight: 1.4 }}>{credit.value}</span>
+                    </div>
+                  ))}
                 </div>
 
               </div>

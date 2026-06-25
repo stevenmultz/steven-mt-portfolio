@@ -216,10 +216,15 @@ export default function Navbar() {
           </div>
           <div className="global-clock" style={{
             fontFamily: 'monospace',
-            fontSize: '0.7rem',
+            fontSize: '0.75rem',
             color: 'rgba(255, 255, 255, 0.8)',
             pointerEvents: 'auto',
-            mixBlendMode: 'difference'
+            mixBlendMode: 'difference',
+            height: '40px',
+            display: 'flex',
+            alignItems: 'flex-end',
+            paddingBottom: '2px', // align perfectly with the 1px border of the scroll progress
+            letterSpacing: '0.05em'
           }}>
             {timeStr || '...'}
           </div>
