@@ -14,13 +14,12 @@ export default function Footer() {
         <div className="footer-credits-center">
           a portfolio by steven mulya
         </div>
+        <div className="footer-copyright-center">
+          &copy; {currentYear}
+        </div>
         <div className="footer-logo-wrapper">
           <Logo iconOnly={true} />
         </div>
-      </div>
-      
-      <div className="footer-bottom-edge">
-        &copy; {currentYear}
       </div>
     </footer>
   );

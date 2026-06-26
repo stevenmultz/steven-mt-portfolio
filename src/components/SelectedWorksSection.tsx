@@ -20,7 +20,7 @@ const WORKS_DATA = [
     country: "Indonesia",
     logo: "/logo-gohte.png",
     logoSize: 60,
-    invertLogo: true,
+    invertLogo: false,
     category: "Architecture & Interior Design",
     services: ["Tech Strategy", "Web Development", "Deployment & QA"],
     tech: ["Next.js", "Vercel", "Supabase"],
@@ -40,8 +40,8 @@ const WORKS_DATA = [
     country: "Malaysia",
     logo: "/logo-daune.png",
     logoSize: 60,
-    invertLogo: true,
-    category: "Body Oil Brand — Malaysia",
+    invertLogo: false,
+    category: "Body & Essential Oils",
     services: ["Web Development", "Deployment & QA"],
     tech: ["WordPress", "WooCommerce"],
     credits: [
@@ -61,7 +61,7 @@ const WORKS_DATA = [
     logo: "/logo-hms.png",
     logoSize: 40,
     invertLogo: false,
-    category: "Industrial Steel Corporation",
+    category: "Construction Materials Distribution",
     services: ["Tech Strategy", "Web Development", "Deployment & QA"],
     tech: ["Laravel", "PHP", "React", "TypeScript", "MySQL"],
     credits: [
@@ -98,9 +98,9 @@ export default function SelectedWorksSection() {
     // Initialize centering
     gsap.set(cursors, { xPercent: -50, yPercent: -50 });
     
-    // Create quickTo functions for each ghost element, increasing the duration to create a trailing lag
-    const xTos = cursors.map((c: any, i) => gsap.quickTo(c, "x", { duration: 0.15 + i * 0.08, ease: "power3.out" }));
-    const yTos = cursors.map((c: any, i) => gsap.quickTo(c, "y", { duration: 0.15 + i * 0.08, ease: "power3.out" }));
+    // Create quickTo functions for each ghost element, increasing the duration significantly to create a long trailing snake lag
+    const xTos = cursors.map((c: any, i) => gsap.quickTo(c, "x", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
+    const yTos = cursors.map((c: any, i) => gsap.quickTo(c, "y", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
 
     const moveCursor = (e: MouseEvent) => {
       xTos.forEach(fn => fn(e.clientX));
@@ -155,11 +155,6 @@ export default function SelectedWorksSection() {
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
     );
 
-    gsap.fromTo('.works-title-anim', 
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
-    );
-
     gsap.fromTo('.works-links-anim', 
       { opacity: 0, y: 50 },
       { opacity: 1, y: 0, duration: 0.8, delay: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
@@ -174,7 +169,7 @@ export default function SelectedWorksSection() {
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
       <div style={{ pointerEvents: 'none', zIndex: 9999 }}>
-        {[...Array(3)].map((_, i) => (
+        {[...Array(6)].map((_, i) => (
           <div 
             key={i}
             className="cursor-ghost"
@@ -182,10 +177,8 @@ export default function SelectedWorksSection() {
               position: 'fixed',
               top: 0,
               left: 0,
-              width: hoveredLogo ? `${hoveredLogo.size * 1.5}px` : '0px',
-              height: hoveredLogo ? `${hoveredLogo.size * 1.5}px` : '0px',
-              opacity: hoveredLogo ? Math.max(0, 1 - (i * 0.3)) : 0,
-              transition: 'opacity 0.3s ease, width 0.3s ease, height 0.3s ease',
+              opacity: hoveredLogo ? Math.max(0, 1 - (i * 0.15)) : 0,
+              transition: 'opacity 0.3s ease',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
@@ -194,15 +187,17 @@ export default function SelectedWorksSection() {
             }}
           >
             {hoveredLogo && (
-              <Image 
+              <img 
                 src={hoveredLogo.src} 
                 alt="Cursor Logo" 
-                width={hoveredLogo.size * 1.5} 
-                height={hoveredLogo.size * 1.5} 
                 style={{ 
+                  width: `${hoveredLogo.size * 2.5}px`,
+                  height: `${hoveredLogo.size * 2.5}px`,
                   objectFit: 'contain', 
-                  filter: 'brightness(0) invert(0.8) sepia(0.1) saturate(0) contrast(1.5) drop-shadow(0px 10px 15px rgba(0,0,0,0.6))',
-                  transform: `scale(${1 - i * 0.15})`
+                  filter: invertCursor 
+                    ? 'brightness(0) drop-shadow(0px 5px 10px rgba(255,255,255,0.5))' 
+                    : 'brightness(0) invert(1) drop-shadow(0px 5px 10px rgba(0,0,0,0.5))',
+                  transform: `scale(${1 - i * 0.1})`
                 }} 
               />
             )}
@@ -212,30 +207,12 @@ export default function SelectedWorksSection() {
 
       <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
         <div>
-          <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
-            <span className="section-header-label type-label">Selected Projects</span>
+          <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5, overflow: 'hidden' }}>
+            <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
-          <h2 className="hs-intro-title type-title works-title-anim" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden' }}>
+          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden' }}>
             <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
-          
-          {/* Labels for all services */}
-          <div className="works-services-labels works-links-anim" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '700px', marginTop: '1rem' }}>
-            <h3 style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>Our Services</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-              {[
-                { label: "Tech Strategy", desc: "Strategic planning and technology consulting" },
-                { label: "Creative Concept", desc: "UI/UX design and visual direction" },
-                { label: "Web Development", desc: "Frontend and backend implementation" },
-                { label: "Deployment & QA", desc: "Testing, deployment and delivery" },
-                { label: "System Support", desc: "Maintenance and ongoing technical assistance" }
-              ].map((service, index) => (
-                <span key={index} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1rem', borderColor: 'rgba(255,255,255,0.3)', backgroundColor: 'transparent' }}>
-                  <strong style={{ color: 'white' }}>{service.label}</strong> <span style={{ opacity: 0.7 }}>- {service.desc}</span>
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -277,9 +254,6 @@ export default function SelectedWorksSection() {
                 
                 {/* Left Column: Identity & Tags */}
                 <div className="sticky-col-left card-anim-element">
-                  <div className="sticky-meta">
-                    <span className="sticky-category">{work.category}</span>
-                  </div>
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
                   <div className="sticky-title-container">
@@ -287,14 +261,9 @@ export default function SelectedWorksSection() {
                       <h2 className="sticky-title">
                         {work.title}
                       </h2>
-                      {work.logo && (
-                        <div className="sticky-logo-circle" style={{ backgroundColor: work.invertLogo ? 'white' : 'transparent', padding: work.invertLogo ? '5px' : '0' }}>
-                          <Image src={work.logo} alt="logo" width={26} height={26} style={{ objectFit: 'contain', filter: work.invertLogo ? 'brightness(0)' : 'none' }} />
-                        </div>
-                      )}
                     </div>
                     <span className="sticky-country">
-                      {work.country}
+                      {work.category} • {work.country}
                     </span>
                   </div>
 

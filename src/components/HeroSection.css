@@ -26,7 +26,7 @@
   top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: clamp(4.5rem, 12vw, 15rem);
+  font-size: var(--text-hero-lg-desktop);
   font-weight: 900;
   color: var(--color-border);
   opacity: 0.2;
@@ -51,7 +51,7 @@
 .hero-text-left {
   left: 5vw;
   text-align: left;
-  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-size: var(--text-heading-lg-desktop);
   max-width: 40vw;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -60,7 +60,7 @@
 .hero-text-right {
   right: 5vw;
   text-align: right;
-  font-size: clamp(1.8rem, 4vw, 4.5rem);
+  font-size: var(--text-heading-lg-desktop);
   max-width: none;
   white-space: nowrap;
   line-height: 1;
@@ -91,7 +91,7 @@
 .hero-bottom-col:nth-child(4) { justify-content: flex-start; text-align: left; }
 
 .hero-bottom-value {
-  font-size: 0.7rem;
+  font-size: var(--text-mini-desktop);
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   font-family: monospace;
@@ -182,7 +182,7 @@
   }
 
   .mobile-absolute-subtitle {
-    font-size: clamp(0.65rem, 2.5vw, 0.9rem) !important;
+    font-size: var(--text-micro-mobile) !important;
     letter-spacing: 0.25em !important;
     font-weight: 600 !important;
     color: white !important;
@@ -190,7 +190,7 @@
   }
 
   .mobile-absolute-name {
-    font-size: clamp(2rem, 10vw, 3.5rem) !important;
+    font-size: var(--text-heading-lg-mobile) !important;
     letter-spacing: -0.03em !important;
     line-height: 1 !important;
     font-weight: 900 !important;
@@ -198,13 +198,13 @@
   }
 
   .mobile-hero-subtitle {
-    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    font-size: var(--text-body-mobile);
     letter-spacing: 0.25em;
     font-weight: 600;
   }
 
   .mobile-hero-title {
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: var(--text-heading-md-mobile);
     letter-spacing: -0.03em;
     line-height: 1;
     font-weight: 900;
@@ -225,7 +225,7 @@
   .mobile-bottom-value {
     flex: 1;
     text-align: center !important;
-    font-size: 0.65rem !important;
+    font-size: var(--text-micro-mobile) !important;
     color: rgba(255, 255, 255, 0.8) !important;
     text-decoration: none !important;
     font-family: monospace !important;
@@ -253,18 +253,18 @@
   }
 
   .editorial-trusted-by > div:first-child {
-    font-size: 0.7rem !important;
+    font-size: var(--text-mini-mobile) !important;
     text-align: left !important;
   }
 
   .editorial-trusted-by > a {
-    font-size: 1rem !important;
+    font-size: var(--text-label-mobile) !important;
     text-align: left !important;
     justify-content: flex-start !important;
   }
 
   .editorial-trusted-by > div:last-child {
-    font-size: 0.7rem !important;
+    font-size: var(--text-mini-mobile) !important;
     text-align: left !important;
   }
 
@@ -282,7 +282,7 @@
     transform: translateX(-50%) !important;
     text-align: center !important;
     width: 90vw !important;
-    font-size: 0.85rem !important;
+    font-size: var(--text-small-mobile) !important;
   }
 
   .editorial-welcome-text > div {
@@ -296,7 +296,7 @@
   .hero-intro-texts {
     top: auto !important;
     bottom: 12vh !important;
-    font-size: 0.85rem !important;
+    font-size: var(--text-small-mobile) !important;
     width: 90vw !important;
   }
 
@@ -305,7 +305,7 @@
   }
 
   .logo-symbol-huge {
-    font-size: clamp(8rem, 30vw, 16rem) !important;
+    font-size: var(--text-hero-giant-mobile) !important;
   }
 }
 
@@ -387,7 +387,7 @@
   color: white;
   padding: 6px 10px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: var(--text-mini);
   white-space: normal;
   text-align: center;
   width: max-content;
@@ -446,7 +446,7 @@
   color: white;
   padding: 6px 10px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: var(--text-mini);
   white-space: normal;
   text-align: center;
   width: max-content;
@@ -518,7 +518,7 @@
 }
 
 .grad-year-badge {
-  font-size: 0.65rem;
+  font-size: var(--text-micro-desktop);
   font-weight: 800;
   letter-spacing: 0.15em;
   color: #000;
@@ -530,7 +530,7 @@
 }
 
 .grad-clean-title {
-  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-size: var(--text-heading-sm-desktop);
   font-weight: 800;
   color: white;
   margin-bottom: 0.3rem;
@@ -540,7 +540,7 @@
 }
 
 .grad-clean-sub {
-  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  font-size: var(--text-mini-desktop);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.7);
   letter-spacing: 0.1em;
@@ -557,7 +557,7 @@
     max-width: 130px !important;
   }
   .scatter-label {
-    font-size: 0.65rem;
+    font-size: var(--text-micro-mobile);
     padding: 4px 6px;
     bottom: -25px;
   }
@@ -592,7 +592,7 @@
 
 .logo-symbol-huge {
   font-family: Arial, sans-serif; /* fallback */
-  font-size: clamp(8rem, 25vw, 20rem);
+  font-size: var(--text-hero-giant-desktop);
   color: #fff; /* Pure white creates perfect color inversion */
   opacity: 1; /* Full opacity for strong inversion */
 }

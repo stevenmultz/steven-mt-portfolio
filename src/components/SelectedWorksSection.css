@@ -17,7 +17,7 @@
 .minimal-list-title {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: var(--text-small-desktop);
   color: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -135,14 +135,14 @@
 
 .sticky-index {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--text-heading-sm-desktop);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.4);
 }
 
 .sticky-category {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--text-label-desktop);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: rgba(255, 255, 255, 0.7);
@@ -168,7 +168,7 @@
 
 .sticky-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-size: var(--text-heading-sm-desktop);
   font-weight: 500;
   color: white;
   margin: 0;
@@ -178,7 +178,7 @@
 
 .sticky-role {
   display: block;
-  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-size: var(--text-body-desktop);
   color: rgba(255,255,255,0.7);
   margin-top: 0.4rem;
   font-weight: 400;
@@ -187,7 +187,7 @@
 
 .sticky-desc {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--text-body-desktop);
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.6;
   margin: 0;
@@ -202,7 +202,7 @@
 
 .sticky-tag {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: var(--text-small-desktop);
   color: white;
   padding: 0.5rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -214,7 +214,7 @@
 /* --- Buttons --- */
 .btn-read-more {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: var(--text-body-desktop);
   font-weight: 500;
   color: white;
   background-color: transparent;
@@ -238,7 +238,7 @@
   justify-content: center;
   gap: 0.8rem;
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: var(--text-body-desktop);
   font-weight: 600;
   color: black;
   background-color: white;
@@ -375,7 +375,7 @@
 .sticky-country {
   margin: 0;
   opacity: 0.6;
-  font-size: 0.95rem;
+  font-size: var(--text-micro-desktop);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 500;
@@ -399,14 +399,14 @@
 }
 
 .sticky-credit-key {
-  font-size: 0.75rem;
+  font-size: var(--text-mini-desktop);
   text-transform: uppercase;
   color: rgba(255,255,255,0.4);
   letter-spacing: 0.05em;
 }
 
 .sticky-credit-value {
-  font-size: 0.95rem;
+  font-size: var(--text-body-desktop);
   color: rgba(255,255,255,0.95);
   font-weight: 500;
   line-height: 1.4;
@@ -422,20 +422,20 @@
     gap: 1rem 0.5rem;
   }
   .sticky-title {
-    font-size: 2rem !important; /* Fixed cleaner size */
+    font-size: var(--text-heading-md-mobile) !important; /* Fixed cleaner size */
   }
   .sticky-tag {
-    font-size: 0.75rem;
+    font-size: var(--text-mini-mobile);
     padding: 0.3rem 0.8rem;
   }
   .sticky-country {
-    font-size: 0.8rem;
+    font-size: var(--text-micro-mobile);
   }
   .sticky-category {
-    font-size: 0.75rem;
+    font-size: var(--text-mini-mobile);
   }
   .sticky-credit-value {
-    font-size: 0.85rem;
+    font-size: var(--text-small-mobile);
   }
 }
 @media (max-width: 480px) {
@@ -443,6 +443,6 @@
     grid-template-columns: 1fr; /* Stack on very small devices */
   }
   .sticky-title {
-    font-size: 1.7rem !important;
+    font-size: var(--text-heading-sm-mobile) !important;
   }
 }

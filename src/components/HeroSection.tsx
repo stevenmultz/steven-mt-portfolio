@@ -138,7 +138,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars5 = gsap.utils.toArray('.hero-intro-text-5 .grad-char');
     const chars6 = gsap.utils.toArray('.hero-intro-text-6 .grad-char');
     const chars7 = gsap.utils.toArray('.hero-intro-text-7 .grad-char');
-    const chars8 = gsap.utils.toArray('.hero-intro-text-8 .grad-char');
 
     // Increased hold time for all text lines from +=2 to +=4
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
@@ -154,9 +153,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to(chars6, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       .to('.hero-intro-text-6', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars7, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=4")
-      .to(chars8, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-8', { opacity: 0, duration: 0.5 }, "+=4"); 
+      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=4"); 
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
@@ -241,16 +238,14 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
-      <div className="hero-intro-texts" style={{
+      <div className="hero-intro-text-container type-intro" style={{
         position: 'absolute',
-        top: '60%',
+        top: '45vh',
         left: '50%',
-        transform: 'translate(-50%, 0)',
+        transform: 'translateX(-50%)',
         zIndex: 20,
         color: '#fff',
-        fontSize: 'clamp(0.9rem, 2vw, 1.3rem)',
         textAlign: 'center',
-        lineHeight: 1.6,
         letterSpacing: '0.02em',
         width: '90vw',
         maxWidth: '800px',
@@ -266,21 +261,19 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           {splitTextToChars("A full-stack developer based in Jakarta.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
-          {splitTextToChars("I hold a degree in Computer Engineering (Embedded Systems)")}
+          <span style={{ display: 'block', textAlign: 'center', width: '100%' }}>{splitTextToChars("I hold a degree in Computer Engineering (Embedded Systems)")}</span>
+          <span style={{ display: 'block', textAlign: 'center', width: '100%' }}>{splitTextToChars("from Bina Nusantara University.")}</span>
         </div>
         <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
-          {splitTextToChars("from Bina Nusantara University.")}
-        </div>
-        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
           {splitTextToChars("Currently open to full-time remote roles worldwide,")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
           {splitTextToChars("as well as freelance collaborations.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
           {splitTextToChars("Feel free to look around my portfolio.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
           {splitTextToChars("Academic projects and certificates")}
         </div>
       </div>

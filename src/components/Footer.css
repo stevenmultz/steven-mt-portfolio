@@ -50,17 +50,14 @@
   opacity: 0.8;
 }
 
-.footer-bottom-edge {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+.footer-copyright-center {
   font-family: var(--font-body);
-  font-size: var(--text-small-desktop);
+  font-size: var(--text-mini-desktop);
   color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
   text-align: center;
+  opacity: 0.7;
 }
 
 @media (max-width: 768px) {
@@ -73,8 +70,7 @@
     letter-spacing: 0.1em;
   }
   
-  .footer-bottom-edge {
-    font-size: var(--text-small-mobile);
-    bottom: 1.5rem;
+  .footer-copyright-center {
+    font-size: var(--text-micro-mobile);
   }
 }

@@ -20,7 +20,7 @@
 
 .minimal-list-title {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--text-small-desktop);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.4);
@@ -28,7 +28,7 @@
 }
 
 .roles-headline {
-  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-size: var(--text-heading-sm-desktop);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -89,7 +89,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  opacity: 0.3;
+  opacity: 0.15;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -124,18 +124,30 @@
 
 .index-number {
   font-family: monospace;
-  font-size: 0.7rem;
+  font-size: var(--text-mini-desktop);
   color: #a8a8a8;
   letter-spacing: 0.1em;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index-item.active .index-number {
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .index-title {
-  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  font-size: var(--text-small-desktop);
   font-weight: 400;
   margin: 0;
-  color: #fff;
+  color: #a8a8a8;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index-item.active .index-title {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 
@@ -172,7 +184,7 @@
 }
 
 .content-company {
-  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-size: var(--text-body-desktop);
   font-weight: 500;
   margin: 0 0 1rem 0;
   color: #fff;
@@ -190,7 +202,7 @@
 
 .meta-pill {
   font-family: monospace;
-  font-size: 0.65rem;
+  font-size: var(--text-micro-desktop);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.3rem 0.6rem;
@@ -205,7 +217,7 @@
 }
 
 .content-description {
-  font-size: 0.75rem;
+  font-size: var(--text-mini-desktop);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.6);
   max-width: 90%;
@@ -238,14 +250,14 @@
   }
 
   .content-company {
-    font-size: 1rem;
+    font-size: var(--text-body-mobile);
   }
   
   .content-description {
-    font-size: 0.85rem;
+    font-size: var(--text-small-mobile);
   }
   
   .meta-pill {
-    font-size: 0.75rem;
+    font-size: var(--text-mini-mobile);
   }
 }

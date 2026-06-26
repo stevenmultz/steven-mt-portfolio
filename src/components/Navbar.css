@@ -52,7 +52,7 @@
 
 .nav-link {
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: var(--text-small-desktop);
   font-weight: 500;
   color: inherit;
   padding: 0.35rem 0.85rem;
@@ -254,7 +254,7 @@ body.menu-is-open .global-clock {
   background-color: var(--color-text);
   color: var(--color-bg);
   border: none;
-  font-size: 1rem;
+  font-size: var(--text-label-mobile);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -279,7 +279,7 @@ body.menu-is-open .global-clock {
 .mobile-menu-footer-title {
   color: white;
   opacity: 0.5;
-  font-size: 0.65rem;
+  font-size: var(--text-micro-mobile);
   letter-spacing: 0.15em;
   font-weight: 600;
 }
@@ -293,7 +293,7 @@ body.menu-is-open .global-clock {
 
 .mobile-social-link-text {
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: var(--text-small-mobile);
   color: white;
   text-decoration: none;
   opacity: 0.8;
@@ -311,7 +311,7 @@ body.menu-is-open .global-clock {
   gap: 8rem;
   margin-left: 15vw;
   opacity: 0.8;
-  font-size: 0.6rem;
+  font-size: var(--text-micro-desktop);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   font-weight: 500;

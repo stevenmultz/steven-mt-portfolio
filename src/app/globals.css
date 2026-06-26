@@ -19,14 +19,44 @@
   --font-display: 'Sora', sans-serif;
 
   /* Global Typography Scale */
-  --text-label: clamp(0.9rem, 2.5vw, 1rem);
-  --text-body: clamp(0.95rem, 1.2vw, 1.1rem);
-  --text-intro: clamp(1.1rem, 1.5vw, 1.3rem);
-  --text-heading-sm: clamp(1.3rem, 2vw, 1.6rem);
-  --text-heading-md: clamp(1.8rem, 3vw, 2.4rem);
-  --text-heading-lg: clamp(2.5rem, 4vw, 3.5rem);
-  --text-title: clamp(3rem, 6vw, 6rem);
-  --text-hero: clamp(3.5rem, 8vw, 8rem);
+  --text-micro-mobile: 0.6rem;
+  --text-micro-desktop: 0.65rem;
+
+  --text-mini-mobile: 0.7rem;
+  --text-mini-desktop: 0.75rem;
+
+  --text-small-mobile: 0.8rem;
+  --text-small-desktop: 0.85rem;
+
+  --text-label-mobile: 0.9rem;
+  --text-label-desktop: clamp(0.9rem, 2vw, 1rem);
+
+  --text-body-mobile: 0.95rem;
+  --text-body-desktop: clamp(1rem, 1.2vw, 1.1rem);
+
+  --text-intro-mobile: 1.1rem;
+  --text-intro-desktop: clamp(1.15rem, 1.5vw, 1.3rem);
+
+  --text-heading-sm-mobile: 1.3rem;
+  --text-heading-sm-desktop: clamp(1.4rem, 2vw, 1.6rem);
+
+  --text-heading-md-mobile: 1.8rem;
+  --text-heading-md-desktop: clamp(2rem, 3vw, 2.4rem);
+
+  --text-heading-lg-mobile: 2.5rem;
+  --text-heading-lg-desktop: clamp(2.8rem, 4vw, 3.5rem);
+
+  --text-title-mobile: 3rem;
+  --text-title-desktop: clamp(4rem, 6vw, 6rem);
+
+  --text-hero-mobile: 3.5rem;
+  --text-hero-desktop: clamp(4.5rem, 8vw, 8rem);
+
+  --text-hero-lg-mobile: 4.5rem;
+  --text-hero-lg-desktop: clamp(8rem, 12vw, 15rem);
+
+  --text-hero-giant-mobile: 8rem;
+  --text-hero-giant-desktop: clamp(12rem, 25vw, 20rem);
 }
 
 * {
@@ -88,7 +118,7 @@ a {
 
 /* Typography */
 h1 {
-  font-size: var(--text-title);
+  font-size: var(--text-title-desktop);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -96,14 +126,14 @@ h1 {
 }
 
 h2 {
-  font-size: var(--text-heading-lg);
+  font-size: var(--text-heading-lg-desktop);
   font-weight: 500;
   letter-spacing: -0.01em;
   margin-bottom: var(--spacing-md);
 }
 
 p {
-  font-size: var(--text-body);
+  font-size: var(--text-body-desktop);
   color: var(--color-text-light);
   margin-bottom: var(--spacing-md);
   max-width: 60ch;
@@ -111,49 +141,64 @@ p {
 
 /* Typography Utility Classes */
 .type-label {
-  font-size: var(--text-label);
+  font-size: var(--text-label-desktop);
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
 
 .type-body {
-  font-size: var(--text-body);
+  font-size: var(--text-body-desktop);
   line-height: 1.6;
 }
 
 .type-intro {
-  font-size: var(--text-intro);
+  font-size: var(--text-intro-desktop);
   line-height: 1.6;
 }
 
 .type-heading-sm {
-  font-size: var(--text-heading-sm);
+  font-size: var(--text-heading-sm-desktop);
   font-weight: 600;
 }
 
 .type-heading-md {
-  font-size: var(--text-heading-md);
+  font-size: var(--text-heading-md-desktop);
   font-weight: 600;
 }
 
 .type-heading-lg {
-  font-size: var(--text-heading-lg);
+  font-size: var(--text-heading-lg-desktop);
   font-weight: 500;
   line-height: 1.1;
 }
 
 .type-title {
-  font-size: var(--text-title);
+  font-size: var(--text-title-desktop);
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
 }
 
 .type-hero {
-  font-size: var(--text-hero);
+  font-size: var(--text-hero-desktop);
   font-weight: 700;
   line-height: 1;
   text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: var(--text-title-mobile); }
+  h2 { font-size: var(--text-heading-lg-mobile); }
+  p { font-size: var(--text-body-mobile); }
+  
+  .type-label { font-size: var(--text-label-mobile); }
+  .type-body { font-size: var(--text-body-mobile); }
+  .type-intro { font-size: var(--text-intro-mobile); }
+  .type-heading-sm { font-size: var(--text-heading-sm-mobile); }
+  .type-heading-md { font-size: var(--text-heading-md-mobile); }
+  .type-heading-lg { font-size: var(--text-heading-lg-mobile); }
+  .type-title { font-size: var(--text-title-mobile); }
+  .type-hero { font-size: var(--text-hero-mobile); }
 }
 
 /* Animations */

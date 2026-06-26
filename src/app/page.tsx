@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import OurServicesSection from '@/components/OurServicesSection';
 import SelectedWorksSection from '@/components/SelectedWorksSection';
 import FreeFeaturesSection from '@/components/FreeFeaturesSection';
 import SkillsSection from '@/components/SkillsSection';
@@ -91,6 +92,9 @@ export default function Home() {
       <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
         <AboutSection />
       </div>
+
+      {/* New Our Services Section */}
+      <OurServicesSection />
       
       {/* New Selected Works Section */}
       <SelectedWorksSection />
