@@ -124,7 +124,7 @@ export default function SelectedWorksSection() {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: card,
-            start: "top 40%", 
+            start: "top 65%", 
             end: "bottom top",
             toggleActions: "play reverse play reverse",
           }
@@ -220,20 +220,22 @@ export default function SelectedWorksSection() {
           </h2>
           
           {/* Labels for all services */}
-          <div className="works-services-labels works-links-anim" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-            {ALL_SERVICES.map((service, index) => (
-              <span key={index} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1rem', borderColor: 'rgba(255,255,255,0.3)', backgroundColor: 'transparent' }}>
-                {service}
-              </span>
-            ))}
+          <div className="works-services-labels works-links-anim" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '700px', marginTop: '1rem' }}>
+            <h3 style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0 }}>Our Services</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+              {[
+                { label: "Tech Strategy", desc: "Strategic planning and technology consulting" },
+                { label: "Creative Concept", desc: "UI/UX design and visual direction" },
+                { label: "Web Development", desc: "Frontend and backend implementation" },
+                { label: "Deployment & QA", desc: "Testing, deployment and delivery" },
+                { label: "System Support", desc: "Maintenance and ongoing technical assistance" }
+              ].map((service, index) => (
+                <span key={index} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1rem', borderColor: 'rgba(255,255,255,0.3)', backgroundColor: 'transparent' }}>
+                  <strong style={{ color: 'white' }}>{service.label}</strong> <span style={{ opacity: 0.7 }}>- {service.desc}</span>
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="works-quick-links works-links-anim">
-          <a href="https://www.andrewgohte.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">GOHTE</a>
-          <span className="works-link-separator">/</span>
-          <a href="https://daune.my/" target="_blank" rel="noopener noreferrer" className="works-quick-link">DAUNE</a>
-          <span className="works-link-separator">/</span>
-          <a href="https://hutamamajusukses.com/" target="_blank" rel="noopener noreferrer" className="works-quick-link">HUTAMAMAJUSUKSES</a>
         </div>
       </div>
 
@@ -274,31 +276,31 @@ export default function SelectedWorksSection() {
               <div className="sticky-content-inner">
                 
                 {/* Left Column: Identity & Tags */}
-                <div className="sticky-col-left card-anim-element" style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', flex: 1 }}>
-                  <div className="sticky-meta" style={{ marginBottom: '-0.5rem' }}>
-                    <span className="sticky-category" style={{ fontSize: '0.85rem', letterSpacing: '0.15em' }}>{work.category}</span>
+                <div className="sticky-col-left card-anim-element">
+                  <div className="sticky-meta">
+                    <span className="sticky-category">{work.category}</span>
                   </div>
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                      <h2 style={{ margin: 0, fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', lineHeight: 1.15, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-heading)' }}>
+                  <div className="sticky-title-container">
+                    <div className="sticky-title-row">
+                      <h2 className="sticky-title">
                         {work.title}
                       </h2>
                       {work.logo && (
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', backgroundColor: work.invertLogo ? 'white' : 'transparent', borderRadius: '50%', padding: work.invertLogo ? '5px' : '0', flexShrink: 0 }}>
+                        <div className="sticky-logo-circle" style={{ backgroundColor: work.invertLogo ? 'white' : 'transparent', padding: work.invertLogo ? '5px' : '0' }}>
                           <Image src={work.logo} alt="logo" width={26} height={26} style={{ objectFit: 'contain', filter: work.invertLogo ? 'brightness(0)' : 'none' }} />
                         </div>
                       )}
                     </div>
-                    <span style={{ margin: 0, opacity: 0.6, fontSize: '0.95rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 500, fontFamily: 'var(--font-heading)', color: '#fff', display: 'block' }}>
+                    <span className="sticky-country">
                       {work.country}
                     </span>
                   </div>
 
-                  <div className="sticky-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.5rem' }}>
+                  <div className="sticky-tags">
                     {work.services.map((svc, i) => (
-                      <span key={i} className="sticky-tag" style={{ fontSize: '0.85rem', padding: '0.4rem 1.2rem' }}>{svc}</span>
+                      <span key={i} className="sticky-tag">{svc}</span>
                     ))}
                   </div>
                 </div>
@@ -306,11 +308,11 @@ export default function SelectedWorksSection() {
 
 
                 {/* Right Column: Credits */}
-                <div className="sticky-col-right card-anim-element" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem 2rem', width: '100%', maxWidth: '500px' }}>
+                <div className="sticky-col-right card-anim-element">
                   {work.credits && work.credits.map((credit, i) => (
-                    <div key={i} className="sticky-credit-item" style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                      <span className="sticky-credit-key" style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.05em' }}>{credit.key}</span>
-                      <span className="sticky-credit-value" style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.95)', fontWeight: 500, lineHeight: 1.4 }}>{credit.value}</span>
+                    <div key={i} className="sticky-credit-item">
+                      <span className="sticky-credit-key">{credit.key}</span>
+                      <span className="sticky-credit-value">{credit.value}</span>
                     </div>
                   ))}
                 </div>

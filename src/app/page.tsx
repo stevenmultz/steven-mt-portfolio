@@ -7,7 +7,6 @@ import Lenis from 'lenis';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import SelectedWorksSection from '@/components/SelectedWorksSection';
-import ServicesSection from '@/components/ServicesSection';
 import FreeFeaturesSection from '@/components/FreeFeaturesSection';
 import SkillsSection from '@/components/SkillsSection';
 
@@ -92,9 +91,6 @@ export default function Home() {
       <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
         <AboutSection />
       </div>
-      
-      {/* Services Section */}
-      <ServicesSection />
       
       {/* New Selected Works Section */}
       <SelectedWorksSection />

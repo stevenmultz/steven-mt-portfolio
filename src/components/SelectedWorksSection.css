@@ -346,3 +346,103 @@
     font-size: 1.1rem;
   }
 }
+
+/* Portfolio Refinements for Mobile and Clean Desktop */
+.sticky-title-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sticky-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sticky-logo-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sticky-country {
+  margin: 0;
+  opacity: 0.6;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-family: var(--font-heading);
+  color: #fff;
+  display: block;
+}
+
+.sticky-col-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.sticky-credit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sticky-credit-key {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.05em;
+}
+
+.sticky-credit-value {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.95);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Mobile Overrides for Cleaner Look */
+@media (max-width: 768px) {
+  .sticky-card-content {
+    padding-bottom: 4vh;
+  }
+  .sticky-col-right {
+    grid-template-columns: 1fr 1fr; /* Keep 2 cols but smaller gap */
+    gap: 1rem 0.5rem;
+  }
+  .sticky-title {
+    font-size: 2rem !important; /* Fixed cleaner size */
+  }
+  .sticky-tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+  }
+  .sticky-country {
+    font-size: 0.8rem;
+  }
+  .sticky-category {
+    font-size: 0.75rem;
+  }
+  .sticky-credit-value {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 480px) {
+  .sticky-col-right {
+    grid-template-columns: 1fr; /* Stack on very small devices */
+  }
+  .sticky-title {
+    font-size: 1.7rem !important;
+  }
+}

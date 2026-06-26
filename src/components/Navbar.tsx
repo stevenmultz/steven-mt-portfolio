@@ -236,9 +236,6 @@ export default function Navbar() {
           <a href="#about" className="mobile-nav-link hover-text-blue" onClick={(e) => handleNavClick(e, '#about')}>
             <span className="nav-link-text">About</span>
           </a>
-          <a href="#services" className="mobile-nav-link hover-text-yellow" onClick={(e) => handleNavClick(e, '#services')}>
-            <span className="nav-link-text">Services</span>
-          </a>
           <a href="#works" className="mobile-nav-link hover-text-green" onClick={(e) => handleNavClick(e, '#works')}>
             <span className="nav-link-text">Projects</span>
           </a>
