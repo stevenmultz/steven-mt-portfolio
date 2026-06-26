@@ -56,42 +56,57 @@ export default function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(() => {
-
-
-    // Sequential stagger fade-in for the entire left column (headers + timeline items)
-    gsap.fromTo('.left-col-anim', 
-      { opacity: 0, x: -30 },
-      { 
-        opacity: 1, 
-        x: 0,
-        duration: 1.5, 
-        stagger: 0.15,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.about-left-sticky',
-          start: 'top 75%',
-          toggleActions: 'play none none reverse'
-        }
-      }
-    );
-
-    // Immersive fade-in/out and slide for right side content texts
     const mm = gsap.matchMedia();
+
+    // MOBILE: All elements slide from bottom to top (y-axis)
     mm.add("(max-width: 991px)", () => {
+      gsap.fromTo('.left-col-anim', 
+        { opacity: 0, y: 40 },
+        { 
+          opacity: 1, 
+          y: 0,
+          duration: 1.5, 
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.about-left-sticky',
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
       boxes.forEach((box) => {
         const elements = box.querySelectorAll('.content-logo, .content-company, .content-meta, .content-description');
         gsap.fromTo(elements,
-          { opacity: 0, x: 50 },
+          { opacity: 0, y: 40 },
           { 
-            opacity: 1, x: 0, duration: 1.5, stagger: 0.15, ease: 'power3.out', 
+            opacity: 1, y: 0, duration: 1.5, stagger: 0.15, ease: 'power3.out', 
             scrollTrigger: { trigger: box, start: 'top 85%', end: 'bottom 15%', toggleActions: 'play none none reverse' } 
           }
         );
       });
     });
     
+    // DESKTOP: Elements slide from left/right (x-axis)
     mm.add("(min-width: 992px)", () => {
+      gsap.fromTo('.left-col-anim', 
+        { opacity: 0, x: -30 },
+        { 
+          opacity: 1, 
+          x: 0,
+          duration: 1.5, 
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.about-left-sticky',
+            start: 'top 75%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+
       const boxes = gsap.utils.toArray('.role-content-box') as HTMLElement[];
       boxes.forEach((box, i) => {
         // Target all text elements inside the box for a staggered fade and slide effect
@@ -156,7 +171,7 @@ export default function AboutSection() {
                 <div className="section-header-top left-col-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
-                <h2 className="left-col-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
+                <h2 className="left-col-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'var(--text-heading-md-desktop)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
                   Professional Journey
                 </h2>
               </div>
@@ -170,9 +185,9 @@ export default function AboutSection() {
                     document.getElementById(`role-content-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }}
                 >
-                  <span className="index-number" style={{ fontSize: '0.6rem', marginBottom: '0.25rem' }}>{item.timeline}</span>
+                  <span className="index-number" style={{ marginBottom: '0.25rem' }}>{item.timeline}</span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    <h3 className="index-title" style={{ fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)' }}>
+                    <h3 className="index-title" style={{ fontSize: 'var(--text-body-desktop)' }}>
                       {item.role}
                     </h3>
                   </div>
