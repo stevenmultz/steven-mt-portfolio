@@ -41,15 +41,26 @@
   text-align: center;
 }
 
+.footer-logo-wrapper {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.8);
+  opacity: 0.8;
+}
+
 .footer-bottom-edge {
   position: absolute;
   bottom: 2rem;
-  left: 4vw;
+  left: 50%;
+  transform: translateX(-50%);
   font-family: var(--font-body);
   font-size: var(--text-small-desktop);
   color: var(--color-text-light);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -64,9 +75,6 @@
   
   .footer-bottom-edge {
     font-size: var(--text-small-mobile);
-    left: 0;
-    width: 100%;
-    text-align: center;
     bottom: 1.5rem;
   }
 }

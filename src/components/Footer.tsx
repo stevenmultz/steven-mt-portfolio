@@ -1,4 +1,5 @@
 import React from 'react';
+import Logo from './Logo';
 import './Footer.css';
 
 export default function Footer() {
@@ -12,6 +13,9 @@ export default function Footer() {
         </h2>
         <div className="footer-credits-center">
           a portfolio by steven mulya
+        </div>
+        <div className="footer-logo-wrapper">
+          <Logo iconOnly={true} />
         </div>
       </div>
       

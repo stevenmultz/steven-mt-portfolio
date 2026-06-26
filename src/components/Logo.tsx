@@ -2,7 +2,11 @@
 
 import './Logo.css';
 
-export default function Logo() {
+interface LogoProps {
+  iconOnly?: boolean;
+}
+
+export default function Logo({ iconOnly = false }: LogoProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -12,7 +16,7 @@ export default function Logo() {
   return (
     <a href="/" onClick={handleClick} className="brutalist-logo" aria-label="Mulatama Studio">
       <span className="logo-symbol">✱</span>
-      <span className="logo-text">MULATAMA</span>
+      {!iconOnly && <span className="logo-text">MULATAMA</span>}
     </a>
   );
 }
