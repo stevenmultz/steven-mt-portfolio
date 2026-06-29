@@ -78,7 +78,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 0.2, scale: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
     );
 
-    gsap.fromTo(['.welcome-text-anim', '.chosen-by-anim'],
+    gsap.fromTo(['.chosen-by-anim'],
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 1.5, delay: 5.5, ease: 'power3.out' }
     );
@@ -121,7 +121,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         immediateRender: false
       }, "<")
       .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
-      .fromTo('.welcome-text-anim, .chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false }, "<");
+      .fromTo('.chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false }, "<");
 
     // Phase 2: Shrink video box until it disappears
     tl.to('.hero-media-container', {
