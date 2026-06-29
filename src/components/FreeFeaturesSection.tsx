@@ -132,19 +132,19 @@ export default function FreeFeaturesSection() {
             <AnimatedText text="Labs" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
-            <h2 className="hs-intro-title type-heading-md ff-title-anim" style={{ marginBottom: '1.5rem', color: '#fff', overflow: 'hidden' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+            <h2 className="hs-intro-title type-heading-md ff-title-anim" style={{ margin: 0, color: '#fff', overflow: 'hidden' }}>
               <AnimatedText text="Exploration." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
-            <div className="carousel-controls" style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div className="carousel-controls" style={{ display: 'flex', gap: '0.8rem' }}>
               <button 
                 onClick={handlePrev} 
                 disabled={currentIndex === 0}
                 className={`carousel-btn ${currentIndex === 0 ? 'disabled' : ''}`}
                 aria-label="Previous item"
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
@@ -154,14 +154,14 @@ export default function FreeFeaturesSection() {
                 className={`carousel-btn ${currentIndex === featuresList.length - 1 ? 'disabled' : ''}`}
                 aria-label="Next item"
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
             </div>
           </div>
           
-          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7 }}>
+          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7, maxWidth: '600px' }}>
             A visual showcase of experimental layouts and concepts. More features coming soon.
           </p>
         </div>
