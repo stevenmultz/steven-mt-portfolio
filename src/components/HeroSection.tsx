@@ -378,11 +378,11 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
               position: 'absolute',
               left: '50%',
               top: '50%',
-              transform: `translate(-50%, -50%) rotate(${i * (360 / arr.length)}deg) translateY(calc(-1 * clamp(7rem, 11vw, 11rem)))`,
+              transform: `translate(-50%, -50%) rotate(${i * (360 / arr.length)}deg) translateY(calc(-1 * clamp(4.5rem, 11vw, 11rem)))`,
             }}>
               <span className="circular-char" style={{
                 display: 'inline-block',
-                fontSize: 'clamp(0.55rem, 0.8vw, 0.75rem)',
+                fontSize: 'clamp(0.45rem, 0.8vw, 0.75rem)',
                 fontWeight: 600,
                 letterSpacing: '0.1em',
                 color: '#fff',

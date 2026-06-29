@@ -55,8 +55,8 @@ export default function LandingExperience() {
     // Start this just as the spin is finishing
     .to('.le-line', {
       rotation: 0,
-      width: '180px',
-      height: '100px',
+      width: '25vw',
+      height: '25vh',
       borderRadius: 0,
       duration: 1.2,
       ease: 'expo.inOut'
