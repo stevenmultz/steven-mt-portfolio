@@ -10,6 +10,9 @@
 .skills-header {
   margin-bottom: 4rem;
   max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .skills-headline {
@@ -30,63 +33,20 @@
 
 @media (min-width: 992px) {
   .skills-grid {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     gap: 6rem;
   }
 }
 
-/* --- Radar Chart Col --- */
-.skills-chart-col {
-  width: 100%;
-  perspective: 1000px; /* Added for 3D tilt effect */
-}
-
-@media (min-width: 992px) {
-  .skills-chart-col {
-    width: 50%;
-  }
-}
-
-.chart-wrapper {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  max-width: 500px;
-  margin: 0 auto;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
-  border-radius: 50%;
-  position: relative;
-  transition: box-shadow 0.5s ease;
-}
-
-.chart-wrapper:hover {
-  box-shadow: 0 0 60px rgba(255,255,255,0.1);
-}
-
-/* Recharts overrides to fit custom font */
-.recharts-polar-angle-axis-tick-value {
-  font-family: var(--font-body);
-  transition: fill 0.3s ease;
-}
-.recharts-polar-angle-axis-tick-value:hover {
-  fill: #fff !important;
-}
-.recharts-polygon {
-  filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
-}
-
 /* --- Tags Col --- */
 .skills-lists-col {
   width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 4rem;
-}
-
-@media (min-width: 992px) {
-  .skills-lists-col {
-    width: 50%;
-  }
 }
 
 .skill-group {

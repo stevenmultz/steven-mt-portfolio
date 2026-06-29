@@ -4,7 +4,6 @@ import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from 'recharts';
 import AnimatedText from './AnimatedText';
 import './SkillsSection.css';
 
@@ -12,26 +11,7 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SKILL_DATA = [
-  { subject: 'Frontend', A: 95, fullMark: 100 },
-  { subject: 'Backend', A: 85, fullMark: 100 },
-  { subject: 'UI/UX Design', A: 80, fullMark: 100 },
-  { subject: 'Embedded', A: 85, fullMark: 100 },
-  { subject: 'Database', A: 85, fullMark: 100 },
-  { subject: 'DevOps', A: 75, fullMark: 100 },
-];
 
-const SKILL_CATEGORIES = [
-  "Frontend Development",
-  "Backend Development",
-  "UI/UX Design",
-  "CMS & E-Commerce",
-  "Embedded Systems & IoT",
-  "Artificial Intelligence",
-  "Network & Cyber Security",
-  "Database Architecture",
-  "DevOps & CI/CD",
-];
 
 const CHAT_TEMPLATES = [
   { label: 'Job Interview', text: 'Hi Steven, I am interested in your profile and would like to invite you for an interview.' },
@@ -46,34 +26,8 @@ export default function SkillsSection() {
   const [isMounted, setIsMounted] = useState(false);
   const [message, setMessage] = useState('');
   
-  // Keep the data in state so we can animate it
-  const [skillData, setSkillData] = useState([
-    { subject: 'Frontend', A: 80, fullMark: 100 },
-    { subject: 'Backend', A: 80, fullMark: 100 },
-    { subject: 'UI/UX', A: 80, fullMark: 100 },
-    { subject: 'CMS', A: 80, fullMark: 100 },
-    { subject: 'IoT', A: 80, fullMark: 100 },
-    { subject: 'AI', A: 80, fullMark: 100 },
-    { subject: 'Security', A: 80, fullMark: 100 },
-    { subject: 'Database', A: 80, fullMark: 100 },
-    { subject: 'DevOps', A: 80, fullMark: 100 },
-  ]);
-
   useEffect(() => {
     setIsMounted(true);
-    
-    // Smooth, organic sine wave animation
-    let t = 0;
-    const interval = setInterval(() => {
-      t += 0.5;
-      setSkillData(prev => prev.map((item, i) => ({
-        ...item,
-        // Fluid organic movement using sine/cosine waves
-        A: 65 + Math.sin(t + i) * 20 + Math.cos(t * 0.7 + i) * 15
-      })));
-    }, 1500);
-    
-    return () => clearInterval(interval);
   }, []);
 
   useGSAP(() => {
@@ -110,51 +64,12 @@ export default function SkillsSection() {
       }
     );
 
-    // Breathing effect for the chart
-    gsap.to('.chart-wrapper', {
-      scale: 1.03,
-      duration: 3,
-      yoyo: true,
-      repeat: -1,
-      ease: 'sine.inOut'
-    });
 
-    // 3D Parallax Hover Effect
-    const wrapper = sectionRef.current.querySelector('.skills-chart-col') as HTMLElement;
-    const chart = sectionRef.current.querySelector('.chart-wrapper') as HTMLElement;
-    
-    if (wrapper && chart) {
-      wrapper.addEventListener('mousemove', (e) => {
-        const rect = wrapper.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-
-        gsap.to(chart, {
-          rotationY: x * 0.1,
-          rotationX: -y * 0.1,
-          x: x * 0.1,
-          y: y * 0.1,
-          ease: 'power2.out',
-          duration: 0.5
-        });
-      });
-
-      wrapper.addEventListener('mouseleave', () => {
-        gsap.to(chart, {
-          rotationY: 0,
-          rotationX: 0,
-          x: 0,
-          y: 0,
-          ease: 'power3.out',
-          duration: 1
-        });
-      });
-    }
 
   }, { scope: sectionRef });
 
   return (
-    <section className="skills-section bg-black" ref={sectionRef}>
+    <section className="skills-section bg-black" ref={sectionRef} id="contact">
       <div className="container">
         
         <div className="skills-header">
@@ -173,37 +88,13 @@ export default function SkillsSection() {
 
         <div className="skills-grid">
           
-          {/* Left: Radar Chart */}
-          <div className="skills-chart-col">
-            <div className="chart-wrapper">
-              {isMounted && (
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart cx="50%" cy="50%" outerRadius="70%" data={skillData}>
-                    <PolarGrid stroke="rgba(255,255,255,0.1)" />
-                    <PolarAngleAxis dataKey="subject" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 12, fontFamily: 'Inter, sans-serif' }} />
-                    <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                    <Radar 
-                      name="Proficiency" 
-                      dataKey="A" 
-                      stroke="#ffffff" 
-                      strokeWidth={2}
-                      fill="#ffffff" 
-                      fillOpacity={0.2} 
-                      activeDot={false}
-                      animationDuration={1500}
-                      animationEasing="linear"
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
-              )}
-            </div>
-          </div>
 
-          {/* Right: Detailed Breakdown & Contact Form */}
-          <div className="skills-lists-col skills-lists" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', justifyContent: 'center' }}>
+
+          {/* Center: Detailed Breakdown & Contact Form */}
+          <div className="skills-lists-col skills-lists" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', justifyContent: 'center', margin: '0 auto', maxWidth: '800px', width: '100%' }}>
             
             {/* Chat Templates (Replaced Skill Tags) */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', justifyContent: 'center' }}>
               {CHAT_TEMPLATES.map((tpl, idx) => (
                 <button 
                   key={idx} 
@@ -243,7 +134,8 @@ export default function SkillsSection() {
               border: '1px solid rgba(255,255,255,0.1)', 
               padding: '1.5rem', 
               borderRadius: '16px',
-              backdropFilter: 'blur(10px)'
+              backdropFilter: 'blur(10px)',
+              textAlign: 'center'
             }}>
               <h3 className="type-heading-sm" style={{ marginBottom: '1rem', color: 'white' }}>Let's work together.</h3>
 
@@ -270,7 +162,7 @@ export default function SkillsSection() {
                 onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
               ></textarea>
               
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                 <button 
                   onClick={() => {
                     if(!message.trim()) return alert('Please enter a message first!');

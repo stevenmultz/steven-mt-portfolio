@@ -6,7 +6,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer-simple" id="contact">
+    <footer className="footer-simple">
       <div className="footer-center-content">
         <h2 className="footer-title-massive">
           MULATAMA

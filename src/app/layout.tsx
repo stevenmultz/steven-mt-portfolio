@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import LandingExperience from "@/components/LandingExperience";
-import ContactModal from "@/components/ContactModal";
 
 export const metadata: Metadata = {
   title: "Mulatama Studio | Portfolio",
@@ -41,7 +40,6 @@ export default function RootLayout({
             <Footer />
           </div>
         </SmoothScroll>
-        <ContactModal />
       </body>
     </html>
   );

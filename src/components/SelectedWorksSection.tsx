@@ -231,8 +231,8 @@ export default function SelectedWorksSection() {
                 src={hoveredLogo.src} 
                 alt="Cursor Logo" 
                 style={{ 
-                  width: `${hoveredLogo.size * 2.5}px`,
-                  height: `${hoveredLogo.size * 2.5}px`,
+                  width: `${hoveredLogo.size * 1.2}px`,
+                  height: `${hoveredLogo.size * 1.2}px`,
                   objectFit: 'contain', 
                   filter: invertCursor 
                     ? 'brightness(0) drop-shadow(0px 5px 10px rgba(255,255,255,0.5))' 
