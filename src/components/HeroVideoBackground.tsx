@@ -3,11 +3,11 @@
 import { useState, useRef, useEffect } from 'react';
 
 const projects = [
-  { video: "/video-gohte.mp4", logo: "/logo-gohte.png", name: "GOHTE ARCHITECT", url: "https://instagram.com/gohte.architect" },
+  { video: "/video-gohte.mp4", logo: "/logo-gohte.svg", name: "GOHTE ARCHITECT", url: "https://instagram.com/gohte.architect" },
   { video: "/video-daune.mp4", logo: "/logo-daune.png", name: "DAUNE", url: "#" },
   { video: "/video-hms.mp4", logo: "/logo-hms.png", name: "HUTAMA MAJU SUKSES", url: "#" },
-  { video: "/video-assurenex.mp4", logo: "", name: "ASSURENEX TRUSTEE", url: "#" },
-  { video: "/video-dama.mp4", logo: "", name: "DAMA STUDIO", url: "#" }
+  { video: "/video-assurenex.mp4", logo: "/logo-assurenex.png", name: "ASSURENEX TRUSTEE", url: "#" },
+  { video: "/video-dama.mp4", logo: "/logo-dama.png", name: "DAMA STUDIO", url: "#" }
 ];
 
 export default function HeroVideoBackground() {
@@ -172,7 +172,12 @@ export default function HeroVideoBackground() {
             <img 
               src={projects[currentIndex].logo} 
               alt={`${projects[currentIndex].name} logo`} 
-              style={{ height: '1.2em', width: 'auto', objectFit: 'contain' }} 
+              style={{ 
+                height: '1.2em', 
+                width: 'auto', 
+                objectFit: 'contain',
+                filter: projects[currentIndex].name === "DAMA STUDIO" ? 'brightness(0) invert(1)' : 'none'
+              }} 
             />
           )}
           <span>{projects[currentIndex].name}</span>

@@ -203,6 +203,17 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       repeat: -1,
       ease: 'none'
     });
+    gsap.to('.circular-text-ring', {
+      rotation: -360,
+      duration: 40,
+      repeat: -1,
+      ease: 'none'
+    });
+
+    gsap.fromTo('.circular-char',
+      { opacity: 0, scale: 0, y: 10 },
+      { opacity: 0.8, scale: 1, y: 0, duration: 0.5, stagger: 0.02, ease: 'back.out(2)', delay: 5.5 }
+    );
 
   }, { scope: container });
 
@@ -354,6 +365,35 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       })}
 
       <div className="hero-center-logo">
+        <div className="circular-text-ring" style={{
+          position: 'absolute',
+          width: '100%',
+          height: '100%',
+          top: 0,
+          left: 0,
+          pointerEvents: 'none'
+        }}>
+          {"WEBSITE DEVELOPER • FULL-STACK DEVELOPER • BACKEND DEVELOPER • FRONTEND DEVELOPER • ".split('').map((char, i, arr) => (
+            <span key={i} style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              transform: `translate(-50%, -50%) rotate(${i * (360 / arr.length)}deg) translateY(calc(-1 * clamp(7rem, 11vw, 11rem)))`,
+            }}>
+              <span className="circular-char" style={{
+                display: 'inline-block',
+                fontSize: 'clamp(0.55rem, 0.8vw, 0.75rem)',
+                fontWeight: 600,
+                letterSpacing: '0.1em',
+                color: '#fff',
+                textTransform: 'uppercase',
+                opacity: 0
+              }}>
+                {char}
+              </span>
+            </span>
+          ))}
+        </div>
         <span className="logo-symbol-huge">✱</span>
       </div>
 
