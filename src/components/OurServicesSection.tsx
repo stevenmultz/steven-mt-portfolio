@@ -51,15 +51,20 @@ export default function OurServicesSection() {
       { opacity: 0, x: 50 },
       { opacity: 1, x: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.services-split-layout', start: 'top 75%' } }
     );
+    gsap.fromTo('.works-label-anim', 
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } }
+    );
+
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: '8rem', paddingBottom: '4rem' }}>
+    <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
       <div className="container">
-        <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5, overflow: 'hidden' }}>
-          <AnimatedText text="What I Offer" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+        <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0 }}>
+          <span className="section-header-label type-label">What I Offer</span>
         </div>
-        <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: '3rem', color: 'white', overflow: 'hidden' }}>
+        <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
           <AnimatedText text="Services." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
@@ -86,12 +91,17 @@ export default function OurServicesSection() {
               </div>
             </div>
             <div className="services-video-progress-container">
-               <div key={activeVideoIndex} className="services-video-progress-bar"></div>
+              {SERVICE_VIDEOS.map((_, index) => (
+                <div key={index} className="services-video-progress-slot">
+                  {index < activeVideoIndex && <div style={{ width: '100%', height: '100%', backgroundColor: '#fff' }} />}
+                  {index === activeVideoIndex && <div className="services-video-progress-bar"></div>}
+                </div>
+              ))}
             </div>
           </div>
           
           <div className="services-list-col">
-            <h3 style={{ fontSize: 'var(--text-body-desktop)', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: '1.5rem' }}>Core Capabilities</h3>
+            <h3 style={{ fontSize: 'var(--text-body-desktop)', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: '1.5rem' }}>Focus</h3>
             <div className="service-list-container" style={{ marginTop: 0 }}>
               {[
                 { label: "Tech Strategy", desc: "Strategic technology planning and digital consulting to help businesses build scalable and future-ready solutions." },

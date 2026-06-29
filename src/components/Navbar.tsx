@@ -12,6 +12,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [timeStr, setTimeStr] = useState<string>('');
+  const [activeSection, setActiveSection] = useState<string>('');
   const navRef = useRef<HTMLElement>(null);
   const bottomNavRef = useRef<HTMLDivElement>(null);
 
@@ -145,6 +146,20 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      
+      const sections = ['about', 'services', 'works', 'features'];
+      let current = '';
+      
+      for (const id of sections) {
+        const element = document.getElementById(id);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
     };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -244,19 +259,19 @@ export default function Navbar() {
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-content">
-          <a href="#about" className="mobile-nav-link hover-text-blue" onClick={(e) => handleNavClick(e, '#about')}>
+          <a href="#about" className={`mobile-nav-link hover-text-blue ${activeSection === 'about' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#about')}>
             <span className="nav-link-text">About</span>
           </a>
-          <a href="#services" className="mobile-nav-link hover-text-yellow" onClick={(e) => handleNavClick(e, '#services')}>
+          <a href="#services" className={`mobile-nav-link hover-text-yellow ${activeSection === 'services' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#services')}>
             <span className="nav-link-text">Service</span>
           </a>
-          <a href="#works" className="mobile-nav-link hover-text-green" onClick={(e) => handleNavClick(e, '#works')}>
+          <a href="#works" className={`mobile-nav-link hover-text-green ${activeSection === 'works' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#works')}>
             <span className="nav-link-text">Projects</span>
           </a>
-          <a href="#journal" className="mobile-nav-link hover-text-red" onClick={(e) => handleNavClick(e, '#journal')}>
-            <span className="nav-link-text">Journal</span>
+          <a href="#features" className={`mobile-nav-link hover-text-red ${activeSection === 'features' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#features')}>
+            <span className="nav-link-text">Exploration</span>
           </a>
-          <a href="#contact" className="mobile-nav-link hover-text-purple" onClick={(e) => handleNavClick(e, '#contact')}>
+          <a href="#contact" className={`mobile-nav-link hover-text-purple ${activeSection === 'contact' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#contact')}>
             <span className="nav-link-text">Contact</span>
           </a>
           

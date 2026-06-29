@@ -4,15 +4,33 @@
   overflow: hidden;
 }
 
-.ff-image-columns {
-  display: flex;
+.ff-carousel-viewport {
   width: 100%;
-  gap: 2rem;
+  overflow: hidden;
   margin-top: 4rem;
 }
 
+.ff-carousel-track {
+  display: flex;
+  gap: 2rem;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  --slide-width: calc(33.333% - 1.333rem); /* Desktop: 3 items */
+}
+
+@media (max-width: 991px) {
+  .ff-carousel-track {
+    --slide-width: calc(50% - 1rem); /* Tablet: 2 items */
+  }
+}
+
+@media (max-width: 767px) {
+  .ff-carousel-track {
+    --slide-width: 100%; /* Mobile: 1 item */
+  }
+}
+
 .ff-item-wrapper {
-  flex: 1;
+  flex: 0 0 var(--slide-width);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -22,9 +40,9 @@
 .ff-image-col {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 16/10;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 8px; /* Added slight rounding for neatness */
   /* Initial state for GSAP: closed vertically from center */
   clip-path: inset(50% 0 50% 0);
   background-color: #111;
@@ -108,12 +126,8 @@
 }
 
 @media (max-width: 768px) {
-  .ff-image-columns {
-    flex-direction: column;
-    gap: 3rem;
-  }
   .ff-image-col {
-    aspect-ratio: 16/10;
+    aspect-ratio: 2.5/1; /* More compact on mobile */
   }
   .ff-item-title {
     font-size: var(--text-small-mobile);
@@ -122,6 +136,37 @@
     font-size: var(--text-micro-mobile);
   }
   .ff-item-desc {
-    font-size: var(--text-micro-mobile);
+    font-size: var(--text-body-mobile);
   }
+  .free-features-section {
+    padding: 3rem 0 5rem 0;
+  }
+  .carousel-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.carousel-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover:not(.disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.carousel-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }

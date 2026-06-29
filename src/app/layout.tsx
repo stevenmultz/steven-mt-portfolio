@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import LandingExperience from "@/components/LandingExperience";
 import ContactModal from "@/components/ContactModal";
-import InteractiveGrid from "@/components/InteractiveGrid";
 
 export const metadata: Metadata = {
   title: "Mulatama Studio | Portfolio",
@@ -33,7 +32,6 @@ export default function RootLayout({
       </head>
       <body>
         <LandingExperience />
-        <InteractiveGrid />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>
             <Navbar />

@@ -18,7 +18,7 @@ const WORKS_DATA = [
     id: 1,
     title: "Gohte Architects",
     country: "Indonesia",
-    logo: "/logo-gohte.png",
+    logo: "/logo-gohte.svg",
     logoSize: 60,
     invertLogo: false,
     category: "Architecture & Interior Design",
@@ -73,6 +73,46 @@ const WORKS_DATA = [
     description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system, an advanced admin suite, and robust supply chain integration features.",
     link: "https://hutamamajusukses.com/",
     video: "/video-hms.mp4"
+  },
+  {
+    id: 4,
+    title: "Assurenex Trustee",
+    country: "Malaysia",
+    logo: "/logo-assurenex.png",
+    logoSize: 60,
+    invertLogo: false,
+    category: "Trust & Financial Services",
+    services: ["Web Development", "Deployment & QA"],
+    tech: ["Wix"],
+    credits: [
+      { key: "UI/UX Design", value: "Davinc Studio" },
+      { key: "Website Develop", value: "Steven Mulya" },
+      { key: "Project Manager", value: "Davinc Studio" },
+      { key: "Tech Stack", value: "Wix" }
+    ],
+    description: "Professional and trusted trustee services.",
+    link: "#",
+    video: "/video-assurenex.mp4"
+  },
+  {
+    id: 5,
+    title: "Dama Studio",
+    country: "Indonesia",
+    logo: "/logo-dama.png",
+    logoSize: 60,
+    invertLogo: true, // Dama's logo is black, so inverting it for dark backgrounds might be needed
+    category: "Fashion Consultant",
+    services: ["Web Development", "Deployment & QA"],
+    tech: ["Astro", "React", "Node.js", "Vercel", "Supabase"],
+    credits: [
+      { key: "UI/UX Design", value: "Dama Studio" },
+      { key: "Website Develop", value: "Steven Mulya" },
+      { key: "Project Manager", value: "Efata Solutions" },
+      { key: "Tech Stack", value: "Astro, React, Node.js, Vercel, Supabase" }
+    ],
+    description: "Digital presence and portfolio for an Indonesian fashion consultant.",
+    link: "#",
+    video: "/video-dama.mp4"
   }
 ];
 
@@ -205,12 +245,12 @@ export default function SelectedWorksSection() {
         ))}
       </div>
 
-      <div className="container works-title-container" style={{ paddingBottom: '8rem', paddingTop: '4rem', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
+      <div className="container works-title-container" style={{ paddingBottom: 'clamp(3rem, 10vw, 8rem)', paddingTop: 'clamp(2rem, 8vw, 6rem)', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 'clamp(1rem, 4vw, 2rem)' }}>
         <div>
-          <div className="section-header-top works-label-anim" style={{ marginBottom: '1rem', opacity: 0.5, overflow: 'hidden' }}>
+          <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0.5, overflow: 'hidden' }}>
             <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
-          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: '1.5rem', color: 'white', overflow: 'hidden' }}>
+          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
             <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
         </div>
@@ -242,7 +282,7 @@ export default function SelectedWorksSection() {
                 muted
                 playsInline
                 className="sticky-image"
-                style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
               <div className="sticky-overlay"></div>
             </div>
@@ -257,13 +297,25 @@ export default function SelectedWorksSection() {
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
                   <div className="sticky-title-container">
-                    <div className="sticky-title-row">
-                      <h2 className="sticky-title">
+                    <div className="sticky-title-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5em' }}>
+                      {work.logo && (
+                        <img 
+                          src={work.logo} 
+                          alt={`${work.title} logo`} 
+                          style={{ 
+                            height: '1.2em', 
+                            width: 'auto', 
+                            objectFit: 'contain',
+                            filter: work.invertLogo ? 'brightness(0) invert(1)' : 'none'
+                          }} 
+                        />
+                      )}
+                      <h2 className="sticky-title" style={{ margin: 0 }}>
                         {work.title}
                       </h2>
                     </div>
-                    <span className="sticky-country">
-                      {work.category} • {work.country}
+                    <span className="sticky-country" style={{ display: 'flex', alignItems: 'center', gap: '0.4em' }}>
+                      {work.category} <span style={{ opacity: 0.5 }}>•</span> {work.country} 
                     </span>
                   </div>
 

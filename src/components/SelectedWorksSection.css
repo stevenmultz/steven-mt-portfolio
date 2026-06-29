@@ -37,7 +37,7 @@
   height: 100svh;
   overflow: hidden;
   box-shadow: 0 -20px 40px rgba(0,0,0,0.8);
-  margin-bottom: 120vh; /* Keeps the card on screen MUCH longer before the next one arrives */
+  margin-bottom: 50vh; /* Creates a short 'stay' effect where the card stays pinned for 50vh of scrolling before the next card arrives */
   cursor: none; /* Hide default cursor so custom cursor shines */
 }
 
