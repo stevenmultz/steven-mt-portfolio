@@ -293,7 +293,7 @@
     justify-content: flex-start !important;
   }
 
-  .hero-intro-texts {
+  .hero-intro-text-container {
     top: auto !important;
     bottom: 12vh !important;
     font-size: var(--text-small-mobile) !important;
