@@ -100,7 +100,7 @@ const WORKS_DATA = [
     country: "Indonesia",
     logo: "/logo-dama.png",
     logoSize: 60,
-    invertLogo: true, // Dama's logo is black, so inverting it for dark backgrounds might be needed
+    invertLogo: false, 
     category: "Fashion Consultant",
     services: ["Web Development", "Deployment & QA"],
     tech: ["Astro", "React", "Node.js", "Vercel", "Supabase"],
@@ -170,6 +170,42 @@ export default function SelectedWorksSection() {
           }
         }
       );
+      
+      // Entrance animation for the first card (scale up from small)
+      if (i === 0) {
+        gsap.fromTo(card,
+          { scale: 0.7 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+            }
+          }
+        );
+      }
+
+      // Exit animation for the last card (scale down to small and fade out)
+      if (i === cards.length - 1) {
+        gsap.fromTo(card,
+          { scale: 1, opacity: 1, boxShadow: '0 0 0 0px #000' },
+          {
+            scale: 0.7,
+            opacity: 0,
+            boxShadow: '0 0 0 2px #000', // swallows any bright subpixel rendering lines
+            ease: "none",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "bottom bottom", // Starts shrinking when the section's bottom hits viewport bottom
+              end: "bottom top",      // Ends when section completely leaves viewport
+              scrub: true,
+            }
+          }
+        );
+      }
       
       // Slight parallax on the background image for extra depth
       const bgImage = card.querySelector('.sticky-image');
