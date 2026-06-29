@@ -127,16 +127,16 @@
 
 @media (max-width: 768px) {
   .ff-image-col {
-    aspect-ratio: 2.5/1; /* More compact on mobile */
+    aspect-ratio: 16/9; /* Much more natural than 2.5/1 */
   }
   .ff-item-title {
-    font-size: var(--text-small-mobile);
+    font-size: var(--text-intro-mobile); /* Larger for title */
   }
   .ff-locked-overlay span {
-    font-size: var(--text-micro-mobile);
+    font-size: var(--text-mini-mobile);
   }
   .ff-item-desc {
-    font-size: var(--text-body-mobile);
+    font-size: var(--text-small-mobile); /* Smaller for desc */
   }
   .free-features-section {
     padding: 3rem 0 5rem 0;
