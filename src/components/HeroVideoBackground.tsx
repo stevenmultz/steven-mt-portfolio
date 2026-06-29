@@ -127,7 +127,7 @@ export default function HeroVideoBackground() {
         color: 'white',
         opacity: 0, // Let GSAP handle opacity
       }}>
-        {/* chosen by */}
+        {/* work with */}
         <div style={{ 
           opacity: 0.6, 
           fontSize: 'clamp(0.45rem, 1vw, 0.65rem)',
@@ -136,7 +136,7 @@ export default function HeroVideoBackground() {
           marginBottom: '0.4rem',
           textAlign: 'right'
         }}>
-          chosen by
+          work with
         </div>
 
         {/* Link Text */}
@@ -168,6 +168,13 @@ export default function HeroVideoBackground() {
             e.currentTarget.style.transform = 'translateX(0)';
           }}
         >
+          {projects[currentIndex].logo && (
+            <img 
+              src={projects[currentIndex].logo} 
+              alt={`${projects[currentIndex].name} logo`} 
+              style={{ height: '1.2em', width: 'auto', objectFit: 'contain' }} 
+            />
+          )}
           <span>{projects[currentIndex].name}</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
             <path d="M7 17l9.2-9.2M17 17V7H7"/>

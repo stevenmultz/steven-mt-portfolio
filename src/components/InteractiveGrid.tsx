@@ -105,7 +105,7 @@ const InteractiveGrid = () => {
         width: '100vw',
         height: '100vh',
         pointerEvents: 'none',
-        zIndex: 9999, // Overlay everything without blocking clicks
+        zIndex: 9998, // Overlay everything without blocking clicks (but behind loading screen)
       }}
     />
   );

@@ -13,6 +13,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [timeStr, setTimeStr] = useState<string>('');
   const navRef = useRef<HTMLElement>(null);
+  const bottomNavRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateTime = () => {
@@ -52,7 +53,7 @@ export default function Navbar() {
 
     mm.add("(min-width: 769px)", () => {
       // Immersive entrance animation, delayed to sync with LandingExperience
-      const tl = gsap.timeline({ delay: 3.4 });
+      const tl = gsap.timeline({ delay: 7.5 });
       
       tl.fromTo(navRef.current, 
         {
@@ -83,12 +84,17 @@ export default function Navbar() {
           clearProps: 'all' 
         },
         "-=0.5"
+      )
+      .fromTo(bottomNavRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
+        "-=0.5"
       );
     });
 
     mm.add("(max-width: 768px)", () => {
       // For mobile, we don't animate the navRef.current to prevent the scroll progress from sliding in.
-      const tl = gsap.timeline({ delay: 3.4 });
+      const tl = gsap.timeline({ delay: 7.5 });
       
       tl.fromTo(['.logo-container', '.hamburger-btn', '.header-info-container'],
         { 
@@ -105,6 +111,11 @@ export default function Navbar() {
           ease: 'back.out(1.5)', 
           clearProps: 'all' 
         }
+      )
+      .fromTo(bottomNavRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
+        "-=0.5"
       );
     });
 
@@ -200,7 +211,7 @@ export default function Navbar() {
 
 
       {/* Global Fixed Bottom Navigation (Scroll Progress & Clock) */}
-      <div style={{
+      <div ref={bottomNavRef} className="global-bottom-nav" style={{
         position: 'fixed',
         bottom: '2rem',
         left: 0,

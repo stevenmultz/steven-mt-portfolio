@@ -296,6 +296,7 @@
   .hero-intro-text-container {
     top: auto !important;
     bottom: 12vh !important;
+    transform: translateX(-50%) !important;
     font-size: var(--text-small-mobile) !important;
     width: 90vw !important;
   }

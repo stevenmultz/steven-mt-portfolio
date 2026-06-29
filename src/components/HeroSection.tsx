@@ -75,22 +75,22 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Hero entrance animation (runs once on load)
     gsap.fromTo('.hero-bg-text', 
       { opacity: 0, scale: 0.8 },
-      { opacity: 0.2, scale: 1, duration: 1.5, delay: 3, ease: 'power3.out' }
+      { opacity: 0.2, scale: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
     );
 
     gsap.fromTo(['.welcome-text-anim', '.chosen-by-anim'],
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 1, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.5, delay: 5.5, ease: 'power3.out' }
     );
 
     gsap.fromTo('.hero-bottom-bar', 
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 4.5, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.5, delay: 6.5, ease: 'power3.out' }
     );
 
     gsap.fromTo('.mobile-hero-bottom-bar', 
       { opacity: 0 },
-      { opacity: 1, duration: 1.5, delay: 4.5, ease: 'power3.out' }
+      { opacity: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
     );
 
     // Scroll to discover pulse (beeping) animation
@@ -100,7 +100,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       yoyo: true,
       ease: 'power1.inOut',
       duration: 1,
-      delay: 5 // Start pulsing after entrance animation finishes
+      delay: 7.5 // Start pulsing after entrance animation finishes
     });
 
 
@@ -109,18 +109,19 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to({}, { duration: 8 }); // Increased from 5 to make hero text stay much longer
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
-    tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2 })
-      .fromTo('.hero-text-left', { xPercent: 0, opacity: 1 }, { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .fromTo('.hero-text-right', { xPercent: 0, opacity: 1 }, { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
+    tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
+      .fromTo('.hero-text-left', { xPercent: 0, opacity: 1 }, { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
+      .fromTo('.hero-text-right', { xPercent: 0, opacity: 1 }, { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
       .fromTo('.mobile-only-hero-title', { opacity: 1, scale: 1, y: 0 }, { 
         opacity: 0, 
         scale: 0.8, 
         y: -30,
         ease: 'power2.inOut', 
-        duration: 2
+        duration: 2,
+        immediateRender: false
       }, "<")
-      .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2 }, "<")
-      .fromTo('.welcome-text-anim, .chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2 }, "<");
+      .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
+      .fromTo('.welcome-text-anim, .chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false }, "<");
 
     // Phase 2: Shrink video box until it disappears
     tl.to('.hero-media-container', {
@@ -194,7 +195,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Center logo subtle infinite rotation and fade in
     gsap.fromTo('.hero-center-logo', 
       { opacity: 0, scale: 0, rotation: -90 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1 }
+      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 4.5 }
     );
     gsap.to('.logo-symbol-huge', {
       rotation: 360,
@@ -243,9 +244,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
       <div className="hero-intro-text-container type-intro" style={{
         position: 'absolute',
-        top: '45vh',
+        top: '50%',
         left: '50%',
-        transform: 'translateX(-50%)',
+        transform: 'translate(-50%, -50%)',
         zIndex: 20,
         color: '#fff',
         textAlign: 'center',
@@ -257,28 +258,28 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         height: '100px',
         textShadow: '0 2px 10px rgba(0,0,0,0.5)'
       }}>
-        <div className="hero-intro-text-line hero-intro-text-1" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-1" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("Hi, I'm Steven.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-2" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-2" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("A full-stack developer based in Jakarta.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("I hold a degree in Computer Engineering (Embedded Systems)")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("from Bina Nusantara University.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("Currently open to full-time remote roles worldwide,")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("as well as freelance collaborations.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("Feel free to look around my portfolio.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: 0, left: 0, fontWeight: 500 }}>
+        <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
           {splitTextToChars("Academic projects and certificates")}
         </div>
       </div>
@@ -357,19 +358,19 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <div className="hero-floating-text hero-text-left desktop-hero-text">
-        <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={3.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
+        <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={5.0} duration={1.5} stagger={0.05} colorfulAppearance={true} />
       </div>
       <div className="hero-floating-text hero-text-right desktop-hero-text">
-        <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={4.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
+        <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.0} duration={1.2} stagger={0.03} colorfulAppearance={true} />
       </div>
       
       {/* EXCLUSIVE MOBILE TITLE (Strictly positioned at the top) */}
       <div className="mobile-absolute-title mobile-only-hero-title">
         <div className="mobile-absolute-subtitle">
-          <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={1.5} duration={1.5} stagger={0.05} colorfulAppearance={true} />
+          <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={5.0} duration={1.5} stagger={0.05} colorfulAppearance={true} />
         </div>
         <div className="mobile-absolute-name">
-          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={2.2} duration={1.2} stagger={0.03} colorfulAppearance={true} />
+          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.0} duration={1.2} stagger={0.03} colorfulAppearance={true} />
         </div>
       </div>
     </div>
