@@ -62,10 +62,10 @@ export default function OurServicesSection() {
     <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
       <div className="container">
         <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0 }}>
-          <span className="section-header-label type-label">What I Offer</span>
+          <span className="section-header-label type-label">What I Can Offer You</span>
         </div>
         <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
-          <AnimatedText text="Services." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          <AnimatedText text="Services & Solutions" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
         {/* Services Section Split Layout */}
@@ -101,7 +101,7 @@ export default function OurServicesSection() {
           </div>
           
           <div className="services-list-col">
-            <h3 style={{ fontSize: 'var(--text-body-desktop)', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: '1.5rem' }}>Focus</h3>
+            <h3 style={{ fontSize: 'var(--text-body-desktop)', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: '1.5rem' }}>Areas of Focus</h3>
             <div className="service-list-container" style={{ marginTop: 0 }}>
               {[
                 { label: "Tech Strategy", desc: "Strategic technology planning and digital consulting to help businesses build scalable and future-ready solutions." },

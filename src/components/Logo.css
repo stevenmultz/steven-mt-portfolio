@@ -8,16 +8,16 @@
 }
 
 .logo-symbol {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: inherit;
   animation: spin 4s linear infinite;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1em;
-  height: 1em;
-  line-height: 0;
+  line-height: 1;
   transform-origin: center center;
+  position: relative;
+  top: 1px; /* Reduced from 3px to move it back up */
 }
 
 .logo-text {
@@ -28,6 +28,8 @@
   line-height: 1;
   display: flex;
   align-items: center;
+  position: relative;
+  top: 1px;
 }
 
 @keyframes spin {
