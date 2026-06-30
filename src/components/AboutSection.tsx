@@ -61,10 +61,9 @@ export default function AboutSection() {
     // MOBILE: All elements slide from bottom to top (y-axis)
     mm.add("(max-width: 991px)", () => {
       gsap.fromTo('.left-col-anim', 
-        { opacity: 0, y: 40 },
+        { opacity: 0 },
         { 
           opacity: 1, 
-          y: 0,
           duration: 1.5, 
           stagger: 0.15,
           ease: 'power3.out',
@@ -80,9 +79,9 @@ export default function AboutSection() {
       boxes.forEach((box) => {
         const elements = box.querySelectorAll('.content-logo, .content-company, .content-meta, .content-description');
         gsap.fromTo(elements,
-          { opacity: 0, y: 40 },
+          { opacity: 0 },
           { 
-            opacity: 1, y: 0, duration: 1.5, stagger: 0.15, ease: 'power3.out', 
+            opacity: 1, duration: 1.5, stagger: 0.15, ease: 'power3.out', 
             scrollTrigger: { trigger: box, start: 'top 85%', end: 'bottom 15%', toggleActions: 'play none none reverse' } 
           }
         );
@@ -92,10 +91,9 @@ export default function AboutSection() {
     // DESKTOP: Elements slide from left/right (x-axis)
     mm.add("(min-width: 992px)", () => {
       gsap.fromTo('.left-col-anim', 
-        { opacity: 0, x: -30 },
+        { opacity: 0 },
         { 
           opacity: 1, 
-          x: 0,
           duration: 1.5, 
           stagger: 0.15,
           ease: 'power3.out',
@@ -112,10 +110,9 @@ export default function AboutSection() {
         // Target all text elements inside the box for a staggered fade and slide effect
         const elements = box.querySelectorAll('.content-logo, .content-company, .content-meta, .content-description');
         gsap.fromTo(elements,
-          { opacity: 0, x: 50 },
+          { opacity: 0 },
           {
             opacity: 1,
-            x: 0,
             duration: 1.5,
             stagger: 0.2,
             delay: i === 0 ? 0.3 : 0,
@@ -171,7 +168,7 @@ export default function AboutSection() {
                 <div className="section-header-top left-col-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
-                <h2 className="left-col-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'var(--text-heading-md-desktop)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
+                <h2 className="left-col-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'var(--text-heading-md-desktop)', fontFamily: "'Terminal Grotesque Local', monospace", fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px currentColor', letterSpacing: '2px', lineHeight: 1.1 }}>
                   Professional Journey
                 </h2>
               </div>

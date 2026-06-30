@@ -49,19 +49,18 @@
 }
 
 .hero-text-left {
-  left: 5vw;
-  text-align: left;
+  right: calc(50vw + 8vw);
+  text-align: right;
   font-size: var(--text-heading-lg-desktop);
-  max-width: 40vw;
+  white-space: nowrap;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
 .hero-text-right {
-  right: 5vw;
-  text-align: right;
+  left: calc(50vw + 8vw);
+  text-align: left;
   font-size: var(--text-heading-lg-desktop);
-  max-width: none;
   white-space: nowrap;
   line-height: 1;
   letter-spacing: -0.02em;

@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import LandingExperience from "@/components/LandingExperience";
+import CursorBackground from "@/components/CursorBackground";
 
 export const metadata: Metadata = {
   title: "Mulatama Studio | Portfolio",
@@ -27,9 +28,10 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <CursorBackground />
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>

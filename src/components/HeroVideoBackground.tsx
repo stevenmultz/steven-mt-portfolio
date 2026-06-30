@@ -107,7 +107,7 @@ export default function HeroVideoBackground() {
         color: 'white',
         opacity: 0, // Let GSAP handle opacity
       }}>
-        {/* work with */}
+        {/* worked with */}
         <div style={{ 
           opacity: 0.6, 
           fontSize: 'clamp(0.45rem, 1vw, 0.65rem)',
@@ -116,7 +116,7 @@ export default function HeroVideoBackground() {
           marginBottom: '0.4rem',
           textAlign: 'right'
         }}>
-          work with
+          worked with
         </div>
 
         {/* Link Text */}

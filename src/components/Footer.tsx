@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="footer-simple">
       <div className="footer-center-content">
-        <h2 className="footer-title-massive">
+        <h2 className="footer-title-massive" style={{ fontFamily: "'Terminal Grotesque Local', monospace", fontWeight: 'normal', WebkitFontSmoothing: 'none', letterSpacing: '4px', WebkitTextStroke: '2px currentColor' }}>
           MULATAMA
         </h2>
         <div className="footer-credits-center">

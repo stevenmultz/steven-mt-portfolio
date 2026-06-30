@@ -286,7 +286,7 @@ export default function SelectedWorksSection() {
           <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0.5, overflow: 'hidden' }}>
             <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
-          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden' }}>
+          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden', fontFamily: "'Terminal Grotesque Local', monospace", fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px currentColor', letterSpacing: '2px' }}>
             <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
         </div>

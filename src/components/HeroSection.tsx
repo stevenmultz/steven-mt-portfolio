@@ -80,7 +80,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     gsap.fromTo(['.chosen-by-anim'],
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 5.5, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.5, delay: 7.5, ease: 'power3.out' }
     );
 
     gsap.fromTo('.hero-bottom-bar', 
@@ -110,15 +110,25 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
-      .fromTo('.hero-text-left', { xPercent: 0, opacity: 1 }, { xPercent: -150, opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
-      .fromTo('.hero-text-right', { xPercent: 0, opacity: 1 }, { xPercent: 150, opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
-      .fromTo('.mobile-only-hero-title', { opacity: 1, scale: 1, y: 0 }, { 
+      .to('.desktop-hero-text .animate-item', { 
         opacity: 0, 
-        scale: 0.8, 
-        y: -30,
-        ease: 'power2.inOut', 
-        duration: 2,
-        immediateRender: false
+        y: -50,
+        scale: 0.5,
+        color: '#ff4500', // fire color
+        stagger: 0.03, 
+        ease: 'power2.in', 
+        duration: 1.5, 
+        immediateRender: false 
+      }, "<")
+      .to('.mobile-only-hero-title .animate-item', { 
+        opacity: 0, 
+        y: -50,
+        scale: 0.5,
+        color: '#ff4500', // fire color
+        stagger: 0.03, 
+        ease: 'power2.in', 
+        duration: 1.5, 
+        immediateRender: false 
       }, "<")
       .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
       .fromTo('.chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false }, "<");
@@ -136,10 +146,6 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars2 = gsap.utils.toArray('.hero-intro-text-2 .grad-char');
     const chars3 = gsap.utils.toArray('.hero-intro-text-3 .grad-char');
     const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
-    const chars5 = gsap.utils.toArray('.hero-intro-text-5 .grad-char');
-    const chars6 = gsap.utils.toArray('.hero-intro-text-6 .grad-char');
-    const chars7 = gsap.utils.toArray('.hero-intro-text-7 .grad-char');
-    const chars8 = gsap.utils.toArray('.hero-intro-text-8 .grad-char');
 
     // Increased hold time for all text lines from +=2 to +=4
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1")
@@ -150,14 +156,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=4")
       .to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=4")
-      .to(chars5, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-5', { opacity: 0, duration: 0.5 }, "+=4")
-      .to(chars6, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-6', { opacity: 0, duration: 0.5 }, "+=4")
-      .to(chars7, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-7', { opacity: 0, duration: 0.5 }, "+=4")
-      .to(chars8, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-8', { opacity: 0, duration: 0.5 }, "+=4"); 
+      .to('.hero-context-title', { opacity: 1, y: -20, duration: 1, ease: 'power2.out' }); 
 
     // Phase 3: Pop out scattered images rapidly from left to right
     const scatteredImgs = gsap.utils.toArray('.scatter-wrapper') as HTMLElement[];
@@ -173,9 +172,16 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     });
 
     // Hold the scattered images on screen for a while before unpinning
-    tl.to({}, { duration: 10 });
+    tl.to({}, { duration: 8 });
 
-    // End of timeline
+    // Phase 4: Fade out the center logo, scattered images, and context title to transition cleanly to the next section
+    tl.to(['.scatter-wrapper', '.hero-context-title', '.hero-center-logo'], {
+      opacity: 0,
+      scale: 0.8,
+      duration: 2,
+      stagger: 0.05,
+      ease: 'power3.inOut'
+    });
 
     // Make scattered image wrappers draggable, raising z-index on drag
     Draggable.create('.scatter-wrapper', {
@@ -273,25 +279,17 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
           {splitTextToChars("Hi, I'm Steven.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-2" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("A full-stack developer based in Jakarta.")}
+          {splitTextToChars("Website Developer based in Jakarta.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-3" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("I hold a degree in Computer Engineering (Embedded Systems)")}
+          {splitTextToChars("Open to remote roles and freelance projects worldwide.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-4" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("from Bina Nusantara University.")}
+          {splitTextToChars("Explore my portfolio and projects.")}
         </div>
-        <div className="hero-intro-text-line hero-intro-text-5" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("Currently open to full-time remote roles worldwide,")}
-        </div>
-        <div className="hero-intro-text-line hero-intro-text-6" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("as well as freelance collaborations.")}
-        </div>
-        <div className="hero-intro-text-line hero-intro-text-7" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("Feel free to look around my portfolio.")}
-        </div>
-        <div className="hero-intro-text-line hero-intro-text-8" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(-50%)', left: 0, fontWeight: 500 }}>
-          {splitTextToChars("Academic projects and certificates")}
+        
+        <div className="hero-context-title" style={{ position: 'absolute', width: '100%', top: '50%', transform: 'translateY(20px)', left: 0, fontFamily: "'Terminal Grotesque Local', monospace", fontSize: 'var(--text-heading-sm-desktop)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px white', letterSpacing: '2px', textTransform: 'uppercase', textAlign: 'center', pointerEvents: 'none', zIndex: 40, opacity: 0, color: '#fff', textShadow: '0 4px 30px rgba(0,0,0,0.9)' }}>
+          Academic Projects &amp; Certificates
         </div>
       </div>
 
@@ -397,20 +395,20 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <span className="logo-symbol-huge">✱</span>
       </div>
 
-      <div className="hero-floating-text hero-text-left desktop-hero-text">
+      <div className="hero-floating-text hero-text-left desktop-hero-text" style={{ fontFamily: "'Terminal Grotesque Local', monospace", letterSpacing: '2px', textTransform: 'uppercase', fontSize: 'var(--text-heading-lg-desktop)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px white' }}>
         <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={5.0} duration={1.5} stagger={0.05} colorfulAppearance={true} />
       </div>
-      <div className="hero-floating-text hero-text-right desktop-hero-text">
-        <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.0} duration={1.2} stagger={0.03} colorfulAppearance={true} />
+      <div className="hero-floating-text hero-text-right desktop-hero-text" style={{ fontFamily: "'Terminal Grotesque Local', monospace", letterSpacing: '2px', textTransform: 'uppercase', fontSize: 'var(--text-heading-lg-desktop)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px white' }}>
+        <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.7} duration={1.5} stagger={0.05} colorfulAppearance={true} />
       </div>
       
       {/* EXCLUSIVE MOBILE TITLE (Strictly positioned at the top) */}
       <div className="mobile-absolute-title mobile-only-hero-title">
-        <div className="mobile-absolute-subtitle">
+        <div className="mobile-absolute-subtitle" style={{ fontFamily: "'Terminal Grotesque Local', monospace", fontSize: 'var(--text-heading-lg-mobile)', marginBottom: '0.2rem', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px white' }}>
           <AnimatedText text="A PORTFOLIO BY" splitType="chars" as="div" delay={5.0} duration={1.5} stagger={0.05} colorfulAppearance={true} />
         </div>
-        <div className="mobile-absolute-name">
-          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.0} duration={1.2} stagger={0.03} colorfulAppearance={true} />
+        <div className="mobile-absolute-name" style={{ fontFamily: "'Terminal Grotesque Local', monospace", fontSize: 'var(--text-heading-lg-mobile)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px white' }}>
+          <AnimatedText text="STEVEN MULYA" splitType="chars" as="div" delay={5.7} duration={1.5} stagger={0.05} colorfulAppearance={true} />
         </div>
       </div>
     </div>

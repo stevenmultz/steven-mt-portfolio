@@ -79,6 +79,20 @@ export default function FreeFeaturesSection() {
 
   const featuresList = [
     { 
+      src: '/explore-chatwoot.svg', 
+      title: 'Chatwoot Exploration', 
+      desc: 'Exploring Chatwoot as an open-source customer engagement suite. Integrating live chat and multi-channel communication to streamline customer support and interaction workflows.', 
+      isLocked: false, 
+      link: '#' 
+    },
+    { 
+      src: '/explore-nifi.svg', 
+      title: 'Apache NiFi', 
+      desc: 'Exploring Apache NiFi for automated and managed data routing, transformation, and system mediation logic. Enabling scalable and robust data flow management.', 
+      isLocked: false, 
+      link: '#' 
+    },
+    { 
       src: '/split-bill.jpg', 
       title: 'Splitbill', 
       desc: 'A simple web app to easily calculate and split bills among friends. Built with React and optimized for mobile usage, it handles complex sharing logic and tax calculations instantly. It features a clean UI for adding items and assigning them to individuals, eliminating the friction of manual receipt splitting after group dinners.', 
