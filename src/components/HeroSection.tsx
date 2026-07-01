@@ -7,8 +7,7 @@ import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, Draggable);
 
-import HeroAuroraBackground from './HeroAuroraBackground';
-import HeroWebGLBackground from './HeroWebGLBackground';
+import Image from 'next/image';
 import HeroVideoBackground from './HeroVideoBackground';
 import AnimatedText from './AnimatedText';
 import './HeroSection.css';
@@ -223,36 +222,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
   }, { scope: container });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    // Calculate normalized mouse position (-1 to 1)
-    const { clientX, clientY } = e;
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const normalizedX = (clientX - centerX) / centerX;
-    const normalizedY = (clientY - centerY) / centerY;
-    
-    // Tilt the center logo based on mouse position
-    gsap.to('.hero-center-logo', {
-      rotationX: -normalizedY * 35, // max 35 deg tilt
-      rotationY: normalizedX * 35,
-      transformPerspective: 1000,
-      duration: 0.8,
-      ease: 'power3.out'
-    });
-  };
-
-  const handleMouseLeave = () => {
-    // Reset tilt when mouse leaves the hero section
-    gsap.to('.hero-center-logo', {
-      rotationX: 0,
-      rotationY: 0,
-      duration: 1.5,
-      ease: 'elastic.out(1, 0.5)' // Bounce back to center
-    });
-  };
-
   return (
-    <div className="hero-fluid" ref={container} id="home" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+    <div className="hero-fluid" ref={container} id="home">
       <div className="hero-media-container">
         <div className="hero-video-wrapper" style={{ width: '100%', height: '100%' }}>
           <HeroVideoBackground />
@@ -352,10 +323,14 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
               transform: `translate(-50%, -50%) rotate(${finalRotation}deg)`
             }}
           >
-            <img 
+            <Image 
               src={item.src} 
               className="scatter-img" 
-              alt={item.title} 
+              alt={item.title}
+              width={200}
+              height={200}
+              quality={60}
+              style={{ objectFit: 'cover' }}
             />
             <div className="scatter-label">{item.title}</div>
           </div>

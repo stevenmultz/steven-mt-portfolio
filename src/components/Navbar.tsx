@@ -146,27 +146,36 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-      
-      const sections = ['about', 'services', 'works', 'features'];
-      let current = '';
-      
-      for (const id of sections) {
-        const element = document.getElementById(id);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-            current = id;
-          }
-        }
-      }
-      setActiveSection(current);
     };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     
+    // Setup IntersectionObserver for active section highlighting
+    const sections = ['about', 'services', 'works', 'features'];
+    const sectionElements = sections.map(id => document.getElementById(id)).filter(Boolean);
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    }, {
+      rootMargin: '-50% 0px -50% 0px', // Triggers when the section is exactly in the middle of the screen
+      threshold: 0
+    });
+
+    sectionElements.forEach(el => {
+      if (el) observer.observe(el);
+    });
+    
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      sectionElements.forEach(el => {
+        if (el) observer.unobserve(el);
+      });
+      observer.disconnect();
     };
   }, []);
 
