@@ -4,12 +4,12 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import OurServicesSection from '@/components/OurServicesSection';
-import SelectedWorksSection from '@/components/SelectedWorksSection';
-import FreeFeaturesSection from '@/components/FreeFeaturesSection';
-import SkillsSection from '@/components/SkillsSection';
+import HeroSection from '@/components/sections/HeroSection';
+import AboutSection from '@/components/sections/AboutSection';
+import ServicesSection from '@/components/sections/ServicesSection';
+import WorksSection from '@/components/sections/WorksSection';
+import FeaturesSection from '@/components/sections/FeaturesSection';
+import SkillsSection from '@/components/sections/SkillsSection';
 
 import './home.css';
 
@@ -94,13 +94,13 @@ export default function Home() {
       </div>
 
       {/* New Our Services Section */}
-      <OurServicesSection />
+      <ServicesSection />
       
       {/* New Selected Works Section */}
-      <SelectedWorksSection />
+      <WorksSection />
 
       {/* New Free Features Section */}
-      <FreeFeaturesSection />
+      <FeaturesSection />
 
       {/* New Skills Section */}
       <SkillsSection />

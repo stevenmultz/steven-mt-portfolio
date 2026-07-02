@@ -1,0 +1,37 @@
+.brutalist-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  color: inherit;
+}
+
+.logo-symbol {
+  font-size: 1.2rem;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform-origin: center center;
+  position: relative;
+  top: 1px; /* Reduced from 3px to move it back up */
+}
+
+.logo-text {
+  font-family: var(--font-geist-pixel-square), sans-serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: inherit;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  top: 1px;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}

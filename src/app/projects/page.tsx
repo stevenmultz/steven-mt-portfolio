@@ -1,6 +1,6 @@
 "use client";
 
-import ProjectCard from '@/components/ProjectCard';
+import ProjectCard from '@/components/ui/ProjectCard';
 import './projects.css';
 import { useRef } from 'react';
 import gsap from 'gsap';
