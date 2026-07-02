@@ -39,6 +39,21 @@
   }
 }
 
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 4rem 0;
+  }
+  .skills-header {
+    margin-bottom: 2rem;
+  }
+  .skills-grid {
+    gap: 3rem;
+  }
+  .skills-lists-col {
+    gap: 2.5rem;
+  }
+}
+
 /* --- Tags Col --- */
 .skills-lists-col {
   width: 100%;

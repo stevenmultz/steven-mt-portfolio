@@ -16,11 +16,11 @@ export default function Logo({ iconOnly = false }: LogoProps) {
   };
 
   return (
-    <a href="/" onClick={handleClick} className="brutalist-logo" aria-label="Mulatama Studio">
+    <a href="/" onClick={handleClick} className="brutalist-logo" aria-label="mulatama">
       <span className="logo-symbol">
         <BitmapAsterisk size={18} />
       </span>
-      {!iconOnly && <span className="logo-text">MULA TAMA</span>}
+      {!iconOnly && <span className="logo-text">mulatama</span>}
     </a>
   );
 }

@@ -54,28 +54,36 @@ export default function InteractiveDotGrid() {
       const cols = Math.floor(canvas.width / spacing) + 1;
       const rows = Math.floor(canvas.height / spacing) + 1;
 
+      ctx.beginPath();
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
           const x = i * spacing;
           const y = j * spacing;
+          
+          let drawAsterisk = false;
+          let dist = hoverRadius + 1;
+          
+          // Only calculate square root and check distance if mouse is relatively close
+          if (mouse.x > -500 && Math.abs(mouse.x - x) < hoverRadius && Math.abs(mouse.y - y) < hoverRadius) {
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < hoverRadius) drawAsterisk = true;
+          }
 
-          const dx = mouse.x - x;
-          const dy = mouse.y - y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < hoverRadius) {
+          if (drawAsterisk) {
             // Draw Asterisk
             const extraScale = 1 + (1 - dist / hoverRadius) * 0.5; // Slight scale up near center
             ctx.font = `${Math.floor(12 * extraScale)}px monospace`;
             ctx.fillText('*', x, y + 2); // +2 for slight vertical adjustment
           } else {
-            // Draw Circle
-            ctx.beginPath();
+            // Add Circle to path
+            ctx.moveTo(x + baseSize, y);
             ctx.arc(x, y, baseSize, 0, Math.PI * 2);
-            ctx.fill();
           }
         }
       }
+      ctx.fill();
 
       animationFrameId = requestAnimationFrame(draw);
     };

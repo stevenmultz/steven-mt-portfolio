@@ -9,8 +9,8 @@ import GlobalCursor from "@/components/ui/GlobalCursor";
 import { GeistPixelSquare } from 'geist/font/pixel';
 
 export const metadata: Metadata = {
-  title: "Mulatama Studio | Portfolio",
-  description: "A space to create something. Portfolio of Mulatama Studio.",
+  title: "mulatama | Portfolio",
+  description: "A space to create something. Portfolio of mulatama.",
 };
 
 export const viewport = {

@@ -426,6 +426,13 @@
 
 /* Mobile Overrides for Cleaner Look */
 @media (max-width: 768px) {
+  .sticky-works-section {
+    padding-top: 5vh;
+  }
+  .sticky-header {
+    top: 2rem;
+    left: 4vw;
+  }
   .sticky-card-content {
     padding-bottom: 4vh;
   }

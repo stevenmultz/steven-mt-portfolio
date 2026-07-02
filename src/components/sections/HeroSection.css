@@ -241,7 +241,7 @@
   .editorial-trusted-by {
     position: absolute !important;
     top: auto !important;
-    bottom: 18vh !important;
+    bottom: 12vh !important;
     left: 5vw !important;
     right: auto !important;
     transform: none !important;
@@ -300,6 +300,16 @@
     transform: translateX(-50%) !important;
     font-size: var(--text-small-mobile) !important;
     width: 90vw !important;
+  }
+
+  .hero-center-portfolio-text {
+    top: 40% !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .hero-portfolio-text-fade {
+    font-size: 1rem !important;
   }
 
   .hero-center-logo {

@@ -260,4 +260,12 @@
   .meta-pill {
     font-size: var(--text-mini-mobile);
   }
+
+  .immersive-about-section {
+    padding: 4rem 0 6rem 0;
+  }
+
+  .immersive-about-container {
+    gap: 3rem;
+  }
 }

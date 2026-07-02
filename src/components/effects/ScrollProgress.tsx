@@ -12,8 +12,6 @@ if (typeof window !== 'undefined') {
 
 export default function ScrollProgress() {
   const manRef = useRef<HTMLDivElement>(null);
-  const [isScrolling, setIsScrolling] = useState(false);
-  const [scrollDirection, setScrollDirection] = useState(1);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
 
   useGSAP(() => {
@@ -40,14 +38,21 @@ export default function ScrollProgress() {
       start: "top top",
       end: "max", 
       onUpdate: (self) => {
+        if (!manRef.current) return;
         if (!isDragging) {
           gsap.to(manRef.current, { x: self.progress * 80, duration: 0.1, ease: 'none', overwrite: 'auto' });
         }
-        setScrollDirection(self.direction);
-        setIsScrolling(true);
+        
+        // Update DOM classes directly instead of React state
+        const iconDiv = manRef.current.querySelector('.running-anim-target') as HTMLDivElement;
+        if (iconDiv) {
+          iconDiv.style.transform = `scaleX(${self.direction})`;
+          iconDiv.classList.add('running-anim');
+        }
+
         if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
         scrollTimeout.current = setTimeout(() => {
-          setIsScrolling(false);
+          if (iconDiv) iconDiv.classList.remove('running-anim');
         }, 150);
       }
     });
@@ -96,9 +101,8 @@ export default function ScrollProgress() {
         }}
       >
         <div 
-          className={isScrolling ? 'running-anim' : ''}
+          className="running-anim-target"
           style={{
-            transform: `scaleX(${scrollDirection})`,
             transition: 'transform 0.2s ease',
             display: 'flex'
           }}

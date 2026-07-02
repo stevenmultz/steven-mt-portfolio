@@ -38,7 +38,7 @@ const ROLES_DATA = [
     duration: "Present",
     timeline: "Feb 2025 - Present",
     description: "Engineered bespoke, interactive web solutions and custom architectures across JavaScript and Shopify ecosystems. Managed end-to-end project lifecycles, translating high-end UI/UX designs into fully functional platforms independently.",
-    icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'><text x='50%' y='50%' font-family='sans-serif' font-weight='900' font-size='20' fill='%23000' dominant-baseline='middle' text-anchor='middle'>MULATAMA</text></svg>"
+    icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'><text x='50%' y='50%' font-family='sans-serif' font-weight='900' font-size='20' fill='%23000' dominant-baseline='middle' text-anchor='middle'>mulatama</text></svg>"
   },
   {
     id: 1,

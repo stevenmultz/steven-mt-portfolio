@@ -53,9 +53,23 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 0.2, scale: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
     );
 
-    gsap.fromTo(['.chosen-by-anim'],
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 7.5, ease: 'power3.out' }
+    // Entrance sequence on load
+    // 1. Logo
+    gsap.fromTo('.hero-portfolio-logo-zoom',
+      { opacity: 0, scale: 0 },
+      { opacity: 1, scale: 1, duration: 0.8, delay: 5.8, ease: 'back.out(1.5)' }
+    );
+
+    // 2. Text "a portfolio by steven mulya"
+    gsap.fromTo('.hero-portfolio-text-fade',
+      { opacity: 0, y: 15 },
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 6.0, ease: 'power3.out' }
+    );
+
+    // 3. "worked with"
+    gsap.fromTo('.chosen-by-anim',
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 1.0, delay: 6.4, ease: 'power3.out' }
     );
 
     gsap.fromTo('.hero-bottom-bar', 

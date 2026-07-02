@@ -21,13 +21,6 @@ export default function CursorBackground() {
 
   return (
     <>
-      <svg style={{ position: 'absolute', width: 0, height: 0 }} aria-hidden="true">
-        <filter id="liquid-distortion">
-          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
       <style>{`
         @keyframes topo-scroll {
           0% { background-position: 0px 0px; }
@@ -64,7 +57,6 @@ export default function CursorBackground() {
             height: 'calc(100vh + 100px)',
             backgroundImage: `url('/topography.svg')`,
             opacity: 0.15,
-            filter: 'url(#liquid-distortion)',
             transform: 'translate(calc(var(--mouse-x) * -0.05), calc(var(--mouse-y) * -0.05))',
             transition: 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
           }}

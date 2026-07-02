@@ -226,6 +226,11 @@ p {
   .type-heading-lg { font-size: var(--text-heading-lg-mobile); }
   .type-title { font-size: var(--text-title-mobile); }
   .type-hero { font-size: var(--text-hero-mobile); }
+
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
 }
 
 /* Animations */

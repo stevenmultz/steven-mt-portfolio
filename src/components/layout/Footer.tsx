@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="footer-simple">
       <div className="footer-center-content">
         <h2 className="footer-title-massive" style={{ fontFamily: "var(--font-geist-pixel-square), sans-serif", fontWeight: 'bold', WebkitFontSmoothing: 'none', letterSpacing: '2px' }}>
-          MULA TAMA
+          mulatama
         </h2>
         <div className="footer-credits-center">
           a portfolio by <span style={{ fontFamily: "var(--font-geist-pixel-square), sans-serif", fontWeight: 'bold' }}>steven mulya</span>
