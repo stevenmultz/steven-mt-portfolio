@@ -33,7 +33,7 @@
 
 .footer-credits-center {
   font-family: var(--font-body);
-  font-size: var(--text-body-desktop);
+  font-size: var(--font-size-body-desktop);
   color: var(--color-text-light);
   text-transform: uppercase;
   letter-spacing: 0.2em;

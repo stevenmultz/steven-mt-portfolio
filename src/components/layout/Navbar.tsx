@@ -278,7 +278,7 @@ export default function Navbar() {
             <span className="nav-link-text">Projects</span>
           </a>
           <a href="#features" className={`mobile-nav-link hover-text-red ${activeSection === 'features' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#features')}>
-            <span className="nav-link-text">Exploration</span>
+            <span className="nav-link-text">Explore</span>
           </a>
           <a href="#contact" className={`mobile-nav-link hover-text-purple ${activeSection === 'contact' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#contact')}>
             <span className="nav-link-text">Contact</span>

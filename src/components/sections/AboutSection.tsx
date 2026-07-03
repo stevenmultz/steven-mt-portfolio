@@ -164,11 +164,11 @@ export default function AboutSection() {
           {/* Left Column: Header + Index List (Sticky) */}
           <div className="about-left-col">
             <div className="about-left-sticky">
-              <div className="immersive-about-header" style={{ marginBottom: '1.5rem' }}>
-                <div className="section-header-top left-col-anim" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+              <div className="immersive-about-header" style={{ marginBottom: 'var(--spacing-5)' }}>
+                <div className="section-header-top left-col-anim" style={{ marginBottom: 'var(--spacing-4)', opacity: 0.5 }}>
                   <span className="section-header-label type-label">Work Experience</span>
                 </div>
-                <h2 className="left-col-anim" style={{ marginBottom: '1.5rem', color: '#fff', fontSize: 'var(--text-heading-md-desktop)', fontFamily: 'var(--font-heading)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px currentColor', letterSpacing: '2px', lineHeight: 1.1 }}>
+                <h2 className="left-col-anim" style={{ marginBottom: 'var(--spacing-5)', color: 'var(--color-text)', fontSize: 'var(--font-size-h3-desktop)', fontFamily: 'var(--font-heading)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px currentColor', letterSpacing: '2px', lineHeight: 1.1 }}>
                   Professional Journey
                 </h2>
               </div>
@@ -184,7 +184,7 @@ export default function AboutSection() {
                 >
                   <span className="index-number" style={{ marginBottom: '0.25rem' }}>{item.timeline}</span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    <h3 className="index-title" style={{ fontSize: 'var(--text-body-desktop)' }}>
+                    <h3 className="index-title" style={{ fontSize: 'var(--font-size-body-desktop)' }}>
                       {item.role}
                     </h3>
                   </div>
@@ -213,7 +213,7 @@ export default function AboutSection() {
                     <span className="meta-pill">{item.timeline}</span>
                     <span className="meta-pill outline">{item.duration}</span>
                   </div>
-                  <p className="content-description type-body" style={{ color: 'rgba(255, 255, 255, 0.7)', lineHeight: 1.6 }}>{item.description}</p>
+                  <p className="content-description type-body" style={{ color: 'var(--text-opacity-light)', lineHeight: 1.6 }}>{item.description}</p>
                 </div>
               </div>
             ))}

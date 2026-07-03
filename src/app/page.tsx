@@ -28,7 +28,7 @@ export default function Home() {
     ScrollTrigger.create({
       trigger: masterPinRef.current,
       start: 'top top',
-      end: '+=1000%', // Sync with HeroSection to keep pinned during entire timeline
+      end: '+=1000%', // Sync with HeroSection to keep pinned during timeline
       pin: true,
       pinSpacing: true,
       refreshPriority: 10, 
@@ -71,8 +71,6 @@ export default function Home() {
     gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
     });
-
-    gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();

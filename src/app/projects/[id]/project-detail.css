@@ -1,23 +1,23 @@
 .project-detail {
-  padding-bottom: var(--spacing-xxl);
+  padding-bottom: var(--spacing-16);
 }
 
 .project-header {
-  padding-top: var(--spacing-xl);
-  margin-bottom: var(--spacing-xl);
+  padding-top: var(--spacing-10);
+  margin-bottom: var(--spacing-10);
 }
 
 .project-header h1 {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-6);
 }
 
 .project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-xl);
+  gap: var(--spacing-10);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-4) 0;
 }
 
 .meta-item {
@@ -46,8 +46,8 @@
 .project-hero-image {
   width: 100%;
   max-width: 1400px;
-  margin: 0 auto var(--spacing-xxl);
-  padding: 0 var(--spacing-lg);
+  margin: 0 auto var(--spacing-16);
+  padding: 0 var(--spacing-6);
 }
 
 .image-placeholder-large {
@@ -60,7 +60,7 @@
 .content-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--spacing-xl);
+  gap: var(--spacing-10);
   max-width: 900px;
   margin: 0 auto;
 }
@@ -68,13 +68,13 @@
 @media (min-width: 768px) {
   .content-grid {
     grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xxl);
+    gap: var(--spacing-16);
   }
 }
 
 .content-block h2 {
   font-size: 1.5rem;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-4);
 }
 
 .content-block p {

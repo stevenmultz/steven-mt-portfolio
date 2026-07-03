@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: var(--spacing-xxl);
+  padding-top: var(--spacing-16);
   overflow-x: hidden;
   width: 100%;
 }
@@ -26,7 +26,7 @@
   top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: var(--text-hero-lg-desktop);
+  font-size: var(--font-size-h1-desktop);
   font-weight: 900;
   color: var(--color-border);
   opacity: 0.2;
@@ -51,7 +51,7 @@
 .hero-text-left {
   right: calc(50vw + 8vw);
   text-align: right;
-  font-size: var(--text-heading-lg-desktop);
+  font-size: var(--font-size-h2-desktop);
   white-space: nowrap;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -60,7 +60,7 @@
 .hero-text-right {
   left: calc(50vw + 8vw);
   text-align: left;
-  font-size: var(--text-heading-lg-desktop);
+  font-size: var(--font-size-h2-desktop);
   white-space: nowrap;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -90,7 +90,7 @@
 .hero-bottom-col:nth-child(4) { justify-content: flex-start; text-align: left; }
 
 .hero-bottom-value {
-  font-size: var(--text-mini-desktop);
+  font-size: var(--font-size-mini-desktop);
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   font-family: var(--font-body);
@@ -182,7 +182,7 @@
   }
 
   .mobile-absolute-subtitle {
-    font-size: var(--text-micro-mobile) !important;
+    font-size: var(--font-size-micro-mobile) !important;
     letter-spacing: 0.25em !important;
     font-weight: 600 !important;
     color: white !important;
@@ -190,7 +190,7 @@
   }
 
   .mobile-absolute-name {
-    font-size: var(--text-heading-lg-mobile) !important;
+    font-size: var(--font-size-h2-mobile) !important;
     letter-spacing: -0.03em !important;
     line-height: 1 !important;
     font-weight: 900 !important;
@@ -198,13 +198,13 @@
   }
 
   .mobile-hero-subtitle {
-    font-size: var(--text-body-mobile);
+    font-size: var(--font-size-body-mobile);
     letter-spacing: 0.25em;
     font-weight: 600;
   }
 
   .mobile-hero-title {
-    font-size: var(--text-heading-md-mobile);
+    font-size: var(--font-size-h3-mobile);
     letter-spacing: -0.03em;
     line-height: 1;
     font-weight: 900;
@@ -225,7 +225,7 @@
   .mobile-bottom-value {
     flex: 1;
     text-align: center !important;
-    font-size: var(--text-micro-mobile) !important;
+    font-size: var(--font-size-micro-mobile) !important;
     color: rgba(255, 255, 255, 0.8) !important;
     text-decoration: none !important;
     font-family: var(--font-body) !important;
@@ -254,18 +254,18 @@
   }
 
   .editorial-trusted-by > div:first-child {
-    font-size: var(--text-mini-mobile) !important;
+    font-size: var(--font-size-mini-mobile) !important;
     text-align: left !important;
   }
 
   .editorial-trusted-by > a {
-    font-size: var(--text-label-mobile) !important;
+    font-size: var(--font-size-small-mobile) !important;
     text-align: left !important;
     justify-content: flex-start !important;
   }
 
   .editorial-trusted-by > div:last-child {
-    font-size: var(--text-mini-mobile) !important;
+    font-size: var(--font-size-mini-mobile) !important;
     text-align: left !important;
   }
 
@@ -283,7 +283,7 @@
     transform: translateX(-50%) !important;
     text-align: center !important;
     width: 90vw !important;
-    font-size: var(--text-small-mobile) !important;
+    font-size: var(--font-size-small-mobile) !important;
   }
 
   .editorial-welcome-text > div {
@@ -298,7 +298,7 @@
     top: auto !important;
     bottom: 12vh !important;
     transform: translateX(-50%) !important;
-    font-size: var(--text-small-mobile) !important;
+    font-size: var(--font-size-small-mobile) !important;
     width: 90vw !important;
   }
 
@@ -375,54 +375,7 @@
   100% { transform: translate(-50%, -50%) }
 }
 
-/* Scattered images */
-.scatter-wrapper {
-  position: absolute;
-  opacity: 0;
-  scale: 0;
-  z-index: 4;
-  cursor: grab;
-}
-
-.scatter-wrapper:active {
-  cursor: grabbing;
-}
-
-.scatter-wrapper:active .scatter-label {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scatter-img {
-  width: 100%;
-  height: auto;
-  border-radius: 0;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-  object-fit: cover;
-  pointer-events: none; /* Let wrapper handle drag */
-  display: block;
-}
-
-.scatter-label {
-  position: absolute;
-  bottom: -35px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-10px);
-  background: rgba(0,0,0,0.85);
-  color: white;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: var(--text-mini);
-  white-space: normal;
-  text-align: center;
-  width: max-content;
-  max-width: 220px;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.2s ease;
-  z-index: 10;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
+/* Marquee logic completely removed as per user request */
 
 /* Grid Layout for Projects */
 .project-grid-container {
@@ -471,7 +424,7 @@
   color: white;
   padding: 6px 10px;
   border-radius: 4px;
-  font-size: var(--text-mini);
+  font-size: var(--font-size-mini-desktop);
   white-space: normal;
   text-align: center;
   width: max-content;
@@ -543,7 +496,7 @@
 }
 
 .grad-year-badge {
-  font-size: var(--text-micro-desktop);
+  font-size: var(--font-size-micro-desktop);
   font-weight: 800;
   letter-spacing: 0.15em;
   color: #000;
@@ -555,7 +508,7 @@
 }
 
 .grad-clean-title {
-  font-size: var(--text-heading-sm-desktop);
+  font-size: var(--font-size-h4-desktop);
   font-weight: 800;
   color: white;
   margin-bottom: 0.3rem;
@@ -565,7 +518,7 @@
 }
 
 .grad-clean-sub {
-  font-size: var(--text-mini-desktop);
+  font-size: var(--font-size-mini-desktop);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.7);
   letter-spacing: 0.1em;
@@ -582,7 +535,7 @@
     max-width: 130px !important;
   }
   .scatter-label {
-    font-size: var(--text-micro-mobile);
+    font-size: var(--font-size-micro-mobile);
     padding: 4px 6px;
     bottom: -25px;
   }
@@ -620,4 +573,14 @@
   font-size: var(--text-hero-giant-desktop);
   color: #fff; /* Pure white creates perfect color inversion */
   opacity: 1; /* Full opacity for strong inversion */
+}
+
+/* --- Refactored Inline Styles --- */
+.hero-intro-text-line {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  font-weight: 500;
 }

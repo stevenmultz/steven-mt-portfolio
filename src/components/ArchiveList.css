@@ -1,6 +1,6 @@
 .archive-list-interactive {
   border-top: 1px solid var(--color-border);
-  margin-top: var(--spacing-xl);
+  margin-top: var(--spacing-10);
 }
 
 .archive-item-interactive {
@@ -22,7 +22,7 @@
 
 .archive-header {
   display: flex;
-  padding: var(--spacing-lg) 0;
+  padding: var(--spacing-6) 0;
   align-items: center;
 }
 
@@ -57,7 +57,7 @@
 }
 
 .archive-details-content {
-  padding: 0 5% var(--spacing-lg) 20%;
+  padding: 0 5% var(--spacing-6) 20%;
   font-size: 1rem;
   line-height: 1.6;
   max-width: 800px;
@@ -86,7 +86,7 @@
     width: 15%;
     position: absolute;
     right: 0;
-    top: var(--spacing-lg);
+    top: var(--spacing-6);
   }
   .archive-item-interactive {
     position: relative;

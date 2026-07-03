@@ -1,42 +1,39 @@
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
 export default function HeroVideoBackground() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFading, setIsFading] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
-    let fadeOutTimeoutId: NodeJS.Timeout;
-    let changeIndexTimeoutId: NodeJS.Timeout;
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
+    }, 3000); // 3 seconds per video
 
-    if (videoRef.current) {
-      videoRef.current.src = projects[currentIndex].video;
-      videoRef.current.play().catch(err => console.log("Video play failed:", err));
-      
-      // Fade in
-      setIsFading(false);
-      
-      // Schedule next video
-      changeIndexTimeoutId = setTimeout(() => {
-        // Start fading out
-        setIsFading(true);
-        
-        // Change index after fade out completes (800ms)
-        fadeOutTimeoutId = setTimeout(() => {
-          setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
-        }, 800);
-        
-      }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const nextIndex = (currentIndex + 1) % projects.length;
+    
+    // Ensure current video is playing
+    const currentVideo = videoRefs.current[currentIndex];
+    if (currentVideo) {
+      currentVideo.play().catch(e => console.log("Play error:", e));
     }
 
-    return () => {
-      clearTimeout(changeIndexTimeoutId);
-      clearTimeout(fadeOutTimeoutId);
-    };
+    // Pre-play next video slightly before transition to avoid lag
+    const preplayTimeout = setTimeout(() => {
+      const nextVideo = videoRefs.current[nextIndex];
+      if (nextVideo) {
+        nextVideo.play().catch(e => console.log("Pre-play error:", e));
+      }
+    }, 2000);
+
+    return () => clearTimeout(preplayTimeout);
   }, [currentIndex]);
 
   return (
@@ -50,33 +47,48 @@ export default function HeroVideoBackground() {
       overflow: 'hidden',
       backgroundColor: '#000'
     }}>
-      <style>{`
-        @keyframes fadeInSmooth {
-          0% { opacity: 0; }
-          100% { opacity: 1; }
+      {/* 
+        Render ALL videos simultaneously, but PAUSE inactive ones. 
+        Only the active video gets opacity: 0.7, others get 0.
+        This provides a zero-buffering crossfade while saving CPU.
+      */}
+      {projects.map((project, index) => {
+        const isActive = index === currentIndex;
+        const isNext = index === (currentIndex + 1) % projects.length;
+        const isPrev = index === (currentIndex - 1 + projects.length) % projects.length;
+
+        // Only render active, next, or just-faded-out videos to save memory
+        if (!isActive && !isNext && !isPrev) {
+          return null;
         }
-        @keyframes slideUpIn {
-          0% { opacity: 0; transform: translateY(30px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
+
+        return (
+          <video
+            key={project.name || index}
+            ref={(el) => {
+              videoRefs.current[index] = el;
+            }}
+            src={project.video}
+            muted
+            loop
+            playsInline
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              opacity: isActive ? 0.7 : 0,
+              transition: 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)',
+              willChange: 'opacity',
+              zIndex: isActive ? 1 : 0,
+            }}
+          />
+        );
+      })}
       
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          opacity: isFading ? 0 : 0.7,
-          transition: 'opacity 0.8s ease-in-out',
-          filter: 'grayscale(100%)'
-        }}
-      />
-      
+      {/* Overlay with Gradient */}
       <div style={{
         position: 'absolute',
         top: 0,
@@ -105,7 +117,7 @@ export default function HeroVideoBackground() {
         {/* worked with */}
         <div style={{ 
           opacity: 0.6, 
-          fontSize: 'clamp(0.45rem, 1vw, 0.65rem)',
+          fontSize: 'var(--font-size-mini-desktop)',
           letterSpacing: '0.05em',
           fontWeight: 500,
           marginBottom: '0.4rem',
@@ -114,57 +126,66 @@ export default function HeroVideoBackground() {
           worked with
         </div>
 
-        {/* Link Text */}
-        <a 
-          href={projects[currentIndex].url}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '0.4rem', 
-            fontWeight: 800,
-            fontSize: 'clamp(0.6rem, 1.2vw, 0.9rem)',
-            letterSpacing: '0.05em',
-            color: 'white',
-            textDecoration: 'none',
-            transition: 'color 0.3s ease, transform 0.3s ease, opacity 0.8s ease-in-out',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            opacity: isFading ? 0 : 1,
-            textAlign: 'right'
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.color = 'var(--color-blue)';
-            e.currentTarget.style.transform = 'translateX(-4px)'; // Move left on hover since it's right-aligned
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.color = 'white';
-            e.currentTarget.style.transform = 'translateX(0)';
-          }}
-        >
-          {projects[currentIndex].logo && (
-            <img 
-              src={projects[currentIndex].logo} 
-              alt={`${projects[currentIndex].name} logo`} 
-              style={{ 
-                height: '1.2em', 
-                width: 'auto', 
-                objectFit: 'contain',
-                filter: 'brightness(0) invert(1)'
-              }} 
-            />
-          )}
-          <span>{projects[currentIndex].name}</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-            <path d="M7 17l9.2-9.2M17 17V7H7"/>
-          </svg>
-        </a>
+        {/* Dynamic Project Content (Fades in/out on index change) */}
+        <div style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+          {projects.map((project, index) => {
+            const isActive = index === currentIndex;
+            return (
+              <a 
+                key={project.name || index}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '0.4rem', 
+                  fontWeight: 800,
+                  fontSize: 'var(--font-size-small-desktop)',
+                  letterSpacing: '0.05em',
+                  color: 'white',
+                  textDecoration: 'none',
+                  transition: 'opacity 1s ease-in-out',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  position: isActive ? 'relative' : 'absolute',
+                  opacity: isActive ? 1 : 0,
+                  pointerEvents: isActive ? 'auto' : 'none',
+                  textAlign: 'right',
+                  right: 0
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.color = 'var(--color-blue)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.color = 'white';
+                }}
+              >
+                {project.logo && (
+                  <img 
+                    src={project.logo} 
+                    alt={`${project.name} logo`} 
+                    style={{ 
+                      height: '1.2em', 
+                      width: 'auto', 
+                      objectFit: 'contain',
+                      filter: 'brightness(0) invert(1)'
+                    }} 
+                  />
+                )}
+                <span>{project.name}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                  <path d="M7 17l9.2-9.2M17 17V7H7"/>
+                </svg>
+              </a>
+            );
+          })}
+        </div>
 
         {/* to elevate their digital presence */}
         <div style={{ 
           fontWeight: 400,
-          fontSize: 'clamp(0.45rem, 1vw, 0.65rem)',
+          fontSize: 'var(--font-size-mini-desktop)',
           letterSpacing: '0.15em',
           opacity: 0.7,
           marginTop: '0.8rem', // Increased distance
@@ -172,7 +193,6 @@ export default function HeroVideoBackground() {
         }}>
           to elevate their digital presence
         </div>
-
 
       </div>
     </div>

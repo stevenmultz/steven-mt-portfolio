@@ -8,7 +8,7 @@
 }
 
 .logo-symbol {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   color: inherit;
   display: inline-flex;
   align-items: center;
@@ -20,8 +20,8 @@
 }
 
 .logo-text {
-  font-family: var(--font-geist-pixel-square), sans-serif;
-  font-size: 1.15rem;
+  font-family: var(--font-peanut-money);
+  font-size: 1.5rem;
   font-weight: bold;
   letter-spacing: 0.05em;
   color: inherit;

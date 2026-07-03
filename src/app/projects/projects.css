@@ -1,31 +1,31 @@
 .projects-page {
-  padding-top: var(--spacing-xxl);
-  padding-bottom: var(--spacing-xxl);
+  padding-top: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
 }
 
 /* Capabilities Hero */
 .projects-hero {
   max-width: 800px;
-  margin-bottom: var(--spacing-xxl);
+  margin-bottom: var(--spacing-16);
 }
 
 .proj-hero-title {
   font-size: 4rem;
   letter-spacing: -0.02em;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-4);
 }
 
 .proj-hero-subtitle {
   font-size: 1.5rem;
   color: var(--color-text-light);
   line-height: 1.5;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-10);
 }
 
 .capabilities-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-2);
 }
 
 .cap-pill {
@@ -41,12 +41,12 @@
 /* Social Feed / Pinterest Masonry Layout */
 .masonry-grid {
   columns: 5 200px;
-  column-gap: var(--spacing-md);
+  column-gap: var(--spacing-4);
 }
 
 .masonry-item {
   break-inside: avoid;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-4);
 }
 
 /* Make images inside cards fill masonry height organically */

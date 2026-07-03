@@ -17,7 +17,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: var(--spacing-xxl);
+  padding-top: var(--spacing-16);
 }
 
 .hero-bg-text {
@@ -80,7 +80,7 @@
   align-items: flex-start;
   padding: 0 4vw;
   flex-wrap: wrap; /* for mobile */
-  gap: var(--spacing-xl);
+  gap: var(--spacing-10);
 }
 
 .hero-title {
@@ -138,7 +138,7 @@
 
 /* Intro Section Restructure - Huge Typography */
 .intro-huge-layout {
-  padding-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-10);
 }
 
 .huge-name {
@@ -179,7 +179,7 @@
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-10);
 }
 
 .hero-punchy-copy strong {
@@ -245,9 +245,9 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: var(--spacing-xxl);
+  gap: var(--spacing-16);
   border-top: 1px solid var(--color-border);
-  padding-top: var(--spacing-xl);
+  padding-top: var(--spacing-10);
   flex-wrap: wrap;
 }
 
@@ -274,8 +274,8 @@
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-xxl);
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-16);
 }
 
 .bento-card {
@@ -307,13 +307,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-10);
   color: white;
 }
 
 .bento-card h3 {
   font-size: 1.25rem;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-2);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -335,8 +335,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: var(--spacing-xxl);
-  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-16);
+  padding-bottom: var(--spacing-4);
 }
 
 .view-all-link {

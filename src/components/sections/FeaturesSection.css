@@ -130,7 +130,7 @@
     aspect-ratio: 16/9; /* Much more natural than 2.5/1 */
   }
   .ff-item-title {
-    font-size: var(--text-intro-mobile); /* Larger for title */
+    font-size: var(--font-size-h5-mobile); /* Larger for title */
   }
   .ff-locked-overlay span {
     font-size: var(--text-mini-mobile);

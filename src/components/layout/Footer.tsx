@@ -8,11 +8,11 @@ export default function Footer() {
   return (
     <footer className="footer-simple">
       <div className="footer-center-content">
-        <h2 className="footer-title-massive" style={{ fontFamily: "var(--font-geist-pixel-square), sans-serif", fontWeight: 'bold', WebkitFontSmoothing: 'none', letterSpacing: '2px' }}>
+        <h2 className="footer-title-massive" style={{ fontFamily: "var(--font-peanut-money)", fontWeight: 'bold', WebkitFontSmoothing: 'none', letterSpacing: '2px' }}>
           mulatama
         </h2>
         <div className="footer-credits-center">
-          a portfolio by <span style={{ fontFamily: "var(--font-geist-pixel-square), sans-serif", fontWeight: 'bold' }}>steven mulya</span>
+          a portfolio by <span style={{ fontFamily: "var(--font-peanut-money)", fontWeight: 'bold' }}>steven mulya</span>
         </div>
         <div className="footer-copyright-center">
           &copy; {currentYear}

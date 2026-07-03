@@ -20,7 +20,7 @@
 
 .minimal-list-title {
   display: block;
-  font-size: var(--text-small-desktop);
+  font-size: var(--font-size-small-desktop);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.4);
@@ -28,7 +28,7 @@
 }
 
 .roles-headline {
-  font-size: var(--text-heading-sm-desktop);
+  font-size: var(--font-size-h4-desktop);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -124,7 +124,7 @@
 
 .index-number {
   font-family: var(--font-body);
-  font-size: var(--text-mini-desktop);
+  font-size: var(--font-size-mini-desktop);
   color: #a8a8a8;
   letter-spacing: 0.1em;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -136,7 +136,7 @@
 }
 
 .index-title {
-  font-size: var(--text-small-desktop);
+  font-size: var(--font-size-small-desktop);
   font-weight: 400;
   margin: 0;
   color: #a8a8a8;
@@ -184,7 +184,7 @@
 }
 
 .content-company {
-  font-size: var(--text-body-desktop);
+  font-size: var(--font-size-body-desktop);
   font-weight: 500;
   margin: 0 0 1rem 0;
   color: #fff;
@@ -202,7 +202,7 @@
 
 .meta-pill {
   font-family: var(--font-body);
-  font-size: var(--text-micro-desktop);
+  font-size: var(--font-size-micro-desktop);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.3rem 0.6rem;
@@ -217,7 +217,7 @@
 }
 
 .content-description {
-  font-size: var(--text-mini-desktop);
+  font-size: var(--font-size-mini-desktop);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.6);
   max-width: 90%;
@@ -250,15 +250,15 @@
   }
 
   .content-company {
-    font-size: var(--text-body-mobile);
+    font-size: var(--font-size-body-mobile);
   }
   
   .content-description {
-    font-size: var(--text-small-mobile);
+    font-size: var(--font-size-small-mobile);
   }
   
   .meta-pill {
-    font-size: var(--text-mini-mobile);
+    font-size: var(--font-size-mini-mobile);
   }
 
   .immersive-about-section {

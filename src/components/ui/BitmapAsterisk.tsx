@@ -88,9 +88,26 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
       animationFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          if (!animationFrameId) draw();
+        } else {
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = 0;
+          }
+        }
+      },
+      { threshold: 0 }
+    );
 
-    return () => cancelAnimationFrame(animationFrameId);
+    observer.observe(canvas);
+
+    return () => {
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+    };
   }, [size, color]);
 
   return (

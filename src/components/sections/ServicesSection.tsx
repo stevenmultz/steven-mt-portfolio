@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -9,52 +9,94 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SERVICE_VIDEOS = [
-  "/website-service.mp4",
-  "/website-service-2.mp4",
-  "/mobile-service.mp4",
-  "/mobile-service-2.mp4"
+const ROADMAP_DATA = [
+  { 
+    id: "01",
+    title: "Planning", 
+    desc: "Strategic technology planning and digital consulting to help businesses build scalable and future-ready solutions.",
+    image: "/split-bill.jpg"
+  },
+  { 
+    id: "02",
+    title: "Design", 
+    desc: "Creative direction and user-centered design that transform ideas into engaging digital experiences.",
+    image: "/weatherstation.jpg"
+  },
+  { 
+    id: "03",
+    title: "Develop", 
+    desc: "Custom web development focused on performance, scalability, and seamless functionality.",
+    image: "/videotron-jetson.jpg"
+  },
+  { 
+    id: "04",
+    title: "Launch", 
+    desc: "Comprehensive testing and deployment to ensure every product is reliable, secure, and ready for launch.",
+    image: "/mechanical-trigger.jpg"
+  },
+  { 
+    id: "05",
+    title: "Maintenance", 
+    desc: "Ongoing maintenance, optimization, and technical support to ensure long-term system stability and growth.",
+    image: "/videotron-deadpanel.jpg"
+  }
 ];
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsTransitioning(true);
-      
-      setTimeout(() => {
-        setActiveVideoIndex((prev) => (prev + 1) % SERVICE_VIDEOS.length);
-        
-        setTimeout(() => {
-          setIsTransitioning(false);
-        }, 100);
-      }, 500); // 500ms for curtain to close
-
-    }, 5000); // 5 seconds interval
-    return () => clearInterval(interval);
-  }, []);
 
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    // Services Split Layout Animation
-    gsap.fromTo('.services-video-col',
-      { opacity: 0, x: -50 },
-      { opacity: 1, x: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.services-split-layout', start: 'top 75%' } }
-    );
-
-    const serviceItems = gsap.utils.toArray('.services-list-col h3, .service-list-item');
-    gsap.fromTo(serviceItems,
-      { opacity: 0, x: 50 },
-      { opacity: 1, x: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.services-split-layout', start: 'top 75%' } }
-    );
+    // Header animation
     gsap.fromTo('.works-label-anim', 
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } }
     );
+
+    // Roadmap Line animation
+    const roadmapContainer = containerRef.current.querySelector('.roadmap-container');
+    if (roadmapContainer) {
+      // Animate line progress
+      gsap.to('.roadmap-line-progress', {
+        height: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: roadmapContainer,
+          start: 'top 30%',
+          end: 'bottom 70%',
+          scrub: true
+        }
+      });
+
+      // Animate each node
+      const nodes = gsap.utils.toArray('.roadmap-node');
+      nodes.forEach((node: any) => {
+        // Dot activation
+        const dot = node.querySelector('.roadmap-dot');
+        ScrollTrigger.create({
+          trigger: node,
+          start: 'top 60%',
+          onEnter: () => dot.classList.add('active'),
+          onLeaveBack: () => dot.classList.remove('active'),
+        });
+
+        // Content fade & slide
+        gsap.fromTo(node, 
+          { opacity: 0, y: 50 },
+          { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.8, 
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: node,
+              start: 'top 75%'
+            }
+          }
+        );
+      });
+    }
 
   }, { scope: containerRef });
 
@@ -68,55 +110,31 @@ export default function ServicesSection() {
           <AnimatedText text="Services & Solutions" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
-        {/* Services Section Split Layout */}
-        <div className="services-split-layout">
-          <div className="services-video-col">
-            <div className="services-video-wrapper">
-              {SERVICE_VIDEOS.map((src, index) => (
-                <video 
-                  key={src}
-                  src={src} 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className={`services-video ${index === activeVideoIndex ? 'active' : ''}`}
-                />
-              ))}
-              
-              {/* TV Curtain Transition Elements */}
-              <div className={`tv-curtain-container ${isTransitioning ? 'closed' : ''}`}>
-                <div className="tv-curtain tv-curtain-top"></div>
-                <div className="tv-curtain tv-curtain-bottom"></div>
-              </div>
-            </div>
-            <div className="services-video-progress-container">
-              {SERVICE_VIDEOS.map((_, index) => (
-                <div key={index} className="services-video-progress-slot">
-                  {index < activeVideoIndex && <div style={{ width: '100%', height: '100%', backgroundColor: '#fff' }} />}
-                  {index === activeVideoIndex && <div className="services-video-progress-bar"></div>}
-                </div>
-              ))}
-            </div>
+        {/* Roadmap Map Layout */}
+        <div className="roadmap-container">
+          <div className="roadmap-line">
+            <div className="roadmap-line-progress"></div>
           </div>
           
-          <div className="services-list-col">
-            <h3 style={{ fontSize: 'var(--text-body-desktop)', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.05em', margin: 0, marginBottom: '1.5rem' }}>Areas of Focus</h3>
-            <div className="service-list-container" style={{ marginTop: 0 }}>
-              {[
-                { label: "Tech Strategy", desc: "Strategic technology planning and digital consulting to help businesses build scalable and future-ready solutions." },
-                { label: "Creative Concept", desc: "Creative direction and user-centered design that transform ideas into engaging digital experiences." },
-                { label: "Web Development", desc: "Custom web development focused on performance, scalability, and seamless functionality." },
-                { label: "Deployment & QA", desc: "Comprehensive testing and deployment to ensure every product is reliable, secure, and ready for launch." },
-                { label: "System Support", desc: "Ongoing maintenance, optimization, and technical support to ensure long-term system stability and growth." }
-              ].map((service, index) => (
-                <div key={index} className="service-list-item">
-                  <span className="service-label-pill">{service.label}</span>
-                  <p className="service-desc-text">{service.desc}</p>
-                </div>
-              ))}
+          {ROADMAP_DATA.map((item) => (
+            <div key={item.id} className="roadmap-node">
+              <div className="roadmap-dot"></div>
+              
+              <div className="roadmap-content">
+                <div className="roadmap-step-num">{item.id}</div>
+                <h3 className="roadmap-title">{item.title}</h3>
+                <p className="roadmap-desc">{item.desc}</p>
+              </div>
+              
+              <div className="roadmap-image-wrapper">
+                <img 
+                  src={item.image} 
+                  alt={item.title} 
+                  className="roadmap-image"
+                />
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
