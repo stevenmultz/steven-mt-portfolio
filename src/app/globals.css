@@ -48,6 +48,27 @@
 }
 
 @font-face {
+  font-family: 'DigitalDisco';
+  src: url('/DigitalDisco.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'KiwiSoda';
+  src: url('/KiwiSoda.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'DigitalDisco-Thin';
+  src: url('/DigitalDisco-Thin.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
   font-family: 'LitterLover';
   src: url('/LitterLover.ttf') format('truetype');
   font-weight: normal;
@@ -93,6 +114,9 @@
   --font-retro-space: 'RetroSpace', sans-serif;
   --font-smalle: 'Smalle', sans-serif;
   --font-peanut-money: 'PeanutMoney', sans-serif;
+  --font-digital-disco: 'DigitalDisco', sans-serif;
+  --font-digital-disco-thin: 'DigitalDisco-Thin', sans-serif;
+  --font-kiwi-soda: 'KiwiSoda', sans-serif;
 
   --color-accent: #ff4500;
   --text-opacity-light: rgba(255, 255, 255, 0.7);

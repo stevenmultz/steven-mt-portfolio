@@ -12,32 +12,32 @@ if (typeof window !== 'undefined') {
 const ROADMAP_DATA = [
   { 
     id: "01",
-    title: "Planning", 
-    desc: "Strategic technology planning and digital consulting to help businesses build scalable and future-ready solutions.",
+    title: "Web Strategy & Architecture", 
+    desc: "Planning the right tech stack, database, hosting, and goals like SEO or analytics before development starts.",
     image: "/split-bill.jpg"
   },
   { 
     id: "02",
-    title: "Design", 
-    desc: "Creative direction and user-centered design that transform ideas into engaging digital experiences.",
+    title: "UI/UX Design", 
+    desc: "Designing clean, user-friendly interfaces — or consulting on your existing design direction.",
     image: "/weatherstation.jpg"
   },
   { 
     id: "03",
-    title: "Develop", 
-    desc: "Custom web development focused on performance, scalability, and seamless functionality.",
+    title: "Web Development", 
+    desc: "Building responsive websites for desktop and mobile based on approved design and strategy.",
     image: "/videotron-jetson.jpg"
   },
   { 
     id: "04",
-    title: "Launch", 
-    desc: "Comprehensive testing and deployment to ensure every product is reliable, secure, and ready for launch.",
+    title: "Deployment & DevOps", 
+    desc: "Handling domain, DNS, testing, and security checks to safely take your site live.",
     image: "/mechanical-trigger.jpg"
   },
   { 
     id: "05",
-    title: "Maintenance", 
-    desc: "Ongoing maintenance, optimization, and technical support to ensure long-term system stability and growth.",
+    title: "Maintenance & Analytics", 
+    desc: "Ongoing support with performance monitoring and user behavior tracking via Google Analytics.",
     image: "/videotron-deadpanel.jpg"
   }
 ];
@@ -91,10 +91,24 @@ export default function ServicesSection() {
             ease: 'power3.out',
             scrollTrigger: {
               trigger: node,
-              start: 'top 75%'
+              start: 'top 85%'
             }
           }
         );
+
+        // Text color fill effect (reading guideline)
+        const title = node.querySelector('.roadmap-title');
+        const desc = node.querySelector('.roadmap-desc');
+        gsap.to([title, desc], {
+          color: 'rgba(255, 255, 255, 1)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 65%',
+            end: 'top 35%',
+            scrub: true
+          }
+        });
       });
     }
 
@@ -104,10 +118,10 @@ export default function ServicesSection() {
     <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
       <div className="container">
         <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0 }}>
-          <span className="section-header-label type-label">What I Can Offer You</span>
+          <span className="section-header-label type-label">Services</span>
         </div>
         <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
-          <AnimatedText text="Services & Solutions" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          <AnimatedText text="What I Can Do For You" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
         {/* Roadmap Map Layout */}
@@ -126,13 +140,7 @@ export default function ServicesSection() {
                 <p className="roadmap-desc">{item.desc}</p>
               </div>
               
-              <div className="roadmap-image-wrapper">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="roadmap-image"
-                />
-              </div>
+
             </div>
           ))}
         </div>

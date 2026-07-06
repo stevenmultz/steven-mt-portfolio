@@ -1,0 +1,73 @@
+.degree-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  padding: 1rem 0;
+}
+
+.degree-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+/* Pause animation on hover */
+.degree-marquee-container:hover .degree-marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  /* Gap between images */
+  gap: 2vw;
+  /* Padding after the last item to match the gap */
+  padding-right: 2vw;
+}
+
+.degree-marquee-item {
+  /* Exactly 5 items fit in 100vw horizontally if we include the gap.
+     With gap 2vw: 5 items * width + 5 * 2vw = 100vw -> 5 * width = 90vw -> width = 18vw
+  */
+  width: 18vw;
+  flex: 0 0 auto;
+  height: auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.degree-marquee-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease, transform 0.5s ease;
+}
+
+.degree-marquee-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Translate exactly half of the track width (which corresponds to one full .marquee-group) */
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .degree-marquee-item {
+    /* On mobile, show fewer items, e.g., 2 items + 2 gaps (4vw each) -> 100vw.
+       Width = (100vw - 8vw) / 2 = 46vw. Let's use 40vw to show part of the 3rd.
+    */
+    width: 60vw;
+  }
+  .marquee-group {
+    gap: 4vw;
+    padding-right: 4vw;
+  }
+}

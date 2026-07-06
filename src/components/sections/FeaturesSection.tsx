@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,6 +14,38 @@ if (typeof window !== 'undefined') {
 export default function FeaturesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [itemsPerView, setItemsPerView] = useState(4);
+  const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const toggleExpand = (idx: number, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setExpandedItems(prev => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const updateItemsPerView = () => {
+      if (window.innerWidth <= 767) {
+        setItemsPerView(2);
+      } else if (window.innerWidth <= 991) {
+        setItemsPerView(3);
+      } else {
+        setItemsPerView(4);
+      }
+    };
+    
+    updateItemsPerView();
+    window.addEventListener('resize', updateItemsPerView);
+    return () => window.removeEventListener('resize', updateItemsPerView);
+  }, []);
 
   useGSAP(() => {
     // Header animation
@@ -62,80 +94,109 @@ export default function FeaturesSection() {
       }
     );
 
-    // TV Curtain Animation for the images, individually triggered
+    // Scale up animation for the images
     const imageCols = gsap.utils.toArray('.ff-image-col');
     imageCols.forEach((col: any) => {
-      gsap.to(col, {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1.5,
-        ease: 'power3.inOut',
-        scrollTrigger: {
-          trigger: col,
-          start: 'top 85%',
+      gsap.fromTo(col, 
+        { scale: 0.8, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: col,
+            start: 'top 85%',
+          }
         }
-      });
+      );
     });
   }, { scope: sectionRef });
 
   const featuresList = [
     { 
       src: '/explore-chatwoot.svg', 
-      title: 'Chatwoot Exploration', 
-      desc: 'Exploring Chatwoot as an open-source customer engagement suite. Integrating live chat and multi-channel communication to streamline customer support and interaction workflows.', 
+      title: 'Chatwoot', 
+      date: 'June 2026',
+      desc: "Self-hosting Chatwoot as an omnichannel inbox — merging Telegram, WhatsApp, Instagram, TikTok, Tokopedia, and Shopee into one dashboard — has been a great learning experience, with n8n as middleware translating each platform's API and syncing key conversations to Slack, all without relying on any SaaS subscription.", 
       isLocked: false, 
       link: '#' 
     },
     { 
       src: '/explore-nifi.svg', 
       title: 'Apache NiFi', 
-      desc: 'Exploring Apache NiFi for automated and managed data routing, transformation, and system mediation logic. Enabling scalable and robust data flow management.', 
+      date: 'May 2026',
+      desc: "Learning Apache NiFi to migrate tens of thousands of employee records from multiple source tables into Odoo has been a solid learning experience — its visual flow design, batch processing, and real-time provenance tracking made a complex, large-scale data migration far more manageable and transparent than writing manual ETL scripts.", 
       isLocked: false, 
       link: '#' 
     },
     { 
       src: '/split-bill.jpg', 
-      title: 'Splitbill', 
-      desc: 'A simple web app to easily calculate and split bills among friends. Built with React and optimized for mobile usage, it handles complex sharing logic and tax calculations instantly. It features a clean UI for adding items and assigning them to individuals, eliminating the friction of manual receipt splitting after group dinners.', 
+      title: 'Split Bill AI', 
+      date: 'May 2026',
+      desc: "Built a split-bill web app using Gemini AI and Antigravity — snap a photo of the receipt, AI extracts the items, prices, and tax into text, then you assign names and items per person, and it automatically calculates who owes what, cross-checking the summed totals against the original bill to catch any errors.", 
       isLocked: false, 
       link: 'https://splitbill-rust.vercel.app/' 
     },
     { 
-      src: '/web-service-two.jpg', 
-      title: 'Time Zone', 
-      desc: 'Global timezone converter and meeting planner. Designed to simplify scheduling across different continents, this tool provides a visual timeline of overlapping business hours. Users can quickly save favorite locations and share meeting links with automatic local time detection, preventing missed calls due to miscalculations.', 
-      isLocked: true, 
+      src: '/explore-figma-weave.jpg', 
+      title: 'Figma Weave', 
+      date: 'July 2026',
+      desc: `Just starting to explore Figma Weave, recommended by my designer as a great entry point into AI-assisted design — since I come from a tech-heavy background, this feels like the right tool to finally get hands-on with design workflows instead of just admiring them from a distance.`, 
+      isLocked: false, 
       link: '#' 
     },
     { 
-      src: '/web-service-three.jpg', 
-      title: 'PassGen', 
-      desc: 'Secure local password generator utility. Operating entirely in the browser without server communication, it generates cryptographically strong passwords on the fly. It includes customizable parameters for length, character sets, and phonetic readability, ensuring users can create robust passwords that meet any strict enterprise policy.', 
-      isLocked: true, 
-      link: '#' 
-    },
-    { 
-      src: '/mobile-service.jpg', // Placeholder image fallback
-      title: 'CSS Playgrounds', 
-      desc: 'An experimental sandbox for advanced CSS techniques and micro-interactions. This module demonstrates complex grid layouts, fluid typography, and modern CSS properties like subgrid and container queries. It serves as a living laboratory for testing cross-browser compatibility and pushing the boundaries of what is possible without JavaScript.', 
-      isLocked: true, 
-      link: '#' 
-    },
-    { 
-      src: '/mobile-service-2.jpg', // Placeholder image fallback
-      title: '3D WebGL Labs', 
-      desc: 'A creative coding environment exploring Three.js and WebGL implementations. By rendering interactive 3D models and particle systems directly in the browser, this project pushes performance limits. It explores shader programming and physics simulations to create deeply immersive digital experiences that captivate users.', 
-      isLocked: true, 
+      src: '/explore-font.jpg', 
+      title: 'Typography Basics', 
+      date: 'June 2026',
+      desc: `Also diving into font fundamentals as a beginner — beyond layout and color theory, I've realized typography is just as critical to good design, so I'm leveling up on things like font pairing, hierarchy, and readability to stop being "design-blind" outside of pure tech tools.`, 
+      isLocked: false, 
       link: '#' 
     }
   ];
+
+  const maxIndex = Math.max(0, featuresList.length - itemsPerView);
 
   const handlePrev = () => {
     setCurrentIndex(prev => Math.max(0, prev - 1));
   };
 
   const handleNext = () => {
-    // max index depends on how many items we show. For safety, allow scrolling until the last item.
-    setCurrentIndex(prev => Math.min(featuresList.length - 1, prev + 1));
+    setCurrentIndex(prev => Math.min(maxIndex, prev + 1));
+  };
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent | React.MouseEvent) => {
+    setTouchEnd(null);
+    if ('touches' in e) {
+      setTouchStart(e.targetTouches[0].clientX);
+    } else {
+      setTouchStart((e as React.MouseEvent).clientX);
+      setIsDragging(true);
+    }
+  };
+
+  const onTouchMove = (e: React.TouchEvent | React.MouseEvent) => {
+    if (!touchStart) return;
+    if ('touches' in e) {
+      setTouchEnd(e.targetTouches[0].clientX);
+    } else if (isDragging) {
+      setTouchEnd((e as React.MouseEvent).clientX);
+    }
+  };
+
+  const onTouchEnd = () => {
+    setIsDragging(false);
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    
+    if (distance > minSwipeDistance) handleNext();
+    if (distance < -minSwipeDistance) handlePrev();
+    
+    setTouchStart(null);
+    setTouchEnd(null);
   };
 
   return (
@@ -143,52 +204,88 @@ export default function FeaturesSection() {
       <div className="container">
         <div className="services-header" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
           <div className="section-header-top ff-label-anim" style={{ marginBottom: '1rem', opacity: 0.5, overflow: 'hidden' }}>
-            <AnimatedText text="Labs" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+            <AnimatedText text="Explore" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-            <h2 className="hs-intro-title type-heading-md ff-title-anim" style={{ margin: 0, color: '#fff', overflow: 'hidden' }}>
-              <AnimatedText text="What I'm Learning" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem', width: '100%' }}>
+            <h2 className="hs-intro-title type-heading-md ff-title-anim" style={{ margin: 0, color: '#fff', overflow: 'hidden', paddingBottom: '0.1em' }}>
+              <AnimatedText text="What I've Been Learning Recently" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
-            <div className="carousel-controls" style={{ display: 'flex', gap: '0.8rem' }}>
-              <button 
-                onClick={handlePrev} 
-                disabled={currentIndex === 0}
-                className={`carousel-btn ${currentIndex === 0 ? 'disabled' : ''}`}
-                aria-label="Previous item"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
-              <button 
-                onClick={handleNext} 
-                disabled={currentIndex === featuresList.length - 1}
-                className={`carousel-btn ${currentIndex === featuresList.length - 1 ? 'disabled' : ''}`}
-                aria-label="Next item"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 18l6-6-6-6" />
-                </svg>
-              </button>
+            <div className="ff-desc-anim" style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'space-between',
+              width: '100%'
+            }}>
+              <span style={{ 
+                fontSize: '0.85rem', 
+                letterSpacing: '0.05em',
+                userSelect: 'none',
+                fontFamily: 'var(--font-body)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem'
+              }}>
+                <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
+                <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, featuresList.length)}</strong>
+                <span style={{ opacity: 0.5 }}>of</span>
+                <strong style={{ color: '#fff' }}>{featuresList.length} items</strong>
+              </span>
+              <div style={{ display: 'flex', gap: '0.2rem' }}>
+                <button 
+                  onClick={handlePrev} 
+                  disabled={currentIndex === 0}
+                  className={`carousel-arrow ${currentIndex === 0 ? 'disabled' : ''}`}
+                  aria-label="Previous item"
+                  style={{ width: 'auto', padding: '0 0.5rem', fontSize: 'var(--font-size-h6-desktop)', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em' }}
+                >
+                  Prev.
+                </button>
+                <button 
+                  onClick={handleNext} 
+                  disabled={currentIndex === maxIndex}
+                  className={`carousel-arrow ${currentIndex === maxIndex ? 'disabled' : ''}`}
+                  aria-label="Next item"
+                  style={{ width: 'auto', padding: '0 0.5rem', fontSize: 'var(--font-size-h6-desktop)', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em' }}
+                >
+                  Next
+                </button>
+              </div>
             </div>
           </div>
-          
-          <p className="type-body ff-desc-anim" style={{ margin: 0, opacity: 0.7, maxWidth: '600px' }}>
-            Exploring new ideas, tools, and technologies.
-          </p>
         </div>
 
-        <div className="ff-carousel-viewport">
+        <div 
+          className="ff-carousel-viewport"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onMouseDown={onTouchStart}
+          onMouseMove={onTouchMove}
+          onMouseUp={onTouchEnd}
+          onMouseLeave={onTouchEnd}
+          style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
+        >
           <div className="ff-carousel-track" style={{ transform: `translateX(calc(${currentIndex} * -1 * (var(--slide-width) + 2rem)))` }}>
             {featuresList.map((item, idx) => {
               const content = (
                 <>
                   <div className="ff-image-col" style={item.src.includes('.svg') ? { backgroundColor: 'white' } : {}}>
+                    {item.title === 'Split Bill AI' && (
+                      <a 
+                        href={item.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="visit-site-badge"
+                      >
+                        Visit Site ↗
+                      </a>
+                    )}
                     <img 
                       src={item.src} 
                       alt={item.title} 
+                      draggable={false}
                       className={`ff-image-inner ${item.isLocked ? 'locked-img' : ''}`}
                       style={item.src.includes('.svg') ? { width: '100%', height: 'auto', objectFit: 'contain', padding: '2rem' } : undefined}
                     />
@@ -203,20 +300,41 @@ export default function FeaturesSection() {
                     )}
                   </div>
                   <div className="ff-text-content">
-                    <h3 className="ff-item-title">{item.title}</h3>
-                    <p className="ff-item-desc">{item.desc}</p>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%', marginBottom: '0.2rem' }}>
+                      <h3 className="ff-item-title">{item.title}</h3>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <span style={{ fontSize: '0.75rem', opacity: 0.6, fontFamily: 'var(--font-body)' }}>{item.date}</span>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                      <p className="ff-item-desc" style={{
+                        display: '-webkit-box',
+                        WebkitLineClamp: expandedItems.has(idx) ? 'unset' : 5,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden'
+                      }}>
+                        {item.desc}
+                      </p>
+                      <button 
+                        onClick={(e) => toggleExpand(idx, e)}
+                        style={{ 
+                          background: 'none', border: 'none', color: '#fff', 
+                          opacity: 0.7, padding: 0, marginTop: '0.5rem', 
+                          cursor: 'pointer', textDecoration: 'underline', 
+                          fontSize: '0.8rem' 
+                        }}
+                      >
+                        {expandedItems.has(idx) ? 'Read Less' : 'Read More'}
+                      </button>
+                    </div>
                   </div>
                 </>
               );
 
-              return item.isLocked ? (
-                <div key={idx} className="ff-item-wrapper is-locked">
+              return (
+                <div key={idx} className={`ff-item-wrapper ${item.isLocked ? 'is-locked' : 'is-unlocked'}`}>
                   {content}
                 </div>
-              ) : (
-                <a key={idx} href={item.link} target="_blank" rel="noopener noreferrer" className="ff-item-wrapper is-unlocked">
-                  {content}
-                </a>
               );
             })}
           </div>

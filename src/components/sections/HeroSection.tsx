@@ -273,7 +273,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <span className="hero-portfolio-logo-zoom" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <BitmapAsterisk size={20} />
         </span>
-        <span className="hero-portfolio-text-fade" style={{ fontFamily: "var(--font-peanut-money)", fontWeight: 'normal', letterSpacing: '0.05em', fontSize: 'clamp(1.5rem, 4vw, 2.5rem)' }}>Steven Mulya</span>
+        <span className="hero-portfolio-text-fade" style={{ fontFamily: "var(--font-digital-disco-thin)", fontWeight: 'normal', letterSpacing: '0.05em', fontSize: 'clamp(1.2rem, 3vw, 1.8rem)' }}>Steven Mulya</span>
       </div>
 
 
