@@ -25,7 +25,7 @@
 
 @media (max-width: 767px) {
   .ff-carousel-track {
-    --slide-width: calc(50% - 1rem); /* Mobile: 2 items */
+    --slide-width: 100%; /* Mobile: 1 item */
   }
 }
 

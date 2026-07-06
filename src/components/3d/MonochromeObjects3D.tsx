@@ -65,9 +65,17 @@ const InstancedCubes = () => {
       cube.currentPos.x += Math.sin(state.clock.elapsedTime * 0.5 + cube.startPos.x) * 0.2 * delta;
       cube.currentPos.y += Math.cos(state.clock.elapsedTime * 0.5 + cube.startPos.y) * 0.2 * delta;
 
-      // Reset
+      // Reset if too far forward
       if (cube.currentPos.z < -30) {
         cube.currentPos.z = 10;
+        cube.currentPos.x = (Math.random() - 0.5) * 25;
+        cube.currentPos.y = (Math.random() - 0.5) * 25;
+        cube.history = [];
+      }
+      
+      // Reset if pushed too far backward (prevents clustering out of bounds on weird scrub states)
+      if (cube.currentPos.z > 15) {
+        cube.currentPos.z = -30;
         cube.currentPos.x = (Math.random() - 0.5) * 25;
         cube.currentPos.y = (Math.random() - 0.5) * 25;
         cube.history = [];
@@ -75,7 +83,7 @@ const InstancedCubes = () => {
 
       // History
       cube.history.unshift(cube.currentPos.clone());
-      if (cube.history.length > 25) {
+      if (cube.history.length > 50) {
         cube.history.pop();
       }
 
@@ -87,7 +95,7 @@ const InstancedCubes = () => {
       meshRef.current.setMatrixAt(i, dummy.matrix);
       
       // Ghosts
-      const ghostFrames = [5, 12, 20];
+      const ghostFrames = [15, 30, 45];
       for (let g = 0; g < GHOST_COUNT; g++) {
         if (ghostRefs.current[g]) {
           const histPos = cube.history[ghostFrames[g]];

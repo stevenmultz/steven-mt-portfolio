@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import HeroSection from '@/components/sections/HeroSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import WorksSection from '@/components/sections/WorksSection';
@@ -27,7 +26,7 @@ export default function Home() {
     ScrollTrigger.create({
       trigger: masterPinRef.current,
       start: 'top top',
-      end: '+=1000%', // Sync with HeroSection to keep pinned during timeline
+      end: '+=400%', // Sync with HeroSection to keep pinned during timeline
       pin: true,
       pinSpacing: true,
       refreshPriority: 10, 
@@ -43,30 +42,6 @@ export default function Home() {
     // Force scroll to top just before page unloads/refreshes
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
-    };
-
-    // Initialize Lenis for smooth scrolling
-    const lenis = new Lenis({
-      duration: 2.5,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 1.2,
-    });
-
-    // Reset scroll smoothly on mount
-    lenis.scrollTo(0, { immediate: true });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    return () => {
-      lenis.destroy();
     };
   }, []);
 

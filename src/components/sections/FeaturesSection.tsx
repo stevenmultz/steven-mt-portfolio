@@ -34,7 +34,7 @@ export default function FeaturesSection() {
   useEffect(() => {
     const updateItemsPerView = () => {
       if (window.innerWidth <= 767) {
-        setItemsPerView(2);
+        setItemsPerView(1);
       } else if (window.innerWidth <= 991) {
         setItemsPerView(3);
       } else {

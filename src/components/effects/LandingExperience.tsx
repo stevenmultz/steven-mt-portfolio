@@ -31,34 +31,34 @@ export default function LandingExperience() {
     const selectors = ['.main-logo', '.ghost-1', '.ghost-2'];
 
     selectors.forEach((selector, index) => {
-      const delay = index * 0.15; // 150ms delay for each ghost
+      const delay = index * 0.12; // 120ms delay for each ghost
       
       // Step 1: Draw the Dash (-)
       tl.to(`${selector} .le-line`, { 
         width: '80px', 
-        duration: 1, 
+        duration: 0.8, 
         ease: 'expo.out'
-      }, 0.2 + delay)
+      }, 0.15 + delay)
 
       // Step 2: Morph to Asterisk (✱) smoothly, overlapping with the dash
       .to(`${selector} .le-line-2`, { 
         rotation: 60, 
-        duration: 1.2, 
+        duration: 1.0, 
         ease: 'expo.inOut' 
-      }, 0.9 + delay) // 0.2 + 1 - 0.3 = 0.9
+      }, 0.7 + delay) 
 
       .to(`${selector} .le-line-3`, { 
         rotation: -60, 
-        duration: 1.2, 
+        duration: 1.0, 
         ease: 'expo.inOut' 
-      }, 0.9 + delay)
+      }, 0.7 + delay)
       
       // Add a continuous graceful spin to the whole asterisk
       .to(selector, {
         rotation: 180,
-        duration: 2.2,
+        duration: 1.8,
         ease: 'expo.inOut'
-      }, 0.9 + delay)
+      }, 0.7 + delay)
 
       // Step 3: Asterisk morphs into a Small Rectangle
       // Start this just as the spin is finishing
@@ -67,16 +67,16 @@ export default function LandingExperience() {
         width: '25vw',
         height: '25vh',
         borderRadius: 0,
-        duration: 1.2,
+        duration: 1.0,
         ease: 'expo.inOut'
-      }, 2.7 + delay) // 0.9 + 2.2 - 0.4 = 2.7
+      }, 2.0 + delay) 
 
       // Keep the rotation momentum going while forming the screen shape
       .to(selector, {
         rotation: 360,
-        duration: 1.2,
+        duration: 1.0,
         ease: 'expo.inOut'
-      }, 2.7 + delay)
+      }, 2.0 + delay)
 
       // Step 4: Small Rectangle expands to Full Screen
       // Overlap the expansion so it feels like a continuous burst
@@ -84,9 +84,9 @@ export default function LandingExperience() {
         width: '150vw',
         height: '150vh',
         borderRadius: 0,
-        duration: 1.5,
+        duration: 1.2,
         ease: 'expo.inOut'
-      }, 3.75 + delay); // 2.7 + 1.2 - 0.15 = 3.75
+      }, 2.8 + delay); 
     });
 
     // Step 5: Fade out overlay smoothly to reveal site
@@ -94,7 +94,7 @@ export default function LandingExperience() {
       opacity: 0,
       duration: 0.8,
       ease: 'power2.inOut'
-    }, 3.75 + 1.5 - 0.3 + 0.3); // Wait for the last ghost to finish expanding
+    }, 2.8 + 1.2); // Wait for the last ghost to finish expanding
 
   }, { scope: containerRef });
 

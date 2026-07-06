@@ -43,7 +43,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       scrollTrigger: {
         trigger: triggerElement, // Use passed ref to completely avoid selector issues
         start: 'top top',
-        end: '+=1000%', // Increased back to 1000% to accommodate the hold duration at the end
+        end: '+=400%', // Reduced from 1000% to make it scroll faster
         scrub: 3
       }
     });
@@ -51,36 +51,36 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Hero entrance animation (runs once on load)
     gsap.fromTo('.hero-bg-text', 
       { opacity: 0, scale: 0.8 },
-      { opacity: 0.2, scale: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
+      { opacity: 0.2, scale: 1, duration: 1.5, delay: 5.0, ease: 'power3.out' }
     );
 
     // Entrance sequence on load
     // 1. Logo
     gsap.fromTo('.hero-portfolio-logo-zoom',
       { opacity: 0, scale: 0 },
-      { opacity: 1, scale: 1, duration: 0.8, delay: 5.8, ease: 'back.out(1.5)' }
+      { opacity: 1, scale: 1, duration: 0.8, delay: 4.3, ease: 'back.out(1.5)' }
     );
 
     // 2. Text "a portfolio by steven mulya"
     gsap.fromTo('.hero-portfolio-text-fade',
       { opacity: 0, y: 15 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 6.0, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 4.5, ease: 'power3.out' }
     );
 
     // 3. "worked with"
     gsap.fromTo('.chosen-by-anim',
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.0, delay: 6.4, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.0, delay: 4.9, ease: 'power3.out' }
     );
 
     gsap.fromTo('.hero-bottom-bar', 
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 6.5, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.5, delay: 5.0, ease: 'power3.out' }
     );
 
     gsap.fromTo('.mobile-hero-bottom-bar', 
       { opacity: 0 },
-      { opacity: 1, duration: 1.5, delay: 6.5, ease: 'power3.out' }
+      { opacity: 1, duration: 1.5, delay: 5.0, ease: 'power3.out' }
     );
 
     // Scroll to discover pulse (beeping) animation
@@ -90,13 +90,13 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       yoyo: true,
       ease: 'power1.inOut',
       duration: 1,
-      delay: 7.5 // Start pulsing after entrance animation finishes
+      delay: 6.0 // Start pulsing after entrance animation finishes
     });
 
 
 
     // Add a pause before animations start so the hero stays in place for a bit when scrolling begins (requires a few scrolls)
-    tl.to({}, { duration: 8 }); // Increased from 5 to make hero text stay much longer
+    tl.to({}, { duration: 3 }); // Reduced from 8 to make hero text not stick around too long
 
     // Scroll Depth Exit Animations (executes over the first part of scrub distance)
     tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
@@ -173,7 +173,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Text 4: "Explore my portfolio and projects."
     tl.to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=3")
-      .to('.monochrome-3d-wrapper', { opacity: 0, scale: 0.5, duration: 1.5, ease: 'power2.in' }, "-=0.5");
+      .to('.monochrome-3d-wrapper', { opacity: 0, duration: 1.5, ease: 'power2.in' }, "-=0.5");
 
     // Phase 4: Fade out the center logo to transition cleanly to the next section
     tl.to('.hero-center-logo', {
@@ -186,7 +186,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Center logo subtle infinite rotation and fade in
     gsap.fromTo('.hero-center-logo', 
       { opacity: 0, scale: 0, rotation: -90 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 4.5 }
+      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 3.7 }
     );
     const logoRot = gsap.to('.logo-symbol-huge', {
       rotation: 360,
@@ -204,7 +204,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     ScrollTrigger.create({
       trigger: triggerElement,
       start: 'top bottom',
-      end: '+=1000%',
+      end: '+=400%',
       onLeave: () => { logoRot.pause(); ringRot.pause(); },
       onEnterBack: () => { logoRot.play(); ringRot.play(); },
       onEnter: () => { logoRot.play(); ringRot.play(); },
@@ -213,7 +213,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     gsap.fromTo('.circular-char',
       { opacity: 0, scale: 0, y: 10 },
-      { opacity: 0.8, scale: 1, y: 0, duration: 0.5, stagger: 0.02, ease: 'back.out(2)', delay: 5.5 }
+      { opacity: 0.8, scale: 1, y: 0, duration: 0.5, stagger: 0.02, ease: 'back.out(2)', delay: 4.7 }
     );
 
   }, { scope: container });

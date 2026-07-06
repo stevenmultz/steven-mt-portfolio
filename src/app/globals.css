@@ -111,12 +111,16 @@
   --spacing-4: 1rem;
   --spacing-5: 1.5rem;
   --spacing-6: 2rem;
+  --spacing-7: 2.5rem;
   --spacing-8: 3rem;
   --spacing-10: 4rem;
   --spacing-12: 6rem;
   --spacing-16: 8rem;
   --spacing-20: 10rem;
   --spacing-24: 12rem;
+  
+  --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
+  --layout-padding-y: clamp(4rem, 10vh, 8rem);
 
   --font-body: 'Manrope', sans-serif;
   --font-heading: 'Manrope', sans-serif;
@@ -226,14 +230,15 @@ a {
 
 /* Layout Utilities */
 .container {
-  max-width: 1440px;
+  width: 100%;
+  max-width: calc(1440px + (var(--layout-padding-x) * 2));
   margin: 0 auto;
-  padding: 0 4vw;
+  padding: 0 var(--layout-padding-x);
 }
 
 .section {
-  padding-top: var(--spacing-20);
-  padding-bottom: var(--spacing-20);
+  padding-top: var(--layout-padding-y);
+  padding-bottom: var(--layout-padding-y);
 }
 
 /* Typography Base */
@@ -327,11 +332,6 @@ p {
   .type-body { font-size: var(--font-size-body-mobile); }
   .type-title { font-size: var(--font-size-h1-mobile); }
   .type-hero { font-size: var(--text-hero-giant-mobile); }
-
-  .section {
-    padding-top: var(--spacing-10);
-    padding-bottom: var(--spacing-10);
-  }
 }
 
 /* Animations */

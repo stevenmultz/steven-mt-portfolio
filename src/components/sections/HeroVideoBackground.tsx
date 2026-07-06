@@ -78,11 +78,11 @@ export default function HeroVideoBackground() {
       <div className="editorial-trusted-by chosen-by-anim" style={{
         position: 'absolute',
         bottom: '15vh',
-        right: '5vw',
-        zIndex: 2,
+        right: 'var(--layout-padding-x)',
+        zIndex: 30,
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'flex-end', // Align right to match STEVEN MULYA
+        alignItems: 'flex-end',
         width: 'max-content',
         textTransform: 'uppercase',
         lineHeight: 1.3,
@@ -102,7 +102,7 @@ export default function HeroVideoBackground() {
         </div>
 
         {/* Dynamic Project Content (Fades in/out on index change) */}
-        <div style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
+        <div className="dynamic-project-container" style={{ position: 'relative', width: '100%', display: 'flex' }}>
           {projects.map((project, index) => {
             const isActive = index === currentIndex;
             return (
@@ -111,24 +111,23 @@ export default function HeroVideoBackground() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '0.4rem', 
-                  fontWeight: 800,
-                  fontSize: 'var(--font-size-small-desktop)',
-                  letterSpacing: '0.05em',
-                  color: 'white',
-                  textDecoration: 'none',
-                  transition: 'opacity 1s ease-in-out',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  position: isActive ? 'relative' : 'absolute',
-                  opacity: isActive ? 1 : 0,
-                  pointerEvents: isActive ? 'auto' : 'none',
-                  textAlign: 'right',
-                  right: 0
-                }}
+                  className="dynamic-project-link"
+                  style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '0.4rem', 
+                    fontWeight: 800,
+                    fontSize: 'var(--font-size-small-desktop)',
+                    letterSpacing: '0.05em',
+                    color: 'white',
+                    textDecoration: 'none',
+                    transition: 'opacity 1s ease-in-out',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    position: isActive ? 'relative' : 'absolute',
+                    opacity: isActive ? 1 : 0,
+                    pointerEvents: isActive ? 'auto' : 'none'
+                  }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.color = 'var(--color-blue)';
                 }}

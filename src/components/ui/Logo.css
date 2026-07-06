@@ -21,7 +21,7 @@
 
 .logo-text {
   font-family: var(--font-digital-disco);
-  font-size: 1.5rem;
+  font-size: 1.15rem; /* Reduced from 1.5rem */
   font-weight: bold;
   letter-spacing: 0.05em;
   color: inherit;
