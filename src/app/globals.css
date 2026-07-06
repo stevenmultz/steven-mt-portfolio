@@ -91,6 +91,19 @@
   --color-green: #999999;
   --color-red: #bbbbbb;
   --color-border: #333333;
+  --color-background-secondary: #111111;
+  --color-border-secondary: #222222;
+  --color-binus-blue: rgba(0, 162, 233, 1);
+  
+  --z-background: -10;
+  --z-base: 0;
+  --z-above: 10;
+  --z-overlay: 50;
+  --z-modal: 100;
+  
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-xl: 24px;
   
   --spacing-1: 0.25rem;
   --spacing-2: 0.5rem;

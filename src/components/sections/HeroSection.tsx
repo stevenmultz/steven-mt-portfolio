@@ -13,6 +13,7 @@ import HeroVideoBackground from '../sections/HeroVideoBackground';
 import AnimatedText from '../ui/AnimatedText';
 import './HeroSection.css';
 import { ALL_PROJECT_IMAGES } from '@/constants/data';
+import MonochromeObjects3D, { threeDStreamState } from '../3d/MonochromeObjects3D';
 
 const splitTextToWords = (text: string) => {
   const words = text.split(' ');
@@ -142,6 +143,21 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars3 = gsap.utils.toArray('.hero-intro-text-3 .grad-char');
     const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
 
+    // 3D Objects coming from outside to inside (Fast then slowmo)
+    tl.fromTo('.monochrome-3d-wrapper', 
+      { opacity: 0 }, 
+      { 
+        opacity: 1, 
+        duration: 1.5, 
+        ease: 'power2.out',
+        onStart: () => {
+          gsap.fromTo(threeDStreamState,
+            { speedMultiplier: 30 },
+            { speedMultiplier: 1, duration: 2.5, ease: 'power3.out', overwrite: true }
+          );
+        }
+      }, "-=0.5");
+
     // Text 1: "Hi, I'm Steven."
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1") 
       .to('.hero-intro-text-1', { opacity: 0, duration: 0.5 }, "+=3");
@@ -156,7 +172,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     // Text 4: "Explore my portfolio and projects."
     tl.to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=3");
+      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=3")
+      .to('.monochrome-3d-wrapper', { opacity: 0, scale: 0.5, duration: 1.5, ease: 'power2.in' }, "-=0.5");
 
     // Phase 4: Fade out the center logo to transition cleanly to the next section
     tl.to('.hero-center-logo', {
@@ -254,6 +271,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
+      <MonochromeObjects3D />
+
       <div className="hero-center-portfolio-text" style={{
         position: 'absolute',
         top: '50%',
@@ -273,7 +292,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         <span className="hero-portfolio-logo-zoom" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <BitmapAsterisk size={20} />
         </span>
-        <span className="hero-portfolio-text-fade" style={{ fontFamily: "var(--font-digital-disco-thin)", fontWeight: 'normal', letterSpacing: '0.05em', fontSize: 'clamp(1.2rem, 3vw, 1.8rem)' }}>Steven Mulya</span>
+        <span className="hero-portfolio-text-fade" style={{ fontWeight: 400, opacity: 0.8 }}>Steven Mulya</span>
       </div>
 
 

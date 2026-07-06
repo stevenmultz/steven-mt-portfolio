@@ -8,7 +8,7 @@ import LandingExperience from "@/components/effects/LandingExperience";
 import { GeistPixelSquare } from 'geist/font/pixel';
 
 export const metadata: Metadata = {
-  title: "mulatama | Portfolio",
+  title: "stevenmt portfolio",
   description: "A space to create something. Portfolio of mulatama.",
 };
 

@@ -37,16 +37,7 @@ export default function HeroVideoBackground() {
   }, [currentIndex]);
 
   return (
-    <div style={{
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      zIndex: 0,
-      overflow: 'hidden',
-      backgroundColor: '#000'
-    }}>
+    <div className="hero-video-wrapper">
       {/* 
         Render ALL videos simultaneously, but PAUSE inactive ones. 
         Only the active video gets opacity: 0.7, others get 0.
@@ -71,17 +62,9 @@ export default function HeroVideoBackground() {
             src={project.video}
             muted
             loop
-            playsInline
+            className={`hero-bg-video ${isActive ? 'active' : ''}`}
             style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
               opacity: isActive ? 0.7 : 0,
-              transition: 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)',
-              willChange: 'opacity',
               zIndex: isActive ? 1 : 0,
             }}
           />
@@ -89,15 +72,7 @@ export default function HeroVideoBackground() {
       })}
       
       {/* Overlay with Gradient */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%)',
-        zIndex: 1
-      }} />
+      <div className="hero-video-overlay" />
 
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by chosen-by-anim" style={{

@@ -11,7 +11,7 @@
 }
 
 .le-logo-container {
-  position: relative;
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;

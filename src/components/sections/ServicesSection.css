@@ -68,8 +68,8 @@
 }
 
 .roadmap-step-num {
-  font-family: var(--font-smalle, sans-serif);
-  font-size: var(--font-size-body-desktop);
+  font-family: var(--font-digital-disco, sans-serif);
+  font-size: calc(var(--font-size-body-desktop) * 1.5);
   color: rgba(255, 255, 255, 0.5);
   line-height: 1;
 }
@@ -92,38 +92,33 @@
 }
 
 
-/* Desktop layout: alternating zigzag */
+/* Desktop layout: unified left-aligned (cleaner text) */
 @media (min-width: 992px) {
-  .roadmap-line {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .roadmap-dot {
-    left: 50%;
-    transform: translateX(-50%);
-    top: 50%; 
-    margin-top: -8px; /* half height */
+  .roadmap-container {
+    padding: 6rem 0;
   }
 
   .roadmap-node {
-    flex-direction: row;
-    align-items: center;
-    padding-left: 0;
-    justify-content: flex-start;
+    padding-left: 80px;
+    margin-bottom: 5rem;
+    align-items: flex-start;
+  }
+
+  .roadmap-line {
+    left: 32px;
+  }
+
+  .roadmap-dot {
+    left: 25px;
+    top: 5px;
   }
 
   .roadmap-content {
-    width: 45%;
-    text-align: right;
-  }
-
-  /* Even nodes: text right side */
-  .roadmap-node:nth-child(even) {
-    justify-content: flex-end;
-  }
-
-  .roadmap-node:nth-child(even) .roadmap-content {
+    width: 80%;
     text-align: left;
+  }
+
+  .roadmap-desc {
+    text-wrap: balance;
   }
 }

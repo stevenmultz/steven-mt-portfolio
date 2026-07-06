@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import HeroSection from '@/components/sections/HeroSection';
-import AboutSection from '@/components/sections/AboutSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import WorksSection from '@/components/sections/WorksSection';
 import FeaturesSection from '@/components/sections/FeaturesSection';
@@ -57,14 +56,8 @@ export default function Home() {
       touchMultiplier: 1.2,
     });
 
-    // Aggressive scroll to top instantly on mount to beat Next.js caching and mobile browsers
-    window.scrollTo(0, 0);
+    // Reset scroll smoothly on mount
     lenis.scrollTo(0, { immediate: true });
-    
-    const scrollTimeout = setTimeout(() => {
-      window.scrollTo(0, 0);
-      lenis.scrollTo(0, { immediate: true });
-    }, 150);
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -86,11 +79,6 @@ export default function Home() {
         </div>
       </div>
       
-      {/* About is now OUTSIDE the pin so it scrolls naturally */}
-      <div className="about-wrapper" style={{ position: 'relative', zIndex: 2 }}>
-        <AboutSection />
-      </div>
-
       {/* New Our Services Section */}
       <ServicesSection />
 

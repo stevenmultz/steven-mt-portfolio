@@ -17,8 +17,36 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  z-index: -2;
+  z-index: var(--z-background);
   pointer-events: none;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+.hero-bg-video.active {
+  opacity: 0.7;
+  z-index: var(--z-base);
+}
+
+.hero-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-base);
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: var(--z-above);
 }
 
 .hero-bg-text {
@@ -27,12 +55,13 @@
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: var(--font-size-h1-desktop);
+  font-size: var(--font-size-h1-desktop);
   font-weight: 900;
   color: var(--color-border);
   opacity: 0.2;
   white-space: nowrap;
   pointer-events: none;
-  z-index: -3;
+  z-index: var(--z-background);
   letter-spacing: -0.05em;
 }
 
@@ -40,7 +69,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 10;
+  z-index: var(--z-above);
   pointer-events: none;
   font-weight: 900;
   text-transform: uppercase;
@@ -75,7 +104,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 10;
+  z-index: var(--z-above);
   pointer-events: auto;
 }
 
@@ -172,7 +201,7 @@
     flex-direction: column !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    z-index: 60 !important;
+    z-index: var(--z-overlay) !important;
     pointer-events: none !important;
     mix-blend-mode: difference !important;
     transform: none !important;
@@ -330,7 +359,7 @@
   width: 100vw;
   height: 100vh;
   transform: translate(-50%, -50%);
-  z-index: 5;
+  z-index: var(--z-above);
   overflow: hidden;
   border-radius: 0;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
@@ -344,7 +373,7 @@
   width: 100vw;
   height: 100vh;
   transform: translate(-50%, -50%);
-  z-index: 4;
+  z-index: var(--z-base);
   background-color: white;
   border-radius: 0;
   opacity: 0;
@@ -358,7 +387,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0; /* starts hidden */
-  z-index: 10;
+  z-index: var(--z-above);
 }
 
 .glitch-active {
@@ -432,7 +461,7 @@
   opacity: 0;
   pointer-events: none;
   transition: all 0.2s ease;
-  z-index: 10;
+  z-index: var(--z-above);
 }
 
 .project-grid-item:active .project-grid-label {
@@ -465,7 +494,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
@@ -560,7 +589,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 100; /* On top of everything to apply inversion */
+  z-index: var(--z-modal); /* On top of everything to apply inversion */
   pointer-events: none; /* So it doesn't block dragging */
   display: flex;
   justify-content: center;
