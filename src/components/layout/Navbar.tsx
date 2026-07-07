@@ -11,26 +11,9 @@ import './Navbar.css';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [timeStr, setTimeStr] = useState<string>('');
   const [activeSection, setActiveSection] = useState<string>('');
   const navRef = useRef<HTMLElement>(null);
   const bottomNavRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const formatter = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      setTimeStr(`${formatter.format(now).toUpperCase()} • GMT+7`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -234,7 +217,7 @@ export default function Navbar() {
 
 
 
-      {/* Global Fixed Bottom Navigation (Scroll Progress & Clock) */}
+      {/* Global Fixed Bottom Navigation (Scroll Progress) */}
       <div ref={bottomNavRef} className="global-bottom-nav" style={{
         position: 'fixed',
         bottom: '2rem',
@@ -245,23 +228,9 @@ export default function Navbar() {
         display: 'flex',
         justifyContent: 'center'
       }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 5vw' }}>
-          <div style={{ pointerEvents: 'auto' }}>
+        <div className="container" style={{ width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 5vw' }}>
+          <div style={{ pointerEvents: 'auto', width: '100%' }}>
             <ScrollProgress />
-          </div>
-          <div className="global-clock" style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '0.75rem',
-            color: 'rgba(255, 255, 255, 0.8)',
-            pointerEvents: 'auto',
-            mixBlendMode: 'difference',
-            height: '40px',
-            display: 'flex',
-            alignItems: 'flex-end',
-            paddingBottom: '2px', // align perfectly with the 1px border of the scroll progress
-            letterSpacing: '0.05em'
-          }}>
-            {timeStr || '...'}
           </div>
         </div>
       </div>

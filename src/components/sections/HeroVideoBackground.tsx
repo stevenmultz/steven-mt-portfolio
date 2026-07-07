@@ -81,7 +81,7 @@ export default function HeroVideoBackground() {
         position: 'absolute',
         bottom: '15vh',
         right: 'var(--layout-padding-x)',
-        zIndex: 30,
+        zIndex: 50, // Increased z-index to ensure it sits on top of any overlapping invisible elements
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
@@ -90,6 +90,7 @@ export default function HeroVideoBackground() {
         lineHeight: 1.3,
         color: 'white',
         opacity: 0, // Let GSAP handle opacity
+        pointerEvents: 'auto', // Explicitly enable pointer events
       }}>
         {/* worked with */}
         <div style={{ 
@@ -113,28 +114,29 @@ export default function HeroVideoBackground() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                  className="dynamic-project-link"
-                  style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '0.4rem', 
-                    fontWeight: 800,
-                    fontSize: 'var(--font-size-small-desktop)',
-                    letterSpacing: '0.05em',
-                    color: 'white',
-                    textDecoration: 'none',
-                    transition: 'opacity 1s ease-in-out',
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap',
-                    position: isActive ? 'relative' : 'absolute',
-                    opacity: isActive ? 1 : 0,
-                    pointerEvents: isActive ? 'auto' : 'none'
-                  }}
+                className="dynamic-project-link"
+                style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '0.4rem', 
+                  fontWeight: 800,
+                  fontSize: 'var(--font-size-small-desktop)',
+                  letterSpacing: '0.05em',
+                  color: 'white',
+                  textDecoration: 'none',
+                  transition: 'opacity 1s ease-in-out',
+                  cursor: isActive ? 'pointer' : 'default',
+                  whiteSpace: 'nowrap',
+                  position: isActive ? 'relative' : 'absolute',
+                  opacity: isActive ? 1 : 0,
+                  pointerEvents: isActive ? 'auto' : 'none',
+                  zIndex: isActive ? 100 : 0
+                }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.color = 'var(--color-blue)';
+                  if (isActive) e.currentTarget.style.color = 'var(--color-blue)';
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.color = 'white';
+                  if (isActive) e.currentTarget.style.color = 'white';
                 }}
               >
                 {project.logo && (
@@ -145,12 +147,13 @@ export default function HeroVideoBackground() {
                       height: '1.2em', 
                       width: 'auto', 
                       objectFit: 'contain',
-                      filter: 'brightness(0) invert(1)'
+                      filter: 'brightness(0) invert(1)',
+                      pointerEvents: 'none'
                     }} 
                   />
                 )}
-                <span>{project.name}</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                <span style={{ pointerEvents: 'none' }}>{project.name}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, pointerEvents: 'none' }}>
                   <path d="M7 17l9.2-9.2M17 17V7H7"/>
                 </svg>
               </a>

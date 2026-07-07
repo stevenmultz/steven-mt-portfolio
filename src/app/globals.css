@@ -1,62 +1,6 @@
 @font-face {
-  font-family: 'Terminal Grotesque Local';
-  src: url('/Terminal-Grotesque-master/terminal-grotesque.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'PixelFont';
-  src: url('/PIXEARG_.TTF') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'PixelFont';
-  src: url('/PIXEAB__.TTF') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'GothicPixels';
-  src: url('/GothicPixels.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'PeanutMoney';
-  src: url('/PeanutMoney.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Smalle';
-  src: url('/smalle.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'RetroSpace';
-  src: url('/RETRO_SPACE.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'DigitalDisco';
   src: url('/DigitalDisco.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'KiwiSoda';
-  src: url('/KiwiSoda.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -65,20 +9,6 @@
   font-family: 'DigitalDisco-Thin';
   src: url('/DigitalDisco-Thin.ttf') format('truetype');
   font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'LitterLover';
-  src: url('/LitterLover.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'LitterLover';
-  src: url('/LitterLover-Bold.ttf') format('truetype');
-  font-weight: bold;
   font-style: normal;
 }
 
@@ -125,15 +55,8 @@
   --font-body: 'Manrope', sans-serif;
   --font-heading: 'Manrope', sans-serif;
   --font-display: 'Manrope', sans-serif;
-  --font-gothic: 'GothicPixels', sans-serif;
-  --font-pixelify: 'Pixelify Sans', sans-serif;
-  --font-serif-bitmap: 'LitterLover', serif;
-  --font-retro-space: 'RetroSpace', sans-serif;
-  --font-smalle: 'Smalle', sans-serif;
-  --font-peanut-money: 'PeanutMoney', sans-serif;
   --font-digital-disco: 'DigitalDisco', sans-serif;
   --font-digital-disco-thin: 'DigitalDisco-Thin', sans-serif;
-  --font-kiwi-soda: 'KiwiSoda', sans-serif;
 
   --color-accent: #ff4500;
   --text-opacity-light: rgba(255, 255, 255, 0.7);

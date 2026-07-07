@@ -414,7 +414,12 @@
   display: inline-block; /* Ensure transforms apply */
 }
 
-/* Silver */
+/* Hover effects using variables for dynamic coloring */
+.hero-floating-text > div > span .animate-item:hover,
+.hero-floating-text > div > span .animate-item.active-color { 
+  transform: scale(1.15) translateY(-8px); 
+}
+
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item.active-color { 
   color: var(--color-blue); 
@@ -422,7 +427,6 @@
   text-shadow: 0 15px 25px rgba(204, 204, 204, 0.4);
 }
 
-/* Light Silver */
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item.active-color { 
   color: var(--color-yellow); 
@@ -430,7 +434,6 @@
   text-shadow: 0 15px 25px rgba(230, 230, 230, 0.4);
 }
 
-/* Dark Silver */
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item.active-color { 
   color: var(--color-green); 
@@ -438,7 +441,6 @@
   text-shadow: 0 15px 25px rgba(153, 153, 153, 0.4);
 }
 
-/* Mid Silver */
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item.active-color { 
   color: var(--color-red); 

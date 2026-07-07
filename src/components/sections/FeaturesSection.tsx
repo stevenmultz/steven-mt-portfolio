@@ -94,22 +94,29 @@ export default function FeaturesSection() {
       }
     );
 
-    // Scale up animation for the images
+    // Scale up animation for the images with echo ghost effect
     const imageCols = gsap.utils.toArray('.ff-image-col');
     imageCols.forEach((col: any) => {
-      gsap.fromTo(col, 
-        { scale: 0.8, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: col,
-            start: 'top 85%',
-          }
+      const main = col.querySelector('.ff-image-main');
+      const g1 = col.querySelector('.ghost-1');
+      const g2 = col.querySelector('.ghost-2');
+      const g3 = col.querySelector('.ghost-3');
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: col,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
         }
-      );
+      });
+
+      // Ghosts start earlier so they are larger than the main image as it grows
+      tl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0);
+      tl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.1);
+      tl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.2);
+      
+      // Main image starts last
+      tl.fromTo(main, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' }, 0.3);
     });
   }, { scope: sectionRef });
 
@@ -271,33 +278,46 @@ export default function FeaturesSection() {
             {featuresList.map((item, idx) => {
               const content = (
                 <>
-                  <div className="ff-image-col" style={item.src.includes('.svg') ? { backgroundColor: 'white' } : {}}>
-                    {item.title === 'Split Bill AI' && (
-                      <a 
-                        href={item.link} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="visit-site-badge"
-                      >
-                        Visit Site ↗
-                      </a>
-                    )}
-                    <img 
-                      src={item.src} 
-                      alt={item.title} 
-                      draggable={false}
-                      className={`ff-image-inner ${item.isLocked ? 'locked-img' : ''}`}
-                      style={item.src.includes('.svg') ? { width: '100%', height: 'auto', objectFit: 'contain', padding: '2rem' } : undefined}
-                    />
-                    {item.isLocked && (
-                      <div className="ff-locked-overlay">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                          <path d="M7 11V7a5 5 0 0110 0v4"></path>
-                        </svg>
-                        <span>Coming Soon</span>
-                      </div>
-                    )}
+                  <div className="ff-image-col" style={{ backgroundColor: 'transparent' }}>
+                    <div className="ff-image-ghost ghost-3" style={{ backgroundColor: '#333333', zIndex: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    <div className="ff-image-ghost ghost-2" style={{ backgroundColor: '#888888', zIndex: 1, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    <div className="ff-image-ghost ghost-1" style={{ backgroundColor: '#ffffff', zIndex: 2, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    
+                    <div className="ff-image-main" style={{ 
+                      zIndex: 3, 
+                      position: 'absolute', 
+                      top: 0, left: 0, 
+                      width: '100%', height: '100%', 
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      backgroundColor: item.src.includes('.svg') ? 'white' : '#111' 
+                    }}>
+                      {item.title === 'Split Bill AI' && (
+                        <a 
+                          href={item.link} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="visit-site-badge"
+                        >
+                          Visit Site ↗
+                        </a>
+                      )}
+                      <img 
+                        src={item.src} 
+                        alt={item.title} 
+                        draggable={false}
+                        className={`ff-image-inner ${item.isLocked ? 'locked-img' : ''}`}
+                        style={item.src.includes('.svg') ? { width: '100%', height: 'auto', objectFit: 'contain', padding: '2rem' } : undefined}
+                      />
+                      {item.isLocked && (
+                        <div className="ff-locked-overlay">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                          </svg>
+                          <span>Coming Soon</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                   <div className="ff-text-content">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%', marginBottom: '0.2rem' }}>

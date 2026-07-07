@@ -5,9 +5,10 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 const CUBE_COUNT = 80;
-const GHOST_COUNT = 3;
 
-export const threeDStreamState = { speedMultiplier: 1 };
+export const threeDStreamState = { speedMultiplier: 1, direction: 1 };
+
+const GHOST_COUNT = 4; // Use 4 ghosts for a clearer trail
 
 const InstancedCubes = () => {
   const meshRef = useRef<THREE.InstancedMesh>(null);
@@ -27,12 +28,14 @@ const InstancedCubes = () => {
       const startZ = 5 - Math.random() * 35;
       
       const speed = 2.0 + Math.random() * 4.0;
+      const hasEcho = Math.random() > 0.85; // Only ~15% of cubes have echoes
       
       data.push({
         startPos: new THREE.Vector3(startX, startY, startZ),
         currentPos: new THREE.Vector3(startX, startY, startZ),
         speed,
-        history: [] as THREE.Vector3[],
+        hasEcho,
+        history: hasEcho ? ([] as THREE.Vector3[]) : null,
       });
       
       const colorHex = colors[Math.floor(Math.random() * colors.length)];
@@ -58,8 +61,8 @@ const InstancedCubes = () => {
     for (let i = 0; i < CUBE_COUNT; i++) {
       const cube = instanceData.data[i];
       
-      // Move Z
-      cube.currentPos.z -= cube.speed * threeDStreamState.speedMultiplier * delta;
+      // Move Z (direction 1 = away/inside, direction -1 = towards/outside)
+      cube.currentPos.z -= cube.speed * threeDStreamState.speedMultiplier * threeDStreamState.direction * delta;
       
       // Add drift
       cube.currentPos.x += Math.sin(state.clock.elapsedTime * 0.5 + cube.startPos.x) * 0.2 * delta;
@@ -70,7 +73,7 @@ const InstancedCubes = () => {
         cube.currentPos.z = 10;
         cube.currentPos.x = (Math.random() - 0.5) * 25;
         cube.currentPos.y = (Math.random() - 0.5) * 25;
-        cube.history = [];
+        if (cube.hasEcho && cube.history) cube.history.length = 0;
       }
       
       // Reset if pushed too far backward (prevents clustering out of bounds on weird scrub states)
@@ -78,36 +81,57 @@ const InstancedCubes = () => {
         cube.currentPos.z = -30;
         cube.currentPos.x = (Math.random() - 0.5) * 25;
         cube.currentPos.y = (Math.random() - 0.5) * 25;
-        cube.history = [];
+        if (cube.hasEcho && cube.history) cube.history.length = 0;
       }
 
-      // History
-      cube.history.unshift(cube.currentPos.clone());
-      if (cube.history.length > 50) {
-        cube.history.pop();
+      // History tracking for sporadic echoes
+      if (cube.hasEcho && cube.history) {
+        // Only record history occasionally to make the trail longer without huge arrays (e.g. record every frame)
+        cube.history.unshift(cube.currentPos.clone());
+        if (cube.history.length > 80) {
+          cube.history.pop();
+        }
       }
 
       // Main Mesh
       dummy.position.copy(cube.currentPos);
       dummy.rotation.copy(initialRotation);
+      dummy.scale.set(1, 1, 1);
       dummy.lookAt(cube.currentPos.x, cube.currentPos.y, -100);
       dummy.updateMatrix();
       meshRef.current.setMatrixAt(i, dummy.matrix);
-      
-      // Ghosts
-      const ghostFrames = [15, 30, 45];
-      for (let g = 0; g < GHOST_COUNT; g++) {
-        if (ghostRefs.current[g]) {
-          const histPos = cube.history[ghostFrames[g]];
-          if (histPos) {
-            dummy.position.copy(histPos);
-            dummy.rotation.copy(initialRotation);
-            dummy.lookAt(histPos.x, histPos.y, -100);
-            dummy.updateMatrix();
-            ghostRefs.current[g].setMatrixAt(i, dummy.matrix);
-          } else {
-            // Hide if no history
+
+      // Ghost Meshes
+      if (cube.hasEcho && cube.history) {
+        // Tighter gap but more instances to form a visible trail
+        const ghostFrames = [12, 24, 36, 48]; 
+        for (let g = 0; g < GHOST_COUNT; g++) {
+          if (ghostRefs.current[g]) {
+            const histPos = cube.history[ghostFrames[g]];
+            if (histPos) {
+              dummy.position.copy(histPos);
+              dummy.rotation.copy(initialRotation);
+              dummy.lookAt(histPos.x, histPos.y, -100);
+              
+              const scaleAmount = 1 - (g * 0.2); // 0.8, 0.6, 0.4, 0.2
+              dummy.scale.set(scaleAmount, scaleAmount, scaleAmount);
+              
+              dummy.updateMatrix();
+              ghostRefs.current[g].setMatrixAt(i, dummy.matrix);
+            } else {
+              dummy.position.set(0, 0, 1000);
+              dummy.scale.set(0, 0, 0);
+              dummy.updateMatrix();
+              ghostRefs.current[g].setMatrixAt(i, dummy.matrix);
+            }
+          }
+        }
+      } else {
+        // Hide ghosts for non-echo cubes
+        for (let g = 0; g < GHOST_COUNT; g++) {
+          if (ghostRefs.current[g]) {
             dummy.position.set(0, 0, 1000);
+            dummy.scale.set(0, 0, 0);
             dummy.updateMatrix();
             ghostRefs.current[g].setMatrixAt(i, dummy.matrix);
           }
@@ -124,15 +148,17 @@ const InstancedCubes = () => {
   });
 
   const geometry = useMemo(() => {
-    const geo = new THREE.BoxGeometry(0.4, 0.4, 0.4);
+    // Made it slightly shorter (Z-axis is the third parameter)
+    const geo = new THREE.BoxGeometry(0.15, 0.15, 1.5);
     geo.setAttribute('color', new THREE.InstancedBufferAttribute(instanceData.colorArray, 3));
     return geo;
   }, [instanceData.colorArray]);
 
   const matMain = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5 }), []);
-  const matGhost1 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.4 }), []);
-  const matGhost2 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.15 }), []);
-  const matGhost3 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.05 }), []);
+  const matGhost1 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.6 }), []);
+  const matGhost2 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.4 }), []);
+  const matGhost3 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.2 }), []);
+  const matGhost4 = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.1 }), []);
 
   return (
     <group>
@@ -140,6 +166,7 @@ const InstancedCubes = () => {
       <instancedMesh ref={(el) => { if(el) ghostRefs.current[0] = el }} args={[geometry, matGhost1, CUBE_COUNT]} />
       <instancedMesh ref={(el) => { if(el) ghostRefs.current[1] = el }} args={[geometry, matGhost2, CUBE_COUNT]} />
       <instancedMesh ref={(el) => { if(el) ghostRefs.current[2] = el }} args={[geometry, matGhost3, CUBE_COUNT]} />
+      <instancedMesh ref={(el) => { if(el) ghostRefs.current[3] = el }} args={[geometry, matGhost4, CUBE_COUNT]} />
     </group>
   );
 };
@@ -147,7 +174,7 @@ const InstancedCubes = () => {
 export default function MonochromeObjects3D() {
   return (
     <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
-      <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} style={{ pointerEvents: 'none' }}>
         <fog attach="fog" args={['#050505', 10, 25]} />
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 5]} intensity={2} />

@@ -117,8 +117,8 @@ export default function ServicesSection() {
   return (
     <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
       <div className="container">
-        <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0 }}>
-          <span className="section-header-label type-label">Services</span>
+        <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0, overflow: 'hidden' }}>
+          <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
         </div>
         <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
           <AnimatedText text="What I Can Do For You" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
@@ -136,7 +136,9 @@ export default function ServicesSection() {
               
               <div className="roadmap-content">
                 <div className="roadmap-step-num">{item.id}</div>
-                <h3 className="roadmap-title">{item.title}</h3>
+                <h3 className="roadmap-title">
+                  <AnimatedText text={item.title} as="span" splitType="chars" colorfulAppearance={true} duration={0.6} stagger={0.015} />
+                </h3>
                 <p className="roadmap-desc">{item.desc}</p>
               </div>
               

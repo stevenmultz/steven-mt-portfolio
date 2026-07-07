@@ -41,20 +41,16 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: triggerElement, // Use passed ref to completely avoid selector issues
+        trigger: triggerElement,
         start: 'top top',
-        end: '+=400%', // Reduced from 1000% to make it scroll faster
-        scrub: 3
+        end: '+=400%',
+        scrub: 1.5,
+        onUpdate: (self) => {
+          threeDStreamState.direction = self.direction;
+        }
       }
     });
 
-    // Hero entrance animation (runs once on load)
-    gsap.fromTo('.hero-bg-text', 
-      { opacity: 0, scale: 0.8 },
-      { opacity: 0.2, scale: 1, duration: 1.5, delay: 5.0, ease: 'power3.out' }
-    );
-
-    // Entrance sequence on load
     // 1. Logo
     gsap.fromTo('.hero-portfolio-logo-zoom',
       { opacity: 0, scale: 0 },
@@ -73,55 +69,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 1, y: 0, duration: 1.0, delay: 4.9, ease: 'power3.out' }
     );
 
-    gsap.fromTo('.hero-bottom-bar', 
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.5, delay: 5.0, ease: 'power3.out' }
-    );
+    tl.to({}, { duration: 3 });
 
-    gsap.fromTo('.mobile-hero-bottom-bar', 
-      { opacity: 0 },
-      { opacity: 1, duration: 1.5, delay: 5.0, ease: 'power3.out' }
-    );
-
-    // Scroll to discover pulse (beeping) animation
-    gsap.to('.mobile-bottom-value', {
-      opacity: 0.2,
-      repeat: -1,
-      yoyo: true,
-      ease: 'power1.inOut',
-      duration: 1,
-      delay: 6.0 // Start pulsing after entrance animation finishes
-    });
-
-
-
-    // Add a pause before animations start so the hero stays in place for a bit when scrolling begins (requires a few scrolls)
-    tl.to({}, { duration: 3 }); // Reduced from 8 to make hero text not stick around too long
-
-    // Scroll Depth Exit Animations (executes over the first part of scrub distance)
-    tl.fromTo('.hero-bg-text', { scale: 1, opacity: 0.2 }, { scale: 2.5, opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
-      .to('.desktop-hero-text .animate-item', { 
-        opacity: 0, 
-        y: -50,
-        scale: 0.5,
-        color: 'var(--color-accent)', // fire color
-        stagger: 0.03, 
-        ease: 'power2.in', 
-        duration: 1.5, 
-        immediateRender: false 
-      }, "<")
-      .to('.mobile-only-hero-title .animate-item', { 
-        opacity: 0, 
-        y: -50,
-        scale: 0.5,
-        color: 'var(--color-accent)', // fire color
-        stagger: 0.03, 
-        ease: 'power2.in', 
-        duration: 1.5, 
-        immediateRender: false 
-      }, "<")
-      .fromTo('.mobile-hero-bottom-bar', { opacity: 1 }, { opacity: 0, ease: 'power2.inOut', duration: 2, immediateRender: false }, "<")
-      .fromTo('.chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false }, "<")
+    // Scroll Depth Exit Animations
+    tl.fromTo('.chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
       .fromTo(['.hero-portfolio-text-fade', '.hero-portfolio-logo-zoom'], { opacity: 1 }, { opacity: 0, duration: 1.5, ease: 'power2.in', immediateRender: false }, "<");
 
     // Phase 2: Shrink video box until it disappears
@@ -144,19 +95,14 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     const chars4 = gsap.utils.toArray('.hero-intro-text-4 .grad-char');
 
     // 3D Objects coming from outside to inside (Fast then slowmo)
-    tl.fromTo('.monochrome-3d-wrapper', 
+    tl.fromTo(threeDStreamState, 
+      { speedMultiplier: 30 }, 
+      { speedMultiplier: 1, duration: 2.5, ease: 'power3.out' }, "-=0.5"
+    )
+    .fromTo('.monochrome-3d-wrapper', 
       { opacity: 0 }, 
-      { 
-        opacity: 1, 
-        duration: 1.5, 
-        ease: 'power2.out',
-        onStart: () => {
-          gsap.fromTo(threeDStreamState,
-            { speedMultiplier: 30 },
-            { speedMultiplier: 1, duration: 2.5, ease: 'power3.out', overwrite: true }
-          );
-        }
-      }, "-=0.5");
+      { opacity: 1, duration: 1.5, ease: 'power2.out' }, "<"
+    );
 
     // Text 1: "Hi, I'm Steven."
     tl.to(chars1, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 }, "-=1") 
@@ -170,10 +116,16 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     tl.to(chars3, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       .to('.hero-intro-text-3', { opacity: 0, duration: 0.5 }, "+=3");
 
-    // Text 4: "Explore my portfolio and projects."
+    // Text 4: "Explore my projects below."
     tl.to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
-      .to('.hero-intro-text-4', { opacity: 0, duration: 0.5 }, "+=3")
-      .to('.monochrome-3d-wrapper', { opacity: 0, duration: 1.5, ease: 'power2.in' }, "-=0.5");
+      // Jeda sejenak untuk membiarkan teks terbaca penuh
+      .to({}, { duration: 1.0 })
+      // Teks explore mengecil dan memudar
+      .to('.hero-intro-text-4', { opacity: 0, scale: 0.5, duration: 1.5, ease: 'power2.in' })
+      // Akselerasi kubus dibalik (lambat ke cepat) menyerupai timing saat awal (cepat ke lambat)
+      .to(threeDStreamState, { speedMultiplier: 30, duration: 2.5, ease: 'power3.in' }, "<")
+      // Layar meredup di penghujung akselerasi tanpa jeda terlalu panjang
+      .to('.monochrome-3d-wrapper', { opacity: 0, duration: 1.5, ease: 'power2.in' }, "-=1.0");
 
     // Phase 4: Fade out the center logo to transition cleanly to the next section
     tl.to('.hero-center-logo', {
@@ -183,37 +135,13 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       ease: 'power3.inOut'
     });
 
+    // Add empty space at the end of timeline to ensure pin holds until everything is gone
+    tl.to({}, { duration: 4 });
+
     // Center logo subtle infinite rotation and fade in
     gsap.fromTo('.hero-center-logo', 
       { opacity: 0, scale: 0, rotation: -90 },
       { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 3.7 }
-    );
-    const logoRot = gsap.to('.logo-symbol-huge', {
-      rotation: 360,
-      duration: 60,
-      repeat: -1,
-      ease: 'none'
-    });
-    const ringRot = gsap.to('.circular-text-ring', {
-      rotation: -360,
-      duration: 40,
-      repeat: -1,
-      ease: 'none'
-    });
-
-    ScrollTrigger.create({
-      trigger: triggerElement,
-      start: 'top bottom',
-      end: '+=400%',
-      onLeave: () => { logoRot.pause(); ringRot.pause(); },
-      onEnterBack: () => { logoRot.play(); ringRot.play(); },
-      onEnter: () => { logoRot.play(); ringRot.play(); },
-      onLeaveBack: () => { logoRot.pause(); ringRot.pause(); },
-    });
-
-    gsap.fromTo('.circular-char',
-      { opacity: 0, scale: 0, y: 10 },
-      { opacity: 0.8, scale: 1, y: 0, duration: 0.5, stagger: 0.02, ease: 'back.out(2)', delay: 4.7 }
     );
 
   }, { scope: container });
@@ -258,16 +186,16 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         mixBlendMode: 'difference'
       }}>
         <div className="hero-intro-text-line hero-intro-text-1">
-          {splitTextToWords("Hi, I'm Steven.")}
+          {splitTextToWords("Hi, I'm Steven, a junior fullstack developer based in Jakarta.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-2">
-          {splitTextToWords("Website Developer based in Jakarta.")}
+          {splitTextToWords("Fresh graduate with a passion for building end-to-end web applications.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-3">
-          {splitTextToWords("Open to remote roles and freelance projects worldwide.")}
+          {splitTextToWords("Open to remote full-time roles abroad or any collaboration opportunity.")}
         </div>
         <div className="hero-intro-text-line hero-intro-text-4">
-          {splitTextToWords("Explore my portfolio and projects.")}
+          {splitTextToWords("Explore my projects below.")}
         </div>
       </div>
 

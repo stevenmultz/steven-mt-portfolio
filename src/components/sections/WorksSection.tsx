@@ -70,46 +70,52 @@ export default function WorksSection() {
         }
       );
       
-      // Entrance animation for every card background and ghost (Ant-Man effect)
+      // Entrance animation for every card background and ghost (Echo Ghost Effect)
       const bg = card.querySelector('.sticky-card-bg');
       const g1 = card.querySelector('.ghost-1');
       const g2 = card.querySelector('.ghost-2');
       const g3 = card.querySelector('.ghost-3');
       
-      gsap.fromTo(bg,
-        { scale: 0.7 },
-        { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: true } }
-      );
-      gsap.fromTo(g1,
-        { scale: 0.7, opacity: 0.5 },
-        { scale: 1, opacity: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: 0.5 } }
-      );
-      gsap.fromTo(g2,
-        { scale: 0.7, opacity: 0.3 },
-        { scale: 1, opacity: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: 1 } }
-      );
-      gsap.fromTo(g3,
-        { scale: 0.7, opacity: 0.1 },
-        { scale: 1, opacity: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: 1.5 } }
-      );
+      const enterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: card,
+          start: "top bottom",
+          end: "top top",
+          scrub: true
+        }
+      });
+      
+      // Ghosts scale from 0 to 1, starting earlier so they are larger than the video during scroll
+      enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
+      enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
+      enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
+      
+      // Video scales from 0 to 1, starting last so it's the smallest during scroll
+      enterTl.fromTo(bg, { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
-      // Exit animation for the last card (scale down to small and fade out)
+      // Exit animation for the last card (scale down to small and fade out, with ghost echoes)
       if (i === cards.length - 1) {
-        gsap.fromTo(card,
-          { scale: 1, opacity: 1, boxShadow: '0 0 0 0px #000' },
-          {
-            scale: 0.7,
-            opacity: 0,
-            boxShadow: '0 0 0 2px #000', // swallows any bright subpixel rendering lines
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "bottom bottom", // Starts shrinking when the section's bottom hits viewport bottom
-              end: "bottom top",      // Ends when section completely leaves viewport
-              scrub: true,
-            }
+        const exitTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "bottom bottom", // Starts shrinking when the section's bottom hits viewport bottom
+            end: "bottom top",      // Ends when section completely leaves viewport
+            scrub: true,
           }
-        );
+        });
+        
+        const content = card.querySelector('.sticky-card-content');
+        
+        // Content fades out first
+        exitTl.to(content, { opacity: 0, ease: 'none', duration: 0.2 }, 0);
+        
+        // Video shrinks
+        exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none' }, 0);
+        
+        // Ghosts shrink but lag behind (so they are larger than the video as it shrinks)
+        exitTl.fromTo(g1, { scale: 1, opacity: 1.0 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.1);
+        exitTl.fromTo(g2, { scale: 1, opacity: 0.6 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.2);
+        exitTl.fromTo(g3, { scale: 1, opacity: 0.3 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.3);
       }
       
       // Slight parallax on the background image for extra depth
@@ -227,13 +233,13 @@ export default function WorksSection() {
             }}
           >
             
-            {/* Ant-Man Ghosts */}
-            <div className="sticky-card-ghost ghost-1"></div>
-            <div className="sticky-card-ghost ghost-2"></div>
-            <div className="sticky-card-ghost ghost-3"></div>
+            {/* Echo Ghosts matching HeroSection */}
+            <div className="sticky-card-ghost ghost-3" style={{ backgroundColor: '#333333', zIndex: 0 }}></div>
+            <div className="sticky-card-ghost ghost-2" style={{ backgroundColor: '#888888', zIndex: 1 }}></div>
+            <div className="sticky-card-ghost ghost-1" style={{ backgroundColor: '#ffffff', zIndex: 2 }}></div>
 
             {/* Full background video with gradient overlay */}
-            <div className="sticky-card-bg">
+            <div className="sticky-card-bg" style={{ zIndex: 3, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
               <video 
                 src={work.video}
                 autoPlay
