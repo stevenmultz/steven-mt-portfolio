@@ -338,7 +338,8 @@
     top: 50% !important;
     bottom: auto !important;
     transform: translate(-50%, -50%) !important;
-    font-size: var(--font-size-small-mobile) !important;
+    font-size: var(--font-size-h5-mobile) !important;
+    line-height: 1.5 !important;
     width: 90vw !important;
   }
 

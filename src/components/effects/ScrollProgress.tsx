@@ -135,6 +135,7 @@ export default function ScrollProgress() {
                     const majorIndex = percentage / 10;
                     numbersRef.current[majorIndex] = el;
                   }}
+                  className={percentage % 20 !== 0 ? 'hide-on-mobile' : ''}
                   style={{
                   position: 'absolute',
                   bottom: '7px', // position number closer to the tick
