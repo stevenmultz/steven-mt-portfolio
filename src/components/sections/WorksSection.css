@@ -427,15 +427,30 @@
 /* Mobile Overrides for Cleaner Look */
 @media (max-width: 768px) {
   .sticky-works-section {
-    padding-top: 5vh;
+    padding-top: 2rem;
   }
   .sticky-header {
     top: 2rem;
     left: 4vw;
   }
-  .sticky-card-content {
-    padding-bottom: 4vh;
+  
+  /* Disable sticky effect on mobile */
+  .sticky-card {
+    position: relative;
+    height: 70vh;
+    margin-bottom: 2rem;
+    border-radius: 16px;
   }
+  
+  .sticky-card:last-child {
+    margin-bottom: 2rem;
+  }
+  
+  .sticky-card-content {
+    padding-bottom: 2rem;
+    padding-inline: 1rem;
+  }
+  
   .sticky-col-right {
     grid-template-columns: 1fr 1fr; /* Keep 2 cols but smaller gap */
     gap: 1rem 0.5rem;
@@ -458,6 +473,9 @@
   }
 }
 @media (max-width: 480px) {
+  .sticky-card {
+    height: 60vh;
+  }
   .sticky-col-right {
     grid-template-columns: 1fr; /* Stack on very small devices */
   }

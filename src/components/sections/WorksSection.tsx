@@ -236,6 +236,7 @@ export default function WorksSection() {
             <div className="sticky-card-bg">
               <video 
                 src={work.video}
+                autoPlay
                 loop
                 muted
                 playsInline
