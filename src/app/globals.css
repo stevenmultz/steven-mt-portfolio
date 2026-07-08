@@ -297,4 +297,12 @@ section,
   .hide-on-mobile {
     display: none !important;
   }
+  
+  /* Prevent ugly text breaking on mobile */
+  * {
+    word-break: normal !important;
+    overflow-wrap: break-word !important; /* Allow wrapping but not breaking words arbitrarily */
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+  }
 }

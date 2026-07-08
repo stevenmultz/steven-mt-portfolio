@@ -265,7 +265,9 @@ export default function Navbar() {
 
       {/* Navigation Transition Overlay */}
       <div className={`nav-transition-overlay ${isNavTransitioning ? 'active' : ''}`}>
-        <div className="nav-transition-text">WAIT</div>
+        <div className="nav-transition-logo">
+          <Logo iconOnly={true} />
+        </div>
       </div>
     </>
   );

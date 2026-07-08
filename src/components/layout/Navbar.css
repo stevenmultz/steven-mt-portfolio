@@ -354,17 +354,21 @@ body.menu-is-open .global-clock {
   pointer-events: auto;
 }
 
-.nav-transition-text {
-  font-family: var(--font-heading, sans-serif);
-  font-size: 2rem;
-  font-weight: bold;
+.nav-transition-logo {
   color: #fff;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  animation: pulse-opacity 1s infinite alternate;
+  animation: pulse-logo 0.8s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes pulse-opacity {
-  0% { opacity: 0.5; }
-  100% { opacity: 1; }
+@keyframes pulse-logo {
+  0% { 
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
