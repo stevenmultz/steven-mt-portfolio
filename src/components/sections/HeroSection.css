@@ -347,7 +347,7 @@
     top: 40% !important;
     flex-direction: row !important;
     gap: 6px !important;
-    font-size: 0.8rem !important;
+    font-size: var(--font-size-h4-mobile) !important;
   }
   
   .hero-portfolio-text-fade {
