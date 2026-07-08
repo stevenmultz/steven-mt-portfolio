@@ -4,7 +4,7 @@ import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const CUBE_COUNT = 80;
+const CUBE_COUNT = 40;
 
 export const threeDStreamState = { speedMultiplier: 1, direction: 1 };
 

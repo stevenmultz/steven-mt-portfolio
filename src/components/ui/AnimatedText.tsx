@@ -90,16 +90,33 @@ export default function AnimatedText({
     };
 
     if (splitType === 'chars') {
-      return text.split('').map((char, i) => (
-        <span key={i} style={{ overflow: 'hidden', display: 'inline-block' }}>
-          <span 
-            className="animate-item" 
-            style={{ display: 'inline-block', whiteSpace: char === ' ' ? 'pre' : 'normal' }}
-            onClick={handleToggle}
-          >
-            {char}
+      return text.split(' ').map((word, wordIndex, wordsArray) => (
+        <React.Fragment key={`word-frag-${wordIndex}`}>
+          <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+            {word.split('').map((char, charIndex) => (
+              <span key={`char-${wordIndex}-${charIndex}`} style={{ overflow: 'hidden', display: 'inline-block' }}>
+                <span 
+                  className="animate-item" 
+                  style={{ display: 'inline-block' }}
+                  onClick={handleToggle}
+                >
+                  {char}
+                </span>
+              </span>
+            ))}
           </span>
-        </span>
+          {wordIndex < wordsArray.length - 1 && (
+            <span key={`space-${wordIndex}`} style={{ overflow: 'hidden', display: 'inline-block' }}>
+              <span 
+                className="animate-item" 
+                style={{ display: 'inline-block', whiteSpace: 'pre' }}
+                onClick={handleToggle}
+              >
+                {' '}
+              </span>
+            </span>
+          )}
+        </React.Fragment>
       ));
     }
     

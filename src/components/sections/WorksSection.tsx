@@ -6,7 +6,6 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import AnimatedText from '../ui/AnimatedText';
-import MobileDropdownText from '../ui/MobileDropdownText';
 import './WorksSection.css';
 import { WORKS_DATA, ALL_SERVICES } from '@/constants/data';
 
@@ -134,18 +133,7 @@ export default function WorksSection() {
         }
       );
       
-      // Play video only when card is in viewport
-      if (bgImage && bgImage.tagName.toLowerCase() === 'video') {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top bottom",
-          end: "bottom top",
-          onEnter: () => (bgImage as HTMLVideoElement).play().catch(() => {}),
-          onLeave: () => (bgImage as HTMLVideoElement).pause(),
-          onEnterBack: () => (bgImage as HTMLVideoElement).play().catch(() => {}),
-          onLeaveBack: () => (bgImage as HTMLVideoElement).pause(),
-        });
-      }
+      // Video playback is now handled natively via autoPlay, loop, muted, playsInline to guarantee zero delay
     });
 
 
@@ -168,8 +156,8 @@ export default function WorksSection() {
     <section ref={containerRef} id="works" className="sticky-works-section bg-black">
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
-      <div style={{ pointerEvents: 'none', zIndex: 9999 }}>
-        {[...Array(6)].map((_, i) => (
+      <div style={{ pointerEvents: 'none', zIndex: 9999 }} className="hide-on-mobile">
+        {[...Array(3)].map((_, i) => (
           <div 
             key={i}
             className="cursor-ghost"
@@ -236,9 +224,9 @@ export default function WorksSection() {
           >
             
             {/* Echo Ghosts matching HeroSection */}
-            <div className="sticky-card-ghost ghost-3" style={{ backgroundColor: '#333333', zIndex: 0 }}></div>
-            <div className="sticky-card-ghost ghost-2" style={{ backgroundColor: '#888888', zIndex: 1 }}></div>
-            <div className="sticky-card-ghost ghost-1" style={{ backgroundColor: '#ffffff', zIndex: 2 }}></div>
+            <div className="sticky-card-ghost ghost-3 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-3, #333)', zIndex: 0 }}></div>
+            <div className="sticky-card-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2, #888)', zIndex: 1 }}></div>
+            <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }}></div>
 
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg" style={{ zIndex: 3, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
@@ -246,6 +234,7 @@ export default function WorksSection() {
                 src={work.video}
                 loop
                 muted
+                autoPlay
                 playsInline
                 preload="auto"
                 className="sticky-image"

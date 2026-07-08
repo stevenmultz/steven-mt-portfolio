@@ -24,6 +24,10 @@
   --color-background-secondary: #111111;
   --color-border-secondary: #222222;
   --color-binus-blue: rgba(0, 162, 233, 1);
+
+  --color-ghost-1: #ffffff;
+  --color-ghost-2: #888888;
+  --color-ghost-3: #333333;
   
   --z-background: -10;
   --z-base: 0;
@@ -301,7 +305,8 @@ section,
   /* Prevent ugly text breaking on mobile */
   * {
     word-break: normal !important;
-    overflow-wrap: break-word !important; /* Allow wrapping but not breaking words arbitrarily */
+    overflow-wrap: normal !important; 
+    word-wrap: normal !important;
     -webkit-hyphens: none !important;
     hyphens: none !important;
   }

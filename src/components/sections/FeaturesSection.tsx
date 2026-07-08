@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedText from '../ui/AnimatedText';
 import Image from 'next/image';
 import './FeaturesSection.css';
+import { FEATURES_LIST } from '@/constants/data';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -121,82 +122,7 @@ export default function FeaturesSection() {
     });
   }, { scope: sectionRef });
 
-  const featuresList = [
-    {
-      src: '/videotron-deadpanel-detect.jpg',
-      title: 'Computer Vision',
-      date: '2025',
-      desc: "My thesis project focused on detecting dead panels on LED videotrons using a Roboflow-trained AI model deployed on Jetson Nano. The system captures frames every 5 minutes for power efficiency and sends instant alerts via Telegram.",
-      isLocked: false,
-      link: '#'
-    },
-    {
-      src: '/flutter-detailpage.png',
-      title: 'IoT Mobile Apps',
-      date: '2024',
-      desc: "For a university project, I built an ESP32-based device with a custom PCB and multi-sensor input (humidity, light, air quality) synced to Firebase, paired with a self-built Flutter app for real-time remote environmental monitoring.",
-      isLocked: false,
-      link: '#'
-    },
-    {
-      src: '/mechanical-trigger.jpg',
-      title: 'Mechanical Triggers',
-      date: '2024',
-      desc: "A university project where I designed and assembled a microcontroller-free PCB to automate curtain movement using light sensors, a servo motor, and limit switches — closing at night, opening at dawn to save energy, inspired by daylight use in hospitals and glass buildings.",
-      isLocked: false,
-      link: '#'
-    },
-    {
-      src: '/autocad.jpg',
-      title: '3D CAD Design',
-      date: '2024',
-      desc: "As part of a university project, I engineered a 3-tier stacked casing in AutoCAD for a smart air purifier, housing a custom PCB, centrifugal fan, and filter system — built for airflow efficiency, secure assembly, and easy maintenance.",
-      isLocked: false,
-      link: '#'
-    },
-    { 
-      src: '/explore-chatwoot.svg', 
-      title: 'Chatwoot', 
-      date: 'June 2026',
-      desc: "Self-hosting Chatwoot as an omnichannel inbox — merging Telegram, WhatsApp, Instagram, TikTok, Tokopedia, and Shopee into one dashboard — has been a great learning experience, with n8n as middleware translating each platform's API and syncing key conversations to Slack, all without relying on any SaaS subscription.", 
-      isLocked: false, 
-      link: '#' 
-    },
-    { 
-      src: '/explore-nifi.svg', 
-      title: 'Apache NiFi', 
-      date: 'May 2026',
-      desc: "Learning Apache NiFi to migrate tens of thousands of employee records from multiple source tables into Odoo has been a solid learning experience — its visual flow design, batch processing, and real-time provenance tracking made a complex, large-scale data migration far more manageable and transparent than writing manual ETL scripts.", 
-      isLocked: false, 
-      link: '#' 
-    },
-    { 
-      src: '/split-bill.jpg', 
-      title: 'Split Bill AI', 
-      date: 'May 2026',
-      desc: "Built a split-bill web app using Gemini AI and Antigravity — snap a photo of the receipt, AI extracts the items, prices, and tax into text, then you assign names and items per person, and it automatically calculates who owes what, cross-checking the summed totals against the original bill to catch any errors.", 
-      isLocked: false, 
-      link: 'https://splitbill-rust.vercel.app/' 
-    },
-    { 
-      src: '/explore-figma-weave.jpg', 
-      title: 'Figma Weave', 
-      date: 'July 2026',
-      desc: `Just starting to explore Figma Weave, recommended by my designer as a great entry point into AI-assisted design — since I come from a tech-heavy background, this feels like the right tool to finally get hands-on with design workflows instead of just admiring them from a distance.`, 
-      isLocked: false, 
-      link: '#' 
-    },
-    { 
-      src: '/explore-font.jpg', 
-      title: 'Typography Basics', 
-      date: 'June 2026',
-      desc: `Also diving into font fundamentals as a beginner — beyond layout and color theory, I've realized typography is just as critical to good design, so I'm leveling up on things like font pairing, hierarchy, and readability to stop being "design-blind" outside of pure tech tools.`, 
-      isLocked: false, 
-      link: '#' 
-    }
-  ];
-
-  const maxIndex = Math.max(0, featuresList.length - itemsPerView);
+  const maxIndex = Math.max(0, FEATURES_LIST.length - itemsPerView);
 
   const handlePrev = () => {
     setCurrentIndex(prev => Math.max(0, prev - 1));
@@ -268,9 +194,9 @@ export default function FeaturesSection() {
                 gap: '0.4rem'
               }}>
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
-                <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, featuresList.length)}</strong>
+                <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}</strong>
                 <span style={{ opacity: 0.5 }}>of</span>
-                <strong style={{ color: '#fff' }}>{featuresList.length} items</strong>
+                <strong style={{ color: '#fff' }}>{FEATURES_LIST.length} items</strong>
               </span>
               <div style={{ display: 'flex', gap: '0.2rem' }}>
                 <button 
@@ -308,13 +234,13 @@ export default function FeaturesSection() {
           style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
         >
           <div className="ff-carousel-track" style={{ transform: `translateX(calc(${currentIndex} * -1 * (var(--slide-width) + 2rem)))` }}>
-            {featuresList.map((item, idx) => {
+            {FEATURES_LIST.map((item, idx) => {
               const content = (
                 <>
                   <div className="ff-image-col" style={{ backgroundColor: 'transparent' }}>
-                    <div className="ff-image-ghost ghost-3" style={{ backgroundColor: '#333333', zIndex: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
-                    <div className="ff-image-ghost ghost-2" style={{ backgroundColor: '#888888', zIndex: 1, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
-                    <div className="ff-image-ghost ghost-1" style={{ backgroundColor: '#ffffff', zIndex: 2, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    <div className="ff-image-ghost ghost-3 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-3, #333)', zIndex: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    <div className="ff-image-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2, #888)', zIndex: 1, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
+                    <div className="ff-image-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
                     
                     <div className="ff-image-main" style={{ 
                       zIndex: 3, 
@@ -364,7 +290,7 @@ export default function FeaturesSection() {
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
                       <p className="ff-item-desc" style={{
                         display: '-webkit-box',
-                        WebkitLineClamp: expandedItems.has(idx) ? 'unset' : 5,
+                        WebkitLineClamp: expandedItems.has(idx) ? 'unset' : 3,
                         WebkitBoxOrient: 'vertical',
                         overflow: 'hidden'
                       }}>

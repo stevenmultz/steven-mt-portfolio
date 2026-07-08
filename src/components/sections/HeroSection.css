@@ -212,7 +212,7 @@
   }
 
   .mobile-absolute-subtitle {
-    font-size: var(--font-size-micro-mobile) !important;
+    font-size: var(--font-size-body-mobile) !important;
     letter-spacing: 0.25em !important;
     font-weight: 600 !important;
     color: white !important;
@@ -260,7 +260,7 @@
     text-decoration: none !important;
     font-family: var(--font-body) !important;
     line-height: 1.2 !important;
-    word-break: break-word !important;
+    word-break: normal !important;
     transition: all 0.3s ease;
   }
 
