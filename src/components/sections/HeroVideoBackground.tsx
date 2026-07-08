@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 
 import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
@@ -19,11 +20,15 @@ export default function HeroVideoBackground() {
   useEffect(() => {
     const nextIndex = (currentIndex + 1) % projects.length;
     
-    // Ensure current video is playing
-    const currentVideo = videoRefs.current[currentIndex];
-    if (currentVideo) {
-      currentVideo.play().catch(e => console.log("Play error:", e));
-    }
+    // Play current video and pause all other inactive ones (except the one about to pre-play)
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return;
+      if (index === currentIndex) {
+        video.play().catch(e => console.log("Play error:", e));
+      } else if (index !== nextIndex) {
+        video.pause();
+      }
+    });
 
     // Pre-play next video slightly before transition to avoid lag
     const preplayTimeout = setTimeout(() => {
@@ -45,13 +50,6 @@ export default function HeroVideoBackground() {
       */}
       {projects.map((project, index) => {
         const isActive = index === currentIndex;
-        const isNext = index === (currentIndex + 1) % projects.length;
-        const isPrev = index === (currentIndex - 1 + projects.length) % projects.length;
-
-        // Only render active, next, or just-faded-out videos to save memory
-        if (!isActive && !isNext && !isPrev) {
-          return null;
-        }
 
         return (
           <video
@@ -140,9 +138,11 @@ export default function HeroVideoBackground() {
                 }}
               >
                 {project.logo && (
-                  <img 
+                  <Image 
                     src={project.logo} 
                     alt={`${project.name} logo`} 
+                    width={100}
+                    height={20}
                     style={{ 
                       height: '1.2em', 
                       width: 'auto', 

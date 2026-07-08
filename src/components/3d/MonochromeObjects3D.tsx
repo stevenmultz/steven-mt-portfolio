@@ -174,7 +174,7 @@ const InstancedCubes = () => {
 export default function MonochromeObjects3D() {
   return (
     <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
-      <Canvas camera={{ position: [0, 0, 10], fov: 60 }} style={{ pointerEvents: 'none' }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 10], fov: 60 }} style={{ pointerEvents: 'none' }}>
         <fog attach="fog" args={['#050505', 10, 25]} />
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 5]} intensity={2} />

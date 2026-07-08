@@ -4,7 +4,6 @@ import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AnimatedText from '../ui/AnimatedText';
 import Image from 'next/image';
 import './SkillsSection.css';
 
@@ -85,6 +84,20 @@ export default function SkillsSection() {
           {/* Center: Detailed Breakdown & Contact Form */}
           <div className="skills-lists-col skills-lists" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-6)', justifyContent: 'center', margin: '0 auto', maxWidth: '1000px', width: '100%', padding: '0 var(--spacing-4)' }}>
             
+            {/* Reverse Marquee */}
+            <div className="skills-marquee-container">
+              <div className="skills-marquee-content">
+                <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+              </div>
+            </div>
+
             {/* Minimalist Contact Area (2 Columns) */}
             <div className="contact-minimal-container">
               

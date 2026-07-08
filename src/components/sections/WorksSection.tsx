@@ -187,9 +187,11 @@ export default function WorksSection() {
             }}
           >
             {hoveredLogo && (
-              <img 
+              <Image 
                 src={hoveredLogo.src} 
                 alt="Cursor Logo" 
+                width={hoveredLogo.size * 1.2}
+                height={hoveredLogo.size * 1.2}
                 style={{ 
                   width: `${hoveredLogo.size * 1.2}px`,
                   height: `${hoveredLogo.size * 1.2}px`,
@@ -242,11 +244,10 @@ export default function WorksSection() {
             <div className="sticky-card-bg" style={{ zIndex: 3, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
               <video 
                 src={work.video}
-                autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="sticky-image"
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
@@ -265,9 +266,11 @@ export default function WorksSection() {
                   <div className="sticky-title-container">
                     <div className="sticky-title-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5em' }}>
                       {work.logo && (
-                        <img 
+                        <Image 
                           src={work.logo} 
                           alt={`${work.title} logo`} 
+                          width={100}
+                          height={20}
                           style={{ 
                             height: '1.2em', 
                             width: 'auto', 

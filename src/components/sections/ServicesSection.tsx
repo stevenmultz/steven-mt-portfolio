@@ -117,10 +117,10 @@ export default function ServicesSection() {
   return (
     <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
       <div className="container">
-        <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0, overflow: 'hidden' }}>
+        <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0, overflow: 'hidden', textAlign: 'center' }}>
           <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
         </div>
-        <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
+        <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden', textAlign: 'center' }}>
           <AnimatedText text="What I Can Do For You" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
@@ -130,8 +130,8 @@ export default function ServicesSection() {
             <div className="roadmap-line-progress"></div>
           </div>
           
-          {ROADMAP_DATA.map((item) => (
-            <div key={item.id} className="roadmap-node">
+          {ROADMAP_DATA.map((item, index) => (
+            <div key={item.id} className={`roadmap-node ${index % 2 === 0 ? 'node-left' : 'node-right'}`}>
               <div className="roadmap-dot"></div>
               
               <div className="roadmap-content">

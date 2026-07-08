@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger, Draggable);
 import Image from 'next/image';
 import BitmapAsterisk from '@/components/ui/BitmapAsterisk';
 import HeroVideoBackground from '../sections/HeroVideoBackground';
-import AnimatedText from '../ui/AnimatedText';
 import './HeroSection.css';
 import { ALL_PROJECT_IMAGES } from '@/constants/data';
 import MonochromeObjects3D, { threeDStreamState } from '../3d/MonochromeObjects3D';

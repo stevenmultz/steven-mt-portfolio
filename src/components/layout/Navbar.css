@@ -226,27 +226,19 @@ body.menu-is-open .global-clock {
 }
 
 .mobile-nav-link {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s ease;
 }
 
-/* Dim all links when the container is hovered */
-.mobile-menu-content:hover .mobile-nav-link {
-  opacity: 0.3;
-  transform: scale(0.95);
+.mobile-nav-link:hover {
+  color: #ccc;
+  text-decoration: underline;
+  background: transparent;
 }
 
-/* Brighten, scale, and glow the currently hovered link */
-.mobile-menu-content .mobile-nav-link:hover {
-  opacity: 1;
-  transform: scale(1.1);
-  text-shadow: 0 0 20px currentColor;
+.mobile-nav-link.active-link {
+  color: #ccc;
+  text-decoration: underline;
 }
-
-.hover-text-blue:hover, .mobile-nav-link.active-link.hover-text-blue { color: var(--color-blue); opacity: 1; }
-.hover-text-yellow:hover, .mobile-nav-link.active-link.hover-text-yellow { color: var(--color-yellow); opacity: 1; }
-.hover-text-green:hover, .mobile-nav-link.active-link.hover-text-green { color: var(--color-green); opacity: 1; }
-.hover-text-red:hover, .mobile-nav-link.active-link.hover-text-red { color: var(--color-red); opacity: 1; }
-.hover-text-purple:hover, .mobile-nav-link.active-link.hover-text-purple { color: var(--color-purple); opacity: 1; }
 
 .mobile-lets-talk {
   margin-top: 1rem;
@@ -338,4 +330,41 @@ body.menu-is-open .global-clock {
   .mobile-nav-link {
     font-size: 2.2rem;
   }
+}
+
+/* Navigation Transition Overlay */
+.nav-transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.nav-transition-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-transition-text {
+  font-family: var(--font-heading, sans-serif);
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: pulse-opacity 1s infinite alternate;
+}
+
+@keyframes pulse-opacity {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
 }

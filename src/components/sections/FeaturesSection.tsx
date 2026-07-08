@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedText from '../ui/AnimatedText';
+import Image from 'next/image';
 import './FeaturesSection.css';
 
 if (typeof window !== 'undefined') {
@@ -121,6 +122,38 @@ export default function FeaturesSection() {
   }, { scope: sectionRef });
 
   const featuresList = [
+    {
+      src: '/videotron-deadpanel-detect.jpg',
+      title: 'Computer Vision',
+      date: '2025',
+      desc: "My thesis project focused on detecting dead panels on LED videotrons using a Roboflow-trained AI model deployed on Jetson Nano. The system captures frames every 5 minutes for power efficiency and sends instant alerts via Telegram.",
+      isLocked: false,
+      link: '#'
+    },
+    {
+      src: '/flutter-detailpage.png',
+      title: 'IoT Mobile Apps',
+      date: '2024',
+      desc: "For a university project, I built an ESP32-based device with a custom PCB and multi-sensor input (humidity, light, air quality) synced to Firebase, paired with a self-built Flutter app for real-time remote environmental monitoring.",
+      isLocked: false,
+      link: '#'
+    },
+    {
+      src: '/mechanical-trigger.jpg',
+      title: 'Mechanical Triggers',
+      date: '2024',
+      desc: "A university project where I designed and assembled a microcontroller-free PCB to automate curtain movement using light sensors, a servo motor, and limit switches — closing at night, opening at dawn to save energy, inspired by daylight use in hospitals and glass buildings.",
+      isLocked: false,
+      link: '#'
+    },
+    {
+      src: '/autocad.jpg',
+      title: '3D CAD Design',
+      date: '2024',
+      desc: "As part of a university project, I engineered a 3-tier stacked casing in AutoCAD for a smart air purifier, housing a custom PCB, centrifugal fan, and filter system — built for airflow efficiency, secure assembly, and easy maintenance.",
+      isLocked: false,
+      link: '#'
+    },
     { 
       src: '/explore-chatwoot.svg', 
       title: 'Chatwoot', 
@@ -301,12 +334,14 @@ export default function FeaturesSection() {
                           Visit Site ↗
                         </a>
                       )}
-                      <img 
+                      <Image 
                         src={item.src} 
                         alt={item.title} 
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         draggable={false}
                         className={`ff-image-inner ${item.isLocked ? 'locked-img' : ''}`}
-                        style={item.src.includes('.svg') ? { width: '100%', height: 'auto', objectFit: 'contain', padding: '2rem' } : undefined}
+                        style={item.src.includes('.svg') ? { objectFit: 'contain', padding: '2rem' } : { objectFit: 'cover' }}
                       />
                       {item.isLocked && (
                         <div className="ff-locked-overlay">

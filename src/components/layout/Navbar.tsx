@@ -11,7 +11,7 @@ import './Navbar.css';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const [isNavTransitioning, setIsNavTransitioning] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const bottomNavRef = useRef<HTMLDivElement>(null);
 
@@ -19,17 +19,27 @@ export default function Navbar() {
     e.preventDefault();
     setIsMenuOpen(false); // Close mobile menu if open
     
-    if (targetId === '#home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (targetId === '#about') {
-      // About section is revealed after the 250vh Master Pin
-      window.scrollTo({ top: window.innerHeight * 2.5, behavior: 'smooth' });
-    } else {
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
+    // Start transition
+    setIsNavTransitioning(true);
+    
+    setTimeout(() => {
+      // Jump scroll instantly
+      if (targetId === '#home') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (targetId === '#about') {
+        window.scrollTo({ top: window.innerHeight * 2.5, behavior: 'instant' });
+      } else {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'instant' });
+        }
       }
-    }
+      
+      // End transition after a small delay to ensure rendering is done
+      setTimeout(() => {
+        setIsNavTransitioning(false);
+      }, 400); 
+    }, 400); // 400ms is the fade-in time for the transition overlay
   };
 
   useGSAP(() => {
@@ -134,31 +144,9 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     
-    // Setup IntersectionObserver for active section highlighting
-    const sections = ['about', 'services', 'works', 'features'];
-    const sectionElements = sections.map(id => document.getElementById(id)).filter(Boolean);
-    
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, {
-      rootMargin: '-50% 0px -50% 0px', // Triggers when the section is exactly in the middle of the screen
-      threshold: 0
-    });
-
-    sectionElements.forEach(el => {
-      if (el) observer.observe(el);
-    });
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      sectionElements.forEach(el => {
-        if (el) observer.unobserve(el);
-      });
-      observer.disconnect();
     };
   }, []);
 
@@ -237,19 +225,19 @@ export default function Navbar() {
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-content">
-          <a href="#about" className={`mobile-nav-link hover-text-blue ${activeSection === 'about' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#about')}>
+          <a href="#about" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#about')}>
             <span className="nav-link-text">About</span>
           </a>
-          <a href="#services" className={`mobile-nav-link hover-text-yellow ${activeSection === 'services' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#services')}>
+          <a href="#services" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#services')}>
             <span className="nav-link-text">Service</span>
           </a>
-          <a href="#works" className={`mobile-nav-link hover-text-green ${activeSection === 'works' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#works')}>
+          <a href="#works" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#works')}>
             <span className="nav-link-text">Projects</span>
           </a>
-          <a href="#features" className={`mobile-nav-link hover-text-red ${activeSection === 'features' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#features')}>
+          <a href="#features" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#features')}>
             <span className="nav-link-text">Explore</span>
           </a>
-          <a href="#contact" className={`mobile-nav-link hover-text-purple ${activeSection === 'contact' ? 'active-link' : ''}`} onClick={(e) => handleNavClick(e, '#contact')}>
+          <a href="#contact" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#contact')}>
             <span className="nav-link-text">Contact</span>
           </a>
           
@@ -273,6 +261,11 @@ export default function Navbar() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Navigation Transition Overlay */}
+      <div className={`nav-transition-overlay ${isNavTransitioning ? 'active' : ''}`}>
+        <div className="nav-transition-text">WAIT</div>
       </div>
     </>
   );

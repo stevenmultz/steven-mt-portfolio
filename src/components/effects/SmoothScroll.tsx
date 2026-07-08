@@ -11,6 +11,14 @@ if (typeof window !== "undefined") {
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    // Prevent browser from restoring scroll
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    
+    // Force native scroll to top
+    window.scrollTo(0, 0);
+
     const lenis = new Lenis({
       lerp: 0.05, // Lower lerp for smoother/slower scroll
       orientation: "vertical",
@@ -19,6 +27,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       wheelMultiplier: 0.6, // slower mouse wheel
       touchMultiplier: 0.8, // slower touch
     });
+
+    // Force Lenis to start at top immediately
+    lenis.scrollTo(0, { immediate: true });
 
     lenis.on('scroll', ScrollTrigger.update);
 

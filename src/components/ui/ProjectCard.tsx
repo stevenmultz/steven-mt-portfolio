@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import './ProjectCard.css';
 
 interface ProjectCardProps {
@@ -14,7 +15,7 @@ export default function ProjectCard({ id, title, category, image, url }: Project
     <Link href={`/projects/${id}`} className="project-card">
       <div className="project-card-image">
         {image ? (
-          <img src={image} alt={title} className="real-image" />
+          <Image src={image} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw" className="real-image" style={{ objectFit: 'cover' }} />
         ) : (
           <div className="image-placeholder"></div>
         )}

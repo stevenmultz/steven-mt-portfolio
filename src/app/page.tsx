@@ -39,6 +39,9 @@ export default function Home() {
       window.history.scrollRestoration = 'manual';
     }
 
+    // Explicitly scroll to top on mount
+    window.scrollTo(0, 0);
+
     // Force scroll to top just before page unloads/refreshes
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
