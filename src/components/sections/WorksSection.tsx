@@ -156,7 +156,7 @@ export default function WorksSection() {
     <section ref={containerRef} id="works" className="sticky-works-section bg-black">
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
-      <div style={{ pointerEvents: 'none', zIndex: 9999 }} className="hide-on-mobile">
+      <div className="hide-on-mobile pointer-events-none z-[9999]">
         {[...Array(3)].map((_, i) => (
           <div 
             key={i}
@@ -195,12 +195,12 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <div className="container works-title-container" style={{ paddingBottom: 'clamp(3rem, 10vw, 8rem)', paddingTop: 'clamp(2rem, 8vw, 6rem)', zIndex: 10, position: 'relative', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 'clamp(1rem, 4vw, 2rem)' }}>
+      <div className="container works-title-container pb-[clamp(3rem,10vw,8rem)] pt-[clamp(2rem,8vw,6rem)] z-10 relative flex flex-wrap justify-between items-end gap-[clamp(1rem,4vw,2rem)]">
         <div>
-          <div className="section-header-top works-label-anim" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0.5, overflow: 'hidden' }}>
+          <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
             <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
-          <h2 className="hs-intro-title type-heading-md works-title-anim" style={{ marginBottom: 0, color: 'white', overflow: 'hidden', fontFamily: 'var(--font-heading)', fontWeight: 'normal', WebkitFontSmoothing: 'none', WebkitTextStroke: '1px currentColor', letterSpacing: '2px' }}>
+          <h2 className="hs-intro-title type-heading-md works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
         </div>
@@ -229,7 +229,7 @@ export default function WorksSection() {
             <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }}></div>
 
             {/* Full background video with gradient overlay */}
-            <div className="sticky-card-bg" style={{ zIndex: 3, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+            <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full">
               <video 
                 src={work.video}
                 loop
@@ -253,7 +253,7 @@ export default function WorksSection() {
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
                   <div className="sticky-title-container">
-                    <div className="sticky-title-row" style={{ display: 'flex', alignItems: 'center', gap: '0.5em' }}>
+                    <div className="sticky-title-row flex items-center gap-[0.5em]">
                       {work.logo && (
                         <Image 
                           src={work.logo} 
@@ -272,8 +272,8 @@ export default function WorksSection() {
                         {work.title}
                       </h2>
                     </div>
-                    <span className="sticky-country" style={{ display: 'flex', alignItems: 'center', gap: '0.4em' }}>
-                      {work.category} <span style={{ opacity: 0.5 }}>•</span> {work.country} 
+                    <span className="sticky-country flex items-center gap-[0.4em]">
+                      {work.category} <span className="opacity-50">•</span> {work.country} 
                     </span>
                   </div>
 

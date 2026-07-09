@@ -82,19 +82,19 @@ export default function SkillsSection() {
 
 
           {/* Center: Detailed Breakdown & Contact Form */}
-          <div className="skills-lists-col skills-lists" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-6)', justifyContent: 'center', margin: '0 auto', maxWidth: '1000px', width: '100%', padding: '0 var(--spacing-4)' }}>
+          <div className="skills-lists-col skills-lists flex flex-col justify-center mx-auto max-w-[1000px] w-full px-[var(--spacing-4)] gap-[var(--spacing-6)]">
             
             {/* Reverse Marquee */}
             <div className="skills-marquee-container">
               <div className="skills-marquee-content">
                 <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text opacity-50">•</span>
                 <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text opacity-50">•</span>
                 <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text opacity-50">•</span>
                 <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-                <span className="skills-marquee-text" style={{ opacity: 0.5 }}>•</span>
+                <span className="skills-marquee-text opacity-50">•</span>
               </div>
             </div>
 
@@ -102,64 +102,25 @@ export default function SkillsSection() {
             <div className="contact-minimal-container">
               
               {/* Left Column: Full Height Image with Ghost Echo */}
-              <div ref={imageContainerRef} style={{ 
-                position: 'relative', 
-                width: '100%', 
-                height: '100%',
-                minHeight: '400px', // Ensures it doesn't collapse on small screens before wrapping
-                borderRadius: 'var(--radius-sm)',
-              }}>
+              <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)]">
                 
                 {/* Ghost 3 */}
-                <div ref={ghost3Ref} style={{
-                  position: 'absolute',
-                  inset: 0,
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  overflow: 'hidden',
-                  zIndex: 0,
-                  opacity: 0
-                }}>
+                <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0">
                   <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 2 */}
-                <div ref={ghost2Ref} style={{
-                  position: 'absolute',
-                  inset: 0,
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  overflow: 'hidden',
-                  zIndex: 1,
-                  opacity: 0
-                }}>
+                <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0">
                   <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 1 */}
-                <div ref={ghost1Ref} style={{
-                  position: 'absolute',
-                  inset: 0,
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  overflow: 'hidden',
-                  zIndex: 2,
-                  opacity: 0
-                }}>
+                <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0">
                   <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Main Image */}
-                <div ref={contactImageRef} style={{
-                  position: 'absolute',
-                  inset: 0,
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  overflow: 'hidden',
-                  zIndex: 3,
-                  opacity: 0,
-                  willChange: 'transform, opacity'
-                }}>
+                <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
                   <Image 
                     src="/profile-me.jpg" 
                     alt="Steven Mulya" 
@@ -171,19 +132,15 @@ export default function SkillsSection() {
               </div>
 
               {/* Right Column: Form */}
-              <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--spacing-5)'
-              }}>
+              <div className="flex flex-col gap-[var(--spacing-5)]">
                 
-                <div style={{ textAlign: 'left' }}>
-                  <h3 className="type-heading-sm" style={{ color: 'var(--color-text)', marginBottom: 'var(--spacing-2)', fontSize: 'var(--font-size-h3-desktop)', fontWeight: 400, letterSpacing: '0.02em', fontFamily: 'var(--font-heading)', margin: 0 }}>Let's Connect</h3>
-                  <p style={{ color: 'var(--color-text-light)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-desktop)', marginTop: 'var(--spacing-2)' }}>Choose a topic below, or write your own message to start the conversation.</p>
+                <div className="text-left">
+                  <h3 className="type-heading-sm text-[var(--color-text)] mb-[var(--spacing-2)] text-[length:var(--font-size-h3-desktop)] font-normal tracking-[0.02em] font-[family-name:var(--font-heading)] m-0">Let's Connect</h3>
+                  <p className="text-[var(--color-text-light)] font-[family-name:var(--font-body)] text-[length:var(--font-size-body-desktop)] mt-[var(--spacing-2)]">Choose a topic below, or write your own message to start the conversation.</p>
                 </div>
 
                 {/* Chat Templates (Minimal Tags) */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)' }}>
+                <div className="flex flex-wrap gap-[var(--spacing-2)]">
                   {CHAT_TEMPLATES.map((tpl, idx) => {
                     const isActive = message === tpl.text;
                     return (
@@ -221,7 +178,7 @@ export default function SkillsSection() {
                 </div>
 
                 {/* Message Textarea */}
-                <div style={{ position: 'relative' }}>
+                <div className="relative">
                   <textarea 
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -251,11 +208,7 @@ export default function SkillsSection() {
                 </div>
                 
                 {/* Send Actions (Minimalist) */}
-                <div style={{ 
-                  display: 'flex',
-                  gap: 'var(--spacing-4)',
-                  flexWrap: 'wrap'
-                }}>
+                <div className="flex gap-[var(--spacing-4)] flex-wrap">
                   <button 
                     onClick={() => {
                       if(!message.trim()) return alert('Please enter a message first!');

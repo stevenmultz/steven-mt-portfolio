@@ -21,12 +21,14 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     window.scrollTo(0, 0);
 
     const lenis = new Lenis({
-      lerp: 0.05, // Lower lerp for smoother/slower scroll
+      lerp: 0.035, // Lower lerp for much smoother scroll
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.6, // slower mouse wheel
-      touchMultiplier: 0.8, // slower touch
+      syncTouch: true, // Interpolates touch events (smooth on mobile)
+      normalizeWheel: true, // Normalizes Mac trackpad and Windows mouse wheel
+      wheelMultiplier: 0.4, // even slower mouse wheel
+      touchMultiplier: 0.6, // slower touch
     });
 
     // Force Lenis to start at top immediately

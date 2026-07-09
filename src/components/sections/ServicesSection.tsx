@@ -115,12 +115,12 @@ export default function ServicesSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="bg-black" style={{ paddingTop: 'clamp(4rem, 15vw, 8rem)', paddingBottom: 'clamp(3rem, 10vw, 6rem)' }}>
+    <section ref={containerRef} id="services" className="bg-black pt-[clamp(4rem,15vw,8rem)] pb-[clamp(3rem,10vw,6rem)]">
       <div className="container">
-        <div className="section-header-top works-label-anim services-title" style={{ marginBottom: 'clamp(0.5rem, 2vw, 1rem)', opacity: 0, overflow: 'hidden' }}>
+        <div className="section-header-top works-label-anim services-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
           <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
         </div>
-        <h2 className="hs-intro-title type-heading-md works-title-anim services-title" style={{ marginBottom: 'clamp(1.5rem, 5vw, 4rem)', color: 'white', overflow: 'hidden' }}>
+        <h2 className="hs-intro-title type-heading-md works-title-anim services-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
           <AnimatedText text="What I Can Do For You" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
