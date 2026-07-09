@@ -13,6 +13,7 @@ import HeroVideoBackground from '../sections/HeroVideoBackground';
 import './HeroSection.css';
 import { ALL_PROJECT_IMAGES } from '@/constants/data';
 import MonochromeObjects3D, { threeDStreamState } from '../3d/MonochromeObjects3D';
+import Laptop3D from '../3d/Laptop3D';
 
 const splitTextToWords = (text: string) => {
   const words = text.split(' ');
@@ -124,7 +125,13 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       // Akselerasi kubus dibalik (lambat ke cepat) menyerupai timing saat awal (cepat ke lambat)
       .to(threeDStreamState, { speedMultiplier: 30, duration: 2.5, ease: 'power3.in' }, "<")
       // Layar meredup di penghujung akselerasi tanpa jeda terlalu panjang
-      .to('.monochrome-3d-wrapper', { opacity: 0, duration: 1.5, ease: 'power2.in' }, "-=1.0");
+      .to('.monochrome-3d-wrapper', { opacity: 0, duration: 1.5, ease: 'power2.in' }, "-=1.0")
+      // Memunculkan Laptop 3D (tanpa animasi scale DOM untuk mencegah WebGL ResizeObserver lag)
+      .fromTo('.hero-laptop-3d', 
+        { opacity: 0.001, xPercent: -50, yPercent: -50 }, 
+        { opacity: 1, xPercent: -50, yPercent: -50, duration: 1.5, ease: 'power2.inOut' },
+        "-=0.5"
+      );
 
     // Phase 4: Fade out the center logo to transition cleanly to the next section
     tl.to('.hero-center-logo', {
@@ -199,6 +206,19 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <MonochromeObjects3D />
+      
+      <div className="hero-laptop-3d" style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        width: '500px',
+        height: '500px',
+        zIndex: 25,
+        opacity: 0.001,
+        pointerEvents: 'none'
+      }}>
+        <Laptop3D />
+      </div>
 
       <div className="hero-center-portfolio-text" style={{
         position: 'absolute',

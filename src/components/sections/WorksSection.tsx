@@ -89,8 +89,9 @@ export default function WorksSection() {
       enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
       enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
       
-      // Video scales from 0 to 1, starting last so it's the smallest during scroll
-      enterTl.fromTo(bg, { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
+      // Video and Content scales from 0 to 1, starting last so it's the smallest during scroll
+      const content = card.querySelector('.sticky-card-content');
+      enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
       // Exit animation for the last card (scale down to small and fade out, with ghost echoes)
       if (i === cards.length - 1) {
@@ -106,7 +107,7 @@ export default function WorksSection() {
         const content = card.querySelector('.sticky-card-content');
         
         // Content fades out first
-        exitTl.to(content, { opacity: 0, ease: 'none', duration: 0.2 }, 0);
+        exitTl.to(content, { opacity: 0, scale: 0, ease: 'none', duration: 0.2 }, 0);
         
         // Video shrinks
         exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none' }, 0);
@@ -117,23 +118,19 @@ export default function WorksSection() {
         exitTl.fromTo(g3, { scale: 1, opacity: 0.3 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.3);
       }
       
-      // Slight parallax on the background image for extra depth
       const bgImage = card.querySelector('.sticky-image');
-      gsap.fromTo(bgImage,
-        { scale: 1.1 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-          }
-        }
-      );
       
-      // Video playback is now handled natively via autoPlay, loop, muted, playsInline to guarantee zero delay
+      // Play video only when in view to save GPU/Battery on mobile
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top bottom",
+        end: "bottom top",
+        onEnter: () => (bgImage as HTMLVideoElement)?.play().catch(()=>console.log('play error')),
+        onLeave: () => (bgImage as HTMLVideoElement)?.pause(),
+        onEnterBack: () => (bgImage as HTMLVideoElement)?.play().catch(()=>console.log('play error')),
+        onLeaveBack: () => (bgImage as HTMLVideoElement)?.pause(),
+      });
+      
     });
 
 
@@ -234,11 +231,10 @@ export default function WorksSection() {
                 src={work.video}
                 loop
                 muted
-                autoPlay
                 playsInline
-                preload="auto"
+                preload="metadata"
                 className="sticky-image"
-                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%', willChange: 'transform' }}
               />
               <div className="sticky-overlay"></div>
             </div>
