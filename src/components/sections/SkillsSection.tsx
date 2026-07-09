@@ -101,22 +101,22 @@ export default function SkillsSection() {
             {/* Minimalist Contact Area (2 Columns) */}
             <div className="contact-minimal-container">
               
-              {/* Left Column: Full Height Image with Ghost Echo */}
-              <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)]">
+              {/* Left Column: Image with Ghost Echo */}
+              <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)] crt-glitch">
                 
                 {/* Ghost 3 */}
                 <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 2 */}
                 <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 1 */}
                 <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Main Image */}
@@ -125,6 +125,7 @@ export default function SkillsSection() {
                     src="/profile-me.jpg" 
                     alt="Steven Mulya" 
                     fill 
+                    className="crt-image"
                     style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1)' }} 
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />

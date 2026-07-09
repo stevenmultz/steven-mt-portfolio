@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, Suspense } from 'react';
+import React, { useRef, useEffect, useState, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center, Environment } from '@react-three/drei';
 import * as THREE from 'three';
@@ -52,9 +52,28 @@ function LaptopModel() {
 
 
 export default function Laptop3D() {
+  const [isInView, setIsInView] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+    
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div style={{ width: '100%', height: '100%', pointerEvents: 'none' }}>
+    <div ref={containerRef} style={{ width: '100%', height: '100%', pointerEvents: 'none' }}>
       <Canvas
+        frameloop={isInView ? "always" : "demand"}
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{ alpha: true, antialias: true }}
       >

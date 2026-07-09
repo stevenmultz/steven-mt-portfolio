@@ -7,17 +7,42 @@ import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
 export default function HeroVideoBackground() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isInView, setIsInView] = useState(true);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+    
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return; // Pause interval when off-screen
+    
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
     }, 3000); // 3 seconds per video
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isInView]);
 
   useEffect(() => {
+    if (!isInView) {
+      // Pause all videos immediately when off-screen
+      videoRefs.current.forEach(video => video?.pause());
+      return;
+    }
+    
     const nextIndex = (currentIndex + 1) % projects.length;
     
     // Play current video and pause all other inactive ones (except the one about to pre-play)
@@ -39,10 +64,10 @@ export default function HeroVideoBackground() {
     }, 2000);
 
     return () => clearTimeout(preplayTimeout);
-  }, [currentIndex]);
+  }, [currentIndex, isInView]);
 
   return (
-    <div className="hero-video-wrapper">
+    <div ref={containerRef} className="hero-video-wrapper">
       {/* 
         Render ALL videos simultaneously, but PAUSE inactive ones. 
         Only the active video gets opacity: 0.7, others get 0.

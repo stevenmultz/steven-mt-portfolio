@@ -25,7 +25,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      syncTouch: true, // Interpolates touch events (smooth on mobile)
+      syncTouch: false, // Set to false to allow buttery smooth native hardware scroll on mobile
       wheelMultiplier: 0.4, // even slower mouse wheel
       touchMultiplier: 0.6, // slower touch
     });
