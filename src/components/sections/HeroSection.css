@@ -1,6 +1,6 @@
 .hero-fluid {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -196,7 +196,7 @@
   .mobile-absolute-title {
     display: flex !important;
     position: absolute !important;
-    top: 18vh !important;
+    top: 18dvh !important;
     left: 0 !important;
     width: 100vw !important;
     flex-direction: column !important;
@@ -271,7 +271,7 @@
   .editorial-trusted-by {
     position: absolute !important;
     top: auto !important;
-    bottom: 12vh !important;
+    bottom: 12dvh !important;
     left: 5vw !important;
     right: auto !important;
     transform: none !important;
@@ -316,7 +316,7 @@
 
   .editorial-welcome-text {
     position: absolute !important;
-    top: 54vh !important;
+    top: 54dvh !important;
     bottom: auto !important;
     left: 50% !important;
     right: auto !important;
@@ -379,7 +379,7 @@
   top: 50%;
   left: 50%;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   transform: translate(-50%, -50%);
   z-index: var(--z-above);
   overflow: hidden;
@@ -393,7 +393,7 @@
   top: 50%;
   left: 50%;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   transform: translate(-50%, -50%);
   z-index: var(--z-base);
   background-color: white;
@@ -436,7 +436,7 @@
   transform: translate(-50%, -50%);
   width: 90vw;
   max-width: 1400px;
-  height: 80vh;
+  height: 80dvh;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

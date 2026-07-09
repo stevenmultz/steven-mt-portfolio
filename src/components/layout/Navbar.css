@@ -277,10 +277,6 @@ body.menu-is-open .global-clock {
 }
 
 .mobile-menu-footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  align-items: center;
 }
 
 .mobile-social-link-text {

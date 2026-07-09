@@ -168,37 +168,24 @@ export default function FeaturesSection() {
   return (
     <section className="section free-features-section" id="features" ref={sectionRef}>
       <div className="container">
-        <div className="services-header" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
-          <div className="section-header-top ff-label-anim" style={{ marginBottom: '1rem', opacity: 0.5, overflow: 'hidden' }}>
+        <div className="services-header text-left flex flex-col">
+          <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
             <AnimatedText text="Explore" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem', width: '100%' }}>
-            <h2 className="hs-intro-title type-heading-md ff-title-anim" style={{ margin: 0, color: '#fff', overflow: 'hidden', paddingBottom: '0.1em' }}>
+          <div className="flex flex-col gap-4 mb-6 w-full">
+            <h2 className="hs-intro-title type-heading-md ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
               <AnimatedText text="What I've Been Learning Recently" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
-            <div className="ff-desc-anim" style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'space-between',
-              width: '100%'
-            }}>
-              <span style={{ 
-                fontSize: '0.85rem', 
-                letterSpacing: '0.05em',
-                userSelect: 'none',
-                fontFamily: 'var(--font-body)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem'
-              }}>
+            <div className="ff-desc-anim flex items-center justify-between w-full">
+              <span className="text-[0.85rem] tracking-[0.05em] select-none flex items-center gap-[0.4rem] font-[family-name:var(--font-body)]">
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
                 <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}</strong>
                 <span style={{ opacity: 0.5 }}>of</span>
                 <strong style={{ color: '#fff' }}>{FEATURES_LIST.length} items</strong>
               </span>
-              <div style={{ display: 'flex', gap: '0.2rem' }}>
+              <div className="flex gap-1">
                 <button 
                   onClick={handlePrev} 
                   disabled={currentIndex === 0}
@@ -237,17 +224,12 @@ export default function FeaturesSection() {
             {FEATURES_LIST.map((item, idx) => {
               const content = (
                 <>
-                  <div className="ff-image-col" style={{ backgroundColor: 'transparent' }}>
+                  <div className="ff-image-col bg-transparent">
                     <div className="ff-image-ghost ghost-3 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-3, #333)', zIndex: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
                     <div className="ff-image-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2, #888)', zIndex: 1, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
                     <div className="ff-image-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}></div>
                     
-                    <div className="ff-image-main" style={{ 
-                      zIndex: 3, 
-                      position: 'absolute', 
-                      top: 0, left: 0, 
-                      width: '100%', height: '100%', 
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    <div className="ff-image-main absolute top-0 left-0 w-full h-full flex items-center justify-center z-10" style={{ 
                       backgroundColor: item.src.includes('.svg') ? 'white' : '#111' 
                     }}>
                       {item.title === 'Split Bill AI' && (
@@ -281,13 +263,13 @@ export default function FeaturesSection() {
                     </div>
                   </div>
                   <div className="ff-text-content">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%', marginBottom: '0.2rem' }}>
+                    <div className="flex justify-between items-baseline w-full mb-1">
                       <h3 className="ff-item-title">{item.title}</h3>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div className="flex items-center gap-2">
                         <span style={{ fontSize: '0.75rem', opacity: 0.6, fontFamily: 'var(--font-body)' }}>{item.date}</span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                    <div className="flex flex-col items-start">
                       <p className="ff-item-desc" style={{
                         display: '-webkit-box',
                         WebkitLineClamp: expandedItems.has(idx) ? 'unset' : 3,

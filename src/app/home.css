@@ -13,7 +13,7 @@
 /* Avant-Garde Hero */
 .hero-fluid {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -93,7 +93,7 @@
 .hero-intro-box {
   max-width: 500px;
   text-align: left;
-  margin-top: 15vh;
+  margin-top: 15dvh;
 }
 
 /* Hero Bottom Information Bar */

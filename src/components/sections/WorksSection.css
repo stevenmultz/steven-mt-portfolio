@@ -4,12 +4,12 @@
   position: relative;
   background-color: #000;
   /* Add padding to the top so the first card doesn't stick immediately if scrolling fast */
-  padding-top: 10vh;
+  padding-top: 10dvh;
 }
 
 .sticky-header {
   position: absolute;
-  top: max(4vh, 2rem);
+  top: max(4dvh, 2rem);
   left: 6vw;
   z-index: 50;
 }
@@ -32,17 +32,17 @@
 .sticky-cards-wrapper::after {
   content: "";
   display: block;
-  height: 50vh;
+  height: 50dvh;
 }
 
 .sticky-card {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   height: 100svh;
-  overflow: hidden;
-  margin-bottom: 50vh; /* Creates a short 'stay' effect where the card stays pinned for 50vh of scrolling before the next card arrives */
+  z-index: 10;
+  margin-bottom: 50dvh; /* Creates a short 'stay' effect where the card stays pinned for 50dvh of scrolling before the next card arrives */
   cursor: none; /* Hide default cursor so custom cursor shines */
 }
 
@@ -101,7 +101,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 8vh;
+  padding-bottom: 8dvh;
 }
 
 .sticky-content-inner {
@@ -118,7 +118,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 4vh;
+    padding-bottom: 4dvh;
     gap: 3rem;
   }
 }
@@ -434,10 +434,10 @@
 /* Mobile Overrides for Cleaner Look */
 @media (max-width: 768px) {
   .sticky-works-section {
-    padding-top: 5vh;
+    padding-top: 5dvh;
   }
   .sticky-header {
-    top: max(2vh, 1rem);
+    top: max(2dvh, 1rem);
     left: 4vw;
   }
   

@@ -15,17 +15,17 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="container section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center' }}>
-      <h2 style={{ fontSize: '3rem', marginBottom: '1rem' }}>Something went wrong!</h2>
-      <p style={{ color: 'var(--color-text-light)', marginBottom: '2rem' }}>We encountered an unexpected error while rendering this page.</p>
-      <div style={{ display: 'flex', gap: '1rem' }}>
+    <div className="container section flex flex-col items-center justify-center min-h-[60dvh] text-center">
+      <h2 className="text-5xl mb-4">Something went wrong!</h2>
+      <p className="text-[var(--color-text-light)] mb-8">We encountered an unexpected error while rendering this page.</p>
+      <div className="flex gap-4">
         <button
           className="btn-primary"
           onClick={() => reset()}
         >
           Try again
         </button>
-        <Link href="/" className="btn-primary" style={{ backgroundColor: 'transparent', color: 'var(--color-text)', border: '1px solid var(--color-border)' }}>
+        <Link href="/" className="btn-primary bg-transparent text-[var(--color-text)] border border-[var(--color-border)]">
           Return Home
         </Link>
       </div>

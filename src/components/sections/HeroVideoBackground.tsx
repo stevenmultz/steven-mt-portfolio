@@ -77,7 +77,7 @@ export default function HeroVideoBackground() {
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by chosen-by-anim" style={{
         position: 'absolute',
-        bottom: '15vh',
+        bottom: '15dvh',
         right: 'var(--layout-padding-x)',
         zIndex: 50, // Increased z-index to ensure it sits on top of any overlapping invisible elements
         display: 'flex',
