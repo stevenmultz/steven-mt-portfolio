@@ -50,7 +50,7 @@ export default function Home() {
 
   return (
     <div className="home-fluid-body">
-      <div className="portal-master-pin" ref={masterPinRef} style={{ position: 'relative', width: '100vw', height: '100vh' }}>
+      <div className="portal-master-pin" ref={masterPinRef} style={{ position: 'relative', width: '100vw', height: '100dvh' }}>
         {/* Hero takes exactly 100vh so it scrolls away naturally when pin releases, without empty gaps */}
         <div style={{ position: 'relative', width: '100%', height: '100%', zIndex: 1, overflow: 'visible', backgroundColor: 'transparent' }}>
           <HeroSection masterPinRef={masterPinRef} />

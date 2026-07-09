@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import './LandingExperience.css';
@@ -8,16 +8,27 @@ import './LandingExperience.css';
 export default function LandingExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isComplete, setIsComplete] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      setIsReady(true);
+    } else {
+      const handleLoad = () => setIsReady(true);
+      window.addEventListener('load', handleLoad);
+      const fallback = setTimeout(() => setIsReady(true), 2500); // Max wait time
+      return () => {
+        window.removeEventListener('load', handleLoad);
+        clearTimeout(fallback);
+      };
+    }
+  }, []);
 
   useGSAP(() => {
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-
-    const tl = gsap.timeline({
-      onComplete: () => setIsComplete(true)
-    });
 
     // Initial state: lines are invisible (width 0)
     gsap.set('.le-line', { width: 0, height: '12px', borderRadius: 0 });
@@ -27,6 +38,14 @@ export default function LandingExperience() {
     // Ghost opacity setup
     gsap.set('.ghost-1', { opacity: 0.3 });
     gsap.set('.ghost-2', { opacity: 0.1 });
+
+    if (!isReady) return;
+
+    const tl = gsap.timeline({
+      onComplete: () => setIsComplete(true)
+    });
+
+
 
     const selectors = ['.main-logo', '.ghost-1', '.ghost-2'];
 
@@ -96,7 +115,7 @@ export default function LandingExperience() {
       ease: 'power2.inOut'
     }, 2.8 + 1.2); // Wait for the last ghost to finish expanding
 
-  }, { scope: containerRef });
+  }, { scope: containerRef, dependencies: [isReady] });
 
   if (isComplete) return null;
 
