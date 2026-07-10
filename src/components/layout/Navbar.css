@@ -156,10 +156,9 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(5, 5, 5, 0.98);
-  backdrop-filter: blur(80px);
-  -webkit-backdrop-filter: blur(80px);
+  background-color: #050505;
   z-index: 90;
+  /* Blur dihapus untuk mobile performance */
   display: flex;
   flex-direction: column;
   justify-content: center;

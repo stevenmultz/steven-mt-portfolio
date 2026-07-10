@@ -230,6 +230,14 @@
   backdrop-filter: blur(4px);
 }
 
+@media (max-width: 991px) {
+  .sticky-tag {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(30, 30, 30, 0.9);
+  }
+}
+
 /* --- Buttons --- */
 .btn-read-more {
   font-family: var(--font-heading);

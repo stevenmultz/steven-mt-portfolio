@@ -285,7 +285,7 @@ export default function WorksSection() {
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full">
               <video 
-                src={work.video}
+                src={`${work.video}#t=0.001`}
                 loop
                 muted
                 playsInline
