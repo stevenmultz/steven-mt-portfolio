@@ -131,7 +131,60 @@ export default function WorksSection() {
       
       const bgImage = card.querySelector('.sticky-image');
       
-      // Video auto-play dihilangkan sesuai request untuk menghemat RAM dan mencegah lag.
+      // 3-Second Stay-to-Play Video Logic (Desktop Only)
+      const progressBar = card.querySelector('.card-progress-bar');
+      let playTimeout: ReturnType<typeof setTimeout>;
+      let progressTween: gsap.core.Tween;
+
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top center",
+        end: "bottom center",
+        onEnter: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (!isMobileView && vid && progressBar) {
+            progressTween = gsap.fromTo(progressBar, 
+              { width: '0%' }, 
+              { width: '100%', duration: 3, ease: 'linear' }
+            );
+            playTimeout = setTimeout(() => {
+              vid.play().catch(() => console.log('play error'));
+              gsap.to(progressBar, { opacity: 0, duration: 0.5 });
+            }, 3000);
+          }
+        },
+        onLeave: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (!isMobileView && vid && progressBar) {
+            clearTimeout(playTimeout);
+            if (progressTween) progressTween.kill();
+            gsap.set(progressBar, { width: '0%', opacity: 1 });
+            vid.pause();
+          }
+        },
+        onEnterBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (!isMobileView && vid && progressBar) {
+            progressTween = gsap.fromTo(progressBar, 
+              { width: '0%' }, 
+              { width: '100%', duration: 3, ease: 'linear' }
+            );
+            playTimeout = setTimeout(() => {
+              vid.play().catch(() => console.log('play error'));
+              gsap.to(progressBar, { opacity: 0, duration: 0.5 });
+            }, 3000);
+          }
+        },
+        onLeaveBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (!isMobileView && vid && progressBar) {
+            clearTimeout(playTimeout);
+            if (progressTween) progressTween.kill();
+            gsap.set(progressBar, { width: '0%', opacity: 1 });
+            vid.pause();
+          }
+        },
+      });
       
     });
 
@@ -250,6 +303,11 @@ export default function WorksSection() {
                 
                 {/* Left Column: Identity & Tags */}
                 <div className="sticky-col-left card-anim-element">
+
+                  {/* Progress bar container (Desktop Only) */}
+                  <div className="card-progress-bar-container hide-on-mobile" style={{ width: '100%', height: '2px', backgroundColor: 'rgba(255,255,255,0.2)', marginBottom: '1rem', overflow: 'hidden' }}>
+                    <div className="card-progress-bar" style={{ width: '0%', height: '100%', backgroundColor: '#fff' }}></div>
+                  </div>
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
                   <div className="sticky-title-container">
