@@ -34,11 +34,6 @@ export default function Home() {
   });
 
   useEffect(() => {
-    // Prevent browser from remembering previous scroll position on reload
-    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
     // Explicitly scroll to top on mount
     window.scrollTo(0, 0);
 

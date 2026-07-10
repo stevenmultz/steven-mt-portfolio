@@ -24,4 +24,5 @@
   background-color: #fff;
   /* Start with 0 width, height/radius are set via GSAP */
   transform-origin: center center;
+  will-change: width, height, transform, border-radius;
 }

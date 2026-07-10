@@ -60,7 +60,7 @@ export default function Laptop3D() {
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { threshold: 0 }
+      { threshold: 0, rootMargin: '200px 0px' }
     );
     
     if (containerRef.current) {

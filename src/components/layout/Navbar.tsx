@@ -27,11 +27,15 @@ export default function Navbar() {
       if (targetId === '#home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (targetId === '#about') {
+        // The About section is a specific point inside the pinned GSAP Hero timeline.
+        // It's manually calculated to land exactly when the text "Hi, I'm Steven..." appears.
         window.scrollTo({ top: window.innerHeight * 2.5, behavior: 'instant' });
       } else {
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           targetElement.scrollIntoView({ behavior: 'instant' });
+        } else {
+          console.warn(`Target element ${targetId} not found.`);
         }
       }
       
@@ -137,13 +141,20 @@ export default function Navbar() {
   }, [isMenuOpen]);
 
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    
+    handleScroll(); // Initial check
     
     return () => {
       window.removeEventListener('scroll', handleScroll);

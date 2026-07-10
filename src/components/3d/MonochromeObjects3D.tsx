@@ -35,7 +35,8 @@ const InstancedCubes = () => {
         currentPos: new THREE.Vector3(startX, startY, startZ),
         speed,
         hasEcho,
-        history: hasEcho ? ([] as THREE.Vector3[]) : null,
+        history: hasEcho ? Array.from({ length: 80 }, () => new THREE.Vector3(startX, startY, startZ)) : null,
+        historyIndex: 0,
       });
       
       const colorHex = colors[Math.floor(Math.random() * colors.length)];
@@ -73,7 +74,9 @@ const InstancedCubes = () => {
         cube.currentPos.z = 10;
         cube.currentPos.x = (Math.random() - 0.5) * 25;
         cube.currentPos.y = (Math.random() - 0.5) * 25;
-        if (cube.hasEcho && cube.history) cube.history.length = 0;
+        if (cube.hasEcho && cube.history) {
+          cube.history.forEach(v => v.copy(cube.currentPos));
+        }
       }
       
       // Reset if pushed too far backward (prevents clustering out of bounds on weird scrub states)
@@ -81,16 +84,16 @@ const InstancedCubes = () => {
         cube.currentPos.z = -30;
         cube.currentPos.x = (Math.random() - 0.5) * 25;
         cube.currentPos.y = (Math.random() - 0.5) * 25;
-        if (cube.hasEcho && cube.history) cube.history.length = 0;
+        if (cube.hasEcho && cube.history) {
+          cube.history.forEach(v => v.copy(cube.currentPos));
+        }
       }
 
-      // History tracking for sporadic echoes
+      // History tracking for sporadic echoes using a pre-allocated Circular Buffer to avoid GC pressure
       if (cube.hasEcho && cube.history) {
-        // Only record history occasionally to make the trail longer without huge arrays (e.g. record every frame)
-        cube.history.unshift(cube.currentPos.clone());
-        if (cube.history.length > 80) {
-          cube.history.pop();
-        }
+        // Move index backwards (wrapping around) and copy current position
+        cube.historyIndex = (cube.historyIndex - 1 + 80) % 80;
+        cube.history[cube.historyIndex].copy(cube.currentPos);
       }
 
       // Main Mesh
@@ -107,7 +110,10 @@ const InstancedCubes = () => {
         const ghostFrames = [12, 24, 36, 48]; 
         for (let g = 0; g < GHOST_COUNT; g++) {
           if (ghostRefs.current[g]) {
-            const histPos = cube.history[ghostFrames[g]];
+            // Calculate circular buffer index based on current historyIndex
+            const histIndex = (cube.historyIndex + ghostFrames[g]) % 80;
+            const histPos = cube.history[histIndex];
+            
             if (histPos) {
               dummy.position.copy(histPos);
               dummy.rotation.copy(initialRotation);
@@ -180,7 +186,7 @@ export default function MonochromeObjects3D() {
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { threshold: 0 }
+      { threshold: 0, rootMargin: '200px 0px' }
     );
     
     if (containerRef.current) {

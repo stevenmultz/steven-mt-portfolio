@@ -25,9 +25,6 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
     window.scrollTo(0, 0);
 
     // Initial state: lines are invisible (width 0)
