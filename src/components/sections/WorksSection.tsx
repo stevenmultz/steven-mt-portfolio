@@ -379,9 +379,6 @@ export default function WorksSection() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 {work.logo && (
                   <div style={{ 
-                    backgroundColor: work.invertLogo ? 'rgba(255,255,255,0.05)' : 'white', 
-                    padding: '0.6rem', 
-                    borderRadius: '8px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -398,7 +395,7 @@ export default function WorksSection() {
                         objectFit: 'contain',
                         width: '100%',
                         height: '100%',
-                        filter: work.invertLogo ? 'brightness(0) invert(1)' : 'none'
+                        filter: 'brightness(0) invert(1)'
                       }} 
                     />
                   </div>
