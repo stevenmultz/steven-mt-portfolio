@@ -232,7 +232,7 @@ export default function WorksSection() {
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="none"
                 className="sticky-image"
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%', willChange: 'transform' }}
               />

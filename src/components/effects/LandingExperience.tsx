@@ -16,7 +16,7 @@ export default function LandingExperience() {
     } else {
       const handleLoad = () => setIsReady(true);
       window.addEventListener('load', handleLoad);
-      const fallback = setTimeout(() => setIsReady(true), 2500); // Max wait time
+      const fallback = setTimeout(() => setIsReady(true), 500); // Drastically reduced for PageSpeed
       return () => {
         window.removeEventListener('load', handleLoad);
         clearTimeout(fallback);
@@ -41,6 +41,8 @@ export default function LandingExperience() {
     const tl = gsap.timeline({
       onComplete: () => setIsComplete(true)
     });
+    
+    tl.timeScale(1.3); // Speed up the entire animation by 30%
 
 
 

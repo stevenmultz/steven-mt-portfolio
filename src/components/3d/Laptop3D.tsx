@@ -76,6 +76,7 @@ export default function Laptop3D() {
         frameloop={isInView ? "always" : "demand"}
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{ alpha: true, antialias: true }}
+        dpr={[1, 1.5]}
       >
         <ambientLight intensity={1.0} />
         <directionalLight position={[10, 10, 5]} intensity={2.0} />

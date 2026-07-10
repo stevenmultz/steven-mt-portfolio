@@ -96,6 +96,7 @@ export default function HeroVideoBackground() {
             muted
             loop
             playsInline
+            preload={isActive ? 'auto' : (index === (currentIndex + 1) % projects.length ? 'metadata' : 'none')}
             className={`hero-bg-video ${isActive ? 'active' : ''}`}
             style={{
               opacity: isActive ? 0.7 : 0,
