@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import dynamic from 'next/dynamic';
 import HeroSection from '@/components/sections/HeroSection';
+import LazySectionWrapper from '@/components/ui/LazySectionWrapper';
 
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
@@ -54,17 +55,21 @@ export default function Home() {
         </div>
       </div>
       
-      {/* New Our Services Section */}
-      <ServicesSection />
+      <LazySectionWrapper>
+        <ServicesSection />
+      </LazySectionWrapper>
 
-      {/* New Selected Works Section */}
-      <WorksSection />
+      <LazySectionWrapper>
+        <WorksSection />
+      </LazySectionWrapper>
 
-      {/* New Free Features Section */}
-      <FeaturesSection />
+      <LazySectionWrapper>
+        <FeaturesSection />
+      </LazySectionWrapper>
 
-      {/* New Skills Section */}
-      <SkillsSection />
+      <LazySectionWrapper>
+        <SkillsSection />
+      </LazySectionWrapper>
     </div>
   );
 }

@@ -53,34 +53,31 @@ export default function AnimatedText({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top 85%",
-          toggleActions: toggleActions
+          toggleActions: toggleActions,
+          onEnter: () => {
+            if (colorfulAppearance) {
+              const colors = ['#ffffff', '#cccccc', '#999999', '#666666'];
+              elements.forEach((el, i) => {
+                const color = colors[i % 4];
+                gsap.to(el, {
+                  color: color,
+                  textShadow: `0 10px 20px ${color}80`,
+                  duration: 0.4,
+                  delay: delay + (i * stagger),
+                });
+                gsap.to(el, {
+                  color: 'white',
+                  textShadow: 'none',
+                  duration: 0.6,
+                  delay: delay + (i * stagger) + 0.8,
+                  clearProps: 'color,textShadow'
+                });
+              });
+            }
+          }
         }
       }
     );
-
-    if (colorfulAppearance) {
-      const colors = ['#ffffff', '#cccccc', '#999999', '#666666']; // Shades of white/silver/gray
-      elements.forEach((el, i) => {
-        const color = colors[i % 4];
-        
-        // Pulse color
-        gsap.to(el, {
-          color: color,
-          textShadow: `0 10px 20px ${color}80`,
-          duration: 0.4,
-          delay: delay + (i * stagger),
-        });
-        
-        // Fade back to normal and clear props so CSS hover takes over smoothly
-        gsap.to(el, {
-          color: 'white',
-          textShadow: 'none',
-          duration: 0.6,
-          delay: delay + (i * stagger) + 0.8,
-          clearProps: 'color,textShadow'
-        });
-      });
-    }
   }, { scope: containerRef });
 
   // Simple split implementation since we can't guarantee GSAP SplitText is available

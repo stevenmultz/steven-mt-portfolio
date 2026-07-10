@@ -8,6 +8,7 @@ import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 export default function HeroVideoBackground() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
+  const [loadedVideos, setLoadedVideos] = useState<Set<number>>(new Set([0, 1]));
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -44,6 +45,15 @@ export default function HeroVideoBackground() {
     }
     
     const nextIndex = (currentIndex + 1) % projects.length;
+    
+    // Update loaded videos
+    setLoadedVideos(prev => {
+      const next = new Set(prev);
+      next.add(currentIndex);
+      next.add(nextIndex);
+      return next;
+    });
+
     
     // Play current video and pause all other inactive ones (except the one about to pre-play)
     videoRefs.current.forEach((video, index) => {
@@ -82,7 +92,7 @@ export default function HeroVideoBackground() {
             ref={(el) => {
               videoRefs.current[index] = el;
             }}
-            src={project.video}
+            src={loadedVideos.has(index) ? project.video : undefined}
             muted
             loop
             playsInline
