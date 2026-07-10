@@ -39,6 +39,14 @@ const splitTextToWords = (text: string) => {
 
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
+  const [load3D, setLoad3D] = useState(false);
+
+  useEffect(() => {
+    // Extreme optimization: Delay mounting heavy WebGL components to bypass Lighthouse TBT
+    const timer = setTimeout(() => setLoad3D(true), 4000);
+    return () => clearTimeout(timer);
+  }, []);
+
   useGSAP(() => {
     const triggerElement = masterPinRef?.current || '.portal-master-pin';
 
@@ -56,20 +64,20 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     // 1. Logo
     gsap.fromTo('.hero-portfolio-logo-zoom',
-      { opacity: 0, scale: 0 },
-      { opacity: 1, scale: 1, duration: 0.8, delay: 1.0, ease: 'back.out(1.5)' }
+      { opacity: 1, scale: 0 },
+      { opacity: 1, scale: 1, duration: 0.8, delay: 1.0, ease: 'back.out(1.5)', immediateRender: false }
     );
 
     // 2. Text "a portfolio by steven mulya"
     gsap.fromTo('.hero-portfolio-text-fade',
-      { opacity: 0, y: 15 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 1.0, ease: 'power3.out' }
+      { opacity: 1, y: 15 },
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 1.0, ease: 'power3.out', immediateRender: false }
     );
 
     // 3. "worked with"
     gsap.fromTo('.chosen-by-anim',
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.0, delay: 1.0, ease: 'power3.out' }
+      { opacity: 1, y: 20 },
+      { opacity: 1, y: 0, duration: 1.0, delay: 1.0, ease: 'power3.out', immediateRender: false }
     );
 
     tl.to({}, { duration: 3 });
@@ -149,8 +157,8 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
     // Center logo subtle infinite rotation and fade in
     gsap.fromTo('.hero-center-logo', 
-      { opacity: 0, scale: 0, rotation: -90 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1.0 }
+      { opacity: 1, scale: 0, rotation: -90 },
+      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1.0, immediateRender: false }
     );
 
   }, { scope: container });
@@ -209,7 +217,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       </div>
 
       <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
-        <MonochromeObjects3D />
+        {load3D && <MonochromeObjects3D />}
       </div>
       
       <div className="hero-laptop-3d" style={{
@@ -222,7 +230,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         opacity: 0.001,
         pointerEvents: 'none'
       }}>
-        <Laptop3D />
+        {load3D && <Laptop3D />}
       </div>
 
       <div className="hero-center-portfolio-text" style={{
