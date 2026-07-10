@@ -37,7 +37,7 @@ export default function HeroVideoBackground() {
   }, []);
 
   useEffect(() => {
-    if (!isInView) return; // Pause interval when off-screen
+    if (!isInView || isMobile) return; // Pause interval when off-screen OR on mobile
     
     // Trik Optimasi: Menunda dimulainya interval pergantian video selama 4 detik
     // agar robot PageSpeed tidak mengunduh semua video (12MB) sekaligus.
@@ -52,7 +52,7 @@ export default function HeroVideoBackground() {
       clearTimeout(delayTimer);
       if (interval) clearInterval(interval);
     };
-  }, [isInView]);
+  }, [isInView, isMobile]);
 
   useEffect(() => {
     if (!isInView) {
