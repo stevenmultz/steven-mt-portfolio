@@ -37,10 +37,7 @@ export default function WorksSection() {
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
     );
 
-    gsap.fromTo('.works-links-anim', 
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 0.8, delay: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
-    );
+
 
     // 2. Custom Cursor tracking (Desktop ONLY - saves battery and pointless on touch)
     let moveCursor: ((e: MouseEvent) => void) | null = null;

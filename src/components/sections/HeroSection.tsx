@@ -207,27 +207,22 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
-      {/* Hanya render WebGL jika BUKAN mobile untuk mencegah Crash Memory */}
-      {!isMobile && (
-        <>
-          <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
-            <MonochromeObjects3D />
-          </div>
-          
-          <div className="hero-laptop-3d" style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            width: '500px',
-            height: '500px',
-            zIndex: 25,
-            opacity: 0.001,
-            pointerEvents: 'none'
-          }}>
-            <Laptop3D />
-          </div>
-        </>
-      )}
+      <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
+        {!isMobile && <MonochromeObjects3D />}
+      </div>
+      
+      <div className="hero-laptop-3d" style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        width: '500px',
+        height: '500px',
+        zIndex: 25,
+        opacity: 0.001,
+        pointerEvents: 'none'
+      }}>
+        {!isMobile && <Laptop3D />}
+      </div>
 
       <div className="hero-center-portfolio-text" style={{
         position: 'absolute',

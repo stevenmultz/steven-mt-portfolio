@@ -38,20 +38,7 @@ export default function SkillsSection() {
   useGSAP(() => {
     if (!sectionRef.current) return;
 
-    // Animate header
-    gsap.fromTo('.skills-header-anim',
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        }
-      }
-    );
+
 
     // Contact Image Animation
     if (imageContainerRef.current && contactImageRef.current) {

@@ -101,5 +101,3 @@ export default function Laptop3D() {
     </div>
   );
 }
-
-useGLTF.preload('/laptop.glb');
