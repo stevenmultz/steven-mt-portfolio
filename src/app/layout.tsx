@@ -19,6 +19,8 @@ export const viewport = {
   userScalable: false,
 };
 
+import { Analytics } from '@vercel/analytics/next';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -52,6 +54,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
