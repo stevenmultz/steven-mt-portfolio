@@ -56,10 +56,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     });
 
     // Hanya "a portfolio by steven mulya" yang mendapatkan efek masuk (fade in)
-    // Delay 3.2s agar teks muncul seketika saat loading screen mulai memudar
+    // Delay 2.9s agar teks muncul sedikit lebih cepat, persis saat loading screen meledak dan memudar
     gsap.fromTo('.hero-center-portfolio-text',
       { opacity: 0 },
-      { opacity: 1, duration: 1.5, delay: 3.2, ease: 'power2.inOut' }
+      { opacity: 1, duration: 1.5, delay: 2.9, ease: 'power2.inOut' }
     );
 
     tl.to({}, { duration: 3 });
