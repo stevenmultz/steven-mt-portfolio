@@ -71,7 +71,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       { opacity: 1, duration: 1.5, delay: 2.9, ease: 'power2.inOut' }
     );
 
-    tl.to({}, { duration: 3 });
+    tl.to(container.current, { duration: 3 });
 
     // Scroll Depth Exit Animations
     tl.fromTo('.chosen-by-anim', { opacity: 1 }, { opacity: 0, ease: 'power2.in', duration: 2, immediateRender: false })
@@ -121,7 +121,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Text 4: "Explore my projects below."
     tl.to(chars4, { opacity: 1, stagger: 0.015, ease: 'none', duration: 0.5 })
       // Jeda sejenak untuk membiarkan teks terbaca penuh
-      .to({}, { duration: 1.0 })
+      .to(container.current, { duration: 1.0 })
       // Teks explore mengecil dan memudar
       .to('.hero-intro-text-4', { opacity: 0, scale: 0.5, duration: 1.5, ease: 'power2.in' })
       // Akselerasi kubus dibalik (lambat ke cepat) menyerupai timing saat awal (cepat ke lambat)
@@ -138,7 +138,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
 
 
     // Add empty space at the end of timeline to ensure pin holds until everything is gone
-    tl.to({}, { duration: 4 });
+    tl.to(container.current, { duration: 4 });
 
 
 

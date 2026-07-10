@@ -66,7 +66,7 @@ export default function Navbar() {
           clearProps: 'all'
         }
       )
-      .fromTo(['.logo-container', '.nav-link', '.lets-talk-btn', '.hamburger-btn'],
+      .fromTo(['.brutalist-logo', '.header-info-container', '.icon-btn'],
         { 
           y: -30, 
           opacity: 0,
@@ -94,7 +94,7 @@ export default function Navbar() {
       // For mobile, we don't animate the navRef.current to prevent the scroll progress from sliding in.
       const tl = gsap.timeline({ delay: 1.0 });
       
-      tl.fromTo(['.logo-container', '.hamburger-btn', '.header-info-container'],
+      tl.fromTo(['.brutalist-logo', '.header-info-container', '.icon-btn'],
         { 
           y: -30, 
           opacity: 0,
