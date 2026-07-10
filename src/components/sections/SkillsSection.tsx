@@ -106,23 +106,23 @@ export default function SkillsSection() {
                 
                 {/* Ghost 3 */}
                 <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 2 */}
                 <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 1 */}
                 <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0">
-                  <Image src="/profile-me.jpg" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Main Image */}
                 <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
                   <Image 
-                    src="/profile-me.jpg" 
+                    src="/profile-me.webp" 
                     alt="Steven Mulya" 
                     fill 
                     className="crt-image"

@@ -208,7 +208,9 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
-      <MonochromeObjects3D />
+      <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
+        <MonochromeObjects3D />
+      </div>
       
       <div className="hero-laptop-3d" style={{
         position: 'absolute',

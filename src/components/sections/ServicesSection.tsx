@@ -14,31 +14,31 @@ const ROADMAP_DATA = [
     id: "01",
     title: "Web Strategy & Architecture", 
     desc: "Planning the right tech stack, database, hosting, and goals like SEO or analytics before development starts.",
-    image: "/split-bill.jpg"
+    image: "/split-bill.webp"
   },
   { 
     id: "02",
     title: "UI/UX Design", 
     desc: "Designing clean, user-friendly interfaces — or consulting on your existing design direction.",
-    image: "/weatherstation.jpg"
+    image: "/weatherstation.webp"
   },
   { 
     id: "03",
     title: "Web Development", 
     desc: "Building responsive websites for desktop and mobile based on approved design and strategy.",
-    image: "/videotron-jetson.jpg"
+    image: "/videotron-jetson.webp"
   },
   { 
     id: "04",
     title: "Deployment & DevOps", 
     desc: "Handling domain, DNS, testing, and security checks to safely take your site live.",
-    image: "/mechanical-trigger.jpg"
+    image: "/mechanical-trigger.webp"
   },
   { 
     id: "05",
     title: "Maintenance & Analytics", 
     desc: "Ongoing support with performance monitoring and user behavior tracking via Google Analytics.",
-    image: "/videotron-deadpanel.jpg"
+    image: "/videotron-deadpanel.webp"
   }
 ];
 

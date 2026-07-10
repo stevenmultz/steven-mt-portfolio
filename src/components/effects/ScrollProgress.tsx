@@ -42,7 +42,19 @@ export default function ScrollProgress() {
       }
     });
 
-    return () => trigger.kill();
+    // Handle dynamic height changes from Lazy Loading
+    const resizeObserver = new ResizeObserver(() => {
+      ScrollTrigger.refresh();
+    });
+    
+    if (document.documentElement) {
+      resizeObserver.observe(document.documentElement);
+    }
+
+    return () => {
+      trigger.kill();
+      resizeObserver.disconnect();
+    };
   }, []);
 
   const handleSeek = (clientX: number) => {
