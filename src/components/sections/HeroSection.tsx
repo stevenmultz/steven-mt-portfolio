@@ -62,22 +62,10 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       }
     });
 
-    // 1. Logo
-    gsap.fromTo('.hero-portfolio-logo-zoom',
-      { opacity: 1, scale: 0 },
-      { opacity: 1, scale: 1, duration: 0.8, delay: 1.0, ease: 'back.out(1.5)', immediateRender: false }
-    );
-
-    // 2. Text "a portfolio by steven mulya"
-    gsap.fromTo('.hero-portfolio-text-fade',
-      { opacity: 1, y: 15 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 1.0, ease: 'power3.out', immediateRender: false }
-    );
-
-    // 3. "worked with"
-    gsap.fromTo('.chosen-by-anim',
-      { opacity: 1, y: 20 },
-      { opacity: 1, y: 0, duration: 1.0, delay: 1.0, ease: 'power3.out', immediateRender: false }
+    // Hanya "a portfolio by steven mulya" yang mendapatkan efek masuk (fade in)
+    gsap.fromTo('.hero-center-portfolio-text',
+      { opacity: 0 },
+      { opacity: 1, duration: 1.5, delay: 1.0, ease: 'power2.inOut' }
     );
 
     tl.to({}, { duration: 3 });
