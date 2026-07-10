@@ -51,7 +51,7 @@ export default function Navbar() {
 
     mm.add("(min-width: 769px)", () => {
       // Immersive entrance animation, delayed to sync with LandingExperience
-      const tl = gsap.timeline({ delay: 5.0 });
+      const tl = gsap.timeline({ delay: 1.0 });
       
       tl.fromTo(navRef.current, 
         {
@@ -92,7 +92,7 @@ export default function Navbar() {
 
     mm.add("(max-width: 768px)", () => {
       // For mobile, we don't animate the navRef.current to prevent the scroll progress from sliding in.
-      const tl = gsap.timeline({ delay: 5.0 });
+      const tl = gsap.timeline({ delay: 1.0 });
       
       tl.fromTo(['.logo-container', '.hamburger-btn', '.header-info-container'],
         { 

@@ -57,19 +57,19 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // 1. Logo
     gsap.fromTo('.hero-portfolio-logo-zoom',
       { opacity: 0, scale: 0 },
-      { opacity: 1, scale: 1, duration: 0.8, delay: 4.3, ease: 'back.out(1.5)' }
+      { opacity: 1, scale: 1, duration: 0.8, delay: 1.0, ease: 'back.out(1.5)' }
     );
 
     // 2. Text "a portfolio by steven mulya"
     gsap.fromTo('.hero-portfolio-text-fade',
       { opacity: 0, y: 15 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 4.5, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, delay: 1.0, ease: 'power3.out' }
     );
 
     // 3. "worked with"
     gsap.fromTo('.chosen-by-anim',
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 1.0, delay: 4.9, ease: 'power3.out' }
+      { opacity: 1, y: 0, duration: 1.0, delay: 1.0, ease: 'power3.out' }
     );
 
     tl.to({}, { duration: 3 });
@@ -150,7 +150,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
     // Center logo subtle infinite rotation and fade in
     gsap.fromTo('.hero-center-logo', 
       { opacity: 0, scale: 0, rotation: -90 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 3.7 }
+      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1.0 }
     );
 
   }, { scope: container });
