@@ -35,6 +35,15 @@ export default function RootLayout({
               window.history.scrollRestoration = 'manual';
             }
             window.scrollTo(0, 0);
+
+            // Mute THREE.Clock deprecation warning from R3F
+            if (typeof window !== 'undefined') {
+              const originalWarn = console.warn;
+              console.warn = function(...args) {
+                if (args[0] && typeof args[0] === 'string' && args[0].includes('THREE.Clock: This module has been deprecated')) return;
+                originalWarn.apply(console, args);
+              };
+            }
           `
         }} />
 
