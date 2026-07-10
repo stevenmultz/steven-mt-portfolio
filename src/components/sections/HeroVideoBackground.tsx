@@ -35,7 +35,7 @@ export default function HeroVideoBackground() {
     const delayTimer = setTimeout(() => {
       interval = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
-      }, 3000); // 3 seconds per video
+      }, 5000); // 5 seconds per video
     }, 4000);
 
     return () => {
