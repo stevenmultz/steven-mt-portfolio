@@ -5,11 +5,20 @@ import Image from 'next/image';
 import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
 export default function HeroVideoBackground() {
+  const [isMobile, setIsMobile] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
   const [loadedVideos, setLoadedVideos] = useState<Set<number>>(new Set([0, 1]));
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Determine mobile after hydration to prevent mismatch, needed to prevent iOS crash
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -90,12 +99,14 @@ export default function HeroVideoBackground() {
   return (
     <div ref={containerRef} className="hero-video-wrapper">
       {/* 
-        Render ALL videos simultaneously, but PAUSE inactive ones. 
-        Only the active video gets opacity: 0.7, others get 0.
-        This provides a zero-buffering crossfade while saving CPU.
+        Render ALL videos simultaneously on desktop for crossfade.
+        On mobile, UNMOUNT inactive videos to prevent iOS Safari memory crash.
       */}
       {projects.map((project, index) => {
         const isActive = index === currentIndex;
+        
+        // CRITICAL FIX: iOS Safari crashes if too many <video> are in DOM
+        if (isMobile && !isActive) return null;
 
         return (
           <video
