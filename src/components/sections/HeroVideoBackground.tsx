@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
 export default function HeroVideoBackground() {
-  const [isMobile, setIsMobile] = useState(false);
+  // Default to true (mobile-first) to prevent mounting 5 videos during hydration which crashes iOS
+  const [isMobile, setIsMobile] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
   const [loadedVideos, setLoadedVideos] = useState<Set<number>>(new Set([0, 1]));

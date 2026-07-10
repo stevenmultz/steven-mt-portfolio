@@ -39,6 +39,15 @@ const splitTextToWords = (text: string) => {
 
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
+  
+  // Deteksi mobile untuk mematikan WebGL (Mencegah OOM Crash di HP)
+  const [isMobile, setIsMobile] = useState(true); // Default true (Mobile First) untuk SSR/Hydration
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 991);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useGSAP(() => {
     const triggerElement = masterPinRef?.current || '.portal-master-pin';
@@ -182,7 +191,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         pointerEvents: 'none',
         display: 'block',
         height: '100px',
-        mixBlendMode: 'difference'
+        mixBlendMode: isMobile ? 'normal' : 'difference'
       }}>
         <div className="hero-intro-text-line hero-intro-text-1">
           {splitTextToWords("Hi, I'm Steven, a junior fullstack developer based in Jakarta.")}
@@ -198,22 +207,27 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         </div>
       </div>
 
-      <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
-        <MonochromeObjects3D />
-      </div>
-      
-      <div className="hero-laptop-3d" style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        width: '500px',
-        height: '500px',
-        zIndex: 25,
-        opacity: 0.001,
-        pointerEvents: 'none'
-      }}>
-        <Laptop3D />
-      </div>
+      {/* Hanya render WebGL jika BUKAN mobile untuk mencegah Crash Memory */}
+      {!isMobile && (
+        <>
+          <div className="monochrome-3d-wrapper" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 15, opacity: 0 }}>
+            <MonochromeObjects3D />
+          </div>
+          
+          <div className="hero-laptop-3d" style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '500px',
+            height: '500px',
+            zIndex: 25,
+            opacity: 0.001,
+            pointerEvents: 'none'
+          }}>
+            <Laptop3D />
+          </div>
+        </>
+      )}
 
       <div className="hero-center-portfolio-text" style={{
         position: 'absolute',
