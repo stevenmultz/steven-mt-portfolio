@@ -50,7 +50,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
   }, []);
 
   useGSAP(() => {
-    const triggerElement = masterPinRef?.current || '.portal-master-pin';
+    const triggerElement = masterPinRef?.current || container.current;
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -135,22 +135,12 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         "-=0.5"
       );
 
-    // Phase 4: Fade out the center logo to transition cleanly to the next section
-    tl.to('.hero-center-logo', {
-      opacity: 0,
-      scale: 0.8,
-      duration: 2,
-      ease: 'power3.inOut'
-    });
+
 
     // Add empty space at the end of timeline to ensure pin holds until everything is gone
     tl.to({}, { duration: 4 });
 
-    // Center logo subtle infinite rotation and fade in
-    gsap.fromTo('.hero-center-logo', 
-      { opacity: 1, scale: 0, rotation: -90 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 2.5, ease: 'back.out(1.5)', delay: 1.0, immediateRender: false }
-    );
+
 
   }, { scope: container });
 
