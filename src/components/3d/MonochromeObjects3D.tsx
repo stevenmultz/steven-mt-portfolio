@@ -4,9 +4,9 @@ import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const CUBE_COUNT = 40;
+import { threeDStreamState } from '@/store/threeState';
 
-export const threeDStreamState = { speedMultiplier: 1, direction: 1 };
+const CUBE_COUNT = 40;
 
 const GHOST_COUNT = 4; // Use 4 ghosts for a clearer trail
 

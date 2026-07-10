@@ -3,11 +3,13 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import dynamic from 'next/dynamic';
 import HeroSection from '@/components/sections/HeroSection';
-import ServicesSection from '@/components/sections/ServicesSection';
-import WorksSection from '@/components/sections/WorksSection';
-import FeaturesSection from '@/components/sections/FeaturesSection';
-import SkillsSection from '@/components/sections/SkillsSection';
+
+const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
+const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
+const FeaturesSection = dynamic(() => import('@/components/sections/FeaturesSection'), { ssr: false });
+const SkillsSection = dynamic(() => import('@/components/sections/SkillsSection'), { ssr: false });
 
 import './home.css';
 

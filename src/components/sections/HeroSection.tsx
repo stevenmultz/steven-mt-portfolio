@@ -12,8 +12,11 @@ import BitmapAsterisk from '@/components/ui/BitmapAsterisk';
 import HeroVideoBackground from '../sections/HeroVideoBackground';
 import './HeroSection.css';
 import { ALL_PROJECT_IMAGES } from '@/constants/data';
-import MonochromeObjects3D, { threeDStreamState } from '../3d/MonochromeObjects3D';
-import Laptop3D from '../3d/Laptop3D';
+import { threeDStreamState } from '@/store/threeState';
+import dynamic from 'next/dynamic';
+
+const MonochromeObjects3D = dynamic(() => import('../3d/MonochromeObjects3D'), { ssr: false });
+const Laptop3D = dynamic(() => import('../3d/Laptop3D'), { ssr: false });
 
 const splitTextToWords = (text: string) => {
   const words = text.split(' ');
