@@ -129,7 +129,7 @@ export default function WorksSection() {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
             if (!vid.getAttribute('src') && window.innerWidth <= 768) {
-              vid.setAttribute('src', work.video);
+              vid.setAttribute('src', WORKS_DATA[i].video);
             }
             vid.play().catch(()=>console.log('play error'));
           }
@@ -148,7 +148,7 @@ export default function WorksSection() {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
             if (!vid.getAttribute('src') && window.innerWidth <= 768) {
-              vid.setAttribute('src', work.video);
+              vid.setAttribute('src', WORKS_DATA[i].video);
             }
             vid.play().catch(()=>console.log('play error'));
           }
