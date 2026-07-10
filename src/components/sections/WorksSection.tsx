@@ -197,7 +197,7 @@ export default function WorksSection() {
   }, { scope: containerRef, dependencies: [isMobile] });
 
   return (
-    <section ref={containerRef} id="works" className="sticky-works-section bg-black">
+    <section ref={containerRef} id="works" className="sticky-works-section bg-black" style={{ paddingTop: isMobile ? 'var(--layout-padding-y)' : 0 }}>
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
       {!isMobile && (
@@ -434,14 +434,14 @@ export default function WorksSection() {
 
               {/* Video placed above credits as requested */}
               {work.video && (
-                <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', backgroundColor: '#000', marginBottom: '0.5rem' }}>
+                <div style={{ width: '100%', aspectRatio: '16/9', borderRadius: '12px', overflow: 'hidden', backgroundColor: '#111', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '0.5rem' }}>
                   <video 
                     src={work.video} 
                     autoPlay 
                     loop 
                     muted 
                     playsInline 
-                    style={{ width: '100%', display: 'block', objectFit: 'cover' }} 
+                    style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} 
                   />
                 </div>
               )}
@@ -458,7 +458,12 @@ export default function WorksSection() {
 
               {/* Action Button */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', padding: '0.8rem', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '100px', marginTop: '0.5rem' }}>
-                <span style={{ fontSize: '0.9rem', color: 'white', fontWeight: 500, fontFamily: 'var(--font-heading)' }}>Visit Site ↗</span>
+                <span style={{ fontSize: '0.9rem', color: 'white', fontWeight: 500, fontFamily: 'var(--font-heading)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  Visit Site
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17l9.2-9.2M17 17V7H7"/>
+                  </svg>
+                </span>
               </div>
             </div>
           ))}
