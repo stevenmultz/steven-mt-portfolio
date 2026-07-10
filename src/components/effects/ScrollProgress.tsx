@@ -150,8 +150,9 @@ export default function ScrollProgress() {
                   style={{
                   position: 'absolute',
                   bottom: '7px', // position number closer to the tick
-                  left: '50%',
-                  transform: 'translateX(-50%)',
+                  left: percentage === 0 ? '0' : (percentage === 100 ? 'auto' : '50%'),
+                  right: percentage === 100 ? '0' : 'auto',
+                  transform: (percentage === 0 || percentage === 100) ? 'translateX(0)' : 'translateX(-50%)',
                   fontSize: '8px',
                   fontFamily: 'var(--font-body)',
                   color: 'rgba(255,255,255,0.3)', // Default dim color
