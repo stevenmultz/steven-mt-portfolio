@@ -244,10 +244,18 @@ export default function WorksSection() {
       <div className="container works-title-container pb-[clamp(3rem,10vw,8rem)] pt-[clamp(2rem,8vw,6rem)] z-10 relative flex flex-wrap justify-between items-end gap-[clamp(1rem,4vw,2rem)]">
         <div>
           <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
-            <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+            {isMobile ? (
+              <span className="section-header-label type-label">Selected Projects</span>
+            ) : (
+              <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+            )}
           </div>
           <h2 className="hs-intro-title type-heading-md works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
-            <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+            {isMobile ? (
+              <span>Recent Freelance Works.</span>
+            ) : (
+              <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+            )}
           </h2>
         </div>
       </div>
@@ -404,11 +412,6 @@ export default function WorksSection() {
                   </p>
                 </div>
               </div>
-
-              {/* Description */}
-              <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)', fontFamily: 'var(--font-body)', lineHeight: 1.5 }}>
-                {work.description}
-              </p>
 
               {/* Tags */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
