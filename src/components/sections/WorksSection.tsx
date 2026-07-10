@@ -131,28 +131,7 @@ export default function WorksSection() {
       
       const bgImage = card.querySelector('.sticky-image');
       
-      // Video Play/Pause Optimization
-      ScrollTrigger.create({
-        trigger: card,
-        start: "top center",
-        end: "bottom center",
-        onEnter: () => {
-          const vid = bgImage as HTMLVideoElement;
-          if (vid) vid.play().catch(()=>console.log('play error'));
-        },
-        onLeave: () => {
-          const vid = bgImage as HTMLVideoElement;
-          if (vid) vid.pause();
-        },
-        onEnterBack: () => {
-          const vid = bgImage as HTMLVideoElement;
-          if (vid) vid.play().catch(()=>console.log('play error'));
-        },
-        onLeaveBack: () => {
-          const vid = bgImage as HTMLVideoElement;
-          if (vid) vid.pause();
-        },
-      });
+      // Video auto-play dihilangkan sesuai request untuk menghemat RAM dan mencegah lag.
       
     });
 
@@ -257,7 +236,7 @@ export default function WorksSection() {
                 loop
                 muted
                 playsInline
-                preload="none"
+                preload="metadata"
                 className="sticky-image"
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
