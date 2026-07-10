@@ -105,17 +105,17 @@ export default function SkillsSection() {
               <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)] crt-glitch">
                 
                 {/* Ghost 3 */}
-                <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0">
+                <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0 hide-on-mobile">
                   <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 2 */}
-                <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0">
+                <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0 hide-on-mobile">
                   <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 
                 {/* Ghost 1 */}
-                <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0">
+                <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0 hide-on-mobile">
                   <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
 

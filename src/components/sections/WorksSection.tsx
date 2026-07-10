@@ -123,12 +123,46 @@ export default function WorksSection() {
       // Play video only when in view to save GPU/Battery on mobile
       ScrollTrigger.create({
         trigger: card,
-        start: "top bottom",
-        end: "bottom top",
-        onEnter: () => (bgImage as HTMLVideoElement)?.play().catch(()=>console.log('play error')),
-        onLeave: () => (bgImage as HTMLVideoElement)?.pause(),
-        onEnterBack: () => (bgImage as HTMLVideoElement)?.play().catch(()=>console.log('play error')),
-        onLeaveBack: () => (bgImage as HTMLVideoElement)?.pause(),
+        start: "top center",
+        end: "bottom center",
+        onEnter: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            if (!vid.getAttribute('src') && window.innerWidth <= 768) {
+              vid.setAttribute('src', work.video);
+            }
+            vid.play().catch(()=>console.log('play error'));
+          }
+        },
+        onLeave: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            vid.pause();
+            if (window.innerWidth <= 768) {
+              vid.removeAttribute('src');
+              vid.load();
+            }
+          }
+        },
+        onEnterBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            if (!vid.getAttribute('src') && window.innerWidth <= 768) {
+              vid.setAttribute('src', work.video);
+            }
+            vid.play().catch(()=>console.log('play error'));
+          }
+        },
+        onLeaveBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            vid.pause();
+            if (window.innerWidth <= 768) {
+              vid.removeAttribute('src');
+              vid.load();
+            }
+          }
+        },
       });
       
     });
@@ -234,7 +268,7 @@ export default function WorksSection() {
                 playsInline
                 preload="none"
                 className="sticky-image"
-                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%', willChange: 'transform' }}
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
               <div className="sticky-overlay"></div>
             </div>
