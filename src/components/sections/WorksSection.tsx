@@ -31,11 +31,8 @@ export default function WorksSection() {
     
     // Don't setup heavy desktop animations on mobile
     if (isMobile) {
-      // Just setup title animation for mobile
-      gsap.fromTo('.works-label-anim', 
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
-      );
+      // User requested completely static on mobile
+      gsap.set('.works-label-anim, .works-title-anim', { opacity: 1, y: 0 });
       return;
     }
 
@@ -430,7 +427,21 @@ export default function WorksSection() {
                 ))}
               </div>
 
-              <div style={{ width: '100%', height: '1px', backgroundColor: 'rgba(255,255,255,0.1)' }}></div>
+              <div style={{ width: '100%', height: '1px', backgroundColor: 'rgba(255,255,255,0.1)', margin: '0.5rem 0' }}></div>
+
+              {/* Video placed above credits as requested */}
+              {work.video && (
+                <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', backgroundColor: '#000', marginBottom: '0.5rem' }}>
+                  <video 
+                    src={work.video} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    style={{ width: '100%', display: 'block', objectFit: 'cover' }} 
+                  />
+                </div>
+              )}
 
               {/* Credits */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>

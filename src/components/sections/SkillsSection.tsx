@@ -53,8 +53,8 @@ export default function SkillsSection() {
       }
     );
 
-    // Contact Image Ghost Echo Animation
-    if (imageContainerRef.current && contactImageRef.current && ghost1Ref.current && ghost2Ref.current && ghost3Ref.current) {
+    // Contact Image Animation
+    if (imageContainerRef.current && contactImageRef.current) {
       const ghostTl = gsap.timeline({
         scrollTrigger: {
           trigger: imageContainerRef.current,
@@ -63,13 +63,8 @@ export default function SkillsSection() {
         }
       });
 
-      // Ghosts start earlier so they are larger than the main image as it grows
-      ghostTl.fromTo(ghost3Ref.current, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0);
-      ghostTl.fromTo(ghost2Ref.current, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.1);
-      ghostTl.fromTo(ghost1Ref.current, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.2);
-      
-      // Main image starts last
-      ghostTl.fromTo(contactImageRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' }, 0.3);
+      // Main image scale up
+      ghostTl.fromTo(contactImageRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' }, 0);
     }
   }, { scope: sectionRef });
 
@@ -104,29 +99,14 @@ export default function SkillsSection() {
               {/* Left Column: Image with Ghost Echo */}
               <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)] crt-glitch">
                 
-                {/* Ghost 3 */}
-                <div ref={ghost3Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-0 opacity-0 hide-on-mobile">
-                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(9px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
-                </div>
-
-                {/* Ghost 2 */}
-                <div ref={ghost2Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[1] opacity-0 hide-on-mobile">
-                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(6px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
-                </div>
-
-                {/* Ghost 1 */}
-                <div ref={ghost1Ref} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[2] opacity-0 hide-on-mobile">
-                  <Image src="/profile-me.webp" alt="" fill className="crt-image" style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1) blur(3px)' }} sizes="(max-width: 768px) 100vw, 33vw" />
-                </div>
-
-                {/* Main Image */}
+                {/* Main Image (Processed CRT Version) */}
                 <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
                   <Image 
-                    src="/profile-me.webp" 
+                    src="/profile-me-crt.webp" 
                     alt="Steven Mulya" 
                     fill 
                     className="crt-image"
-                    style={{ objectFit: 'cover', filter: 'grayscale(100%) contrast(1.1)' }} 
+                    style={{ objectFit: 'cover' }} 
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
