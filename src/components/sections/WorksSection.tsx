@@ -30,7 +30,7 @@ export default function WorksSection() {
     if (!containerRef.current) return;
     
     // Don't setup heavy desktop animations on mobile
-    if (isMobile) {
+    if (isMobile || (typeof window !== 'undefined' && window.innerWidth <= 991)) {
       // User requested completely static on mobile
       gsap.set('.works-label-anim, .works-title-anim', { opacity: 1, y: 0 });
       return;
