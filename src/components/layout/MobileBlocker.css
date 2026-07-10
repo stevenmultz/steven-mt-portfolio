@@ -1,0 +1,40 @@
+.mobile-blocker-container {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .mobile-blocker-container {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    background-color: #050505;
+    z-index: 9999999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+  }
+
+  .block-asterisk {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* Force hide all heavy components on mobile when blocker is active */
+  .landing-experience, .layout-wrapper, .global-bottom-nav, #smooth-wrapper, #smooth-content {
+    display: none !important;
+  }
+}
