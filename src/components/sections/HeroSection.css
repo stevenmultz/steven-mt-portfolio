@@ -343,11 +343,20 @@
     width: 90vw !important;
   }
 
+  /* Prevent inactive videos from rendering and consuming resources on mobile */
+  .hero-bg-video:not(.active) {
+    display: none !important;
+  }
+
   .hero-center-portfolio-text {
-    top: 40% !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100vw !important;
+    justify-content: center !important;
     flex-direction: row !important;
-    gap: 6px !important;
-    font-size: var(--font-size-h4-mobile) !important;
+    gap: 8px !important;
+    font-size: clamp(0.85rem, 4vw, 1.1rem) !important;
   }
   
   .hero-portfolio-text-fade {

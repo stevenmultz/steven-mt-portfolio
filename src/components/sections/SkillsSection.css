@@ -220,3 +220,15 @@
   0% { transform: translateX(-50%); }
   100% { transform: translateX(0); }
 }
+
+@media (max-width: 768px) {
+  .crt-glitch::after {
+    animation: none;
+    display: none;
+  }
+  
+  .crt-image {
+    animation: none;
+    filter: grayscale(100%);
+  }
+}
