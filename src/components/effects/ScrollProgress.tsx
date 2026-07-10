@@ -31,8 +31,7 @@ export default function ScrollProgress() {
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
-      trigger: document.documentElement,
-      start: "top top",
+      start: 0,
       end: "max", 
       onUpdate: (self) => {
         if (!progressRef.current || isDragging.current) return;
@@ -67,7 +66,7 @@ export default function ScrollProgress() {
     gsap.set(progressRef.current, { scaleX: percentage });
     updateNumbers(percentage);
     
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
   };
 

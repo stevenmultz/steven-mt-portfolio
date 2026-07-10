@@ -110,7 +110,7 @@ export default function WorksSection() {
         exitTl.to(content, { opacity: 0, scale: 0, ease: 'none', duration: 0.2 }, 0);
         
         // Video shrinks
-        exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none' }, 0);
+        exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0);
         
         // Ghosts shrink but lag behind (so they are larger than the video as it shrinks)
         exitTl.fromTo(g1, { scale: 1, opacity: 1.0 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.1);
