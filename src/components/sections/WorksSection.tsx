@@ -142,7 +142,7 @@ export default function WorksSection() {
         end: "bottom center",
         onEnter: () => {
           const vid = bgImage as HTMLVideoElement;
-          if (!isMobileView && vid && progressBar) {
+          if (vid && progressBar) {
             progressTween = gsap.fromTo(progressBar, 
               { width: '0%' }, 
               { width: '100%', duration: 3, ease: 'linear' }
@@ -155,7 +155,7 @@ export default function WorksSection() {
         },
         onLeave: () => {
           const vid = bgImage as HTMLVideoElement;
-          if (!isMobileView && vid && progressBar) {
+          if (vid && progressBar) {
             clearTimeout(playTimeout);
             if (progressTween) progressTween.kill();
             gsap.set(progressBar, { width: '0%', opacity: 1 });
@@ -164,7 +164,7 @@ export default function WorksSection() {
         },
         onEnterBack: () => {
           const vid = bgImage as HTMLVideoElement;
-          if (!isMobileView && vid && progressBar) {
+          if (vid && progressBar) {
             progressTween = gsap.fromTo(progressBar, 
               { width: '0%' }, 
               { width: '100%', duration: 3, ease: 'linear' }
@@ -177,7 +177,7 @@ export default function WorksSection() {
         },
         onLeaveBack: () => {
           const vid = bgImage as HTMLVideoElement;
-          if (!isMobileView && vid && progressBar) {
+          if (vid && progressBar) {
             clearTimeout(playTimeout);
             if (progressTween) progressTween.kill();
             gsap.set(progressBar, { width: '0%', opacity: 1 });
@@ -304,8 +304,8 @@ export default function WorksSection() {
                 {/* Left Column: Identity & Tags */}
                 <div className="sticky-col-left card-anim-element">
 
-                  {/* Progress bar container (Desktop Only) */}
-                  <div className="card-progress-bar-container hide-on-mobile" style={{ width: '100%', height: '2px', backgroundColor: 'rgba(255,255,255,0.2)', marginBottom: '1rem', overflow: 'hidden' }}>
+                  {/* Progress bar container (Stay to play indicator) */}
+                  <div className="card-progress-bar-container" style={{ width: '100%', maxWidth: '120px', height: '2px', backgroundColor: 'rgba(255,255,255,0.2)', marginBottom: '1rem', overflow: 'hidden', borderRadius: '2px' }}>
                     <div className="card-progress-bar" style={{ width: '0%', height: '100%', backgroundColor: '#fff' }}></div>
                   </div>
 
