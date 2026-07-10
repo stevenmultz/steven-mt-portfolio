@@ -23,11 +23,11 @@ export const ALL_PROJECT_IMAGES = [
 ];
 
 export const HERO_VIDEO_PROJECTS = [
-  { video: "/video-gohte-crt.mp4", logo: "/logo-gohte.svg", name: "GOHTE ARCHITECT", url: "https://www.andrewgohte.com/" },
-  { video: "/video-daune-crt.mp4", logo: "/logo-daune.png", name: "DAUNE", url: "https://daune.my/" },
-  { video: "/video-hms-crt.mp4", logo: "/logo-hms.png", name: "HUTAMA MAJU SUKSES", url: "https://hutamamajusukses.com/" },
-  { video: "/video-assurenex-crt.mp4", logo: "/logo-assurenex.png", name: "ASSURENEX TRUSTEE", url: "https://www.assurenextrustee.com/" },
-  { video: "/video-dama-crt.mp4", logo: "/logo-dama.png", name: "DAMA STUDIO", url: "https://www.damastudio.id/" }
+  { video: "/video-gohte-crt.webm", logo: "/logo-gohte.svg", name: "GOHTE ARCHITECT", url: "https://www.andrewgohte.com/" },
+  { video: "/video-daune-crt.webm", logo: "/logo-daune.png", name: "DAUNE", url: "https://daune.my/" },
+  { video: "/video-hms-crt.webm", logo: "/logo-hms.png", name: "HUTAMA MAJU SUKSES", url: "https://hutamamajusukses.com/" },
+  { video: "/video-assurenex-crt.webm", logo: "/logo-assurenex.png", name: "ASSURENEX TRUSTEE", url: "https://www.assurenextrustee.com/" },
+  { video: "/video-dama-crt.webm", logo: "/logo-dama.png", name: "DAMA STUDIO", url: "https://www.damastudio.id/" }
 ];
 
 export const WORKS_DATA = [
@@ -49,7 +49,7 @@ export const WORKS_DATA = [
     ],
     description: "A sleek, high-performance portfolio website built for a premium Indonesian architecture and interior design firm, featuring a custom admin panel.",
     link: "https://www.andrewgohte.com/",
-    video: "/video-gohte-crt.mp4"
+    video: "/video-gohte-crt.webm"
   },
   {
     id: 2,
@@ -69,7 +69,7 @@ export const WORKS_DATA = [
     ],
     description: "A responsive, visually striking WordPress website developed for a Malaysian body oil brand, translating high-fidelity UI/UX designs into a premium digital storefront.",
     link: "https://daune.my/",
-    video: "/video-daune-crt.mp4"
+    video: "/video-daune-crt.webm"
   },
   {
     id: 3,
@@ -89,7 +89,7 @@ export const WORKS_DATA = [
     ],
     description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system, an advanced admin suite, and robust supply chain integration features.",
     link: "https://hutamamajusukses.com/",
-    video: "/video-hms-crt.mp4"
+    video: "/video-hms-crt.webm"
   },
   {
     id: 4,
@@ -109,7 +109,7 @@ export const WORKS_DATA = [
     ],
     description: "Professional and trusted trustee services.",
     link: "https://www.assurenextrustee.com/",
-    video: "/video-assurenex-crt.mp4"
+    video: "/video-assurenex-crt.webm"
   },
   {
     id: 5,
@@ -129,7 +129,7 @@ export const WORKS_DATA = [
     ],
     description: "Digital presence and portfolio for an Indonesian fashion consultant.",
     link: "https://www.damastudio.id/",
-    video: "/video-dama-crt.mp4"
+    video: "/video-dama-crt.webm"
   }
 ];
 
