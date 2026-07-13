@@ -107,9 +107,11 @@ export default function WorksSection() {
         }
       });
       
-      enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
-      enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
-      enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
+      if (!isMobileView) {
+        enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
+        enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
+        enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
+      }
       enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
       // Final Card Exit Shrink Animation
@@ -125,9 +127,11 @@ export default function WorksSection() {
         
         exitTl.to(content, { opacity: 0, scale: 0, ease: 'none', duration: 0.2 }, 0);
         exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0);
-        exitTl.fromTo(g1, { scale: 1, opacity: 1.0 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.1);
-        exitTl.fromTo(g2, { scale: 1, opacity: 0.6 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.2);
-        exitTl.fromTo(g3, { scale: 1, opacity: 0.3 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.3);
+        if (!isMobileView) {
+          exitTl.fromTo(g1, { scale: 1, opacity: 1.0 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.1);
+          exitTl.fromTo(g2, { scale: 1, opacity: 0.6 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.2);
+          exitTl.fromTo(g3, { scale: 1, opacity: 0.3 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.3);
+        }
       }
       
       const bgImage = card.querySelector('.sticky-image');
@@ -286,16 +290,23 @@ export default function WorksSection() {
             <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }}></div>
 
             {/* Full background video with gradient overlay */}
-            <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full">
-              <video 
-                src={`${work.video}#t=0.001`}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="sticky-image"
-                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-              />
+            <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
+              {!isMobile && (
+                <video 
+                  src={`${work.video}#t=0.001`}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="sticky-image"
+                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+                />
+              )}
+              {isMobile && (
+                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1 }}>
+                  <img src={work.logo} alt={work.title} style={{ width: '40%', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                </div>
+              )}
               <div className="sticky-overlay"></div>
             </div>
 

@@ -83,7 +83,7 @@ export default function LandingExperience() {
       .to(`${selector} .le-line`, {
         rotation: 0,
         width: '25vw',
-        height: '25dvh',
+        height: '25vh',
         borderRadius: 0,
         duration: 1.0,
         ease: 'expo.inOut'
@@ -100,7 +100,7 @@ export default function LandingExperience() {
       // Overlap the expansion so it feels like a continuous burst
       .to(`${selector} .le-line`, {
         width: '150vw',
-        height: '150dvh',
+        height: '150vh',
         borderRadius: 0,
         duration: 1.2,
         ease: 'expo.inOut'
