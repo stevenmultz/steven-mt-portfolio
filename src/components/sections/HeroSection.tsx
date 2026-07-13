@@ -64,7 +64,11 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         end: '+=400%',
         scrub: 0.5,
         onUpdate: (self) => {
-          threeDStreamState.direction = self.direction;
+          // Only change direction if the scroll velocity is significant enough.
+          // This prevents micro-jitters on trackpads from constantly flipping the 3D cube direction.
+          if (Math.abs(self.getVelocity()) > 50) {
+            threeDStreamState.direction = self.direction;
+          }
         }
       }
     });
