@@ -20,17 +20,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     window.scrollTo(0, 0);
 
-    // Initialize Lenis with default settings which are highly optimized 
-    // for Mac trackpads and provide native-feeling inertia on mobile
+    // Adjusting parameters for a slower, more buttery global scroll experience
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Industry standard easing
+      duration: 2.0, // Increased duration for a slower, smoother settling effect (was 1.2)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
-      syncTouch: false, // Let mobile use native touch scrolling physics
-      touchMultiplier: 2,
+      wheelMultiplier: 0.8, // Decreased to make each scroll wheel tick move less distance (slower feel)
+      syncTouch: true, // Enabled so mobile (iOS/Android) also gets this exact same smooth/slow physics
+      touchMultiplier: 1.5, // Slightly lower than default to make mobile swiping feel heavier/slower
     });
 
     lenis.scrollTo(0, { immediate: true });
