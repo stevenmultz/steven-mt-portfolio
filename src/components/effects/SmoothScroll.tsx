@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,68 +11,44 @@ if (typeof window !== "undefined") {
 }
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
-    // Detect if the device primarily uses touch (mobile/tablet)
-    const checkTouch = () => {
-      return (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
-    };
-    setIsTouchDevice(checkTouch());
-  }, []);
-
-  useEffect(() => {
-    // Prevent browser from restoring scroll
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    
-    // Force native scroll to top
     window.scrollTo(0, 0);
 
-    // Completely disable Lenis on touch devices for maximum performance and native inertia scroll
-    if (isTouchDevice) {
-      return; 
-    }
-
+    // Initialize Lenis with default settings which are highly optimized 
+    // for Mac trackpads and provide native-feeling inertia on mobile
     const lenis = new Lenis({
-      lerp: 0.1, // Increased from 0.05 to make it feel less "floaty" on Mac trackpads
-      orientation: "vertical",
-      gestureOrientation: "vertical",
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Industry standard easing
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
       smoothWheel: true,
-      syncTouch: false, 
-      wheelMultiplier: 1.0, // Default 1.0 is better for Mac trackpad compatibility
-      touchMultiplier: 0, // Disabled entirely for JS touch calculation
+      wheelMultiplier: 1,
+      smoothTouch: false, // Let mobile use native touch scrolling physics
+      touchMultiplier: 2,
     });
 
-    // Force Lenis to start at top immediately
     lenis.scrollTo(0, { immediate: true });
 
+    // Sync GSAP ScrollTrigger with Lenis scroll events
     lenis.on('scroll', ScrollTrigger.update);
 
-    const raf = (time: number) => {
+    // Sync Lenis RAF with GSAP Ticker for perfect synchronization
+    gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0); // Important for Lenis + ScrollTrigger
-
-    let timeoutId: NodeJS.Timeout;
-    const handleResize = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 200);
-    };
-    window.addEventListener('resize', handleResize);
+    });
+    
+    // Prevent GSAP from introducing lag to Lenis
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      clearTimeout(timeoutId);
-      gsap.ticker.remove(raf);
+      gsap.ticker.remove((time) => lenis.raf(time * 1000));
       lenis.destroy();
     };
-  }, [isTouchDevice]); // Re-run if device type somehow changes, though rare
+  }, []);
 
   return <>{children}</>;
 }

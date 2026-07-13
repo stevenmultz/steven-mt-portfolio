@@ -62,7 +62,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
         trigger: triggerElement,
         start: 'top top',
         end: '+=400%',
-        scrub: 1.5,
+        scrub: 0.5,
         onUpdate: (self) => {
           threeDStreamState.direction = self.direction;
         }
