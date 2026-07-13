@@ -138,19 +138,26 @@ export default function WorksSection() {
       
       const bgImage = card.querySelector('.sticky-image');
       
-      // 3-Second Stay-to-Play Video Logic (Desktop Only)
+      // Memory-Optimized Video Play Logic (All Devices)
       const progressBar = card.querySelector('.card-progress-bar');
+      const placeholder = card.querySelector('.mobile-video-placeholder');
       let playTimeout: ReturnType<typeof setTimeout>;
       let progressTween: gsap.core.Tween;
 
-      if (!isMobileView) {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top center",
-          end: "bottom center",
-          onEnter: () => {
-            const vid = bgImage as HTMLVideoElement;
-            if (vid && progressBar) {
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top center",
+        end: "bottom center",
+        onEnter: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            // Lazy load video source to prevent memory leak
+            if (!vid.src && vid.dataset.src) {
+              vid.src = vid.dataset.src;
+              vid.load();
+            }
+            
+            if (progressBar && !isMobileView) {
               progressTween = gsap.fromTo(progressBar, 
                 { width: '0%' }, 
                 { width: '100%', duration: 3, ease: 'linear' }
@@ -159,20 +166,35 @@ export default function WorksSection() {
                 vid.play().catch(() => console.log('play error'));
                 gsap.to(progressBar, { opacity: 0, duration: 0.5 });
               }, 3000);
+            } else {
+              // Mobile: Play almost instantly when in view
+              playTimeout = setTimeout(() => {
+                vid.play().catch(() => console.log('play error'));
+                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+              }, 500);
             }
-          },
-          onLeave: () => {
-            const vid = bgImage as HTMLVideoElement;
-            if (vid && progressBar) {
-              clearTimeout(playTimeout);
-              if (progressTween) progressTween.kill();
-              gsap.set(progressBar, { width: '0%', opacity: 1 });
-              vid.pause();
+          }
+        },
+        onLeave: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            clearTimeout(playTimeout);
+            if (progressTween) progressTween.kill();
+            if (progressBar) gsap.set(progressBar, { width: '0%', opacity: 1 });
+            vid.pause();
+            vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
+            vid.load();
+            if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
+          }
+        },
+        onEnterBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            if (!vid.src && vid.dataset.src) {
+              vid.src = vid.dataset.src;
+              vid.load();
             }
-          },
-          onEnterBack: () => {
-            const vid = bgImage as HTMLVideoElement;
-            if (vid && progressBar) {
+            if (progressBar && !isMobileView) {
               progressTween = gsap.fromTo(progressBar, 
                 { width: '0%' }, 
                 { width: '100%', duration: 3, ease: 'linear' }
@@ -181,19 +203,27 @@ export default function WorksSection() {
                 vid.play().catch(() => console.log('play error'));
                 gsap.to(progressBar, { opacity: 0, duration: 0.5 });
               }, 3000);
+            } else {
+              playTimeout = setTimeout(() => {
+                vid.play().catch(() => console.log('play error'));
+                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+              }, 500);
             }
-          },
-          onLeaveBack: () => {
-            const vid = bgImage as HTMLVideoElement;
-            if (vid && progressBar) {
-              clearTimeout(playTimeout);
-              if (progressTween) progressTween.kill();
-              gsap.set(progressBar, { width: '0%', opacity: 1 });
-              vid.pause();
-            }
-          },
-        });
-      }
+          }
+        },
+        onLeaveBack: () => {
+          const vid = bgImage as HTMLVideoElement;
+          if (vid) {
+            clearTimeout(playTimeout);
+            if (progressTween) progressTween.kill();
+            if (progressBar) gsap.set(progressBar, { width: '0%', opacity: 1 });
+            vid.pause();
+            vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
+            vid.load();
+            if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
+          }
+        },
+      });
       
     });
 
@@ -293,19 +323,19 @@ export default function WorksSection() {
 
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
-              {mounted && !isMobile && (
+              {mounted && (
                 <video 
-                  src={`${work.video}#t=0.001`}
+                  data-src={`${work.video}#t=0.001`}
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className="sticky-image"
                   style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
                 />
               )}
               {(!mounted || isMobile) && (
-                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1 }}>
+                <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
                   <img src={work.logo} alt={work.title} style={{ width: '40%', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
                 </div>
               )}
