@@ -148,10 +148,6 @@ export default function WorksSection() {
         onEnter: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            if (!vid.src && vid.dataset.src) {
-              vid.src = vid.dataset.src;
-              vid.load();
-            }
             // Play instantly
             vid.play().catch(() => console.log('play error'));
             if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
@@ -167,10 +163,6 @@ export default function WorksSection() {
         onEnterBack: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            if (!vid.src && vid.dataset.src) {
-              vid.src = vid.dataset.src;
-              vid.load();
-            }
             // Play instantly
             vid.play().catch(() => console.log('play error'));
             if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
@@ -283,13 +275,13 @@ export default function WorksSection() {
 
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
-              {/* Always render video tag (data-src prevents load, so no SSR memory leak!) */}
+              {/* Always render video tag with src and preload="metadata" to show native first-frame thumbnail */}
               <video 
-                data-src={`${work.video}#t=0.001`}
+                src={`${work.video}#t=0.001`}
                 loop
                 muted
                 playsInline
-                preload="none"
+                preload="metadata"
                 className="sticky-image"
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
