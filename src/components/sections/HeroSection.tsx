@@ -40,10 +40,15 @@ const splitTextToWords = (text: string) => {
 export default function HeroSection({ masterPinRef }: { masterPinRef?: React.RefObject<HTMLDivElement | null> }) {
   const container = useRef<HTMLDivElement>(null);
   
-  // Deteksi mobile untuk mematikan WebGL (Mencegah OOM Crash di HP)
+  // Deteksi mobile/tablet untuk mematikan WebGL (Mencegah OOM Crash di HP & iPad)
   const [isMobile, setIsMobile] = useState(true); // Default true (Mobile First) untuk SSR/Hydration
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 991);
+    const checkMobile = () => {
+      // Prioritize checking if it's a touch device, since WebGL crashes mostly happen on touch/mobile browsers
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      const isSmallScreen = window.innerWidth < 991;
+      setIsMobile(isTouch || isSmallScreen);
+    };
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);

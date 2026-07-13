@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,6 +11,16 @@ if (typeof window !== "undefined") {
 }
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    // Detect if the device primarily uses touch (mobile/tablet)
+    const checkTouch = () => {
+      return (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
+    };
+    setIsTouchDevice(checkTouch());
+  }, []);
+
   useEffect(() => {
     // Prevent browser from restoring scroll
     if ('scrollRestoration' in window.history) {
@@ -20,15 +30,19 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     // Force native scroll to top
     window.scrollTo(0, 0);
 
-    const isMobile = window.innerWidth <= 991;
+    // Completely disable Lenis on touch devices for maximum performance and native inertia scroll
+    if (isTouchDevice) {
+      return; 
+    }
+
     const lenis = new Lenis({
-      lerp: 0.05,
+      lerp: 0.1, // Increased from 0.05 to make it feel less "floaty" on Mac trackpads
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      syncTouch: !isMobile, // Disable on mobile to allow native, hardware-accelerated scroll (massive performance win)
-      wheelMultiplier: 0.8, 
-      touchMultiplier: 0.8,
+      syncTouch: false, 
+      wheelMultiplier: 1.0, // Default 1.0 is better for Mac trackpad compatibility
+      touchMultiplier: 0, // Disabled entirely for JS touch calculation
     });
 
     // Force Lenis to start at top immediately
@@ -58,7 +72,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
-  }, []);
+  }, [isTouchDevice]); // Re-run if device type somehow changes, though rare
 
   return <>{children}</>;
 }

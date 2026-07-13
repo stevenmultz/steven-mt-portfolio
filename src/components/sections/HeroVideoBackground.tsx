@@ -11,14 +11,6 @@ export default function HeroVideoBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Determine mobile after hydration to prevent mismatch, needed to prevent iOS crash
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsInView(entry.isIntersecting);
@@ -34,25 +26,23 @@ export default function HeroVideoBackground() {
   }, []);
 
   useEffect(() => {
-    if (!isInView || isMobile) return; // Pause interval when off-screen OR on mobile
+    if (!isInView) return; 
     
-    // Trik Optimasi: Menunda dimulainya interval pergantian video selama 4 detik
-    // agar robot PageSpeed tidak mengunduh semua video (12MB) sekaligus.
     let interval: NodeJS.Timeout;
     const delayTimer = setTimeout(() => {
       interval = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
-      }, 5000); // 5 seconds per video
-    }, 4000);
+      }, 3000); 
+    }, 2000);
 
     return () => {
       clearTimeout(delayTimer);
       if (interval) clearInterval(interval);
     };
-  }, [isInView, isMobile]);
+  }, [isInView]);
 
   return (
-    <div ref={containerRef} className="hero-video-wrapper">
+    <div ref={containerRef} className="hero-video-wrapper" style={{ overflow: 'hidden', position: 'relative', width: '100%', height: '100%' }}>
 
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by chosen-by-anim" style={{
