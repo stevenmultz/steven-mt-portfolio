@@ -10,39 +10,7 @@ function LaptopModel() {
   const rotationGroupRef = useRef<THREE.Group>(null);
   const floatGroupRef = useRef<THREE.Group>(null);
 
-  const chromeMaterial = React.useMemo(() => new THREE.MeshStandardMaterial({
-    color: '#ffffff', // Putih murni untuk refleksi maksimal
-    roughness: 0.0,   // 0 = licin sempurna (cermin)
-    metalness: 1.0,   // 1 = 100% metal (chrome)
-    envMapIntensity: 2.5 // Meningkatkan intensitas pantulan lingkungan
-  }), []);
-
-  // Traverse model untuk mengubah warnanya jadi CHROME MENGKILAT dan mencegah memory leak
-  useEffect(() => {
-    if (scene) {
-      scene.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) {
-          const mesh = child as THREE.Mesh;
-          // Dispose original materials from the GLTF to free up GPU memory
-          if (mesh.material && mesh.material !== chromeMaterial) {
-            if (Array.isArray(mesh.material)) {
-              mesh.material.forEach(m => m.dispose());
-            } else {
-              mesh.material.dispose();
-            }
-          }
-          mesh.material = chromeMaterial;
-        }
-      });
-    }
-  }, [scene, chromeMaterial]);
-
-  // Cleanup material saat komponen di-unmount agar RAM/VRAM tidak penuh
-  useEffect(() => {
-    return () => {
-      chromeMaterial.dispose();
-    };
-  }, [chromeMaterial]);
+  // Model renders with its original materials.
 
   useFrame((state, delta) => {
     if (rotationGroupRef.current) {
