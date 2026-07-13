@@ -287,17 +287,15 @@ export default function WorksSection() {
 
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full">
-              {!isMobile && (
-                <video 
-                  src={`${work.video}#t=0.001`}
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="sticky-image"
-                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-                />
-              )}
+              <video 
+                src={`${work.video}#t=0.001`}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="sticky-image"
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+              />
               <div className="sticky-overlay"></div>
             </div>
 
