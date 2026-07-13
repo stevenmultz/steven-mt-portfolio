@@ -161,8 +161,6 @@ export default function WorksSection() {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
             vid.pause();
-            vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
-            vid.load();
             if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
           }
         },
@@ -182,8 +180,6 @@ export default function WorksSection() {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
             vid.pause();
-            vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
-            vid.load();
             if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
           }
         },
