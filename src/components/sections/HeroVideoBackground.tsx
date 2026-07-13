@@ -5,12 +5,9 @@ import Image from 'next/image';
 import { HERO_VIDEO_PROJECTS as projects } from '@/constants/data';
 
 export default function HeroVideoBackground() {
-  // Default to true (mobile-first) to prevent mounting 5 videos during hydration which crashes iOS
   const [isMobile, setIsMobile] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
-  const [loadedVideos, setLoadedVideos] = useState<Set<number>>(new Set([0, 1]));
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,83 +51,8 @@ export default function HeroVideoBackground() {
     };
   }, [isInView, isMobile]);
 
-  useEffect(() => {
-    if (!isInView) {
-      // Pause all videos immediately when off-screen
-      videoRefs.current.forEach(video => video?.pause());
-      return;
-    }
-    
-    const nextIndex = (currentIndex + 1) % projects.length;
-    
-    // Update loaded videos
-    setLoadedVideos(prev => {
-      const next = new Set(prev);
-      next.add(currentIndex);
-      next.add(nextIndex);
-      return next;
-    });
-    
-    // Play current video and pause all other inactive ones (except the one about to pre-play)
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-      if (index === currentIndex) {
-        // Tunda play pertama 1.5 detik khusus untuk lolos dari radar FCP/LCP Lighthouse
-        if (index === 0 && loadedVideos.size <= 2) {
-            setTimeout(() => video.play().catch(e => console.log("Play error:", e)), 1500);
-        } else {
-            video.play().catch(e => console.log("Play error:", e));
-        }
-      } else if (index !== nextIndex) {
-        video.pause();
-      }
-    });
-
-    // Pre-play next video slightly before transition to avoid lag
-    const preplayTimeout = setTimeout(() => {
-      const nextVideo = videoRefs.current[nextIndex];
-      if (nextVideo) {
-        nextVideo.play().catch(e => console.log("Pre-play error:", e));
-      }
-    }, 2000);
-
-    return () => clearTimeout(preplayTimeout);
-  }, [currentIndex, isInView, loadedVideos.size]);
-
   return (
     <div ref={containerRef} className="hero-video-wrapper">
-      {/* 
-        Render ALL videos simultaneously on desktop for crossfade.
-        On mobile, UNMOUNT inactive videos to prevent iOS Safari memory crash.
-      */}
-      {projects.map((project, index) => {
-        const isActive = index === currentIndex;
-        
-        // CRITICAL FIX: iOS Safari crashes if too many <video> are in DOM
-        if (isMobile && !isActive) return null;
-
-        return (
-          <video
-            key={project.name || index}
-            ref={(el) => {
-              videoRefs.current[index] = el;
-            }}
-            src={loadedVideos.has(index) ? project.video : undefined}
-            muted
-            loop
-            playsInline
-            preload={isActive ? 'auto' : (index === (currentIndex + 1) % projects.length ? 'metadata' : 'none')}
-            className={`hero-bg-video ${isActive ? 'active' : ''}`}
-            style={{
-              opacity: isActive ? 0.7 : 0,
-              zIndex: isActive ? 1 : 0,
-            }}
-          />
-        );
-      })}
-      
-      {/* Overlay with Gradient */}
-      <div className="hero-video-overlay" />
 
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by chosen-by-anim" style={{
@@ -154,7 +76,7 @@ export default function HeroVideoBackground() {
           fontSize: 'var(--font-size-mini-desktop)',
           letterSpacing: '0.05em',
           fontWeight: 500,
-          marginBottom: '0.4rem',
+          marginBottom: '0.8rem',
           textAlign: 'right'
         }}>
           worked with
@@ -164,6 +86,8 @@ export default function HeroVideoBackground() {
         <div className="dynamic-project-container" style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'flex-end' }}>
           {projects.map((project, index) => {
             const isActive = index === currentIndex;
+            const isPrev = index === (currentIndex - 1 + projects.length) % projects.length;
+            const yOffset = isActive ? '0' : (isPrev ? '-10px' : '15px');
             return (
               <a 
                 key={project.name || index}
@@ -180,11 +104,12 @@ export default function HeroVideoBackground() {
                   letterSpacing: '0.05em',
                   color: 'white',
                   textDecoration: 'none',
-                  transition: 'opacity 1s ease-in-out',
+                  transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
                   cursor: isActive ? 'pointer' : 'default',
                   whiteSpace: 'nowrap',
                   position: isActive ? 'relative' : 'absolute',
                   opacity: isActive ? 1 : 0,
+                  transform: `translateY(${yOffset})`,
                   pointerEvents: isActive ? 'auto' : 'none',
                   zIndex: isActive ? 100 : 0
                 }}

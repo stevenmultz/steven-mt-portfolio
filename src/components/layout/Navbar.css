@@ -155,7 +155,7 @@
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background-color: #050505;
   z-index: 90;
   /* Blur dihapus untuk mobile performance */
@@ -193,7 +193,7 @@ body.menu-is-open .global-clock {
 .mobile-menu-content {
   display: flex;
   flex-direction: column;
-  gap: min(1.5rem, 3vh);
+  gap: min(1.5rem, 3dvh);
   align-items: center;
   text-align: center;
   width: 100%;
@@ -201,7 +201,7 @@ body.menu-is-open .global-clock {
 }
 
 .mobile-nav-link {
-  font-size: clamp(1.2rem, 4vh, 2rem);
+  font-size: clamp(1.2rem, 4dvh, 2rem);
   font-weight: 800;
   text-decoration: none;
   color: white;
@@ -333,7 +333,7 @@ body.menu-is-open .global-clock {
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background-color: #000;
   z-index: 9999;
   display: flex;

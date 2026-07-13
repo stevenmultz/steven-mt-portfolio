@@ -38,7 +38,7 @@ export default function LazySectionWrapper({ children, rootMargin = '500px 0px' 
   }, [rootMargin]);
 
   return (
-    <div ref={containerRef} style={{ minHeight: isRendered ? 'auto' : '50vh', width: '100%' }}>
+    <div ref={containerRef} style={{ minHeight: isRendered ? 'auto' : '50dvh', width: '100%' }}>
       {isRendered && children}
     </div>
   );
