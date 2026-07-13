@@ -43,6 +43,25 @@ export default function HeroVideoBackground() {
 
   return (
     <div ref={containerRef} className="hero-video-wrapper" style={{ overflow: 'hidden', position: 'relative', width: '100%', height: '100%' }}>
+      {/* Background Video */}
+      <video
+        src="/homehero.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: 0,
+          opacity: 0.5, // Slightly dimmed to ensure text readability
+          pointerEvents: 'none'
+        }}
+      />
 
       {/* Editorial Style "chosen by" block */}
       <div className="editorial-trusted-by chosen-by-anim" style={{
