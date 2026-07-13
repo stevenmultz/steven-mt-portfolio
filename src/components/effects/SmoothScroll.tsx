@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // Force native touch scroll events onto the main thread to prevent GSAP desync glitches on mobile
+  ScrollTrigger.normalizeScroll(true);
 }
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {

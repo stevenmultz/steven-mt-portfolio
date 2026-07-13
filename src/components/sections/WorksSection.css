@@ -32,17 +32,16 @@
 .sticky-cards-wrapper::after {
   content: "";
   display: block;
-  height: 50dvh;
+  height: 50vh;
 }
 
 .sticky-card {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100dvh;
   height: 100svh;
   z-index: 10;
-  margin-bottom: 50dvh; /* Creates a short 'stay' effect where the card stays pinned for 50dvh of scrolling before the next card arrives */
+  margin-bottom: 50vh; /* Creates a short 'stay' effect where the card stays pinned for 50vh of scrolling before the next card arrives */
   cursor: none; /* Hide default cursor so custom cursor shines */
 }
 
@@ -101,7 +100,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 8dvh;
+  padding-bottom: 8vh;
 }
 
 .sticky-content-inner {

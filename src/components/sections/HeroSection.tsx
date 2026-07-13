@@ -156,7 +156,7 @@ export default function HeroSection({ masterPinRef }: { masterPinRef?: React.Ref
       style={{
         position: 'relative',
         width: '100%',
-        height: '100dvh',
+        height: '100svh',
         overflow: 'hidden',
         background: '#050505'
       }}

@@ -1,6 +1,6 @@
 .hero-fluid {
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -388,7 +388,7 @@
   top: 50%;
   left: 50%;
   width: 100vw;
-  height: 100dvh;
+  height: 100svh;
   transform: translate(-50%, -50%);
   z-index: var(--z-above);
   overflow: hidden;
@@ -402,7 +402,7 @@
   top: 50%;
   left: 50%;
   width: 100vw;
-  height: 100dvh;
+  height: 100svh;
   transform: translate(-50%, -50%);
   z-index: var(--z-base);
   background-color: white;
