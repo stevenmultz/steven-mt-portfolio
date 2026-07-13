@@ -323,17 +323,17 @@ export default function WorksSection() {
 
             {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
-              {mounted && (
-                <video 
-                  data-src={`${work.video}#t=0.001`}
-                  loop
-                  muted
-                  playsInline
-                  preload="none"
-                  className="sticky-image"
-                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-                />
-              )}
+              {/* Always render video tag (data-src prevents load, so no SSR memory leak!) */}
+              <video 
+                data-src={`${work.video}#t=0.001`}
+                loop
+                muted
+                playsInline
+                preload="none"
+                className="sticky-image"
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+              />
+              
               {(!mounted || isMobile) && (
                 <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
                   <img src={work.logo} alt={work.title} style={{ width: '40%', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
