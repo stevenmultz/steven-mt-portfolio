@@ -9,6 +9,14 @@ export default function HeroVideoBackground() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Double-buffering state for seamless memory-safe video transitions
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([null, null]);
+  const [bufferState, setBufferState] = useState({
+    activeBuffer: 0,
+    src0: projects[0].video,
+    src1: ''
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,8 +39,21 @@ export default function HeroVideoBackground() {
     let interval: NodeJS.Timeout;
     const delayTimer = setTimeout(() => {
       interval = setInterval(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % projects.length);
-      }, 3000); 
+        setCurrentIndex((prevIndex) => {
+          const nextIndex = (prevIndex + 1) % projects.length;
+          
+          setBufferState(prev => {
+            const nextBuffer = 1 - prev.activeBuffer;
+            return {
+              ...prev,
+              activeBuffer: nextBuffer,
+              [`src${nextBuffer}`]: projects[nextIndex].video
+            };
+          });
+
+          return nextIndex;
+        });
+      }, 4000); // 4 seconds per video gives a nice steady rhythm
     }, 2000);
 
     return () => {
@@ -41,12 +62,33 @@ export default function HeroVideoBackground() {
     };
   }, [isInView]);
 
+  // Handle Play/Pause logic for the double buffers
+  useEffect(() => {
+    const activeVid = videoRefs.current[bufferState.activeBuffer];
+    const inactiveVid = videoRefs.current[1 - bufferState.activeBuffer];
+
+    if (activeVid) {
+      activeVid.play().catch(() => console.log('play error'));
+    }
+
+    if (inactiveVid) {
+      // Wait for the CSS crossfade transition (1s) to finish before pausing and clearing the inactive video
+      const t = setTimeout(() => {
+        inactiveVid.pause();
+        inactiveVid.removeAttribute('src');
+        inactiveVid.load(); // Flush memory
+      }, 1000);
+      return () => clearTimeout(t);
+    }
+  }, [bufferState.activeBuffer]);
+
   return (
-    <div ref={containerRef} className="hero-video-wrapper" style={{ overflow: 'hidden', position: 'relative', width: '100%', height: '100%' }}>
-      {/* Background Video (Duo Tone B&W, Darker) */}
+    <div ref={containerRef} className="hero-video-wrapper" style={{ overflow: 'hidden', position: 'relative', width: '100%', height: '100%', backgroundColor: '#050505' }}>
+      
+      {/* Buffer 0 */}
       <video
-        src="/homehero.mp4"
-        autoPlay
+        ref={el => { videoRefs.current[0] = el; }}
+        src={bufferState.src0 || undefined}
         loop
         muted
         playsInline
@@ -58,9 +100,32 @@ export default function HeroVideoBackground() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 0,
-          opacity: 0.4, // Reduced opacity for a much darker feel
-          filter: 'grayscale(100%) contrast(150%) brightness(50%)', // True Black & White Duo Tone effect
-          pointerEvents: 'none'
+          opacity: bufferState.activeBuffer === 0 ? 0.4 : 0,
+          filter: 'grayscale(100%) contrast(150%) brightness(50%)',
+          pointerEvents: 'none',
+          transition: 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)'
+        }}
+      />
+
+      {/* Buffer 1 */}
+      <video
+        ref={el => { videoRefs.current[1] = el; }}
+        src={bufferState.src1 || undefined}
+        loop
+        muted
+        playsInline
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: 0,
+          opacity: bufferState.activeBuffer === 1 ? 0.4 : 0,
+          filter: 'grayscale(100%) contrast(150%) brightness(50%)',
+          pointerEvents: 'none',
+          transition: 'opacity 1s cubic-bezier(0.4, 0, 0.2, 1)'
         }}
       />
 
