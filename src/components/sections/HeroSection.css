@@ -75,7 +75,7 @@
   font-weight: 900;
   text-transform: uppercase;
   color: white;
-  mix-blend-mode: difference;
+  text-shadow: 0px 4px 20px rgba(0,0,0,0.8);
 }
 
 .hero-text-left {
@@ -204,7 +204,7 @@
     justify-content: flex-start !important;
     z-index: var(--z-overlay) !important;
     pointer-events: none !important;
-    mix-blend-mode: difference !important;
+    text-shadow: 0px 4px 20px rgba(0,0,0,0.8) !important;
     transform: none !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -633,7 +633,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  mix-blend-mode: difference; /* Inverts colors of elements beneath it */
+  text-shadow: 0px 4px 20px rgba(0,0,0,0.8); /* Replaced mix-blend-mode for performance */
 }
 
 .logo-symbol-huge {
