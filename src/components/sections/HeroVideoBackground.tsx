@@ -43,7 +43,7 @@ export default function HeroVideoBackground() {
 
   return (
     <div ref={containerRef} className="hero-video-wrapper" style={{ overflow: 'hidden', position: 'relative', width: '100%', height: '100%' }}>
-      {/* Background Video */}
+      {/* Background Video (Duo Tone B&W, Darker) */}
       <video
         src="/homehero.mp4"
         autoPlay
@@ -58,7 +58,8 @@ export default function HeroVideoBackground() {
           height: '100%',
           objectFit: 'cover',
           zIndex: 0,
-          opacity: 0.5, // Slightly dimmed to ensure text readability
+          opacity: 0.4, // Reduced opacity for a much darker feel
+          filter: 'grayscale(100%) contrast(150%) brightness(50%)', // True Black & White Duo Tone effect
           pointerEvents: 'none'
         }}
       />
