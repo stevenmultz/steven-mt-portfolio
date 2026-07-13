@@ -165,6 +165,24 @@ export default function FeaturesSection() {
     setTouchEnd(null);
   };
 
+  const lastWheelTime = useRef<number>(0);
+  const onWheel = (e: React.WheelEvent) => {
+    // Only trigger if scrolling horizontally more than vertically
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      const now = Date.now();
+      // Cooldown of 400ms to prevent trackpad from flying through all items at once
+      if (now - lastWheelTime.current > 400) {
+        if (e.deltaX > 20) {
+          handleNext();
+          lastWheelTime.current = now;
+        } else if (e.deltaX < -20) {
+          handlePrev();
+          lastWheelTime.current = now;
+        }
+      }
+    }
+  };
+
   return (
     <section className="section free-features-section" id="features" ref={sectionRef}>
       <div className="container">
@@ -218,6 +236,7 @@ export default function FeaturesSection() {
           onMouseMove={onTouchMove}
           onMouseUp={onTouchEnd}
           onMouseLeave={onTouchEnd}
+          onWheel={onWheel}
           style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
         >
           <div className="ff-carousel-track" style={{ transform: `translateX(calc(${currentIndex} * -1 * (var(--slide-width) + 2rem)))` }}>
