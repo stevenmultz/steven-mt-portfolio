@@ -138,11 +138,8 @@ export default function WorksSection() {
       
       const bgImage = card.querySelector('.sticky-image');
       
-      // Memory-Optimized Video Play Logic (All Devices)
-      const progressBar = card.querySelector('.card-progress-bar');
+      // Memory-Optimized Video Play Logic (All Devices) - Instant Play
       const placeholder = card.querySelector('.mobile-video-placeholder');
-      let playTimeout: ReturnType<typeof setTimeout>;
-      let progressTween: gsap.core.Tween;
 
       ScrollTrigger.create({
         trigger: card,
@@ -151,36 +148,18 @@ export default function WorksSection() {
         onEnter: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            // Lazy load video source to prevent memory leak
             if (!vid.src && vid.dataset.src) {
               vid.src = vid.dataset.src;
               vid.load();
             }
-            
-            if (progressBar && !isMobileView) {
-              progressTween = gsap.fromTo(progressBar, 
-                { width: '0%' }, 
-                { width: '100%', duration: 3, ease: 'linear' }
-              );
-              playTimeout = setTimeout(() => {
-                vid.play().catch(() => console.log('play error'));
-                gsap.to(progressBar, { opacity: 0, duration: 0.5 });
-              }, 3000);
-            } else {
-              // Mobile: Play almost instantly when in view
-              playTimeout = setTimeout(() => {
-                vid.play().catch(() => console.log('play error'));
-                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
-              }, 500);
-            }
+            // Play instantly
+            vid.play().catch(() => console.log('play error'));
+            if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
           }
         },
         onLeave: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            clearTimeout(playTimeout);
-            if (progressTween) progressTween.kill();
-            if (progressBar) gsap.set(progressBar, { width: '0%', opacity: 1 });
             vid.pause();
             vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
             vid.load();
@@ -194,29 +173,14 @@ export default function WorksSection() {
               vid.src = vid.dataset.src;
               vid.load();
             }
-            if (progressBar && !isMobileView) {
-              progressTween = gsap.fromTo(progressBar, 
-                { width: '0%' }, 
-                { width: '100%', duration: 3, ease: 'linear' }
-              );
-              playTimeout = setTimeout(() => {
-                vid.play().catch(() => console.log('play error'));
-                gsap.to(progressBar, { opacity: 0, duration: 0.5 });
-              }, 3000);
-            } else {
-              playTimeout = setTimeout(() => {
-                vid.play().catch(() => console.log('play error'));
-                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
-              }, 500);
-            }
+            // Play instantly
+            vid.play().catch(() => console.log('play error'));
+            if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
           }
         },
         onLeaveBack: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            clearTimeout(playTimeout);
-            if (progressTween) progressTween.kill();
-            if (progressBar) gsap.set(progressBar, { width: '0%', opacity: 1 });
             vid.pause();
             vid.removeAttribute('src'); // Free GPU/RAM memory immediately!
             vid.load();
@@ -349,13 +313,6 @@ export default function WorksSection() {
                 
                 {/* Left Column: Identity & Tags */}
                 <div className="sticky-col-left card-anim-element">
-
-                  {/* Progress bar container (Stay to play indicator) - Hidden on Mobile */}
-                  {!isMobile && (
-                    <div className="card-progress-bar-container" style={{ width: '100%', maxWidth: '120px', height: '2px', backgroundColor: 'rgba(255,255,255,0.2)', marginBottom: '1rem', overflow: 'hidden', borderRadius: '2px' }}>
-                      <div className="card-progress-bar" style={{ width: '0%', height: '100%', backgroundColor: '#fff' }}></div>
-                    </div>
-                  )}
 
                   {/* Strict 2-line layout: Brand+Logo on top, Country below */}
                   <div className="sticky-title-container">
