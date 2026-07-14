@@ -60,9 +60,9 @@
   --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
   --layout-padding-y: clamp(4rem, 10dvh, 8rem);
 
-  --font-body: 'Manrope', sans-serif;
-  --font-heading: 'Manrope', sans-serif;
-  --font-display: 'Manrope', sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-heading: var(--font-manrope), sans-serif;
+  --font-display: var(--font-manrope), sans-serif;
   --font-digital-disco: 'DigitalDisco', sans-serif;
   --font-digital-disco-thin: 'DigitalDisco-Thin', sans-serif;
 
