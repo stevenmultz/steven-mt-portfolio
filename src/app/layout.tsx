@@ -6,7 +6,6 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 
-import { GeistPixelSquare } from 'geist/font/pixel';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -54,7 +53,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body className={`${GeistPixelSquare.variable} ${manrope.variable}`}>
+      <body className={`${manrope.variable}`}>
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>

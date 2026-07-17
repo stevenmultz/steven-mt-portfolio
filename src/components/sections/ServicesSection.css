@@ -68,7 +68,7 @@
 }
 
 .roadmap-step-num {
-  font-family: var(--font-digital-disco, sans-serif);
+  font-family: var(--font-heading, sans-serif);
   font-size: calc(var(--font-size-body-desktop) * 1.5);
   color: rgba(255, 255, 255, 0.5);
   line-height: 1;

@@ -40,6 +40,7 @@ const InstancedCubes = () => {
   }, []);
 
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const directionRef = useRef(1);
   
   const initialRotation = useMemo(() => {
     return new THREE.Euler(
@@ -52,11 +53,14 @@ const InstancedCubes = () => {
   useFrame((state, delta) => {
     if (!meshRef.current) return;
     
+    // Lerp the direction to prevent sudden jerks when scrolling changes direction
+    directionRef.current = THREE.MathUtils.lerp(directionRef.current, threeDStreamState.direction, delta * 3.0);
+    
     for (let i = 0; i < CUBE_COUNT; i++) {
       const cube = instanceData.data[i];
       
       // Move Z (direction 1 = away/inside, direction -1 = towards/outside)
-      cube.currentPos.z -= cube.speed * threeDStreamState.speedMultiplier * threeDStreamState.direction * delta;
+      cube.currentPos.z -= cube.speed * threeDStreamState.speedMultiplier * directionRef.current * delta;
       
       // Add drift
       cube.currentPos.x += Math.sin(state.clock.elapsedTime * 0.5 + cube.startPos.x) * 0.2 * delta;

@@ -174,7 +174,7 @@ export default function HeroVideoBackground() {
                   display: 'flex', 
                   alignItems: 'center', 
                   gap: '0.4rem', 
-                  fontWeight: 800,
+                  fontWeight: 500,
                   fontSize: 'var(--font-size-small-desktop)',
                   letterSpacing: '0.05em',
                   color: 'white',

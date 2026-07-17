@@ -10,7 +10,21 @@ function LaptopModel() {
   const rotationGroupRef = useRef<THREE.Group>(null);
   const floatGroupRef = useRef<THREE.Group>(null);
 
-  // Model renders with its original materials.
+  useEffect(() => {
+    if (scene) {
+      const chromeMaterial = new THREE.MeshStandardMaterial({
+        color: '#ffffff',
+        metalness: 1.0,
+        roughness: 0.1,
+        envMapIntensity: 2.5
+      });
+      scene.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          (child as THREE.Mesh).material = chromeMaterial;
+        }
+      });
+    }
+  }, [scene]);
 
   useFrame((state, delta) => {
     if (rotationGroupRef.current) {
@@ -23,9 +37,9 @@ function LaptopModel() {
 
   return (
     <group ref={floatGroupRef}>
-      <group ref={rotationGroupRef}>
+      <group ref={rotationGroupRef} rotation={[0, Math.PI, 0]}>
         <Center>
-          <primitive object={scene} scale={0.05} />
+          <primitive object={scene} scale={0.065} />
         </Center>
       </group>
     </group>
