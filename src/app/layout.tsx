@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,9 +7,10 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 
 
-const manrope = Manrope({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-manrope',
+  variable: '--font-outfit',
+  weight: ['400', '600', '700'],
   display: 'swap',
 });
 
@@ -33,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
           __html: `
@@ -53,7 +54,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body className={`${manrope.variable}`}>
+      <body className={`${outfit.variable}`} suppressHydrationWarning>
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>
