@@ -61,23 +61,25 @@ function HorseModel() {
       }
     });
 
+    const isMobile = window.innerWidth < 768;
+
     // POV: Berubah menuju "Third Player" (Kamera mengikuti dari belakang punggung)
     tl1.to(group.current.position, {
-      y: -1.5, // Kamera agak ke atas menatap ke bawah
+      y: -1.5, 
       z: 0,
-      x: 0.8, // Sedikit bergeser ke kanan layar agar karakter di kiri (seperti game third person)
+      x: isMobile ? 0 : 0.8, 
       ease: 'power2.inOut'
     }, 0)
     .to(group.current.rotation, {
-      x: 0.2, // Sedikit menunduk
-      y: Math.PI - 0.4, // Kuda membelakangi kita (kamera di belakang punggung)
+      x: 0.2, 
+      y: Math.PI - 0.4, 
       z: 0, 
       ease: 'power1.inOut'
     }, 0)
     .to(group.current.scale, {
       x: 2.2,
       y: 2.2,
-      z: 2.2, // Tetap besar agar terasa imersif seperti di game
+      z: 2.2, 
       ease: 'power1.inOut'
     }, 0);
 
@@ -98,19 +100,19 @@ function HorseModel() {
     // POV: "Cinematic Side Pan" atau Isometric (Berubah ke sudut pandang kamera pelacak dari samping)
     tl2.to(group.current.rotation, {
       x: -0.2, 
-      y: Math.PI / 2, // Tampak samping penuh
+      y: Math.PI / 2, 
       z: -0.1,
       ease: 'power1.inOut'
     }, 0)
     .to(group.current.position, {
-      x: -0.5,
+      x: isMobile ? 0 : -0.5,
       y: 0,
       ease: 'power1.inOut'
     }, 0)
     .to(group.current.scale, {
       x: 2.5,
       y: 2.5,
-      z: 2.5, // Perbesar kembali untuk drama akhir halaman
+      z: 2.5, 
       ease: 'power1.inOut'
     }, 0);
 
@@ -132,7 +134,8 @@ function HorseModel() {
   return (
     // Posisi awal: POV Sudut Samping Bawah (Low Angle Side Cam) layaknya Opening Cutscene
     // Skala raksasa (3.0), rotasi menghadap serong, dan kamera mendongak dari bawah kaki kuda
-    <group ref={group} position={[-0.5, 0.5, 2.5]} rotation={[-0.3, Math.PI / 4, 0.1]} scale={3.0}>
+    // Disesuaikan x=0 agar kuda berada di tengah layar pada mobile, menghindari blok hitam di satu sisi
+    <group ref={group} position={[0, 0.5, 2.5]} rotation={[-0.3, Math.PI / 4, 0.1]} scale={3.0}>
       <Center>
         <primitive object={scene} />
       </Center>
