@@ -189,8 +189,7 @@
 
 /* --- Marquee Reverse --- */
 .skills-marquee-container {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
+  width: 100%;
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
   border-top: 1px solid var(--color-border);
