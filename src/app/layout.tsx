@@ -23,6 +23,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
 };
 
 import { Analytics } from '@vercel/analytics/next';
@@ -56,7 +57,7 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <LandingExperience />
         <SmoothScroll>
-          <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>
+          <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative' }}>
             <Navbar />
             <main className="main-content">
               {children}
