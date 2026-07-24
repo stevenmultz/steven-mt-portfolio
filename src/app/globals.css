@@ -123,6 +123,9 @@
   
   --text-hero-giant-desktop: clamp(8rem, 15vw, 12rem);
   --text-hero-giant-mobile: 5rem;
+  
+  --text-mulatama-desktop: 12vw;
+  --text-mulatama-mobile: 15vw;
 
   --font-size-adaptive-md: clamp(0.8rem, 1.2vw, 1rem);
   --font-size-huge: clamp(2.5rem, 8vw, 6rem);
@@ -136,6 +139,7 @@
 }
 
 html {
+  overflow-x: hidden; /* Fallback for older browsers */
   overflow-x: clip;
   width: 100%;
 }
@@ -154,6 +158,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden; /* Fallback for older browsers */
   overflow-x: clip;
   width: 100%;
   position: relative;
@@ -191,6 +196,13 @@ a {
 .section {
   padding-top: var(--layout-padding-y);
   padding-bottom: var(--layout-padding-y);
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --layout-padding-y: clamp(4rem, 15dvh, 8rem);
+  }
 }
 
 /* Typography Base */
