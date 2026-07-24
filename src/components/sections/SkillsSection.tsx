@@ -73,9 +73,14 @@ export default function SkillsSection() {
             </div>
 
             {/* Contact Header */}
-            <div className="text-center w-full mb-[var(--spacing-4)]">
+            <div className="text-center w-full mb-[var(--spacing-4)] flex flex-col items-center">
               <h3 className="type-heading-sm text-[var(--color-text)] mb-[var(--spacing-2)] text-[length:var(--font-size-h3-desktop)] font-normal tracking-[0.02em] font-[family-name:var(--font-heading)] m-0">Let&apos;s Connect</h3>
-              <p className="text-[var(--color-text-light)] font-[family-name:var(--font-body)] text-[length:var(--font-size-body-desktop)] mt-[var(--spacing-2)]">Choose a topic below, or write your own message to start the conversation.</p>
+              <p 
+                className="text-[var(--color-text-light)] font-body mt-[var(--spacing-2)] text-center max-w-[800px]"
+                style={{ fontSize: 'clamp(1rem, 1.5vw, 1.5rem)', lineHeight: '1.4' }}
+              >
+                Choose a topic below, or write your own message to start the conversation.
+              </p>
             </div>
 
             {/* Minimalist Contact Area (2 Columns) */}

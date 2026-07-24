@@ -157,4 +157,7 @@
   .services-title {
     text-align: left;
   }
+  .roadmap-node {
+    margin-bottom: 3rem;
+  }
 }

@@ -69,7 +69,7 @@ export default function SimpleHeroSection() {
     >
       <h1 
         ref={textRef}
-        className="relative text-6xl md:text-9xl tracking-widest text-center transform-gpu"
+        className="relative text-[12vw] md:text-9xl tracking-widest text-center transform-gpu"
         style={{ 
           fontFamily: 'var(--font-digital, "DigitalDisco", sans-serif)',
           fontWeight: 'normal',

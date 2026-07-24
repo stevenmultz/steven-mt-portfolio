@@ -27,10 +27,6 @@ export default function Navbar() {
       // Jump scroll instantly
       if (targetId === '#home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (targetId === '#about') {
-        // The About section is a specific point inside the pinned GSAP Hero timeline.
-        // It's manually calculated to land exactly when the text "Hi, I'm Steven..." appears.
-        window.scrollTo({ top: window.innerHeight * 2.5, behavior: 'instant' });
       } else {
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
@@ -240,7 +236,7 @@ export default function Navbar() {
             <span className="nav-link-text">Projects</span>
           </a>
           <a href="#features" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#features')}>
-            <span className="nav-link-text">Explore</span>
+            <span className="nav-link-text">Journal</span>
           </a>
           <a href="#contact" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#contact')}>
             <span className="nav-link-text">Contact</span>

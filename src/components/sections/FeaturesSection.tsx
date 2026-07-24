@@ -188,7 +188,7 @@ export default function FeaturesSection() {
       <div className="container">
         <div className="services-header text-left flex flex-col">
           <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
-            <AnimatedText text="Explore" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+            <AnimatedText text="Journal" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
           <div className="flex flex-col gap-4 mb-6 w-full">
