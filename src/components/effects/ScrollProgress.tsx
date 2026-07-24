@@ -23,7 +23,7 @@ export default function ScrollProgress() {
         if (progress * 100 >= percentage) {
           el.style.color = 'rgba(255, 255, 255, 1)';
         } else {
-          el.style.color = 'rgba(255, 255, 255, 0.3)';
+          el.style.color = 'rgba(255, 255, 255, 0.7)';
         }
       }
     });
@@ -155,7 +155,7 @@ export default function ScrollProgress() {
                   transform: (percentage === 0 || percentage === 100) ? 'translateX(0)' : 'translateX(-50%)',
                   fontSize: '8px',
                   fontFamily: 'var(--font-body)',
-                  color: 'rgba(255,255,255,0.3)', // Default dim color
+                  color: 'rgba(255,255,255,0.7)', // Default dim color
                   letterSpacing: '0.05em',
                   transition: 'color 0.2s ease-in-out'
                 }}>

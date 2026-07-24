@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="footer-simple">
 
       <div className="footer-center-content">
-        <h2 className="footer-title-massive" style={{ fontFamily: "var(--font-digital-disco)", fontWeight: 'normal', WebkitFontSmoothing: 'none', letterSpacing: '2px' }}>
+        <h2 className="footer-title-massive font-normal" style={{ fontFamily: 'var(--font-digital, "DigitalDisco", sans-serif)', WebkitFontSmoothing: 'none', letterSpacing: '2px' }}>
           mulatama
         </h2>
         <div className="footer-credits-center">

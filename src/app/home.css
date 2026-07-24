@@ -131,10 +131,10 @@
   transition: all 0.3s ease;
 }
 
-.hero-bottom-value.hover-blue:hover { color: var(--color-blue); text-shadow: 0 0 10px rgba(204, 204, 204, 0.4); }
-.hero-bottom-value.hover-yellow:hover { color: var(--color-yellow); text-shadow: 0 0 10px rgba(230, 230, 230, 0.4); }
-.hero-bottom-value.hover-green:hover { color: var(--color-green); text-shadow: 0 0 10px rgba(153, 153, 153, 0.4); }
-.hero-bottom-value.hover-red:hover { color: var(--color-red); text-shadow: 0 0 10px rgba(187, 187, 187, 0.4); }
+.hero-bottom-value.hover-gray-200:hover { color: var(--color-gray-200); text-shadow: 0 0 10px rgba(204, 204, 204, 0.4); }
+.hero-bottom-value.hover-gray-100:hover { color: var(--color-gray-100); text-shadow: 0 0 10px rgba(230, 230, 230, 0.4); }
+.hero-bottom-value.hover-gray-400:hover { color: var(--color-gray-400); text-shadow: 0 0 10px rgba(153, 153, 153, 0.4); }
+.hero-bottom-value.hover-gray-300:hover { color: var(--color-gray-300); text-shadow: 0 0 10px rgba(187, 187, 187, 0.4); }
 
 /* Intro Section Restructure - Huge Typography */
 .intro-huge-layout {
@@ -401,10 +401,10 @@
   filter: brightness(0) invert(1); /* Turns logos completely white */
 }
 
-.bg-blue { background-color: var(--color-blue); }
-.bg-yellow { background-color: var(--color-yellow); }
-.bg-green { background-color: var(--color-green); }
-.bg-red { background-color: var(--color-red); }
+.bg-gray-200 { background-color: var(--color-gray-200); }
+.bg-gray-100 { background-color: var(--color-gray-100); }
+.bg-gray-400 { background-color: var(--color-gray-400); }
+.bg-gray-300 { background-color: var(--color-gray-300); }
 
 /* Hover and click logic for floating text letters */
 .hero-floating-text .animate-item {
@@ -422,28 +422,28 @@
 
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+1) .animate-item.active-color { 
-  color: var(--color-blue); 
+  color: var(--color-gray-200); 
   transform: scale(1.15) translateY(-8px) rotate(-2deg); 
   text-shadow: 0 15px 25px rgba(204, 204, 204, 0.4);
 }
 
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+2) .animate-item.active-color { 
-  color: var(--color-yellow); 
+  color: var(--color-gray-100); 
   transform: scale(1.15) translateY(-8px) rotate(2deg); 
   text-shadow: 0 15px 25px rgba(230, 230, 230, 0.4);
 }
 
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+3) .animate-item.active-color { 
-  color: var(--color-green); 
+  color: var(--color-gray-400); 
   transform: scale(1.15) translateY(-8px) rotate(-1deg); 
   text-shadow: 0 15px 25px rgba(153, 153, 153, 0.4);
 }
 
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item:hover,
 .hero-floating-text > div > span:nth-child(4n+4) .animate-item.active-color { 
-  color: var(--color-red); 
+  color: var(--color-gray-300); 
   transform: scale(1.15) translateY(-8px) rotate(1deg); 
   text-shadow: 0 15px 25px rgba(187, 187, 187, 0.4);
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,17 +23,9 @@ const CHAT_TEMPLATES = [
 
 export default function SkillsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
   const [message, setMessage] = useState('');
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const contactImageRef = useRef<HTMLDivElement>(null);
-  const ghost1Ref = useRef<HTMLDivElement>(null);
-  const ghost2Ref = useRef<HTMLDivElement>(null);
-  const ghost3Ref = useRef<HTMLDivElement>(null);
-  
-  useGSAP(() => {
-    setIsMounted(true);
-  }, []);
 
   useGSAP(() => {
     if (!sectionRef.current) return;
@@ -80,16 +72,22 @@ export default function SkillsSection() {
               </div>
             </div>
 
+            {/* Contact Header */}
+            <div className="text-center w-full mb-[var(--spacing-4)]">
+              <h3 className="type-heading-sm text-[var(--color-text)] mb-[var(--spacing-2)] text-[length:var(--font-size-h3-desktop)] font-normal tracking-[0.02em] font-[family-name:var(--font-heading)] m-0">Let&apos;s Connect</h3>
+              <p className="text-[var(--color-text-light)] font-[family-name:var(--font-body)] text-[length:var(--font-size-body-desktop)] mt-[var(--spacing-2)]">Choose a topic below, or write your own message to start the conversation.</p>
+            </div>
+
             {/* Minimalist Contact Area (2 Columns) */}
             <div className="contact-minimal-container">
               
               {/* Left Column: Image with Ghost Echo */}
-              <div ref={imageContainerRef} className="relative w-full h-full min-h-[400px] rounded-[var(--radius-sm)] crt-glitch">
+              <div ref={imageContainerRef} className="relative w-full h-full min-h-[300px] md:min-h-0 rounded-[var(--radius-sm)] crt-glitch">
                 
                 {/* Main Image (Processed CRT Version) */}
                 <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
                   <Image 
-                    src="/profile-me-crt.webp" 
+                    src="/profile-me-crt-nobg.webp" 
                     alt="Steven Mulya" 
                     fill 
                     className="crt-image"
@@ -101,11 +99,6 @@ export default function SkillsSection() {
 
               {/* Right Column: Form */}
               <div className="flex flex-col gap-[var(--spacing-5)]">
-                
-                <div className="text-left">
-                  <h3 className="type-heading-sm text-[var(--color-text)] mb-[var(--spacing-2)] text-[length:var(--font-size-h3-desktop)] font-normal tracking-[0.02em] font-[family-name:var(--font-heading)] m-0">Let's Connect</h3>
-                  <p className="text-[var(--color-text-light)] font-[family-name:var(--font-body)] text-[length:var(--font-size-body-desktop)] mt-[var(--spacing-2)]">Choose a topic below, or write your own message to start the conversation.</p>
-                </div>
 
                 {/* Chat Templates (Minimal Tags) */}
                 <div className="flex flex-wrap gap-[var(--spacing-2)]">
@@ -114,11 +107,11 @@ export default function SkillsSection() {
                     return (
                       <button 
                         key={idx} 
+                        className="font-body"
                         onClick={() => setMessage(tpl.text)}
                         style={{ 
                           padding: 'var(--spacing-2) var(--spacing-4)', 
                           fontSize: 'var(--font-size-small-desktop)',
-                          fontFamily: 'var(--font-body)',
                           borderRadius: 'var(--radius-sm)', 
                           backgroundColor: 'transparent',
                           border: `1px solid ${isActive ? 'var(--color-text)' : 'var(--color-border)'}`, 
@@ -148,6 +141,7 @@ export default function SkillsSection() {
                 {/* Message Textarea */}
                 <div className="relative">
                   <textarea 
+                    className="font-body"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Hello Steven, let's talk about..."
@@ -159,7 +153,6 @@ export default function SkillsSection() {
                       borderRadius: 'var(--radius-sm)',
                       padding: 'var(--spacing-4)',
                       color: 'var(--color-text)',
-                      fontFamily: 'var(--font-body)',
                       fontSize: 'var(--font-size-body-desktop)',
                       resize: 'none',
                       outline: 'none',
@@ -178,6 +171,7 @@ export default function SkillsSection() {
                 {/* Send Actions (Minimalist) */}
                 <div className="flex gap-[var(--spacing-4)] flex-wrap">
                   <button 
+                    className="font-heading"
                     onClick={() => {
                       if(!message.trim()) return alert('Please enter a message first!');
                       window.open(`https://wa.me/6287773298907?text=${encodeURIComponent(message)}`, '_blank');
@@ -187,7 +181,6 @@ export default function SkillsSection() {
                       padding: 'var(--spacing-3) var(--spacing-5)', 
                       borderRadius: 'var(--radius-sm)', 
                       cursor: 'pointer', 
-                      fontFamily: 'var(--font-heading)', 
                       fontSize: 'var(--font-size-body-desktop)', 
                       fontWeight: 500, 
                       backgroundColor: 'var(--color-text)', 
@@ -215,6 +208,7 @@ export default function SkillsSection() {
                   </button>
 
                   <button 
+                    className="font-heading"
                     onClick={() => {
                       if(!message.trim()) return alert('Please enter a message first!');
                       window.open(`mailto:stevenmulya@gmail.com?subject=Inquiry from Portfolio&body=${encodeURIComponent(message)}`, '_blank');
@@ -225,7 +219,6 @@ export default function SkillsSection() {
                       borderRadius: 'var(--radius-sm)', 
                       border: '1px solid var(--color-border)', 
                       cursor: 'pointer', 
-                      fontFamily: 'var(--font-heading)', 
                       fontSize: 'var(--font-size-body-desktop)', 
                       fontWeight: 500, 
                       backgroundColor: 'transparent', 

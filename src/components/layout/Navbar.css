@@ -98,20 +98,20 @@
 }
 
 /* Color Highlights on Hover */
-.navbar .hover-blue:hover { 
-  background-color: var(--color-blue);
+.navbar .hover-gray-200:hover { 
+  background-color: var(--color-gray-200);
   color: white;
 }
-.navbar .hover-yellow:hover { 
-  background-color: var(--color-yellow);
+.navbar .hover-gray-100:hover { 
+  background-color: var(--color-gray-100);
   color: black;
 }
-.navbar .hover-green:hover { 
-  background-color: var(--color-green);
+.navbar .hover-gray-400:hover { 
+  background-color: var(--color-gray-400);
   color: white;
 }
-.navbar .hover-red:hover { 
-  background-color: var(--color-red);
+.navbar .hover-gray-300:hover { 
+  background-color: var(--color-gray-300);
   color: white;
 }
 
@@ -289,7 +289,7 @@ body.menu-is-open .global-clock {
 
 .mobile-social-link-text:active {
   opacity: 1;
-  color: var(--color-blue);
+  color: var(--color-gray-200);
 }
 
 /* Header Text Styles */

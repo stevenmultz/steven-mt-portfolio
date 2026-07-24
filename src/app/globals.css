@@ -1,4 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800&display=swap');
 @import "tailwindcss";
 
 @font-face {
@@ -17,14 +17,34 @@
   font-display: swap;
 }
 
+@theme {
+  --color-gray-100: #e6e6e6;
+  --color-gray-200: #cccccc;
+  --color-gray-300: #bbbbbb;
+  --color-gray-400: #999999;
+
+  --font-heading: 'Switzer', sans-serif;
+  --font-body: var(--font-lora), serif;
+  --font-display: 'Switzer', sans-serif;
+  --font-digital: 'DigitalDisco', sans-serif;
+
+  --text-h1: clamp(2.5rem, 4vw, 3.5rem);
+  --text-h2: clamp(2rem, 3vw, 2.5rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --text-h4: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-body: clamp(0.85rem, 1vw, 0.95rem);
+  --text-giant: clamp(6rem, 12vw, 16rem);
+
+  --spacing-section: clamp(10rem, 25dvh, 20rem);
+  --spacing-element-lg: 12rem;
+  --spacing-element-md: 6rem;
+  --spacing-element-sm: 3rem;
+}
+
 :root {
   --color-bg: #000000;
   --color-text: #ffffff;
   --color-text-light: #a0a0a0;
-  --color-blue: #cccccc;
-  --color-yellow: #e6e6e6;
-  --color-green: #999999;
-  --color-red: #bbbbbb;
   --color-border: #333333;
   --color-background-secondary: #111111;
   --color-border-secondary: #222222;
@@ -59,11 +79,11 @@
   --spacing-24: 12rem;
   
   --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
-  --layout-padding-y: clamp(4rem, 10dvh, 8rem);
+  --layout-padding-y: clamp(10rem, 25dvh, 20rem);
 
-  --font-body: 'Switzer', sans-serif;
-  --font-heading: var(--font-outfit), sans-serif;
-  --font-display: var(--font-outfit), sans-serif;
+  --font-body: var(--font-lora), serif;
+  --font-heading: 'Switzer', sans-serif;
+  --font-display: 'Switzer', sans-serif;
   --font-digital-disco: 'DigitalDisco', sans-serif;
   --font-digital-disco-thin: 'DigitalDisco-Thin', sans-serif;
 

@@ -157,7 +157,7 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
       observer.disconnect();
     };
-  }, [size, color]);
+  }, [size, color, gridSize, dotScale, armLength, armThickness, enableGradient]);
 
   return (
     <canvas 

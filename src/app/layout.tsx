@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Lora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,10 +7,9 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 
 
-const outfit = Outfit({
+const lora = Lora({
   subsets: ['latin'],
-  variable: '--font-outfit',
-  weight: ['400', '600', '700'],
+  variable: '--font-lora',
   display: 'swap',
 });
 
@@ -34,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${lora.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
           __html: `
@@ -54,7 +53,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body className={`${outfit.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative', maxWidth: '100vw' }}>

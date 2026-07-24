@@ -4,12 +4,14 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import dynamic from 'next/dynamic';
-import HeroSection from '@/components/sections/HeroSection';
 
+const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHeroSection'), { ssr: false });
+const AboutSection = dynamic(() => import('@/components/sections/AboutSection'), { ssr: false });
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
 const FeaturesSection = dynamic(() => import('@/components/sections/FeaturesSection'), { ssr: false });
 const SkillsSection = dynamic(() => import('@/components/sections/SkillsSection'), { ssr: false });
+const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
 import './home.css';
 
@@ -17,24 +19,7 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-import { useGSAP } from '@gsap/react';
-import React, { useRef } from 'react';
-
 export default function Home() {
-  const masterPinRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!masterPinRef.current) return;
-    ScrollTrigger.create({
-      trigger: masterPinRef.current,
-      start: 'top top',
-      end: '+=400%', // Sync with HeroSection to keep pinned during timeline
-      pin: true,
-      pinSpacing: true,
-      refreshPriority: 10, 
-    });
-  });
-
   useEffect(() => {
     // Explicitly scroll to top on mount
     window.scrollTo(0, 0);
@@ -46,14 +31,10 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home-fluid-body">
-      <div className="portal-master-pin" ref={masterPinRef} style={{ position: 'relative', width: '100vw', height: '100vh' }}>
-        {/* Hero takes exactly 100vh so it scrolls away naturally when pin releases, without empty gaps */}
-        <div style={{ position: 'relative', width: '100%', height: '100%', zIndex: 1, overflow: 'visible', backgroundColor: 'transparent' }}>
-          <HeroSection masterPinRef={masterPinRef} />
-        </div>
-      </div>
-      
+    <div className="home-fluid-body" style={{ position: 'relative', isolation: 'isolate' }}>
+      <HorseAsciiBackground />
+      <SimpleHeroSection />
+      <AboutSection />
       <ServicesSection />
       <WorksSection />
       <FeaturesSection />

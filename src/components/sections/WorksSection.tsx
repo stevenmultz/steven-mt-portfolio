@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import AnimatedText from '../ui/AnimatedText';
 import './WorksSection.css';
-import { WORKS_DATA, ALL_SERVICES } from '@/constants/data';
+import { WORKS_DATA } from '@/constants/data';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -21,7 +21,7 @@ export default function WorksSection() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
     const checkMobile = () => {
       const isTouch = window.matchMedia('(pointer: coarse)').matches;
       const isSmallScreen = window.innerWidth <= 991;
@@ -29,7 +29,10 @@ export default function WorksSection() {
     };
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', checkMobile);
+    };
   }, []);
 
   useGSAP(() => {
@@ -48,11 +51,10 @@ export default function WorksSection() {
     // 2. Custom Cursor tracking (Desktop ONLY - saves battery and pointless on touch)
     let moveCursor: ((e: MouseEvent) => void) | null = null;
     if (!isMobileView) {
-      const cursors = gsap.utils.toArray('.cursor-ghost');
+      const cursors = gsap.utils.toArray('.cursor-ghost') as Element[];
       gsap.set(cursors, { xPercent: -50, yPercent: -50 });
-      
-      const xTos = cursors.map((c: any, i) => gsap.quickTo(c, "x", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
-      const yTos = cursors.map((c: any, i) => gsap.quickTo(c, "y", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
+      const xTos = cursors.map((c: Element, i) => gsap.quickTo(c, "x", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
+      const yTos = cursors.map((c: Element, i) => gsap.quickTo(c, "y", { duration: 0.1 + i * 0.12, ease: "power3.out" }));
 
       let ticking = false;
       moveCursor = (e: MouseEvent) => {
@@ -70,9 +72,9 @@ export default function WorksSection() {
     }
 
     // 3. Card Animations (enabled for ALL devices to match desktop smoothness)
-    const cards = gsap.utils.toArray('.sticky-card');
+    const cards = gsap.utils.toArray('.sticky-card') as Element[];
     
-    cards.forEach((card: any, i: number) => {
+    cards.forEach((card: Element, i: number) => {
       
       // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element');
@@ -232,7 +234,7 @@ export default function WorksSection() {
         </div>
       )}
 
-      <div className="container works-title-container pb-[clamp(3rem,10vw,8rem)] pt-[clamp(2rem,8vw,6rem)] z-10 relative flex flex-wrap justify-between items-end gap-[clamp(1rem,4vw,2rem)]">
+      <div className="container works-title-container pb-element-lg pt-element-md z-10 relative flex flex-wrap justify-between items-end gap-element-sm">
         <div>
           <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
             {isMobile ? (
@@ -252,7 +254,7 @@ export default function WorksSection() {
       </div>
 
       <div className="sticky-cards-wrapper">
-        {WORKS_DATA.map((work, index) => (
+        {WORKS_DATA.map((work) => (
           <div 
             key={work.id} 
             className="sticky-card"
@@ -288,7 +290,7 @@ export default function WorksSection() {
               
               {(!mounted || isMobile) && (
                 <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
-                  <img src={work.logo} alt={work.title} style={{ width: '40%', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                  <Image src={work.logo} alt={work.title} width={200} height={100} style={{ width: '40%', height: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
                 </div>
               )}
               <div className="sticky-overlay"></div>

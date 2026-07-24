@@ -97,8 +97,8 @@ export default function FeaturesSection() {
     );
 
     // Scale up animation for the images with echo ghost effect
-    const imageCols = gsap.utils.toArray('.ff-image-col');
-    imageCols.forEach((col: any) => {
+    const imageCols = gsap.utils.toArray('.ff-image-col') as Element[];
+    imageCols.forEach((col: Element) => {
       const main = col.querySelector('.ff-image-main');
       const g1 = col.querySelector('.ghost-1');
       const g2 = col.querySelector('.ghost-2');
@@ -216,9 +216,8 @@ export default function FeaturesSection() {
                 <button 
                   onClick={handleNext} 
                   disabled={currentIndex === maxIndex}
-                  className={`carousel-arrow ${currentIndex === maxIndex ? 'disabled' : ''}`}
-                  aria-label="Next item"
-                  style={{ width: 'auto', padding: '0 0.5rem', fontSize: 'var(--font-size-h6-desktop)', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em' }}
+                  className="opacity-50 text-white truncate font-heading text-h6"
+                  style={{ width: 'auto', padding: '0 0.5rem', letterSpacing: '0.05em' }}
                 >
                   Next
                 </button>
@@ -285,7 +284,7 @@ export default function FeaturesSection() {
                     <div className="flex justify-between items-baseline w-full mb-1">
                       <h3 className="ff-item-title">{item.title}</h3>
                       <div className="flex items-center gap-2">
-                        <span style={{ fontSize: '0.75rem', opacity: 0.6, fontFamily: 'var(--font-body)' }}>{item.date}</span>
+                        <span className="text-xs opacity-60 font-body">{item.date}</span>
                       </div>
                     </div>
                     <div className="flex flex-col items-start">

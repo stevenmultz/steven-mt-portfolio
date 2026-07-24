@@ -23,7 +23,9 @@
 .le-line {
   position: absolute;
   background-color: #fff;
-  /* Start with 0 width, height/radius are set via GSAP */
+  width: 100px;
+  height: 12px;
+  border-radius: 0;
   transform-origin: center center;
-  will-change: width, height, transform, border-radius;
+  will-change: transform;
 }

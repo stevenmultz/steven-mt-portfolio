@@ -11,6 +11,7 @@ if (typeof window !== 'undefined') {
 
 interface AnimatedTextProps {
   text: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   as?: any;
   className?: string;
   delay?: number;
@@ -138,7 +139,7 @@ export default function AnimatedText({
   };
 
   return (
-    <Tag ref={containerRef as any} className={className} style={style}>
+    <Tag ref={containerRef as React.Ref<HTMLElement>} className={className} style={style}>
       {renderSplit()}
     </Tag>
   );

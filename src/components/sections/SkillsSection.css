@@ -1,7 +1,7 @@
 /* SkillsSection.css */
 
 .skills-section {
-  padding: 8rem 0;
+  padding: var(--layout-padding-y) 0;
   background-color: #000;
   position: relative;
   overflow: hidden;
@@ -41,7 +41,6 @@
 
 @media (max-width: 768px) {
   .skills-section {
-    padding: 4rem 0;
   }
   .skills-header {
     margin-bottom: 2rem;

@@ -1,34 +1,4 @@
-export const ALL_PROJECT_IMAGES = [
-  { src: '/videotron-deadpanel-detect.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/flutter-homepage.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-internship.webp', title: '"Certificate of Internship" by NTT DATA' },
-  { src: '/mechanical-trigger-1.webp', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
-  { src: '/videotron-jetson.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/flutter-landingpage.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-aws-fundamentals.webp', title: '"AWS Services Fundamentals" by SimpleLearn' },
-  { src: '/videotron-webcam.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/flutter-searchcitypage.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-aws-beginner.webp', title: '"AWS for Beginners" by SimpleLearn' },
-  { src: '/videotron-training-asset.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/flutter-detailpage.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-python.webp', title: '"Python" by Kaggle' },
-  { src: '/mechanical-trigger.webp', title: 'Pure Hardware Automation: Microprocessor-Free Ambient Light Curtain Controller via Custom PCB' },
-  { src: '/videotron-deadpanel.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/flutter-newspage.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-intro-programming.webp', title: '"Intro to Programming" by Kaggle' },
-  { src: '/videotron-notif-telegram.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' },
-  { src: '/weatherstation.webp', title: 'End-to-End IoT Weather Station: Real-Time Environmental Monitoring with ESP32, Firebase, and Flutter' },
-  { src: '/certificate-web-responsive-design.webp', title: '"Responsive Web Design" by FreeCodeCamp' },
-  { src: '/videotron-monitor-jetson.webp', title: 'Edge AI Vision System: Automated Videotron Anomaly Detection with Jetson Nano, Roboflow, and Telegram' }
-];
 
-export const HERO_VIDEO_PROJECTS = [
-  { video: "/video-gohte-crt.mp4", logo: "/logo-gohte.svg", name: "GOHTE ARCHITECT", url: "https://www.andrewgohte.com/" },
-  { video: "/video-daune-crt.mp4", logo: "/logo-daune.webp", name: "DAUNE", url: "https://daune.my/" },
-  { video: "/video-hms-crt.mp4", logo: "/logo-hms.webp", name: "HUTAMA MAJU SUKSES", url: "https://hutamamajusukses.com/" },
-  { video: "/video-assurenex-crt.mp4", logo: "/logo-assurenex.webp", name: "ASSURENEX TRUSTEE", url: "https://www.assurenextrustee.com/" },
-  { video: "/video-dama-crt.mp4", logo: "/logo-dama.webp", name: "DAMA STUDIO", url: "https://www.damastudio.id/" }
-];
 
 export const WORKS_DATA = [
   {
@@ -133,13 +103,7 @@ export const WORKS_DATA = [
   }
 ];
 
-export const ALL_SERVICES = [
-  "Tech Strategy",
-  "Creative Concept",
-  "Web Development",
-  "Deployment & QA",
-  "System Support"
-];
+
 
 export const FEATURES_LIST = [
   {

@@ -11,24 +11,25 @@ export default function LandingExperience() {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    if (document.readyState === 'complete') {
-      setIsReady(true);
-    } else {
-      const handleLoad = () => setIsReady(true);
-      window.addEventListener('load', handleLoad);
-      const fallback = setTimeout(() => setIsReady(true), 500); // Drastically reduced for PageSpeed
-      return () => {
-        window.removeEventListener('load', handleLoad);
-        clearTimeout(fallback);
-      };
-    }
+    const handleReady = () => setIsReady(true);
+    
+    // Listen for the 3D model finishing its loading/parsing
+    window.addEventListener('3d-model-loaded', handleReady);
+    
+    // Fallback timer just in case the 3D model fails or page doesn't have it
+    const timer = setTimeout(() => setIsReady(true), 4000);
+    
+    return () => {
+      window.removeEventListener('3d-model-loaded', handleReady);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   useGSAP(() => {
     window.scrollTo(0, 0);
 
-    // Initial state: lines are invisible (width 0)
-    gsap.set('.le-line', { width: 0, height: '12px', borderRadius: 0 });
+    // Initial state: lines are invisible (scaleX 0)
+    gsap.set('.le-line', { scaleX: 0, scaleY: 1 });
     gsap.set('.le-line-2', { rotation: 0 });
     gsap.set('.le-line-3', { rotation: 0 });
     
@@ -39,26 +40,29 @@ export default function LandingExperience() {
     if (!isReady) return;
 
     const tl = gsap.timeline({
-      onComplete: () => setIsComplete(true)
+      onComplete: () => {
+        setIsComplete(true);
+        window.dispatchEvent(new Event('landing-animation-complete'));
+      }
     });
     
     tl.timeScale(1.3); // Speed up the entire animation by 30%
 
-
-
     const selectors = ['.main-logo', '.ghost-1', '.ghost-2'];
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
 
     selectors.forEach((selector, index) => {
       const delay = index * 0.12; // 120ms delay for each ghost
       
       // Step 1: Draw the Dash (-)
       tl.to(`${selector} .le-line`, { 
-        width: '80px', 
+        scaleX: 0.8, // 80px (since base is 100px)
         duration: 0.8, 
         ease: 'expo.out'
       }, 0.15 + delay)
 
-      // Step 2: Morph to Asterisk (✱) smoothly, overlapping with the dash
+      // Step 2: Morph to Asterisk (✱)
       .to(`${selector} .le-line-2`, { 
         rotation: 60, 
         duration: 1.0, 
@@ -71,7 +75,7 @@ export default function LandingExperience() {
         ease: 'expo.inOut' 
       }, 0.7 + delay)
       
-      // Add a continuous graceful spin to the whole asterisk
+      // Continuous graceful spin
       .to(selector, {
         rotation: 180,
         duration: 1.8,
@@ -79,17 +83,15 @@ export default function LandingExperience() {
       }, 0.7 + delay)
 
       // Step 3: Asterisk morphs into a Small Rectangle
-      // Start this just as the spin is finishing
       .to(`${selector} .le-line`, {
-        rotation: 0,
-        width: '25vw',
-        height: '25vh',
-        borderRadius: 0,
+        rotation: 0, // all 3 lines align
+        scaleX: (vw * 0.25) / 100,
+        scaleY: (vh * 0.25) / 12,
         duration: 1.0,
         ease: 'expo.inOut'
       }, 2.0 + delay) 
 
-      // Keep the rotation momentum going while forming the screen shape
+      // Keep rotation momentum
       .to(selector, {
         rotation: 360,
         duration: 1.0,
@@ -97,11 +99,9 @@ export default function LandingExperience() {
       }, 2.0 + delay)
 
       // Step 4: Small Rectangle expands to Full Screen
-      // Overlap the expansion so it feels like a continuous burst
       .to(`${selector} .le-line`, {
-        width: '150vw',
-        height: '150vh',
-        borderRadius: 0,
+        scaleX: (vw * 1.5) / 100,
+        scaleY: (vh * 1.5) / 12,
         duration: 1.2,
         ease: 'expo.inOut'
       }, 2.8 + delay); 
@@ -112,7 +112,7 @@ export default function LandingExperience() {
       opacity: 0,
       duration: 0.8,
       ease: 'power2.inOut'
-    }, 2.8 + 1.2); // Wait for the last ghost to finish expanding
+    }, 2.8 + 1.2); 
 
   }, { scope: containerRef, dependencies: [isReady] });
 

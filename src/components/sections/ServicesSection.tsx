@@ -13,31 +13,31 @@ const ROADMAP_DATA = [
   { 
     id: "01",
     title: "Web Strategy & Architecture", 
-    desc: "Planning the right tech stack, database, hosting, and goals like SEO or analytics before development starts.",
+    desc: "Laying the First Steps",
     image: "/split-bill.webp"
   },
   { 
     id: "02",
     title: "UI/UX Design", 
-    desc: "Designing clean, user-friendly interfaces — or consulting on your existing design direction.",
+    desc: "Shaping the Experience",
     image: "/weatherstation.webp"
   },
   { 
     id: "03",
     title: "Web Development", 
-    desc: "Building responsive websites for desktop and mobile based on approved design and strategy.",
+    desc: "Building the Vehicle",
     image: "/videotron-jetson.webp"
   },
   { 
     id: "04",
     title: "Deployment & DevOps", 
-    desc: "Handling domain, DNS, testing, and security checks to safely take your site live.",
+    desc: "Preparing the Road Ahead",
     image: "/mechanical-trigger.webp"
   },
   { 
     id: "05",
     title: "Maintenance & Analytics", 
-    desc: "Ongoing support with performance monitoring and user behavior tracking via Google Analytics.",
+    desc: "Staying by Your Side",
     image: "/videotron-deadpanel.webp"
   }
 ];
@@ -70,15 +70,15 @@ export default function ServicesSection() {
       });
 
       // Animate each node
-      const nodes = gsap.utils.toArray('.roadmap-node');
-      nodes.forEach((node: any) => {
+      const nodes = gsap.utils.toArray('.roadmap-node') as Element[];
+      nodes.forEach((node: Element) => {
         // Dot activation
         const dot = node.querySelector('.roadmap-dot');
         ScrollTrigger.create({
           trigger: node,
           start: 'top 60%',
-          onEnter: () => dot.classList.add('active'),
-          onLeaveBack: () => dot.classList.remove('active'),
+          onEnter: () => dot?.classList.add('active'),
+          onLeaveBack: () => dot?.classList.remove('active'),
         });
 
         // Content fade & slide
@@ -96,10 +96,34 @@ export default function ServicesSection() {
           }
         );
 
-        // Text color fill effect (reading guideline)
+        // Text color fill effect for title
         const title = node.querySelector('.roadmap-title');
+        gsap.to(title, {
+          color: 'rgba(255, 255, 255, 1)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 65%',
+            end: 'top 35%',
+            scrub: true
+          }
+        });
+
         const desc = node.querySelector('.roadmap-desc');
-        gsap.to([title, desc], {
+        
+        // Immediately unblur when entering the screen
+        gsap.to(desc, {
+          filter: 'blur(0px)',
+          duration: 0.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 85%',
+          }
+        });
+
+        // Text color fill effect for description
+        gsap.to(desc, {
           color: 'rgba(255, 255, 255, 1)',
           ease: 'none',
           scrollTrigger: {
@@ -115,13 +139,13 @@ export default function ServicesSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="bg-black pt-[clamp(4rem,15vw,8rem)] pb-[clamp(3rem,10vw,6rem)]">
+    <section ref={containerRef} id="services" className="section bg-black">
       <div className="container">
         <div className="section-header-top works-label-anim services-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
           <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
         </div>
         <h2 className="hs-intro-title type-heading-md works-title-anim services-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
-          <AnimatedText text="What I Can Do For You" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          <AnimatedText text="How We Carry Your Journey Forward" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
         {/* Roadmap Map Layout */}
