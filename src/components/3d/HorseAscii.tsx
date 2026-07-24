@@ -144,12 +144,13 @@ export default function HorseAsciiBackground() {
   return (
     <div style={{ 
       position: 'fixed', 
-      top: 0, 
-      left: 0, 
-      width: '100%', 
-      height: '100%', 
+      top: '-2%', 
+      left: '-2%', 
+      width: '104%', 
+      height: '104%', 
       pointerEvents: 'none', 
-      userSelect: 'none' 
+      userSelect: 'none',
+      overflow: 'hidden'
     }}>
       <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
         <ambientLight intensity={1} />
