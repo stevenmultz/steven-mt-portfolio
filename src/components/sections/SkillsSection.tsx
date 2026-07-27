@@ -49,7 +49,7 @@ export default function SkillsSection() {
 
   return (
     <>
-      <section className="section bg-black overflow-hidden">
+      <section className="section bg-black overflow-hidden" style={{ paddingTop: 'calc(var(--layout-padding-y) / 2)', paddingBottom: 'calc(var(--layout-padding-y) / 2)' }}>
         {/* Reverse Marquee - moved outside container for native full width */}
         <div className="skills-marquee-container">
           <div className="skills-marquee-content">
