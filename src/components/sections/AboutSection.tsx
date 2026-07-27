@@ -3,7 +3,7 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import BitmapAsterisk from '../ui/BitmapAsterisk';
+import AnimatedText from '../ui/AnimatedText';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +26,12 @@ export default function AboutSection() {
           toggleActions: 'play none none reverse'
         }
       }
+    );
+
+    // Header animation
+    gsap.fromTo('.works-label-anim', 
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } }
     );
 
     // 2. Scrub animation for words (dark to light)
@@ -68,22 +74,14 @@ export default function AboutSection() {
       className="section w-full relative z-20 bg-transparent flex flex-col justify-center"
     >
       <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start overflow-hidden">
-        {/* Centered About Header */}
-        <div 
-          className="w-full flex flex-col items-center justify-center opacity-80 mt-12"
-          style={{ marginBottom: '4vh', gap: '1.5rem' }}
-        >
-          <div className="flex items-center justify-center opacity-60">
-            <BitmapAsterisk size={32} />
+        {/* Section Header */}
+        <div className="w-full mb-[clamp(1.5rem,5vw,4rem)] pt-12">
+          <div className="section-header-top works-label-anim about-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
+            <AnimatedText text="About" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
           </div>
-          
-          <div className="w-full flex items-center justify-center" style={{ gap: '1.5rem' }}>
-            <div className="h-[1px] w-12 md:w-32 bg-white/40"></div>
-            <h2 className="text-xs md:text-sm tracking-[0.5em] uppercase font-light text-white font-body m-0">
-              Our Origin
-            </h2>
-            <div className="h-[1px] w-12 md:w-32 bg-white/40"></div>
-          </div>
+          <h2 className="hs-intro-title type-heading-md works-title-anim about-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
+            <AnimatedText text="Where It Begins" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          </h2>
         </div>
 
         {/* Text Content */}

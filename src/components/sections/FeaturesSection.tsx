@@ -193,7 +193,7 @@ export default function FeaturesSection() {
           
           <div className="flex flex-col gap-4 mb-6 w-full">
             <h2 className="hs-intro-title type-heading-md ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
-              <AnimatedText text="What I've Been Learning Recently" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+              <AnimatedText text="What the Developer's Been Learning" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
             <div className="ff-desc-anim flex items-center justify-between w-full">

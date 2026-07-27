@@ -238,16 +238,16 @@ export default function WorksSection() {
         <div>
           <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
             {isMobile ? (
-              <span className="section-header-label type-label">Selected Projects</span>
+              <span className="section-header-label type-label">Projects</span>
             ) : (
-              <AnimatedText text="Selected Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+              <AnimatedText text="Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
             )}
           </div>
           <h2 className="hs-intro-title type-heading-md works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             {isMobile ? (
-              <span>Recent Freelance Works.</span>
+              <span>Journeys Carried So Far</span>
             ) : (
-              <AnimatedText text="Recent Freelance Works." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+              <AnimatedText text="Journeys Carried So Far" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             )}
           </h2>
         </div>

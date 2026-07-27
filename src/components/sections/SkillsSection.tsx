@@ -48,22 +48,25 @@ export default function SkillsSection() {
   }, { scope: sectionRef });
 
   return (
-    <section className="skills-section bg-black" ref={sectionRef} id="contact">
-      {/* Reverse Marquee - moved outside container for native full width */}
-      <div className="skills-marquee-container mb-[4rem]">
-        <div className="skills-marquee-content">
-          <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-          <span className="skills-marquee-text opacity-50">•</span>
-          <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-          <span className="skills-marquee-text opacity-50">•</span>
-          <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-          <span className="skills-marquee-text opacity-50">•</span>
-          <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
-          <span className="skills-marquee-text opacity-50">•</span>
+    <>
+      <section className="section bg-black overflow-hidden">
+        {/* Reverse Marquee - moved outside container for native full width */}
+        <div className="skills-marquee-container">
+          <div className="skills-marquee-content">
+            <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+            <span className="skills-marquee-text opacity-50">•</span>
+            <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+            <span className="skills-marquee-text opacity-50">•</span>
+            <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+            <span className="skills-marquee-text opacity-50">•</span>
+            <span className="skills-marquee-text">Open to full-time, contract, or freelance work — remote or onsite abroad with visa sponsorship.</span>
+            <span className="skills-marquee-text opacity-50">•</span>
+          </div>
         </div>
-      </div>
-      
-      <div className="container">
+      </section>
+
+      <section className="skills-section bg-black" ref={sectionRef} id="contact">
+        <div className="container">
           
 
 
@@ -253,6 +256,7 @@ export default function SkillsSection() {
             </div>
           </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }
