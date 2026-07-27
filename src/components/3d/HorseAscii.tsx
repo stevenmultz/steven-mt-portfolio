@@ -8,13 +8,13 @@ import * as THREE from 'three';
 if (typeof window !== 'undefined' && typeof CanvasRenderingContext2D !== 'undefined') {
   if (!(CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii) {
     const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
-    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number) {
+    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number, ...args: any[]) {
       // Pastikan semua parameter diconvert ke integer (long) dan tangani NaN
       const safeSx = Math.floor(Number(sx) || 0);
       const safeSy = Math.floor(Number(sy) || 0);
       const safeSw = Math.max(1, Math.floor(Number(sw) || 1));
       const safeSh = Math.max(1, Math.floor(Number(sh) || 1));
-      return originalGetImageData.call(this, safeSx, safeSy, safeSw, safeSh);
+      return originalGetImageData.call(this, safeSx, safeSy, safeSw, safeSh, ...args);
     };
     (CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii = true;
   }
@@ -43,6 +43,15 @@ function HorseModel() {
     window.dispatchEvent(new Event('3d-model-loaded'));
   }, [actions]);
   
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   useFrame(() => {
     // Auto-rotation has been removed as requested. Movement is now purely driven by ScrollTrigger.
   });
@@ -53,15 +62,13 @@ function HorseModel() {
     // Babak 1: Dari atas halaman sampai menyentuh bagian atas komponen #works
     const tl1 = gsap.timeline({
       scrollTrigger: {
-        trigger: document.body,
+        trigger: '.layout-wrapper',
         start: 'top top',
         endTrigger: '#works',
         end: 'top top',
         scrub: 1.5,
       }
     });
-
-    const isMobile = window.innerWidth < 768;
 
     // POV: Berubah menuju "Third Player" (Kamera mengikuti dari belakang punggung)
     tl1.to(group.current.position, {
@@ -116,7 +123,7 @@ function HorseModel() {
       ease: 'power1.inOut'
     }, 0);
 
-  });
+  }, { dependencies: [isMobile] });
 
   useEffect(() => {
     scene.traverse((child) => {

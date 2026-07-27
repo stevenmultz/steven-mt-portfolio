@@ -150,9 +150,14 @@ export default function WorksSection() {
         onEnter: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            // Play instantly
-            vid.play().catch(() => console.log('play error'));
-            if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+            const playPromise = vid.play();
+            if (playPromise !== undefined) {
+              playPromise.then(() => {
+                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+              }).catch(() => console.log('play error on enter'));
+            } else {
+              if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+            }
           }
         },
         onLeave: () => {
@@ -165,9 +170,14 @@ export default function WorksSection() {
         onEnterBack: () => {
           const vid = bgImage as HTMLVideoElement;
           if (vid) {
-            // Play instantly
-            vid.play().catch(() => console.log('play error'));
-            if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+            const playPromise = vid.play();
+            if (playPromise !== undefined) {
+              playPromise.then(() => {
+                if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+              }).catch(() => console.log('play error on enter back'));
+            } else {
+              if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
+            }
           }
         },
         onLeaveBack: () => {

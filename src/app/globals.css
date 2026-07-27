@@ -139,7 +139,6 @@
 }
 
 html {
-  overflow-x: hidden; /* Fallback for older browsers */
   overflow-x: clip;
   width: 100%;
 }
@@ -158,7 +157,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden; /* Fallback for older browsers */
   overflow-x: clip;
   width: 100%;
   position: relative;
@@ -339,12 +337,12 @@ section,
     display: none !important;
   }
   
-  /* Prevent ugly text breaking on mobile */
+  /* Prevent ugly text breaking on mobile, but allow long words to wrap */
   * {
-    word-break: normal !important;
-    overflow-wrap: normal !important; 
-    word-wrap: normal !important;
-    -webkit-hyphens: none !important;
-    hyphens: none !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important; 
+    word-wrap: break-word !important;
+    -webkit-hyphens: auto !important;
+    hyphens: auto !important;
   }
 }
