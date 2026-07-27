@@ -89,7 +89,7 @@ export default function SkillsSection() {
             <div className="contact-minimal-container">
               
               {/* Left Column: Image with Ghost Echo */}
-              <div ref={imageContainerRef} className="relative w-full h-full min-h-[300px] md:min-h-0 rounded-[var(--radius-sm)] crt-glitch">
+              <div ref={imageContainerRef} className="relative w-full h-full min-h-[300px] md:min-h-0 rounded-[var(--radius-sm)] crt-glitch hide-on-mobile">
                 
                 {/* Main Image (Processed CRT Version) */}
                 <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
