@@ -120,20 +120,20 @@ export default function Navbar() {
   useGSAP(() => {
     if (isMenuOpen) {
       // Menu Entrance Animation
-      gsap.to('.mobile-menu-overlay', { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.to('.mobile-menu-overlay', { opacity: 1, duration: 0.4, ease: 'power2.out' });
       gsap.fromTo('.mobile-nav-link', 
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', delay: 0.1 }
+        { y: 60, opacity: 0, rotationX: -20 },
+        { y: 0, opacity: 1, rotationX: 0, duration: 0.8, stagger: 0.08, ease: 'back.out(1.2)', delay: 0.1 }
       );
       gsap.fromTo('.mobile-menu-footer',
-        { y: 15, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', delay: 0.2 }
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.4 }
       );
     } else {
       // Menu Exit Animation
-      gsap.to('.mobile-nav-link', { y: -10, opacity: 0, duration: 0.2, stagger: 0.02, ease: 'power2.in' });
-      gsap.to('.mobile-menu-footer', { y: -10, opacity: 0, duration: 0.2, ease: 'power2.in' });
-      gsap.to('.mobile-menu-overlay', { opacity: 0, duration: 0.3, ease: 'power2.in', delay: 0.1 });
+      gsap.to('.mobile-nav-link', { y: -30, opacity: 0, duration: 0.3, stagger: 0.03, ease: 'power2.in' });
+      gsap.to('.mobile-menu-footer', { y: -20, opacity: 0, duration: 0.3, ease: 'power2.in' });
+      gsap.to('.mobile-menu-overlay', { opacity: 0, duration: 0.4, ease: 'power2.in', delay: 0.2 });
     }
   }, [isMenuOpen]);
 
@@ -159,11 +159,13 @@ export default function Navbar() {
     };
   }, []);
 
-  // Add menu open class
+  // Prevent scroll when menu is open
   useEffect(() => {
     if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
       document.body.classList.add('menu-is-open');
     } else {
+      document.body.style.overflow = 'unset';
       document.body.classList.remove('menu-is-open');
     }
   }, [isMenuOpen]);
