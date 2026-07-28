@@ -9,8 +9,9 @@ const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHero
 const AboutSection = dynamic(() => import('@/components/sections/AboutSection'), { ssr: false });
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
-const FeaturesSection = dynamic(() => import('@/components/sections/FeaturesSection'), { ssr: false });
-const SkillsSection = dynamic(() => import('@/components/sections/SkillsSection'), { ssr: false });
+const JournalSection = dynamic(() => import('@/components/sections/JournalSection'), { ssr: false });
+const ContactSection = dynamic(() => import('@/components/sections/ContactSection'), { ssr: false });
+const WalkingBannerSection = dynamic(() => import('@/components/sections/WalkingBannerSection'), { ssr: false });
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
 import './home.css';
@@ -37,8 +38,9 @@ export default function Home() {
       <AboutSection />
       <ServicesSection />
       <WorksSection />
-      <FeaturesSection />
-      <SkillsSection />
+      <JournalSection />
+      <WalkingBannerSection />
+      <ContactSection />
     </div>
   );
 }

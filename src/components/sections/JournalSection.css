@@ -86,7 +86,7 @@
 
 .ff-item-title {
   font-family: var(--font-heading);
-  font-size: var(--text-small-desktop);
+  font-size: var(--font-size-small-desktop);
   font-weight: 700;
   color: #fff;
   margin: 0;
@@ -96,7 +96,7 @@
 
 .ff-item-desc {
   font-family: var(--font-body);
-  font-size: var(--text-micro-desktop);
+  font-size: var(--font-size-micro-desktop);
   color: rgba(255, 255, 255, 0.6);
   margin: 0;
   line-height: 1.5;
@@ -125,7 +125,7 @@
 
 .ff-locked-overlay span {
   font-family: var(--font-body);
-  font-size: var(--text-small-desktop);
+  font-size: var(--font-size-small-desktop);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -170,10 +170,10 @@
     font-size: var(--font-size-h5-mobile); /* Larger for title */
   }
   .ff-locked-overlay span {
-    font-size: var(--text-mini-mobile);
+    font-size: var(--font-size-mini-mobile);
   }
   .ff-item-desc {
-    font-size: var(--text-small-mobile); /* Smaller for desc */
+    font-size: var(--font-size-small-mobile); /* Smaller for desc */
   }
   .free-features-section {
     padding: 3rem 0 5rem 0;

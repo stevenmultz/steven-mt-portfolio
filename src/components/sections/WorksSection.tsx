@@ -285,18 +285,19 @@ export default function WorksSection() {
             <div className="sticky-card-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2, #888)', zIndex: 1 }}></div>
             <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }}></div>
 
-            {/* Full background video with gradient overlay */}
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
-              {/* Always render video tag with src and preload="metadata" to show native first-frame thumbnail */}
-              <video 
-                src={`${work.video}#t=0.001`}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="sticky-image"
-                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-              />
+              {/* Only render video on desktop to save mobile memory/bandwidth */}
+              {!isMobile && (
+                <video 
+                  src={`${work.video}#t=0.001`}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="sticky-image"
+                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+                />
+              )}
               
               {(!mounted || isMobile) && (
                 <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>

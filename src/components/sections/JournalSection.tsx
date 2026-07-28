@@ -6,14 +6,14 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedText from '../ui/AnimatedText';
 import Image from 'next/image';
-import './FeaturesSection.css';
+import './JournalSection.css';
 import { FEATURES_LIST } from '@/constants/data';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function FeaturesSection() {
+export default function JournalSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(4);

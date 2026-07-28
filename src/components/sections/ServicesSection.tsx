@@ -13,32 +13,27 @@ const ROADMAP_DATA = [
   { 
     id: "01",
     title: "Web Strategy & Architecture", 
-    desc: "Laying the First Steps",
-    image: "/split-bill.webp"
+    desc: "Laying the First Steps"
   },
   { 
     id: "02",
     title: "UI/UX Design", 
-    desc: "Shaping the Experience",
-    image: "/weatherstation.webp"
+    desc: "Shaping the Experience"
   },
   { 
     id: "03",
     title: "Web Development", 
-    desc: "Building the Vehicle",
-    image: "/videotron-jetson.webp"
+    desc: "Building the Vehicle"
   },
   { 
     id: "04",
     title: "Deployment & DevOps", 
-    desc: "Preparing the Road Ahead",
-    image: "/mechanical-trigger.webp"
+    desc: "Preparing the Road Ahead"
   },
   { 
     id: "05",
     title: "Maintenance & Analytics", 
-    desc: "Staying by Your Side",
-    image: "/videotron-deadpanel.webp"
+    desc: "Staying by Your Side"
   }
 ];
 
