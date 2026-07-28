@@ -220,6 +220,7 @@
 }
 
 @media (max-width: 768px) {
+  .crt-glitch::before,
   .crt-glitch::after {
     animation: none;
     display: none;

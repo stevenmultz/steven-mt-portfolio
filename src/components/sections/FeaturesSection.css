@@ -24,8 +24,25 @@
 }
 
 @media (max-width: 767px) {
+  .ff-carousel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+  }
+  .ff-carousel-viewport::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+  }
   .ff-carousel-track {
-    --slide-width: 100%; /* Mobile: 1 item */
+    --slide-width: 85vw; /* Mobile: peek next item */
+    transform: none !important; /* Disable JS transform on mobile */
+    gap: 1rem;
+    padding-right: 15vw;
+  }
+  .ff-item-wrapper {
+    scroll-snap-align: center;
   }
 }
 

@@ -196,7 +196,7 @@ export default function FeaturesSection() {
               <AnimatedText text="What the Developer's Been Learning" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
-            <div className="ff-desc-anim flex items-center justify-between w-full">
+            <div className="ff-desc-anim hidden md:flex items-center justify-between w-full">
               <span className="text-[0.85rem] tracking-[0.05em] select-none flex items-center gap-[0.4rem] font-[family-name:var(--font-body)]">
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
                 <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}</strong>
@@ -228,15 +228,7 @@ export default function FeaturesSection() {
 
         <div 
           className="ff-carousel-viewport"
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
-          onMouseDown={onTouchStart}
-          onMouseMove={onTouchMove}
-          onMouseUp={onTouchEnd}
-          onMouseLeave={onTouchEnd}
           onWheel={onWheel}
-          style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
         >
           <div className="ff-carousel-track" style={{ transform: `translateX(calc(${currentIndex} * -1 * (var(--slide-width) + 2rem)))` }}>
             {FEATURES_LIST.map((item, idx) => {

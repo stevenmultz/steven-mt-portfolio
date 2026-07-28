@@ -45,7 +45,7 @@ export default function AboutSection() {
           trigger: containerRef.current,
           start: 'top 80%',
           end: 'bottom 50%',
-          scrub: 1, // 1 second lag for smooth interpolation
+          scrub: true, // Switched to true (native scrub) instead of 1 second lag for better mobile performance
         }
       });
     }
@@ -86,7 +86,7 @@ export default function AboutSection() {
 
         {/* Text Content */}
         <div 
-          className="flex flex-col flex-1 w-full pb-32"
+          className="flex flex-col flex-1 w-full pb-16 md:pb-32"
           style={{ gap: '2vh' }}
         >
           <div className="flex w-full justify-start">

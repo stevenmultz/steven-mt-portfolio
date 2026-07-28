@@ -156,7 +156,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
   width: 100%;
   position: relative;
@@ -200,6 +199,10 @@ a {
 @media (max-width: 768px) {
   :root {
     --layout-padding-y: clamp(4rem, 15dvh, 8rem);
+    --spacing-element-lg: 6rem;
+    --spacing-element-md: 3rem;
+    --spacing-element-sm: 1.5rem;
+    --text-giant: clamp(4rem, 15vw, 6rem);
   }
 }
 
