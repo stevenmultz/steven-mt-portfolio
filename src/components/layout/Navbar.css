@@ -149,24 +149,27 @@
   color: white;
 }
 
-/* Menu overlay */
+/* Menu dropdown box */
 .mobile-menu-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100dvh;
-  background-color: #050505;
+  top: max(4.5rem, 8vh); /* Adjust based on navbar height */
+  right: 4vw;
+  width: 240px;
+  height: auto;
+  background-color: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.9);
   z-index: 90;
-  /* Blur dihapus untuk mobile performance */
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 1.5rem;
   opacity: 0;
   pointer-events: none;
-  overflow-y: auto;
 }
 
 /* Blur header elements when menu is open */
@@ -193,22 +196,23 @@ body.menu-is-open .global-clock {
 .mobile-menu-content {
   display: flex;
   flex-direction: column;
-  gap: min(1.5rem, 3dvh);
-  align-items: center;
-  text-align: center;
+  gap: 1.25rem;
+  align-items: flex-start;
+  text-align: left;
   width: 100%;
   margin-top: 0;
 }
 
 .mobile-nav-link {
-  font-size: clamp(1.2rem, 4dvh, 2rem);
-  font-weight: 800;
+  font-size: 1.2rem;
+  font-weight: 600;
   text-decoration: none;
   color: white;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   transition: color 0.3s ease;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .nav-hover-icon {
@@ -266,13 +270,14 @@ body.menu-is-open .global-clock {
 }
 
 .mobile-menu-footer {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: none;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  align-items: center;
+  align-items: flex-start;
+  width: 100%;
 }
 
 .mobile-menu-footer-title {
