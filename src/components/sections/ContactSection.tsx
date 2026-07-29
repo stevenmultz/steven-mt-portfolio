@@ -11,13 +11,7 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const CHAT_TEMPLATES = [
-  { label: 'Job Interview', text: 'Hi Steven, I am interested in your profile and would like to invite you for an interview.' },
-  { label: 'Website Project', text: 'Hi Steven, I need help creating a website for my business/project.' },
-  { label: 'Request Feature', text: 'Hi Steven, I have an idea for a free feature: [Describe your feature here]. Would love to see you build it!' },
-  { label: 'Collaboration', text: 'Hello Steven, I have an idea and would love to collaborate with you.' },
-  { label: 'Give Feedback', text: 'Hi Steven, I saw your work and wanted to give you some feedback.' },
-];
+
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -27,20 +21,6 @@ export default function ContactSection() {
 
   useGSAP(() => {
     if (!sectionRef.current) return;
-
-    // Contact Image Animation
-    if (imageContainerRef.current && contactImageRef.current) {
-      const ghostTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: imageContainerRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        }
-      });
-
-      // Main image scale up
-      ghostTl.fromTo(contactImageRef.current, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' }, 0);
-    }
   }, { scope: sectionRef });
 
   return (
@@ -51,75 +31,18 @@ export default function ContactSection() {
         <div className="contact-lists flex flex-col justify-center mx-auto max-w-[1000px] w-full px-[var(--spacing-4)] gap-[var(--spacing-6)]">
           
           {/* Contact Header */}
-          <div className="text-center w-full mb-[var(--spacing-4)] flex flex-col items-center">
-            <h3 className="type-heading-sm text-[var(--color-text)] mb-[var(--spacing-2)] text-[length:var(--font-size-h3-desktop)] font-normal tracking-[0.02em] font-[family-name:var(--font-heading)] m-0">Let&apos;s Connect</h3>
-            <p 
-              className="text-[var(--color-text-light)] font-body mt-[var(--spacing-2)] text-center max-w-[800px]"
-              style={{ fontSize: 'clamp(1rem, 1.5vw, 1.5rem)', lineHeight: '1.4' }}
-            >
-              Choose a topic below, or write your own message to start the conversation.
-            </p>
+          <div className="text-center w-full mb-[clamp(1.5rem,5vw,4rem)] flex flex-col items-center">
+            <div className="mb-[clamp(0.5rem,2vw,1rem)]">
+              <span className="type-label text-[var(--color-text-light)]">Contact</span>
+            </div>
+            <h2 className="type-title text-[var(--color-text)] mb-[var(--spacing-4)] m-0" style={{ textTransform: 'none' }}>Let&apos;s Walk the Next Mile Together</h2>
           </div>
 
-          {/* Minimalist Contact Area (2 Columns) */}
+          {/* Minimalist Contact Area (1 Column) */}
           <div className="contact-minimal-container">
             
-            {/* Left Column: Image with Ghost Echo */}
-            <div ref={imageContainerRef} className="relative w-full h-full min-h-[300px] md:min-h-0 rounded-[var(--radius-sm)] crt-glitch hide-on-mobile">
-              
-              {/* Main Image (Processed CRT Version) */}
-              <div ref={contactImageRef} className="absolute inset-0 border border-[var(--color-border)] rounded-[var(--radius-sm)] overflow-hidden z-[3] opacity-0 will-change-[transform,opacity]">
-                <Image 
-                  src="/profile-me-crt-nobg.webp" 
-                  alt="Steven Mulya" 
-                  fill 
-                  className="crt-image"
-                  style={{ objectFit: 'cover' }} 
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-            </div>
-
-            {/* Right Column: Form */}
+            {/* Form */}
             <div className="flex flex-col gap-[var(--spacing-5)]">
-
-              {/* Chat Templates (Minimal Tags) */}
-              <div className="flex flex-wrap gap-[var(--spacing-2)]">
-                {CHAT_TEMPLATES.map((tpl, idx) => {
-                  const isActive = message === tpl.text;
-                  return (
-                    <button 
-                      key={idx} 
-                      className="font-body"
-                      onClick={() => setMessage(tpl.text)}
-                      style={{ 
-                        padding: 'var(--spacing-2) var(--spacing-4)', 
-                        fontSize: 'var(--font-size-small-desktop)',
-                        borderRadius: 'var(--radius-sm)', 
-                        backgroundColor: 'transparent',
-                        border: `1px solid ${isActive ? 'var(--color-text)' : 'var(--color-border)'}`, 
-                        color: isActive ? 'var(--color-text)' : 'var(--color-text-light)',
-                        transition: 'all 0.2s ease',
-                        cursor: 'pointer'
-                      }}
-                      onMouseOver={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.borderColor = 'var(--color-text)';
-                          e.currentTarget.style.color = 'var(--color-text)';
-                        }
-                      }}
-                      onMouseOut={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.borderColor = 'var(--color-border)';
-                          e.currentTarget.style.color = 'var(--color-text-light)';
-                        }
-                      }}
-                    >
-                      {tpl.label}
-                    </button>
-                  );
-                })}
-              </div>
 
               {/* Message Textarea */}
               <div className="relative">
@@ -127,7 +50,7 @@ export default function ContactSection() {
                   className="font-body"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Hello Steven, let's talk about..."
+                  placeholder="Hello Mulatama, let's talk about..."
                   rows={7}
                   style={{
                     width: '100%',
@@ -136,7 +59,7 @@ export default function ContactSection() {
                     borderRadius: 'var(--radius-sm)',
                     padding: 'var(--spacing-4)',
                     color: 'var(--color-text)',
-                    fontSize: 'var(--font-size-body-desktop)',
+                    fontSize: 'var(--text-body-2)',
                     resize: 'none',
                     outline: 'none',
                     transition: 'border-color 0.2s ease',
@@ -164,7 +87,7 @@ export default function ContactSection() {
                     padding: 'var(--spacing-3) var(--spacing-5)', 
                     borderRadius: 'var(--radius-sm)', 
                     cursor: 'pointer', 
-                    fontSize: 'var(--font-size-body-desktop)', 
+                    fontSize: 'var(--text-body-2)', 
                     fontWeight: 500, 
                     backgroundColor: 'var(--color-text)', 
                     color: 'var(--color-bg)',
@@ -202,7 +125,7 @@ export default function ContactSection() {
                     borderRadius: 'var(--radius-sm)', 
                     border: '1px solid var(--color-border)', 
                     cursor: 'pointer', 
-                    fontSize: 'var(--font-size-body-desktop)', 
+                    fontSize: 'var(--text-body-2)', 
                     fontWeight: 500, 
                     backgroundColor: 'transparent', 
                     color: 'var(--color-text)',

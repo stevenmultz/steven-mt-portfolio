@@ -255,9 +255,9 @@ export default function WorksSection() {
           </div>
           <h2 className="hs-intro-title type-heading-md works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             {isMobile ? (
-              <span>Journeys Carried So Far</span>
+              <span>Miles We've Shared So Far</span>
             ) : (
-              <AnimatedText text="Journeys Carried So Far" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+              <AnimatedText text="Miles We've Shared So Far" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             )}
           </h2>
         </div>
@@ -341,6 +341,12 @@ export default function WorksSection() {
                     </span>
                   </div>
 
+                  {work.description && (
+                    <p className="my-4 text-[var(--color-text-light)] type-body-2 leading-relaxed max-w-[90%] md:max-w-[400px]">
+                      {work.description}
+                    </p>
+                  )}
+                  
                   <div className="sticky-tags">
                     {work.services.map((svc, i) => (
                       <span key={i} className="sticky-tag">{svc}</span>

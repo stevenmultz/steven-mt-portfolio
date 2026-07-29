@@ -230,7 +230,7 @@ export default function Navbar() {
             <span className="nav-link-text">About</span>
           </a>
           <a href="#services" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#services')}>
-            <span className="nav-link-text">Service</span>
+            <span className="nav-link-text">Services</span>
           </a>
           <a href="#works" className="mobile-nav-link" onClick={(e) => handleNavClick(e, '#works')}>
             <span className="nav-link-text">Projects</span>

@@ -1,0 +1,560 @@
+{
+  "css": {
+    "app\\globals.css": {
+      "padding": [
+        "clamp(1.5rem, 4vw, 4rem)",
+        "clamp(10rem, 25dvh, 20rem)",
+        "0",
+        "0 var(--layout-padding-x)",
+        "var(--layout-padding-y)",
+        "var(--layout-padding-y)",
+        "clamp(4rem, 15dvh, 8rem)"
+      ],
+      "margin": [
+        "0",
+        "0 auto",
+        "var(--spacing-6)",
+        "var(--spacing-5)",
+        "var(--spacing-4)",
+        "var(--spacing-3)",
+        "var(--spacing-3)",
+        "var(--spacing-2)",
+        "var(--spacing-4)"
+      ],
+      "gap": [],
+      "fontSize": [
+        "var(--font-size-h1-desktop)",
+        "var(--font-size-h2-desktop)",
+        "var(--font-size-h3-desktop)",
+        "var(--font-size-h4-desktop)",
+        "var(--font-size-h5-desktop)",
+        "var(--font-size-h6-desktop)",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-small-desktop)",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-h1-desktop)",
+        "var(--text-hero-giant-desktop)",
+        "var(--font-size-h1-mobile)",
+        "var(--font-size-h2-mobile)",
+        "var(--font-size-h3-mobile)",
+        "var(--font-size-h4-mobile)",
+        "var(--font-size-h5-mobile)",
+        "var(--font-size-h6-mobile)",
+        "var(--font-size-body-mobile)",
+        "var(--font-size-small-mobile)",
+        "var(--font-size-body-mobile)",
+        "var(--font-size-h1-mobile)",
+        "var(--text-hero-giant-mobile)"
+      ]
+    },
+    "app\\home.css": {
+      "padding": [
+        "0",
+        "var(--layout-padding-y) 0",
+        "var(--spacing-16)",
+        "0 var(--layout-padding-x)",
+        "var(--spacing-7) var(--layout-padding-x)",
+        "var(--spacing-10)",
+        "var(--spacing-10)",
+        "2.5rem",
+        "var(--spacing-4)",
+        "0 60px"
+      ],
+      "margin": [
+        "15dvh",
+        "0",
+        "5rem",
+        "var(--spacing-10)",
+        "0",
+        "0",
+        "var(--spacing-16)",
+        "var(--spacing-10)",
+        "var(--spacing-2)",
+        "0",
+        "4rem",
+        "var(--spacing-16)",
+        "0 !important"
+      ],
+      "gap": [
+        "var(--spacing-10)",
+        "6vw",
+        "var(--spacing-16)",
+        "var(--spacing-4)",
+        "0.5rem",
+        "3rem"
+      ],
+      "fontSize": [
+        "clamp(4.5rem, 12vw, 15rem)",
+        "clamp(2rem, 3.5vw, 4rem)",
+        "clamp(1.8rem, 4vw, 4.5rem)",
+        "clamp(2.5rem, 4vw, 4rem)",
+        "0.7rem",
+        "9.5vw",
+        "0.85rem",
+        "1rem",
+        "clamp(2rem, 3.5vw, 3.2rem)",
+        "1.1rem",
+        "1.5rem",
+        "1.25rem",
+        "0.9rem",
+        "clamp(0.9rem, 3.5vw, 1.2rem)",
+        "clamp(2.5rem, 10vw, 3.5rem)",
+        "12vw"
+      ]
+    },
+    "components\\effects\\LandingExperience.css": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\layout\\Footer.css": {
+      "padding": [
+        "6rem 4vw 8rem",
+        "1rem 0",
+        "0 1rem"
+      ],
+      "margin": [
+        "0",
+        "1rem",
+        "2rem",
+        "0.5rem"
+      ],
+      "gap": [],
+      "fontSize": [
+        "var(--font-size-small-desktop)",
+        "15vw",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-mini-desktop)",
+        "16vw",
+        "var(--font-size-small-mobile)",
+        "var(--font-size-micro-mobile)"
+      ]
+    },
+    "components\\layout\\Navbar.css": {
+      "padding": [
+        "1.5rem 0",
+        "0.8rem 0",
+        "0.35rem 0.85rem",
+        "2rem",
+        "1rem 2rem",
+        "2rem",
+        "1rem 0",
+        "0.75rem 0"
+      ],
+      "margin": [
+        "0",
+        "0",
+        "1rem",
+        "3rem",
+        "15vw"
+      ],
+      "gap": [
+        "var(--spacing-10)",
+        "var(--spacing-6)",
+        "4px",
+        "min(1.5rem, 3dvh)",
+        "0.5rem",
+        "8rem"
+      ],
+      "fontSize": [
+        "var(--font-size-small-desktop)",
+        "1.1em",
+        "clamp(1.2rem, 4dvh, 2rem)",
+        "0.7em",
+        "var(--font-size-small-mobile)",
+        "var(--font-size-micro-mobile)",
+        "var(--font-size-small-mobile)",
+        "var(--font-size-micro-desktop)",
+        "var(--font-size-h3-mobile)"
+      ]
+    },
+    "components\\sections\\ContactSection.css": {
+      "padding": [
+        "var(--layout-padding-y) 0",
+        "var(--spacing-6) 0"
+      ],
+      "margin": [
+        "4rem",
+        "auto",
+        "auto",
+        "1.5rem",
+        "0 auto",
+        "2rem"
+      ],
+      "gap": [
+        "4rem",
+        "2.5rem",
+        "var(--spacing-6)",
+        "var(--spacing-4)"
+      ],
+      "fontSize": [
+        "clamp(1.8rem, 3vw, 2.5rem)"
+      ]
+    },
+    "components\\sections\\JournalSection.css": {
+      "padding": [
+        "4rem 0 8rem 0",
+        "1rem",
+        "15vw",
+        "0.5rem 1rem",
+        "0.3rem 0.6rem",
+        "3rem 0 5rem 0"
+      ],
+      "margin": [
+        "4rem",
+        "0",
+        "0"
+      ],
+      "gap": [
+        "2rem",
+        "1rem",
+        "1.5rem",
+        "0.5rem",
+        "0.8rem"
+      ],
+      "fontSize": [
+        "var(--font-size-small-desktop)",
+        "var(--font-size-micro-desktop)",
+        "var(--font-size-small-desktop)",
+        "0.75rem",
+        "var(--font-size-h5-mobile)",
+        "var(--font-size-mini-mobile)",
+        "var(--font-size-small-mobile)"
+      ]
+    },
+    "components\\sections\\ServicesSection.css": {
+      "padding": [
+        "4rem 0",
+        "60px",
+        "6rem 0",
+        "0"
+      ],
+      "margin": [
+        "0 auto",
+        "6rem",
+        "0",
+        "0",
+        "-0.75rem",
+        "5rem",
+        "3rem"
+      ],
+      "gap": [
+        "1.5rem",
+        "1rem"
+      ],
+      "fontSize": [
+        "calc(var(--font-size-body-desktop) * 1.5)",
+        "var(--font-size-h4-desktop)",
+        "clamp(1rem, 1.5vw, 1.5rem)"
+      ]
+    },
+    "components\\sections\\WalkingBannerSection.css": {
+      "padding": [
+        "1rem 0",
+        "0 1rem"
+      ],
+      "margin": [],
+      "gap": [],
+      "fontSize": [
+        "var(--font-size-small-desktop)"
+      ]
+    },
+    "components\\sections\\WorksSection.css": {
+      "padding": [
+        "10dvh",
+        "8vh",
+        "4dvh",
+        "4px",
+        "0.5rem 1rem",
+        "1rem 2rem",
+        "1rem 2.5rem",
+        "2rem",
+        "0.8rem",
+        "5dvh",
+        "1.5rem",
+        "2rem",
+        "0.3rem 0.8rem"
+      ],
+      "margin": [
+        "50vh",
+        "0",
+        "0 auto",
+        "0.5rem",
+        "0",
+        "0.4rem",
+        "0",
+        "1.5rem",
+        "0",
+        "0",
+        "1rem",
+        "0.5rem",
+        "0"
+      ],
+      "gap": [
+        "2rem",
+        "3rem",
+        "1.5rem",
+        "1.5rem",
+        "1rem",
+        "1.5rem",
+        "1.5rem",
+        "0.5rem",
+        "0.8rem",
+        "1rem",
+        "0.75rem",
+        "0.75rem",
+        "0",
+        "0",
+        "0.5rem",
+        "1rem",
+        "1.5rem 2rem",
+        "0.3rem",
+        "0.75rem"
+      ],
+      "fontSize": [
+        "var(--text-small-desktop)",
+        "var(--font-size-h4-desktop)",
+        "var(--font-size-small-desktop)",
+        "var(--font-size-h4-desktop)",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-small-desktop)",
+        "var(--font-size-body-desktop)",
+        "var(--font-size-body-desktop)",
+        "1.3rem",
+        "0.85rem",
+        "var(--text-heading-sm)",
+        "var(--text-heading-sm)",
+        "1.1rem",
+        "var(--font-size-micro-desktop)",
+        "var(--font-size-mini-desktop)",
+        "var(--font-size-body-desktop)",
+        "clamp(1.2rem, 5vw, 1.8rem) !important",
+        "var(--font-size-mini-mobile)",
+        "var(--font-size-micro-mobile)",
+        "var(--font-size-mini-mobile)",
+        "var(--font-size-small-mobile)",
+        "var(--font-size-h4-mobile) !important"
+      ]
+    },
+    "components\\ui\\Logo.css": {
+      "padding": [],
+      "margin": [],
+      "gap": [
+        "8px"
+      ],
+      "fontSize": [
+        "1.5rem",
+        "1.3rem"
+      ]
+    }
+  },
+  "tsx": {
+    "app\\error.tsx": {
+      "padding": [],
+      "margin": [
+        "mb-4",
+        "mb-8"
+      ],
+      "gap": [
+        "gap-4"
+      ],
+      "fontSize": [
+        "text-5xl",
+        "text-[var(--color-text-light)]",
+        "text-[var(--color-text)]"
+      ]
+    },
+    "app\\layout.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "app\\not-found.tsx": {
+      "padding": [],
+      "margin": [
+        "mb-8",
+        "mb-4",
+        "mb-8"
+      ],
+      "gap": [
+        "gap-4"
+      ],
+      "fontSize": [
+        "text-xl",
+        "text-xl",
+        "text-xl",
+        "text-5xl",
+        "text-[var(--color-text-light)]"
+      ]
+    },
+    "app\\page.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\3d\\HorseAscii.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\effects\\LandingExperience.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\effects\\ScrollProgress.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\effects\\SmoothScroll.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\layout\\Footer.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\layout\\Navbar.tsx": {
+      "padding": [],
+      "margin": [
+        "mx-auto",
+        "mx-auto",
+        "mt-4"
+      ],
+      "gap": [
+        "gap-6"
+      ],
+      "fontSize": []
+    },
+    "components\\sections\\AboutSection.tsx": {
+      "padding": [
+        "px-4",
+        "pt-12",
+        "pb-16"
+      ],
+      "margin": [
+        "mx-auto"
+      ],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\sections\\ContactSection.tsx": {
+      "padding": [],
+      "margin": [
+        "mx-auto",
+        "m-0"
+      ],
+      "gap": [],
+      "fontSize": [
+        "text-[var(--color-text)]",
+        "text-[length:var(--font-size-h3-desktop)]",
+        "text-[var(--color-text-light)]"
+      ]
+    },
+    "components\\sections\\JournalSection.tsx": {
+      "padding": [],
+      "margin": [
+        "mb-4",
+        "mb-6",
+        "m-0",
+        "mb-1"
+      ],
+      "gap": [
+        "gap-4",
+        "gap-1",
+        "gap-2"
+      ],
+      "fontSize": [
+        "text-[0.85rem]",
+        "text-xs"
+      ]
+    },
+    "components\\sections\\ServicesSection.tsx": {
+      "padding": [],
+      "margin": [
+        "mb-2"
+      ],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\sections\\SimpleHeroSection.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": [
+        "text-[var(--text-mulatama-mobile)]"
+      ]
+    },
+    "components\\sections\\StatsSection.tsx": {
+      "padding": [
+        "py-20",
+        "px-4"
+      ],
+      "margin": [
+        "mb-8",
+        "mx-auto",
+        "mx-auto"
+      ],
+      "gap": [
+        "gap-x-3",
+        "gap-y-4"
+      ],
+      "fontSize": []
+    },
+    "components\\sections\\WalkingBannerSection.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\sections\\WorksSection.tsx": {
+      "padding": [
+        "pb-element-lg",
+        "pt-element-md"
+      ],
+      "margin": [
+        "mb-0",
+        "my-4"
+      ],
+      "gap": [
+        "gap-element-sm"
+      ],
+      "fontSize": [
+        "text-[var(--color-text-light)]",
+        "text-sm"
+      ]
+    },
+    "components\\ui\\AnimatedText.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\ui\\BitmapAsterisk.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": []
+    },
+    "components\\ui\\Logo.tsx": {
+      "padding": [],
+      "margin": [],
+      "gap": [],
+      "fontSize": [
+        "text-[0.4em]"
+      ]
+    }
+  }
+}

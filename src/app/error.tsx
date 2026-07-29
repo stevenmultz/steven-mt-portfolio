@@ -16,7 +16,7 @@ export default function Error({
 
   return (
     <div className="container section flex flex-col items-center justify-center min-h-[60dvh] text-center">
-      <h2 className="text-5xl mb-4">Something went wrong!</h2>
+      <h2 className="type-title mb-4">Something went wrong!</h2>
       <p className="text-[var(--color-text-light)] mb-8">We encountered an unexpected error while rendering this page.</p>
       <div className="flex gap-4">
         <button

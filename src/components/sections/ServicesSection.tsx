@@ -12,28 +12,28 @@ if (typeof window !== 'undefined') {
 const ROADMAP_DATA = [
   { 
     id: "01",
-    title: "Web Strategy & Architecture", 
-    desc: "Laying the First Steps"
+    title: "Planning & Strategy", 
+    desc: "Laying the First Steps. Mapping out goals, structure, and content before development begins."
   },
   { 
     id: "02",
     title: "UI/UX Design", 
-    desc: "Shaping the Experience"
+    desc: "Shaping the Experience. Designing interfaces that are clear, intuitive, and easy to use."
   },
   { 
     id: "03",
     title: "Web Development", 
-    desc: "Building the Vehicle"
+    desc: "Building the Vehicle. Turning designs into a working, reliable website."
   },
   { 
     id: "04",
-    title: "Deployment & DevOps", 
-    desc: "Preparing the Road Ahead"
+    title: "Deployment & Launch", 
+    desc: "Preparing the Road Ahead. Getting everything tested, live, and ready for your users."
   },
   { 
     id: "05",
-    title: "Maintenance & Analytics", 
-    desc: "Staying by Your Side"
+    title: "Support & Maintenance", 
+    desc: "Staying by Your Side. Helping with updates and fixes after launch."
   }
 ];
 
@@ -140,7 +140,7 @@ export default function ServicesSection() {
           <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
         </div>
         <h2 className="hs-intro-title type-heading-md works-title-anim services-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
-          <AnimatedText text="How We Carry Your Journey Forward" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+          <AnimatedText text="Every Step, Together" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
         {/* Roadmap Map Layout */}
@@ -154,9 +154,8 @@ export default function ServicesSection() {
               <div className="roadmap-dot"></div>
               
               <div className="roadmap-content">
-                <div className="roadmap-step-num">{item.id}</div>
                 <h3 className="roadmap-title">
-                  <AnimatedText text={item.title} as="span" splitType="chars" colorfulAppearance={true} duration={0.6} stagger={0.015} />
+                  <AnimatedText text={`${item.id}. ${item.title}`} as="span" splitType="chars" colorfulAppearance={true} duration={0.6} stagger={0.015} />
                 </h3>
                 <p className="roadmap-desc">{item.desc}</p>
               </div>

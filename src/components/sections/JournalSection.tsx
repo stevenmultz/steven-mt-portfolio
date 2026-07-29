@@ -193,31 +193,31 @@ export default function JournalSection() {
           
           <div className="flex flex-col gap-4 mb-6 w-full">
             <h2 className="hs-intro-title type-heading-md ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
-              <AnimatedText text="What the Developer's Been Learning" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+              <AnimatedText text="Notes From Our Road" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
             <div className="ff-desc-anim hidden md:flex items-center justify-between w-full">
-              <span className="text-[0.85rem] tracking-[0.05em] select-none flex items-center gap-[0.4rem] font-[family-name:var(--font-body)]">
+              <span className="type-caption flex items-center gap-[0.4rem] select-none">
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
                 <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}</strong>
                 <span style={{ opacity: 0.5 }}>of</span>
                 <strong style={{ color: '#fff' }}>{FEATURES_LIST.length} items</strong>
               </span>
-              <div className="flex gap-1">
+              <div className="flex gap-1 relative z-20">
                 <button 
                   onClick={handlePrev} 
                   disabled={currentIndex === 0}
-                  className={`carousel-arrow ${currentIndex === 0 ? 'disabled' : ''}`}
+                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-80 ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+                  style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
                   aria-label="Previous item"
-                  style={{ width: 'auto', padding: '0 0.5rem', fontSize: 'var(--font-size-h6-desktop)', fontFamily: 'var(--font-heading)', letterSpacing: '0.05em' }}
                 >
                   Prev.
                 </button>
                 <button 
                   onClick={handleNext} 
                   disabled={currentIndex === maxIndex}
-                  className="opacity-50 text-white truncate font-heading text-h6"
-                  style={{ width: 'auto', padding: '0 0.5rem', letterSpacing: '0.05em' }}
+                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-80 ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+                  style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
                 >
                   Next
                 </button>
@@ -275,8 +275,8 @@ export default function JournalSection() {
                   <div className="ff-text-content">
                     <div className="flex justify-between items-baseline w-full mb-1">
                       <h3 className="ff-item-title">{item.title}</h3>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs opacity-60 font-body">{item.date}</span>
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="opacity-60 type-caption">{item.date}</span>
                       </div>
                     </div>
                     <div className="flex flex-col items-start">
@@ -290,11 +290,12 @@ export default function JournalSection() {
                       </p>
                       <button 
                         onClick={(e) => toggleExpand(idx, e)}
+                        className="type-caption hover:opacity-100 transition-opacity"
                         style={{ 
                           background: 'none', border: 'none', color: '#fff', 
-                          opacity: 0.7, padding: 0, marginTop: '0.5rem', 
-                          cursor: 'pointer', textDecoration: 'underline', 
-                          fontSize: '0.8rem' 
+                          opacity: 0.7, padding: '0.25rem 0', marginTop: '0.5rem', 
+                          cursor: 'pointer',
+                          position: 'relative', zIndex: 20
                         }}
                       >
                         {expandedItems.has(idx) ? 'Read Less' : 'Read More'}

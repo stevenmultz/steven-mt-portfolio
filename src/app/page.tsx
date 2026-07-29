@@ -7,11 +7,11 @@ import dynamic from 'next/dynamic';
 
 const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHeroSection'), { ssr: false });
 const AboutSection = dynamic(() => import('@/components/sections/AboutSection'), { ssr: false });
+const StatsSection = dynamic(() => import('@/components/sections/StatsSection'), { ssr: false });
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
 const JournalSection = dynamic(() => import('@/components/sections/JournalSection'), { ssr: false });
 const ContactSection = dynamic(() => import('@/components/sections/ContactSection'), { ssr: false });
-const WalkingBannerSection = dynamic(() => import('@/components/sections/WalkingBannerSection'), { ssr: false });
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
 import './home.css';
@@ -36,10 +36,10 @@ export default function Home() {
       <HorseAsciiBackground />
       <SimpleHeroSection />
       <AboutSection />
+      <StatsSection />
       <ServicesSection />
       <WorksSection />
       <JournalSection />
-      <WalkingBannerSection />
       <ContactSection />
     </div>
   );

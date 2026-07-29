@@ -16,7 +16,7 @@
 
 .contact-headline {
   font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: var(--text-heading-2);
   font-weight: 500;
   color: white;
   line-height: 1.2;
@@ -43,17 +43,11 @@
 
 /* --- Contact Area --- */
 .contact-minimal-container {
-  display: grid;
-  grid-template-columns: minmax(250px, 1fr) 2fr;
-  gap: var(--spacing-6);
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
   padding: var(--spacing-6) 0;
-}
-
-@media (max-width: 768px) {
-  .contact-minimal-container {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-4);
-  }
 }
 
 /* --- CRT Glitch Effect --- */

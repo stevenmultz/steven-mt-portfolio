@@ -43,8 +43,8 @@ export default function AboutSection() {
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 80%',
-          end: 'bottom 50%',
+          start: 'top 20%', // Starts even later (when top hits 20% of viewport)
+          end: 'bottom 70%', // Finishes faster (when bottom hits 70% of viewport)
           scrub: true, // Switched to true (native scrub) instead of 1 second lag for better mobile performance
         }
       });
@@ -80,7 +80,7 @@ export default function AboutSection() {
             <AnimatedText text="About" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
           </div>
           <h2 className="hs-intro-title type-heading-md works-title-anim about-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
-            <AnimatedText text="Where It Begins" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+            <AnimatedText text="Where the Journey Begins" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
         </div>
 
@@ -92,8 +92,7 @@ export default function AboutSection() {
           <div className="flex w-full justify-start">
             <p 
               ref={textRef1}
-              className={`font-normal leading-[1.1] tracking-tight text-white text-left md:pr-[2%] w-full font-body`}
-              style={{ fontSize: 'clamp(1rem, 1.5vw, 1.5rem)' }}
+              className={`font-normal leading-[1.1] tracking-tight text-white text-left md:pr-[2%] w-full type-body`}
             >
               <SplitWords>
                 A newly born digital studio, here to walk alongside every brand daring to dream further in the digital world. We grow from a simple belief: that a strong beginning determines how far a journey can go.
@@ -104,11 +103,10 @@ export default function AboutSection() {
           <div className="flex w-full justify-end">
             <p 
               ref={textRef2}
-              className={`font-normal leading-[1.1] tracking-tight text-white text-right md:pl-[2%] w-full font-body`}
-              style={{ fontSize: 'clamp(1rem, 1.5vw, 1.5rem)' }}
+              className={`font-normal leading-[1.1] tracking-tight text-white text-right md:pl-[2%] w-full type-body`}
             >
               <SplitWords>
-                From this belief, the name Mulatama was formed — <i className="font-serif italic text-white/70">Mula</i>, meaning beginning, shining like a sun that never tires of rising to bring new hope, and embodied too in the mule, a sturdy horse that faithfully carries its burden no matter how far the road stretches. <i className="font-serif italic text-white/70">Tama</i> means primary, the first. Together, they form one meaning: a powerful beginning, a trusted vehicle ready to carry our clients' digital journey across any distance.
+                From this belief, the name Mulatama was formed. <i className="font-serif italic text-white/70">Mula</i> takes its spirit from the mule — dependable and unwavering, carrying its load faithfully through any terrain. <i className="font-serif italic text-white/70">Tama</i> comes from utama, meaning primary, the first, embodied in the sun rising each morning, a symbol of new hope that never tires of shining. Together, they form one meaning: a powerful beginning, a trusted vehicle ready to carry our clients' digital journey across any distance.
               </SplitWords>
             </p>
           </div>

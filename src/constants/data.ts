@@ -9,15 +9,15 @@ export const WORKS_DATA = [
     logoSize: 60,
     invertLogo: false,
     category: "Architecture & Interior Design",
-    services: ["Tech Strategy", "Web Development", "Deployment & QA"],
+    services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
     tech: ["Next.js", "Vercel", "Supabase"],
     credits: [
-      { key: "UI/UX Design", value: "Jeremy Aditya" },
-      { key: "Website Develop", value: "Steven Mulya" },
-      { key: "Project Manager", value: "Steven Mulya and Jeremy Aditya" },
+      { key: "Design by", value: "Jeremy Aditya" },
+      { key: "Development by", value: "Steven Mulya" },
+      { key: "Managed by", value: "Steven Mulya and Jeremy Aditya" },
       { key: "Tech Stack", value: "Next.js, Vercel, Supabase" }
     ],
-    description: "A sleek, high-performance portfolio website built for a premium Indonesian architecture and interior design firm, featuring a custom admin panel.",
+    description: "Built a portfolio website with a custom admin panel that lets the client add new projects and edit each work's layout freely, not just fill in data. The result: a flexible system the client can grow on their own, and one they were genuinely happy with.",
     link: "https://www.andrewgohte.com/",
     video: "/video-gohte-crt.mp4"
   },
@@ -29,15 +29,15 @@ export const WORKS_DATA = [
     logoSize: 60,
     invertLogo: false,
     category: "Body & Essential Oils",
-    services: ["Web Development", "Deployment & QA"],
+    services: ["Web Development", "Deployment & Launch"],
     tech: ["WordPress", "WooCommerce"],
     credits: [
-      { key: "UI/UX Design", value: "Davinc Studio" },
-      { key: "Website Develop", value: "Steven Mulya" },
-      { key: "Project Manager", value: "Davinc Studio" },
+      { key: "Design by", value: "Davinc Studio" },
+      { key: "Development by", value: "Steven Mulya" },
+      { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "WordPress, WooCommerce" }
     ],
-    description: "A responsive, visually striking WordPress website developed for a Malaysian body oil brand, translating high-fidelity UI/UX designs into a premium digital storefront.",
+    description: "Developed on WordPress to match an existing Figma design with high fidelity, hand-coding custom layouts in PHP, CSS, and JS wherever the drag-and-builder fell short, while carefully preserving WooCommerce functionality underneath. The client was pleased with the result — and has since seen inquiries coming in from overseas.",
     link: "https://daune.my/",
     video: "/video-daune-crt.mp4"
   },
@@ -49,15 +49,15 @@ export const WORKS_DATA = [
     logoSize: 40,
     invertLogo: false,
     category: "Construction Materials Distribution",
-    services: ["Tech Strategy", "Web Development", "Deployment & QA"],
+    services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
     tech: ["Laravel", "PHP", "React", "TypeScript", "MySQL"],
     credits: [
-      { key: "UI/UX Design", value: "Airyne Liu" },
-      { key: "Website Develop", value: "Steven Mulya" },
-      { key: "Project Manager", value: "Steven Mulya" },
+      { key: "Design by", value: "Airyne Liu" },
+      { key: "Development by", value: "Steven Mulya" },
+      { key: "Managed by", value: "Steven Mulya" },
       { key: "Tech Stack", value: "Laravel, PHP, React, TypeScript, MySQL" }
     ],
-    description: "A comprehensive enterprise platform for an industrial steel company, equipped with a custom design system, an advanced admin suite, and robust supply chain integration features.",
+    description: "Built a semi-e-commerce site tailored to how the client actually sells — no fixed prices or online payment, since pricing and freight vary per deal, with every checkout routed straight to WhatsApp instead of a payment gateway. Also built a full admin system covering FAQs, blog, product catalog, customer data, and order tracking.",
     link: "https://hutamamajusukses.com/",
     video: "/video-hms-crt.mp4"
   },
@@ -69,15 +69,15 @@ export const WORKS_DATA = [
     logoSize: 60,
     invertLogo: false,
     category: "Trust & Financial Services",
-    services: ["Web Development", "Deployment & QA"],
+    services: ["Web Development", "Deployment & Launch"],
     tech: ["Wix"],
     credits: [
-      { key: "UI/UX Design", value: "Davinc Studio" },
-      { key: "Website Develop", value: "Steven Mulya" },
-      { key: "Project Manager", value: "Davinc Studio" },
+      { key: "Design by", value: "Davinc Studio" },
+      { key: "Development by", value: "Steven Mulya" },
+      { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "Wix" }
     ],
-    description: "Professional and trusted trustee services.",
+    description: "Developed on Wix from an existing design under a tight timeline. Delivered on schedule, and the client was happy with the result.",
     link: "https://www.assurenextrustee.com/",
     video: "/video-assurenex-crt.mp4"
   },
@@ -89,15 +89,15 @@ export const WORKS_DATA = [
     logoSize: 60,
     invertLogo: false, 
     category: "Fashion Consultant",
-    services: ["Web Development", "Deployment & QA"],
+    services: ["Web Development", "Deployment & Launch"],
     tech: ["Astro", "React", "Node.js", "Vercel", "Supabase"],
     credits: [
-      { key: "UI/UX Design", value: "Dama Studio" },
-      { key: "Website Develop", value: "Steven Mulya" },
-      { key: "Project Manager", value: "Efata Solutions" },
+      { key: "Design by", value: "Dama Studio" },
+      { key: "Development by", value: "Steven Mulya" },
+      { key: "Managed by", value: "Efata Solutions" },
       { key: "Tech Stack", value: "Astro, React, Node.js, Vercel, Supabase" }
     ],
-    description: "Digital presence and portfolio for an Indonesian fashion consultant.",
+    description: "Built a portfolio and blog website with an admin panel for managing work entries, blog posts, FAQs, and contact information — giving the client full control to keep the site updated without outside help.",
     link: "https://www.damastudio.id/",
     video: "/video-dama-crt.mp4"
   }

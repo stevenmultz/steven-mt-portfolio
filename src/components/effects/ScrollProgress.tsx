@@ -153,7 +153,7 @@ export default function ScrollProgress() {
                   left: percentage === 0 ? '0' : (percentage === 100 ? 'auto' : '50%'),
                   right: percentage === 100 ? '0' : 'auto',
                   transform: (percentage === 0 || percentage === 100) ? 'translateX(0)' : 'translateX(-50%)',
-                  fontSize: '8px',
+                  fontSize: 'var(--text-nav-caption)',
                   fontFamily: 'var(--font-body)',
                   color: 'rgba(255,255,255,0.7)', // Default dim color
                   letterSpacing: '0.05em',
