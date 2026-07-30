@@ -18,6 +18,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     window.scrollTo(0, 0);
 
+    // KILL-SWITCH: Do not initialize Lenis on mobile devices. Let the native OS scroll handle it 100%.
+    if (window.innerWidth <= 991) {
+      return;
+    }
+
     // Adjusting parameters for a slower, more buttery global scroll experience
     const lenis = new Lenis({
       duration: 2.0, // Increased duration for a slower, smoother settling effect (was 1.2)

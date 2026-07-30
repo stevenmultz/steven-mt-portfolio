@@ -60,7 +60,7 @@ export default function ServicesSection() {
           trigger: roadmapContainer,
           start: 'top 30%',
           end: 'bottom 70%',
-          scrub: true
+          scrub: 1
         }
       });
 
@@ -100,7 +100,7 @@ export default function ServicesSection() {
             trigger: node,
             start: 'top 65%',
             end: 'top 35%',
-            scrub: true
+            scrub: 1
           }
         });
 
@@ -125,7 +125,7 @@ export default function ServicesSection() {
             trigger: node,
             start: 'top 65%',
             end: 'top 35%',
-            scrub: true
+            scrub: 1
           }
         });
       });

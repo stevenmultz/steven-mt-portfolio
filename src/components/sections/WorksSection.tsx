@@ -107,7 +107,7 @@ export default function WorksSection() {
           trigger: card,
           start: "top bottom",
           end: "top top",
-          scrub: true
+          scrub: 1
         }
       });
       
@@ -125,7 +125,7 @@ export default function WorksSection() {
             trigger: containerRef.current,
             start: "bottom bottom", 
             end: "bottom top",      
-            scrub: true,
+            scrub: 1,
           }
         });
         

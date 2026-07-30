@@ -26,7 +26,7 @@ export default function StatsSection() {
           trigger: containerRef.current,
           start: 'top 85%',
           end: 'center center',
-          scrub: true
+          scrub: 1
         }
       }
     );

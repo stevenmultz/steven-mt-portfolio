@@ -45,7 +45,7 @@ export default function AboutSection() {
           trigger: containerRef.current,
           start: 'top 20%', // Starts even later (when top hits 20% of viewport)
           end: 'bottom 70%', // Finishes faster (when bottom hits 70% of viewport)
-          scrub: true, // Switched to true (native scrub) instead of 1 second lag for better mobile performance
+          scrub: 1, // Smoothing added back to reduce mobile CPU overload
         }
       });
     }
