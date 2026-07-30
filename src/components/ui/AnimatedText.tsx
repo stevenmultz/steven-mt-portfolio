@@ -57,12 +57,13 @@ export default function AnimatedText({
           toggleActions: toggleActions,
           onEnter: () => {
             if (colorfulAppearance) {
+              const isMobileCheck = window.innerWidth <= 768;
               const colors = ['#ffffff', '#cccccc', '#999999', '#666666'];
               elements.forEach((el, i) => {
                 const color = colors[i % 4];
                 gsap.to(el, {
                   color: color,
-                  textShadow: `0 10px 20px ${color}80`,
+                  textShadow: isMobileCheck ? 'none' : `0 10px 20px ${color}80`,
                   duration: 0.4,
                   delay: delay + (i * stagger),
                 });
@@ -83,11 +84,14 @@ export default function AnimatedText({
 
   // Simple split implementation since we can't guarantee GSAP SplitText is available
   const renderSplit = () => {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    const effectiveSplitType = isMobile && splitType === 'chars' ? 'words' : splitType;
+
     const handleToggle = (e: React.MouseEvent<HTMLSpanElement>) => {
       e.currentTarget.classList.toggle('active-color');
     };
 
-    if (splitType === 'chars') {
+    if (effectiveSplitType === 'chars') {
       return text.split(' ').map((word, wordIndex, wordsArray) => (
         <React.Fragment key={`word-frag-${wordIndex}`}>
           <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
@@ -118,7 +122,7 @@ export default function AnimatedText({
       ));
     }
     
-    if (splitType === 'words') {
+    if (effectiveSplitType === 'words') {
       return text.split(' ').map((word, i) => (
         <span key={i} style={{ overflow: 'hidden', display: 'inline-block', marginRight: '0.25em' }}>
           <span className="animate-item" style={{ display: 'inline-block' }} onClick={handleToggle}>

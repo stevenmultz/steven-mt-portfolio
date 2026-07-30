@@ -32,7 +32,7 @@
 .sticky-cards-wrapper::after {
   content: "";
   display: block;
-  height: 50vh;
+  height: 50svh;
 }
 
 .sticky-card {
@@ -41,7 +41,7 @@
   width: 100%;
   height: 100svh;
   z-index: 10;
-  margin-bottom: 50vh;
+  margin-bottom: 50svh;
   cursor: none;
   overflow: hidden;
 }

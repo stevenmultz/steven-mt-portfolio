@@ -41,7 +41,7 @@
   --text-display: clamp(4rem, 2rem + 8vw, 10rem);
   --text-hero: clamp(2rem, 1.5rem + 4vw, 6rem);
 
-  --spacing-section: clamp(10rem, 25dvh, 20rem);
+  --spacing-section: clamp(10rem, 25svh, 20rem);
   --spacing-element-lg: 12rem;
   --spacing-element-md: 6rem;
   --spacing-element-sm: 3rem;
@@ -82,7 +82,7 @@
   --spacing-24: 12rem;
   
   --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
-  --layout-padding-y: clamp(10rem, 25dvh, 20rem);
+  --layout-padding-y: clamp(10rem, 25svh, 20rem);
 
   --font-body: var(--font-lora), serif;
   --font-heading: 'Switzer', sans-serif;
@@ -152,7 +152,7 @@ a {
 
 @media (max-width: 768px) {
   :root {
-    --layout-padding-y: clamp(4rem, 15dvh, 8rem);
+    --layout-padding-y: clamp(4rem, 15svh, 8rem);
     --spacing-element-lg: 6rem;
     --spacing-element-md: 3rem;
     --spacing-element-sm: 1.5rem;
