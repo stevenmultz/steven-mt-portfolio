@@ -15,12 +15,10 @@ if (typeof window !== 'undefined') {
 
 export default function JournalSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(4);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
 
   const toggleExpand = (idx: number, e: React.MouseEvent) => {
     e.preventDefault();
@@ -125,61 +123,27 @@ export default function JournalSection() {
   const maxIndex = Math.max(0, FEATURES_LIST.length - itemsPerView);
 
   const handlePrev = () => {
-    setCurrentIndex(prev => Math.max(0, prev - 1));
+    if (!viewportRef.current) return;
+    const itemWidth = viewportRef.current.querySelector('.ff-item-wrapper')?.clientWidth || 300;
+    const gap = window.innerWidth <= 767 ? 16 : 32; 
+    viewportRef.current.scrollBy({ left: -(itemWidth + gap), behavior: 'smooth' });
   };
 
   const handleNext = () => {
-    setCurrentIndex(prev => Math.min(maxIndex, prev + 1));
+    if (!viewportRef.current) return;
+    const itemWidth = viewportRef.current.querySelector('.ff-item-wrapper')?.clientWidth || 300;
+    const gap = window.innerWidth <= 767 ? 16 : 32;
+    viewportRef.current.scrollBy({ left: (itemWidth + gap), behavior: 'smooth' });
   };
 
-  const minSwipeDistance = 50;
-
-  const onTouchStart = (e: React.TouchEvent | React.MouseEvent) => {
-    setTouchEnd(null);
-    if ('touches' in e) {
-      setTouchStart(e.targetTouches[0].clientX);
-    } else {
-      setTouchStart((e as React.MouseEvent).clientX);
-      setIsDragging(true);
-    }
-  };
-
-  const onTouchMove = (e: React.TouchEvent | React.MouseEvent) => {
-    if (!touchStart) return;
-    if ('touches' in e) {
-      setTouchEnd(e.targetTouches[0].clientX);
-    } else if (isDragging) {
-      setTouchEnd((e as React.MouseEvent).clientX);
-    }
-  };
-
-  const onTouchEnd = () => {
-    setIsDragging(false);
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    
-    if (distance > minSwipeDistance) handleNext();
-    if (distance < -minSwipeDistance) handlePrev();
-    
-    setTouchStart(null);
-    setTouchEnd(null);
-  };
-
-  const lastWheelTime = useRef<number>(0);
-  const onWheel = (e: React.WheelEvent) => {
-    // Only trigger if scrolling horizontally more than vertically
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-      const now = Date.now();
-      // Cooldown of 400ms to prevent trackpad from flying through all items at once
-      if (now - lastWheelTime.current > 400) {
-        if (e.deltaX > 20) {
-          handleNext();
-          lastWheelTime.current = now;
-        } else if (e.deltaX < -20) {
-          handlePrev();
-          lastWheelTime.current = now;
-        }
-      }
+  const onScroll = () => {
+    if (!viewportRef.current) return;
+    const scrollLeft = viewportRef.current.scrollLeft;
+    const itemWidth = viewportRef.current.querySelector('.ff-item-wrapper')?.clientWidth || 300;
+    const gap = window.innerWidth <= 767 ? 16 : 32;
+    const newIndex = Math.round(scrollLeft / (itemWidth + gap));
+    if (newIndex !== currentIndex) {
+      setCurrentIndex(newIndex);
     }
   };
 
@@ -192,7 +156,7 @@ export default function JournalSection() {
           </div>
           
           <div className="flex flex-col gap-4 mb-6 w-full">
-            <h2 className="hs-intro-title type-heading-md ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
+            <h2 className="hs-intro-title ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
               <AnimatedText text="Notes From Our Road" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
@@ -207,7 +171,7 @@ export default function JournalSection() {
                 <button 
                   onClick={handlePrev} 
                   disabled={currentIndex === 0}
-                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-80 ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-100 hover:underline underline-offset-[4px] ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
                   style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
                   aria-label="Previous item"
                 >
@@ -216,7 +180,7 @@ export default function JournalSection() {
                 <button 
                   onClick={handleNext} 
                   disabled={currentIndex === maxIndex}
-                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-80 ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-100 hover:underline underline-offset-[4px] ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
                   style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
                 >
                   Next
@@ -228,9 +192,10 @@ export default function JournalSection() {
 
         <div 
           className="ff-carousel-viewport"
-          onWheel={onWheel}
+          ref={viewportRef}
+          onScroll={onScroll}
         >
-          <div className="ff-carousel-track" style={{ transform: `translateX(calc(${currentIndex} * -1 * (var(--slide-width) + 2rem)))` }}>
+          <div className="ff-carousel-track">
             {FEATURES_LIST.map((item, idx) => {
               const content = (
                 <>
@@ -290,7 +255,7 @@ export default function JournalSection() {
                       </p>
                       <button 
                         onClick={(e) => toggleExpand(idx, e)}
-                        className="type-caption hover:opacity-100 transition-opacity"
+                        className="type-caption hover:opacity-100 hover:underline underline-offset-[4px] transition-all"
                         style={{ 
                           background: 'none', border: 'none', color: '#fff', 
                           opacity: 0.7, padding: '0.25rem 0', marginTop: '0.5rem', 

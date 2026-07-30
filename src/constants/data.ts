@@ -17,7 +17,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Steven Mulya and Jeremy Aditya" },
       { key: "Tech Stack", value: "Next.js, Vercel, Supabase" }
     ],
-    description: "Built a portfolio website with a custom admin panel that lets the client add new projects and edit each work's layout freely, not just fill in data. The result: a flexible system the client can grow on their own, and one they were genuinely happy with.",
+    description: "A portfolio website with a custom admin panel that lets the client freely manage projects and layouts, not just fill in data. The result: a flexible system the client can keep growing on their own.",
     link: "https://www.andrewgohte.com/",
     video: "/video-gohte-crt.mp4"
   },
@@ -37,7 +37,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "WordPress, WooCommerce" }
     ],
-    description: "Developed on WordPress to match an existing Figma design with high fidelity, hand-coding custom layouts in PHP, CSS, and JS wherever the drag-and-builder fell short, while carefully preserving WooCommerce functionality underneath. The client was pleased with the result — and has since seen inquiries coming in from overseas.",
+    description: "WordPress hand-built to match an existing Figma design with high fidelity, while keeping WooCommerce fully functional underneath. Since launch, inquiries have started coming in from overseas.",
     link: "https://daune.my/",
     video: "/video-daune-crt.mp4"
   },
@@ -57,7 +57,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Steven Mulya" },
       { key: "Tech Stack", value: "Laravel, PHP, React, TypeScript, MySQL" }
     ],
-    description: "Built a semi-e-commerce site tailored to how the client actually sells — no fixed prices or online payment, since pricing and freight vary per deal, with every checkout routed straight to WhatsApp instead of a payment gateway. Also built a full admin system covering FAQs, blog, product catalog, customer data, and order tracking.",
+    description: "A semi-e-commerce site tailored to how the client actually sells: no fixed prices, checkout routed straight to WhatsApp. Backed by a full admin system for blog, catalog, and order tracking.",
     link: "https://hutamamajusukses.com/",
     video: "/video-hms-crt.mp4"
   },
@@ -77,7 +77,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "Wix" }
     ],
-    description: "Developed on Wix from an existing design under a tight timeline. Delivered on schedule, and the client was happy with the result.",
+    description: "A Wix website built from an existing design under a tight timeline. Delivered on schedule, with the client happy with the result.",
     link: "https://www.assurenextrustee.com/",
     video: "/video-assurenex-crt.mp4"
   },
@@ -97,7 +97,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Efata Solutions" },
       { key: "Tech Stack", value: "Astro, React, Node.js, Vercel, Supabase" }
     ],
-    description: "Built a portfolio and blog website with an admin panel for managing work entries, blog posts, FAQs, and contact information — giving the client full control to keep the site updated without outside help.",
+    description: "A portfolio and blog site with an admin panel for managing work, posts, and FAQs. The client can now update everything on their own, no outside help needed.",
     link: "https://www.damastudio.id/",
     video: "/video-dama-crt.mp4"
   }

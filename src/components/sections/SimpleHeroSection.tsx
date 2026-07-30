@@ -81,13 +81,13 @@ export default function SimpleHeroSection() {
         <span 
           className="absolute font-light tracking-normal italic font-body"
           style={{
-            fontSize: '0.25em',
-            bottom: '-0.1em',
+            fontSize: 'var(--text-body-2)',
+            bottom: '-0.2rem',
             left: '0.05em',
             color: 'rgba(255,255,255,0.7)'
           }}
         >
-          digital-studio@2026
+          a portfolio by Steven Mulya
         </span>
       </h1>
     </div>

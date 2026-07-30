@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
+import AnimatedText from '../ui/AnimatedText';
 import './ContactSection.css';
 
 if (typeof window !== 'undefined') {
@@ -16,11 +17,14 @@ if (typeof window !== 'undefined') {
 export default function ContactSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState('');
-  const imageContainerRef = useRef<HTMLDivElement>(null);
-  const contactImageRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     if (!sectionRef.current) return;
+
+    gsap.fromTo('.contact-label-anim', 
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' } }
+    );
   }, { scope: sectionRef });
 
   return (
@@ -32,10 +36,12 @@ export default function ContactSection() {
           
           {/* Contact Header */}
           <div className="text-center w-full mb-[clamp(1.5rem,5vw,4rem)] flex flex-col items-center">
-            <div className="mb-[clamp(0.5rem,2vw,1rem)]">
-              <span className="type-label text-[var(--color-text-light)]">Contact</span>
+            <div className="contact-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
+              <AnimatedText text="Contact" as="span" className="type-label text-[var(--color-text-light)]" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
             </div>
-            <h2 className="type-title text-[var(--color-text)] mb-[var(--spacing-4)] m-0" style={{ textTransform: 'none' }}>Let&apos;s Walk the Next Mile Together</h2>
+            <h2 className="hs-intro-title mb-[var(--spacing-4)] text-white overflow-hidden m-0" style={{ textTransform: 'none' }}>
+              <AnimatedText text="Let's Walk the Next Mile Together" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+            </h2>
           </div>
 
           {/* Minimalist Contact Area (1 Column) */}
@@ -47,64 +53,21 @@ export default function ContactSection() {
               {/* Message Textarea */}
               <div className="relative">
                 <textarea 
-                  className="font-body"
+                  className="font-body contact-textarea"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Hello Mulatama, let's talk about..."
                   rows={7}
-                  style={{
-                    width: '100%',
-                    backgroundColor: 'var(--color-background-secondary)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: 'var(--spacing-4)',
-                    color: 'var(--color-text)',
-                    fontSize: 'var(--text-body-2)',
-                    resize: 'none',
-                    outline: 'none',
-                    transition: 'border-color 0.2s ease',
-                    lineHeight: '1.6'
-                  }}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = 'var(--color-text)';
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = 'var(--color-border)';
-                  }}
                 ></textarea>
               </div>
               
               {/* Send Actions (Minimalist) */}
               <div className="flex gap-[var(--spacing-4)] flex-wrap">
                 <button 
-                  className="font-heading"
+                  className="font-heading contact-btn contact-btn-primary"
                   onClick={() => {
                     if(!message.trim()) return alert('Please enter a message first!');
                     window.open(`https://wa.me/6287773298907?text=${encodeURIComponent(message)}`, '_blank');
-                  }}
-                  style={{ 
-                    flex: '1 1 auto',
-                    padding: 'var(--spacing-3) var(--spacing-5)', 
-                    borderRadius: 'var(--radius-sm)', 
-                    cursor: 'pointer', 
-                    fontSize: 'var(--text-body-2)', 
-                    fontWeight: 500, 
-                    backgroundColor: 'var(--color-text)', 
-                    color: 'var(--color-bg)',
-                    border: '1px solid var(--color-text)',
-                    transition: 'all 0.2s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 'var(--spacing-2)'
-                  }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = 'var(--color-text)';
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--color-text)';
-                    e.currentTarget.style.color = 'var(--color-bg)';
                   }}
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -114,34 +77,10 @@ export default function ContactSection() {
                 </button>
 
                 <button 
-                  className="font-heading"
+                  className="font-heading contact-btn contact-btn-secondary"
                   onClick={() => {
                     if(!message.trim()) return alert('Please enter a message first!');
                     window.open(`mailto:stevenmulya@gmail.com?subject=Inquiry from Portfolio&body=${encodeURIComponent(message)}`, '_blank');
-                  }}
-                  style={{ 
-                    flex: '1 1 auto',
-                    padding: 'var(--spacing-3) var(--spacing-5)', 
-                    borderRadius: 'var(--radius-sm)', 
-                    border: '1px solid var(--color-border)', 
-                    cursor: 'pointer', 
-                    fontSize: 'var(--text-body-2)', 
-                    fontWeight: 500, 
-                    backgroundColor: 'transparent', 
-                    color: 'var(--color-text)',
-                    transition: 'all 0.2s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 'var(--spacing-2)'
-                  }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-text)';
-                    e.currentTarget.style.backgroundColor = 'var(--color-background-secondary)';
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-border)';
-                    e.currentTarget.style.backgroundColor = 'transparent';
                   }}
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

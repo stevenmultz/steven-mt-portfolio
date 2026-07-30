@@ -8,8 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  // Force native touch scroll events onto the main thread to prevent GSAP desync glitches on mobile
-  ScrollTrigger.normalizeScroll(true);
 }
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
@@ -28,8 +26,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.8, // Decreased to make each scroll wheel tick move less distance (slower feel)
-      syncTouch: true, // Enabled so mobile (iOS/Android) also gets this exact same smooth/slow physics
-      touchMultiplier: 1.5, // Slightly lower than default to make mobile swiping feel heavier/slower
+      syncTouch: false, // Disabled to let native OS physics handle mobile touch
+      touchMultiplier: 1.5, // Not heavily used when syncTouch is false, but kept for fallback
     });
 
     lenis.scrollTo(0, { immediate: true });

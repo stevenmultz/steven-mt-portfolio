@@ -185,9 +185,9 @@ export default function Navbar() {
               <span>based in</span>
               <span>Indonesia</span>
             </div>
-            <div className="header-info-block lowercase">
-              <a href="mailto:stevenmulya@gmail.com" className="hover:text-gray-100 no-underline text-inherit">stevenmulya@gmail.com</a>
-              <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="hover:text-gray-100 no-underline text-inherit">+6287773298907</a>
+            <div className="header-info-block uppercase">
+              <span>OPEN TO WORK</span>
+              <a href="mailto:stevenmulya@gmail.com" className="hover:text-gray-100 no-underline text-inherit">STEVENMULYA@GMAIL.COM</a>
             </div>
           </div>
         </div>

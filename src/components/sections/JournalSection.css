@@ -6,15 +6,23 @@
 
 .ff-carousel-viewport {
   width: 100%;
-  overflow: hidden;
   margin-top: 4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ff-carousel-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .ff-carousel-track {
   display: flex;
   gap: 2rem;
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
   --slide-width: calc(25% - 1.5rem); /* Desktop: 4 items */
+  padding-right: 2rem;
 }
 
 @media (max-width: 991px) {
@@ -25,19 +33,10 @@
 
 @media (max-width: 767px) {
   .ff-carousel-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
     padding-bottom: 1rem;
-    scrollbar-width: none; /* Hide scrollbar Firefox */
-  }
-  .ff-carousel-viewport::-webkit-scrollbar {
-    display: none; /* Hide scrollbar Chrome/Safari */
   }
   .ff-carousel-track {
     --slide-width: 85vw; /* Mobile: peek next item */
-    transform: none !important; /* Disable JS transform on mobile */
     gap: 1rem;
     padding-right: 15vw;
   }
@@ -52,6 +51,7 @@
   flex-direction: column;
   gap: 1.5rem;
   text-decoration: none;
+  scroll-snap-align: start;
 }
 
 .ff-image-col {
@@ -143,11 +143,11 @@
   background: rgba(0, 0, 0, 0.8);
   color: #fff;
   padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   border-radius: 4px;
   text-decoration: none;
   z-index: 4;
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   transition: all 0.3s ease;
   border: 1px solid rgba(255,255,255,0.2);
 }

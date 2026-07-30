@@ -79,7 +79,7 @@ export default function AboutSection() {
           <div className="section-header-top works-label-anim about-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
             <AnimatedText text="About" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
           </div>
-          <h2 className="hs-intro-title type-heading-md works-title-anim about-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
+          <h2 className="hs-intro-title works-title-anim about-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
             <AnimatedText text="Where the Journey Begins" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
           </h2>
         </div>

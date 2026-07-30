@@ -148,8 +148,9 @@ export default function WorksSection() {
         start: "top center",
         end: "bottom center",
         onEnter: () => {
+          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
-          if (vid) {
+          if (vid && typeof vid.play === 'function') {
             const playPromise = vid.play();
             if (playPromise !== undefined) {
               playPromise.then(() => {
@@ -161,15 +162,17 @@ export default function WorksSection() {
           }
         },
         onLeave: () => {
+          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
-          if (vid) {
+          if (vid && typeof vid.pause === 'function') {
             vid.pause();
             if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
           }
         },
         onEnterBack: () => {
+          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
-          if (vid) {
+          if (vid && typeof vid.play === 'function') {
             const playPromise = vid.play();
             if (playPromise !== undefined) {
               playPromise.then(() => {
@@ -181,8 +184,9 @@ export default function WorksSection() {
           }
         },
         onLeaveBack: () => {
+          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
-          if (vid) {
+          if (vid && typeof vid.pause === 'function') {
             vid.pause();
             if (placeholder) gsap.set(placeholder, { opacity: 0.1 });
           }
@@ -253,7 +257,7 @@ export default function WorksSection() {
               <AnimatedText text="Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
             )}
           </div>
-          <h2 className="hs-intro-title type-heading-md works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
+          <h2 className="hs-intro-title works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             {isMobile ? (
               <span>Miles We've Shared So Far</span>
             ) : (

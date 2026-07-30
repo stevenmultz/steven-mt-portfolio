@@ -50,85 +50,57 @@
   padding: var(--spacing-6) 0;
 }
 
-/* --- CRT Glitch Effect --- */
-.crt-glitch {
-  position: relative;
-  overflow: hidden;
+/* --- Contact Form Styles --- */
+.contact-textarea {
+  width: 100%;
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-4);
+  color: var(--color-text);
+  font-size: var(--text-body-2);
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease;
+  line-height: 1.6;
 }
 
-.crt-glitch::before {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.25) 50%
-  );
-  background-size: 100% 4px;
-  z-index: 10;
-  pointer-events: none;
+.contact-textarea:focus {
+  border-color: var(--color-text);
 }
 
-.crt-glitch::after {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: rgba(18, 16, 16, 0.1);
-  opacity: 0;
-  z-index: 10;
-  pointer-events: none;
-  animation: flicker 0.15s infinite;
+.contact-btn {
+  flex: 1 1 auto;
+  padding: var(--spacing-3) var(--spacing-5);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--text-body-2);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
 }
 
-.crt-image {
-  animation: rgb-shift 2s infinite alternate;
+.contact-btn-primary {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border: 1px solid var(--color-text);
 }
 
-@keyframes flicker {
-  0% { opacity: 0.05; }
-  50% { opacity: 0.1; }
-  100% { opacity: 0.02; }
+.contact-btn-primary:hover {
+  background-color: transparent;
+  color: var(--color-text);
 }
 
-@keyframes rgb-shift {
-  0% {
-    filter: drop-shadow(2px 0px 0px rgba(255, 0, 0, 0.5)) drop-shadow(-2px 0px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
-  20% {
-    filter: drop-shadow(0px 0px 0px rgba(255, 0, 0, 0.5)) drop-shadow(0px 0px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
-  40% {
-    filter: drop-shadow(-2px 2px 0px rgba(255, 0, 0, 0.5)) drop-shadow(2px -2px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
-  60% {
-    filter: drop-shadow(0px 0px 0px rgba(255, 0, 0, 0.5)) drop-shadow(0px 0px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
-  80% {
-    filter: drop-shadow(1px -1px 0px rgba(255, 0, 0, 0.5)) drop-shadow(-1px 1px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
-  100% {
-    filter: drop-shadow(0px 0px 0px rgba(255, 0, 0, 0.5)) drop-shadow(0px 0px 0px rgba(0, 0, 255, 0.5)) grayscale(100%) contrast(1.1);
-  }
+.contact-btn-secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
-@media (max-width: 768px) {
-  .crt-glitch::before,
-  .crt-glitch::after {
-    animation: none;
-    display: none;
-  }
-  
-  .crt-image {
-    animation: none;
-    filter: grayscale(100%);
-  }
+.contact-btn-secondary:hover {
+  border-color: var(--color-text);
+  background-color: var(--color-background-secondary);
 }
