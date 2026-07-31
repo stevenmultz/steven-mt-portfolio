@@ -8,7 +8,10 @@ interface TextLogoProps {
 }
 
 const TextLogo = forwardRef<HTMLElement, TextLogoProps>(
-  ({ className = '', as: Tag = 'h2' }, ref) => {
+  ({ className = '', as = 'h2' }, ref) => {
+    // Cast to any to prevent TS 'never' children error on dynamic tags
+    const Tag = as as any;
+    
     return (
       <Tag 
         ref={ref}
