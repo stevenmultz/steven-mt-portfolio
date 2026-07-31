@@ -39,7 +39,7 @@
   --text-heading-2: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
   --text-heading-1: clamp(2.5rem, 2rem + 3.5vw, 4rem);
   --text-display: clamp(4rem, 2rem + 8vw, 10rem);
-  --text-hero: clamp(2rem, 1.5rem + 4vw, 6rem);
+  --text-hero: clamp(3.5rem, 2rem + 6vw, 6rem);
 
   --spacing-section: clamp(10rem, 25svh, 20rem);
   --spacing-element-lg: 12rem;

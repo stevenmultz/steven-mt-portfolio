@@ -89,7 +89,7 @@
   left: -10%;
   width: 120%;
   height: 120%;
-  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0) 70%);
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -441,18 +441,24 @@
   .sticky-card-content {
     padding: 1.5rem;
     padding-bottom: 2rem;
+    justify-content: center;
+  }
+  
+  .sticky-overlay {
+    background: rgba(0, 0, 0, 0.75); /* Warna gelap merata di mobile karena teks di tengah layar */
   }
   
   .sticky-col-right {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
   }
+
   .sticky-tag {
     padding: 0.3rem 0.8rem;
   }
 }
 @media (max-width: 480px) {
   .sticky-col-right {
-    grid-template-columns: 1fr; /* Stack on very small devices */
+    grid-template-columns: repeat(2, 1fr); /* Memaksa tetap 2 kolom di layar terkecil */
   }
 }

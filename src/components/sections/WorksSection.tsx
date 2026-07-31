@@ -148,7 +148,6 @@ export default function WorksSection() {
         start: "top center",
         end: "bottom center",
         onEnter: () => {
-          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
           if (vid && typeof vid.play === 'function') {
             const playPromise = vid.play();
@@ -164,7 +163,6 @@ export default function WorksSection() {
           }
         },
         onLeave: () => {
-          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
           if (vid && typeof vid.pause === 'function') {
             vid.pause();
@@ -172,7 +170,6 @@ export default function WorksSection() {
           }
         },
         onEnterBack: () => {
-          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
           if (vid && typeof vid.play === 'function') {
             const playPromise = vid.play();
@@ -188,7 +185,6 @@ export default function WorksSection() {
           }
         },
         onLeaveBack: () => {
-          if (isMobileView) return;
           const vid = bgImage as HTMLVideoElement;
           if (vid && typeof vid.pause === 'function') {
             vid.pause();
@@ -294,18 +290,16 @@ export default function WorksSection() {
             <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }}></div>
 
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
-              {/* Only render video on desktop to save mobile memory/bandwidth */}
-              {!isMobile && (
-                <video 
-                  src={`${work.video}#t=0.001`}
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="sticky-image"
-                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-                />
-              )}
+              {/* Render video everywhere, but use preload="none" on mobile to save RAM until played */}
+              <video 
+                src={`${work.video}#t=0.001`}
+                loop
+                muted
+                playsInline
+                preload={isMobile ? "none" : "metadata"}
+                className="sticky-image"
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+              />
               
               {(!mounted || isMobile) && (
                 <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>

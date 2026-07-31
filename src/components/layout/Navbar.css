@@ -267,15 +267,32 @@ body.menu-is-open .global-clock {
 }
 
 @media (max-width: 768px) {
+  .mobile-menu-overlay {
+    overflow-y: hidden; /* Paksa agar tidak bisa di-scroll */
+  }
+
+  .mobile-menu-content {
+    justify-content: space-between;
+    padding-top: 6rem; /* Kurangi padding atas agar pas dengan tombol Close */
+    padding-bottom: 2rem;
+  }
+
   .menu-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-10);
-    padding-top: var(--spacing-20);
-    padding-bottom: var(--spacing-10);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Jarak antar seksi diperkecil */
+    padding-top: 0;
+    padding-bottom: 0;
+    flex: 1;
+    justify-content: center;
   }
   
   .mobile-nav-link {
-    font-size: var(--text-heading-2);
+    /* KITA OVERRIDE DI SINI KHUSUS MOBILE: 
+       Menggunakan ukuran fix 1.5rem atau berdasarkan tinggi layar (vh) 
+       agar dijamin muat di satu layar (menang atas global clamp) */
+    font-size: min(1.75rem, 4.5vh); 
+    line-height: 1;
   }
 }
 

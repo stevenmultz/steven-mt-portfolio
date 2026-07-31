@@ -293,7 +293,7 @@ export default function Navbar() {
           </div>
           
           {/* Big Logo in Menu */}
-          <div className="menu-section flex justify-start pb-8 md:pb-12" style={{ marginTop: 'clamp(4rem, 15vh, 12rem)' }}>
+          <div className="menu-section flex justify-start pb-8 md:pb-12 mt-auto">
             <TextLogo 
               as="h1"
               className="text-[length:var(--text-heading-1)]"
