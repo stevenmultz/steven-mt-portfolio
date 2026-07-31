@@ -13,12 +13,12 @@ const ROADMAP_DATA = [
   { 
     id: "01",
     title: "Planning & Strategy", 
-    desc: "Laying the First Steps. Mapping out goals, structure, and content before development begins."
+    desc: "Laying the First Steps. Mapping goals and structure before development begins."
   },
   { 
     id: "02",
     title: "UI/UX Design", 
-    desc: "Shaping the Experience. Designing interfaces that are clear, intuitive, and easy to use."
+    desc: "Shaping the Experience. Clear, intuitive interfaces designed to be easy to use."
   },
   { 
     id: "03",
@@ -28,12 +28,12 @@ const ROADMAP_DATA = [
   { 
     id: "04",
     title: "Deployment & Launch", 
-    desc: "Preparing the Road Ahead. Getting everything tested, live, and ready for your users."
+    desc: "Preparing the Road Ahead. Tested, live, and ready for your users."
   },
   { 
     id: "05",
     title: "Support & Maintenance", 
-    desc: "Staying by Your Side. Helping with updates and fixes after launch."
+    desc: "Staying by Your Side. Updates and fixes, whenever you need them."
   }
 ];
 

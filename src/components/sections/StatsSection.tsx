@@ -33,7 +33,7 @@ export default function StatsSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} className="w-full relative z-20 bg-transparent py-20 md:py-32 border-y border-white/5 mt-[-2rem] mb-8">
+    <section ref={containerRef} className="w-full relative z-20 bg-transparent border-y border-white/5" style={{ paddingTop: '30vh', paddingBottom: '30vh', marginTop: '10vh', marginBottom: '15vh' }}>
       <div className="container mx-auto px-4 flex justify-center items-center">
         <div ref={textRef} className="text-center w-full max-w-[1200px] mx-auto">
           <div className="font-heading text-white tracking-widest uppercase font-semibold leading-relaxed flex flex-wrap justify-center items-center gap-x-3 md:gap-x-6 gap-y-4" style={{ fontSize: 'var(--text-heading-3)' }}>

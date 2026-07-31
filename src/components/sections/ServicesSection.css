@@ -4,7 +4,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 0;
+  padding: 8rem 0; /* Memberi ruang di atas node pertama dan di bawah node terakhir agar garisnya lebih panjang */
 }
 
 /* The vertical line */
@@ -95,8 +95,7 @@
 
 /* Desktop layout: unified left-aligned (cleaner text) */
 @media (min-width: 992px) {
-  .roadmap-container {
-    padding: 6rem 0;
+  .services-inner {
   }
 
   .roadmap-line {

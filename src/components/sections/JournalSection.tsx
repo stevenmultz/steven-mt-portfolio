@@ -148,7 +148,7 @@ export default function JournalSection() {
   };
 
   return (
-    <section className="section free-features-section" id="features" ref={sectionRef}>
+    <section className="section free-features-section bg-black" id="features" ref={sectionRef}>
       <div className="container">
         <div className="services-header text-left flex flex-col">
           <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
@@ -167,12 +167,12 @@ export default function JournalSection() {
                 <span style={{ opacity: 0.5 }}>of</span>
                 <strong style={{ color: '#fff' }}>{FEATURES_LIST.length} items</strong>
               </span>
-              <div className="flex gap-1 relative z-20">
+              <div className="flex gap-4 relative z-20">
                 <button 
                   onClick={handlePrev} 
                   disabled={currentIndex === 0}
-                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-100 hover:underline underline-offset-[4px] ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
-                  style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
+                  className={`type-caption btn-link-hover whitespace-nowrap pb-1 ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
+                  style={{ width: 'auto', fontFamily: 'var(--font-heading)' }}
                   aria-label="Previous item"
                 >
                   Prev.
@@ -180,8 +180,8 @@ export default function JournalSection() {
                 <button 
                   onClick={handleNext} 
                   disabled={currentIndex === maxIndex}
-                  className={`type-caption transition-all whitespace-nowrap pb-1 hover:opacity-100 hover:underline underline-offset-[4px] ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
-                  style={{ width: 'auto', padding: '0 0.5rem', fontFamily: 'var(--font-heading)' }}
+                  className={`type-caption btn-link-hover whitespace-nowrap pb-1 ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
+                  style={{ width: 'auto', fontFamily: 'var(--font-heading)' }}
                 >
                   Next
                 </button>
@@ -255,11 +255,10 @@ export default function JournalSection() {
                       </p>
                       <button 
                         onClick={(e) => toggleExpand(idx, e)}
-                        className="type-caption hover:opacity-100 hover:underline underline-offset-[4px] transition-all"
+                        className="type-caption btn-link-hover"
                         style={{ 
                           background: 'none', border: 'none', color: '#fff', 
-                          opacity: 0.7, padding: '0.25rem 0', marginTop: '0.5rem', 
-                          cursor: 'pointer',
+                          padding: '0.25rem 0', marginTop: '0.5rem', 
                           position: 'relative', zIndex: 20
                         }}
                       >

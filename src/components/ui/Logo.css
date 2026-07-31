@@ -8,7 +8,7 @@
 }
 
 .logo-symbol {
-  font-size: 1.5rem;
+  font-size: var(--text-heading-3);
   color: inherit;
   display: inline-flex;
   align-items: center;
@@ -21,7 +21,7 @@
 
 .logo-text {
   font-family: var(--font-body);
-  font-size: 1.3rem;
+  font-size: var(--text-heading-4);
   font-weight: 400;
   letter-spacing: 0.05em;
   color: inherit;

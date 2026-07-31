@@ -156,14 +156,13 @@
   left: 0;
   width: 100%;
   height: 100dvh;
-  background-color: #050505;
+  background-color: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(0px); /* will be animated by GSAP */
   z-index: 90;
-  /* Blur dihapus untuk mobile performance */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 2rem;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
@@ -191,113 +190,93 @@ body.menu-is-open .global-clock {
 }
 
 .mobile-menu-content {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: min(1.5rem, 3dvh);
-  align-items: center;
-  text-align: center;
+  justify-content: flex-start;
+  padding-top: max(120px, 15vh);
+  padding-bottom: 2rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-8);
   width: 100%;
-  margin-top: 0;
 }
 
-.mobile-nav-link {
-  font-size: var(--text-heading-3);
-  font-weight: 800;
-  text-decoration: none;
-  color: white;
-  letter-spacing: -0.02em;
-  transition: color 0.3s ease;
+.menu-section {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: var(--spacing-4);
 }
 
-.nav-hover-icon {
+.menu-section-title {
+  color: var(--color-gray-400);
   font-size: var(--text-caption);
-  opacity: 0;
-  max-width: 0;
-  margin-right: 0;
-  overflow: hidden;
-  transform: translateX(-10px) rotate(-90deg);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: var(--font-heading);
+  margin-bottom: var(--spacing-2);
+}
+
+.menu-nav-links, .menu-contact-links, .menu-social-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
 }
 
 .mobile-nav-link {
-  transition: all 0.3s ease;
+  font-size: var(--text-heading-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.1;
+  display: inline-block;
+}
+
+.menu-sub-link {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-2);
+}
+
+.menu-sub-label {
+  font-size: var(--text-nav-caption);
+  color: var(--color-gray-300);
+  margin-bottom: 2px;
+}
+
+.menu-sub-value {
+  font-size: var(--text-body-1);
+  color: var(--color-text);
+}
+
+.menu-social-link {
+  font-size: var(--text-body-1);
+  color: var(--color-text);
+  transition: color 0.3s ease;
 }
 
 @media (hover: hover) {
-  .mobile-nav-link:hover {
-    color: #ccc;
-    text-decoration: underline;
-    background: transparent;
+  .menu-social-link:hover {
+    color: var(--color-gray-300);
   }
 }
 
-.mobile-nav-link:active {
-  color: #ccc;
-  text-decoration: underline;
-  background: transparent;
-}
-
-.mobile-nav-link.active-link {
-  color: #ccc;
-  text-decoration: underline;
-}
-
-.mobile-lets-talk {
-  margin-top: 1rem;
-  padding: 1rem 2rem;
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  border: none;
-  font-size: var(--text-label);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  align-self: flex-start;
-  transition: transform 0.2s;
-}
-
-.mobile-lets-talk:active {
-  transform: scale(0.95);
-}
-
-.mobile-menu-footer {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.mobile-menu-footer-title {
-  color: white;
-  opacity: 0.5;
-  font-size: var(--text-caption);
-  letter-spacing: 0.15em;
-  font-weight: 600;
-}
-
-.mobile-menu-footer-links {
-}
-
-.mobile-social-link-text {
-  font-weight: 500;
-  font-size: var(--text-body-2);
-  color: white;
-  text-decoration: none;
-  opacity: 0.8;
-  transition: opacity 0.2s ease, color 0.2s ease;
-}
-
-.mobile-social-link-text:active {
-  opacity: 1;
-  color: var(--color-gray-200);
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-10);
+    padding-top: var(--spacing-20);
+    padding-bottom: var(--spacing-10);
+  }
+  
+  .mobile-nav-link {
+    font-size: var(--text-heading-2);
+  }
 }
 
 /* Header Text Styles */

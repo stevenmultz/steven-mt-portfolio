@@ -14,10 +14,10 @@ export const WORKS_DATA = [
     credits: [
       { key: "Design by", value: "Jeremy Aditya" },
       { key: "Development by", value: "Steven Mulya" },
-      { key: "Managed by", value: "Steven Mulya and Jeremy Aditya" },
+      { key: "Managed by", value: "Steven Mulya, Jeremy Aditya" },
       { key: "Tech Stack", value: "Next.js, Vercel, Supabase" }
     ],
-    description: "A portfolio website with a custom admin panel that lets the client freely manage projects and layouts, not just fill in data. The result: a flexible system the client can keep growing on their own.",
+    description: "Portfolio site with a custom admin panel. Client manages layouts freely — not just fills in data.",
     link: "https://www.andrewgohte.com/",
     video: "/video-gohte-crt.mp4"
   },
@@ -37,7 +37,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "WordPress, WooCommerce" }
     ],
-    description: "WordPress hand-built to match an existing Figma design with high fidelity, while keeping WooCommerce fully functional underneath. Since launch, inquiries have started coming in from overseas.",
+    description: "WordPress hand-built to match the Figma design. WooCommerce fully intact, inquiries now coming from overseas.",
     link: "https://daune.my/",
     video: "/video-daune-crt.mp4"
   },
@@ -57,7 +57,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Steven Mulya" },
       { key: "Tech Stack", value: "Laravel, PHP, React, TypeScript, MySQL" }
     ],
-    description: "A semi-e-commerce site tailored to how the client actually sells: no fixed prices, checkout routed straight to WhatsApp. Backed by a full admin system for blog, catalog, and order tracking.",
+    description: "Semi-e-commerce built around how the client sells. Flexible pricing, WhatsApp checkout, full admin for orders.",
     link: "https://hutamamajusukses.com/",
     video: "/video-hms-crt.mp4"
   },
@@ -77,7 +77,7 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "Wix" }
     ],
-    description: "A Wix website built from an existing design under a tight timeline. Delivered on schedule, with the client happy with the result.",
+    description: "Wix site built from an existing design under a tight deadline. Delivered on schedule, client happy with the final result.",
     link: "https://www.assurenextrustee.com/",
     video: "/video-assurenex-crt.mp4"
   },
@@ -97,14 +97,17 @@ export const WORKS_DATA = [
       { key: "Managed by", value: "Efata Solutions" },
       { key: "Tech Stack", value: "Astro, React, Node.js, Vercel, Supabase" }
     ],
-    description: "A portfolio and blog site with an admin panel for managing work, posts, and FAQs. The client can now update everything on their own, no outside help needed.",
+    description: "Portfolio and blog site with a custom admin panel. Client updates everything independently, no outside help needed.",
     link: "https://www.damastudio.id/",
     video: "/video-dama-crt.mp4"
   }
 ];
 
-
-
+export const SOCIAL_LINKS = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
+  { name: 'Instagram', url: '#', comingSoon: true },
+  { name: 'Facebook', url: '#', comingSoon: true },
+];
 export const FEATURES_LIST = [
   {
     src: '/videotron-deadpanel-detect.webp',

@@ -43,9 +43,9 @@ export default function AboutSection() {
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 20%', // Starts even later (when top hits 20% of viewport)
-          end: 'bottom 70%', // Finishes faster (when bottom hits 70% of viewport)
-          scrub: 1, // Smoothing added back to reduce mobile CPU overload
+          start: 'top 50%', 
+          end: 'bottom 80%', // Selesai lebih awal saat di-scroll
+          scrub: true,
         }
       });
     }
@@ -95,7 +95,7 @@ export default function AboutSection() {
               className={`font-normal leading-[1.1] tracking-tight text-white text-left md:pr-[2%] w-full type-body`}
             >
               <SplitWords>
-                A newly born digital studio, here to walk alongside every brand daring to dream further in the digital world. We grow from a simple belief: that a strong beginning determines how far a journey can go.
+                A newly born digital studio built on one belief: a strong beginning determines how far a journey can go.
               </SplitWords>
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function AboutSection() {
               className={`font-normal leading-[1.1] tracking-tight text-white text-right md:pl-[2%] w-full type-body`}
             >
               <SplitWords>
-                From this belief, the name Mulatama was formed. <i className="font-serif italic text-white/70">Mula</i> takes its spirit from the mule — dependable and unwavering, carrying its load faithfully through any terrain. <i className="font-serif italic text-white/70">Tama</i> comes from utama, meaning primary, the first, embodied in the sun rising each morning, a symbol of new hope that never tires of shining. Together, they form one meaning: a powerful beginning, a trusted vehicle ready to carry our clients' digital journey across any distance.
+                <i className="font-serif italic text-white/70">Mula</i>, from the mule — steady and dependable across any terrain. <i className="font-serif italic text-white/70">Tama</i>, from utama — the sunrise that never tires of shining. Together: a trusted vehicle for your digital journey.
               </SplitWords>
             </p>
           </div>

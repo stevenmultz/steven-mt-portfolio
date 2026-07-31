@@ -52,10 +52,6 @@ function HorseModel() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  useFrame(() => {
-    // Auto-rotation has been removed as requested. Movement is now purely driven by ScrollTrigger.
-  });
-
   useGSAP(() => {
     if (!group.current) return;
 
@@ -169,7 +165,7 @@ export default function HorseAsciiBackground() {
         <HorseModel />
         
         <AsciiRenderer 
-          fgColor="#666666" 
+          fgColor="#333333" 
           bgColor="transparent" 
           characters="  .,-~:;=!*#$@01" 
           resolution={0.25}

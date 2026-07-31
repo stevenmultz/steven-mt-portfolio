@@ -155,7 +155,9 @@ export default function WorksSection() {
             if (playPromise !== undefined) {
               playPromise.then(() => {
                 if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
-              }).catch(() => console.log('play error on enter'));
+              }).catch(() => {
+                // play error on enter
+              });
             } else {
               if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
             }
@@ -177,7 +179,9 @@ export default function WorksSection() {
             if (playPromise !== undefined) {
               playPromise.then(() => {
                 if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
-              }).catch(() => console.log('play error on enter back'));
+              }).catch(() => {
+                // play error on enter back
+              });
             } else {
               if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
             }

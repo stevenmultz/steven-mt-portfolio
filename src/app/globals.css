@@ -36,7 +36,7 @@
   --text-nav-caption: clamp(0.55rem, 0.45rem + 0.2vw, 0.75rem);
   --text-heading-4: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --text-heading-3: clamp(1.25rem, 1rem + 1.25vw, 1.75rem);
-  --text-heading-2: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --text-heading-2: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
   --text-heading-1: clamp(2.5rem, 2rem + 3.5vw, 4rem);
   --text-display: clamp(4rem, 2rem + 8vw, 10rem);
   --text-hero: clamp(2rem, 1.5rem + 4vw, 6rem);
@@ -82,7 +82,7 @@
   --spacing-24: 12rem;
   
   --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
-  --layout-padding-y: clamp(10rem, 25svh, 20rem);
+  --layout-padding-y: clamp(15rem, 35svh, 25rem); /* Massively increased */
 
   --font-body: var(--font-lora), serif;
   --font-heading: 'Switzer', sans-serif;
@@ -152,7 +152,7 @@ a {
 
 @media (max-width: 768px) {
   :root {
-    --layout-padding-y: clamp(4rem, 15svh, 8rem);
+    --layout-padding-y: clamp(8rem, 20svh, 12rem); /* Massively increased */
     --spacing-element-lg: 6rem;
     --spacing-element-md: 3rem;
     --spacing-element-sm: 1.5rem;
@@ -248,6 +248,37 @@ p {
   line-height: 1;
   text-transform: uppercase;
 }
+
+/* Shared Reusable Link/Button Hover Effect */
+.btn-link-hover {
+  position: relative;
+  opacity: 0.6;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-link-hover::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .btn-link-hover:hover {
+    opacity: 1;
+  }
+  .btn-link-hover:hover::after {
+    width: 100%;
+  }
+}
+
 
 /* Removed manual mobile media queries for typography since fluid clamp is used globally */
 

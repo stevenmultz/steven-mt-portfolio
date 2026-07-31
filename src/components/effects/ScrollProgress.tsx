@@ -11,19 +11,20 @@ if (typeof window !== 'undefined') {
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const numbersRef = useRef<(HTMLDivElement | null)[]>([]);
+  const ticksRef = useRef<(HTMLDivElement | null)[]>([]);
   const [isHovered, setIsHovered] = useState(false);
   const isDragging = useRef(false);
   const [isDraggingState, setIsDraggingState] = useState(false); // For reactivity on styles
 
-  const updateNumbers = (progress: number) => {
-    numbersRef.current.forEach((el, idx) => {
+  const updateTicks = (progress: number) => {
+    ticksRef.current.forEach((el, idx) => {
       if (el) {
-        const percentage = idx * 10;
+        const percentage = idx * 2;
+        const isMajor = percentage % 10 === 0;
         if (progress * 100 >= percentage) {
-          el.style.color = 'rgba(255, 255, 255, 1)';
+          el.style.backgroundColor = isMajor ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0.8)';
         } else {
-          el.style.color = 'rgba(255, 255, 255, 0.7)';
+          el.style.backgroundColor = isMajor ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.1)';
         }
       }
     });
@@ -37,7 +38,7 @@ export default function ScrollProgress() {
         if (!progressRef.current || isDragging.current) return;
         // Use quick setter for high performance
         gsap.set(progressRef.current, { scaleX: self.progress });
-        updateNumbers(self.progress);
+        updateTicks(self.progress);
       }
     });
 
@@ -64,7 +65,7 @@ export default function ScrollProgress() {
     
     // Visually update immediately for responsiveness
     gsap.set(progressRef.current, { scaleX: percentage });
-    updateNumbers(percentage);
+    updateTicks(percentage);
     
     const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
@@ -130,6 +131,9 @@ export default function ScrollProgress() {
           return (
             <div 
               key={percentage}
+              ref={(el) => {
+                ticksRef.current[index] = el;
+              }}
               style={{
                 position: 'absolute',
                 left: `${percentage}%`,
@@ -137,31 +141,10 @@ export default function ScrollProgress() {
                 width: '1px',
                 height: isMajor ? '5px' : '2px',
                 backgroundColor: isMajor ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)',
-                transform: 'translateX(-50%)'
+                transform: 'translateX(-50%)',
+                transition: 'background-color 0.2s ease-in-out'
               }}
             >
-              {isMajor && (
-                <div 
-                  ref={(el) => {
-                    const majorIndex = percentage / 10;
-                    numbersRef.current[majorIndex] = el;
-                  }}
-                  className="hide-on-mobile"
-                  style={{
-                  position: 'absolute',
-                  bottom: '7px', // position number closer to the tick
-                  left: percentage === 0 ? '0' : (percentage === 100 ? 'auto' : '50%'),
-                  right: percentage === 100 ? '0' : 'auto',
-                  transform: (percentage === 0 || percentage === 100) ? 'translateX(0)' : 'translateX(-50%)',
-                  fontSize: 'var(--text-nav-caption)',
-                  fontFamily: 'var(--font-body)',
-                  color: 'rgba(255,255,255,0.7)', // Default dim color
-                  letterSpacing: '0.05em',
-                  transition: 'color 0.2s ease-in-out'
-                }}>
-                  {percentage === 0 ? '00' : percentage}
-                </div>
-              )}
             </div>
           );
         })}

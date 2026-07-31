@@ -11,7 +11,7 @@ const StatsSection = dynamic(() => import('@/components/sections/StatsSection'),
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
 const JournalSection = dynamic(() => import('@/components/sections/JournalSection'), { ssr: false });
-const ContactSection = dynamic(() => import('@/components/sections/ContactSection'), { ssr: false });
+
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
 import './home.css';
@@ -40,7 +40,7 @@ export default function Home() {
       <ServicesSection />
       <WorksSection />
       <JournalSection />
-      <ContactSection />
+
     </div>
   );
 }
