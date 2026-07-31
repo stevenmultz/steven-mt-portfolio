@@ -11,15 +11,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-20 w-full text-left items-start">
           
           {/* Column 1 & 2: Typography Logo */}
-          <div className="lg:col-span-2 flex flex-col items-start justify-center w-full">
+          <div className="lg:col-span-2 flex flex-col items-start justify-center w-full relative">
             <TextLogo 
               as="h2"
               className="type-hero text-left"
             />
+            {/* Mobile Copyright: Muncul di bawah logo khusus mobile dengan font kecil */}
+            <div className="block md:hidden mt-8 text-[11px] opacity-60 tracking-wide" style={{ color: 'var(--color-text-light)' }}>
+              &copy; {currentYear} Mulatama
+            </div>
           </div>
 
           {/* Column 3: Navigation */}
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-col items-start gap-2 mt-8 md:mt-0">
             <h3 className="type-caption text-[var(--color-text-light)] mb-3" style={{ fontFamily: 'var(--font-heading)' }}>Nav.</h3>
             <a href="#about" className="btn-link-hover text-[length:var(--text-body-1)] normal-case capitalize tracking-normal text-[var(--color-text-light)] hover:text-white transition-colors no-underline pb-1" style={{ fontFamily: 'var(--font-heading)' }}>About</a>
             <a href="#services" className="btn-link-hover text-[length:var(--text-body-1)] normal-case capitalize tracking-normal text-[var(--color-text-light)] hover:text-white transition-colors no-underline pb-1" style={{ fontFamily: 'var(--font-heading)' }}>Services</a>
@@ -59,10 +63,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Massive spacing and clear border for Copyright section */}
-      <div className="w-full mt-32" style={{ marginTop: '8rem' }}>
+      {/* Massive spacing and clear border for Copyright section - Desktop Only */}
+      <div className="w-full mt-32 hidden md:block" style={{ marginTop: '8rem' }}>
         <div className="footer-center-content type-body-2 flex flex-col items-center justify-center pt-8" style={{ color: 'var(--color-text-light)', width: '100%' }}>
-          &copy; {currentYear} Mulatama — a portfolio by Steven Mulya Tjendratama.
+          &copy; {currentYear} Mulatama. A portfolio by Steven Mulya Tjendratama.
         </div>
       </div>
     </footer>

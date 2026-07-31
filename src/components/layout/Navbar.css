@@ -195,7 +195,7 @@ body.menu-is-open .global-clock {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: max(120px, 15vh);
+  padding-top: 80px; /* Reduced from massive padding to allow centering */
   padding-bottom: 2rem;
 }
 
@@ -204,6 +204,8 @@ body.menu-is-open .global-clock {
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-8);
   width: 100%;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 .menu-section {
