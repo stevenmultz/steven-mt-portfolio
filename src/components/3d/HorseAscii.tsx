@@ -8,7 +8,8 @@ import * as THREE from 'three';
 if (typeof window !== 'undefined' && typeof CanvasRenderingContext2D !== 'undefined') {
   if (!(CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii) {
     const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
-    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number, ...args: unknown[]) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number, ...args: any[]) {
       // Pastikan semua parameter diconvert ke integer (long) dan tangani NaN
       const safeSx = Math.floor(Number(sx) || 0);
       const safeSy = Math.floor(Number(sy) || 0);
