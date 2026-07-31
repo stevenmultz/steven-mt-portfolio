@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 
 import Logo from '../ui/Logo';
 import ScrollProgress from '../effects/ScrollProgress';
+import TextLogo from '../ui/TextLogo';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS } from '@/constants/data';
@@ -293,30 +294,10 @@ export default function Navbar() {
           
           {/* Big Logo in Menu */}
           <div className="menu-section flex justify-start pb-8 md:pb-12" style={{ marginTop: 'clamp(4rem, 15vh, 12rem)' }}>
-            <h1 
-              className="relative tracking-widest transform-gpu"
-              style={{ 
-                fontFamily: 'var(--font-digital, "DigitalDisco", sans-serif)',
-                fontWeight: 'normal',
-                color: '#ffffff',
-                lineHeight: 1,
-                fontSize: 'var(--text-heading-1)'
-              }}
-            >
-              MULATAMA
-              <span 
-                className="absolute font-light tracking-normal italic font-body"
-                style={{
-                  fontSize: 'var(--text-caption)',
-                  bottom: '-0.3rem',
-                  left: '0.1em',
-                  color: 'rgba(255,255,255,0.7)',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                a portfolio by Steven Mulya
-              </span>
-            </h1>
+            <TextLogo 
+              as="h1"
+              className="text-[length:var(--text-heading-1)]"
+            />
           </div>
 
         </div>

@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import TextLogo from '../ui/TextLogo';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -67,29 +68,11 @@ export default function SimpleHeroSection() {
         perspective: '1000px'
       }}
     >
-      <h1 
+      <TextLogo 
         ref={textRef}
-        className="relative type-hero tracking-widest text-center transform-gpu"
-        style={{ 
-          fontFamily: 'var(--font-digital, "DigitalDisco", sans-serif)',
-          fontWeight: 'normal',
-          color: '#ffffff',
-          lineHeight: 1
-        }}
-      >
-        MULATAMA
-        <span 
-          className="absolute font-light tracking-normal italic font-body"
-          style={{
-            fontSize: 'var(--text-body-2)',
-            bottom: '-0.2rem',
-            left: '0.05em',
-            color: 'rgba(255,255,255,0.7)'
-          }}
-        >
-          a portfolio by Steven Mulya
-        </span>
-      </h1>
+        as="h1"
+        className="type-hero text-center"
+      />
     </div>
   );
 }

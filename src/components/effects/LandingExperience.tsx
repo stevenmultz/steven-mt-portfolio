@@ -6,7 +6,6 @@ import { useGSAP } from '@gsap/react';
 import './LandingExperience.css';
 
 export default function LandingExperience() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [isComplete, setIsComplete] = useState(false);
   const [isReady, setIsReady] = useState(false);
 

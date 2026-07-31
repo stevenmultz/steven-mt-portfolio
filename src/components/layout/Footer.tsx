@@ -1,5 +1,6 @@
 import './Footer.css';
 import { SOCIAL_LINKS } from '@/constants/data';
+import TextLogo from '../ui/TextLogo';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,28 +12,10 @@ export default function Footer() {
           
           {/* Column 1 & 2: Typography Logo */}
           <div className="lg:col-span-2 flex flex-col items-center lg:items-start justify-center w-full">
-            <h2 
-              className="relative type-hero tracking-widest text-center md:text-left"
-              style={{ 
-                fontFamily: 'var(--font-digital, "DigitalDisco", sans-serif)',
-                fontWeight: 'normal',
-                color: '#ffffff',
-                lineHeight: 1
-              }}
-            >
-              MULATAMA
-              <span 
-                className="absolute font-light tracking-normal italic font-body whitespace-nowrap"
-                style={{
-                  fontSize: 'var(--text-body-2)',
-                  bottom: '-0.2rem',
-                  left: '0.05em',
-                  color: 'rgba(255,255,255,0.7)'
-                }}
-              >
-                a portfolio by Steven Mulya
-              </span>
-            </h2>
+            <TextLogo 
+              as="h2"
+              className="type-hero text-center md:text-left"
+            />
           </div>
 
           {/* Column 3: Navigation */}

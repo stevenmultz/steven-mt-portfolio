@@ -263,7 +263,7 @@ export default function WorksSection() {
           </div>
           <h2 className="hs-intro-title works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             {isMobile ? (
-              <span>Miles We've Shared So Far</span>
+              <span>Miles We&apos;ve Shared So Far</span>
             ) : (
               <AnimatedText text="Miles We've Shared So Far" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             )}
