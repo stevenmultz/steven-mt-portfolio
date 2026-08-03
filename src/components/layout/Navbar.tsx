@@ -192,7 +192,7 @@ export default function Navbar() {
           <div className="header-info-container">
             <div className="header-info-block">
               <span>WEB DEV.</span>
-              <span>DIGITAL</span>
+              <span>DIGITAL STUDIO</span>
             </div>
             <div className="header-info-block">
               <span>based in</span>
@@ -293,10 +293,11 @@ export default function Navbar() {
           </div>
           
           {/* Big Logo in Menu */}
-          <div className="menu-section flex justify-start pb-8 md:pb-12">
+          <div className="menu-section flex justify-start pb-8 md:pb-12 mt-auto">
             <TextLogo 
-              as="h1"
-              className="text-[length:var(--text-heading-1)]"
+              as="h2"
+              className="text-left"
+              style={{ fontSize: 'clamp(2.5rem, 10vw, 6rem)' }}
             />
           </div>
 

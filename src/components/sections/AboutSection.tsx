@@ -97,7 +97,7 @@ export default function AboutSection() {
               className={`font-normal leading-[1.1] tracking-tight text-white text-left md:pr-[2%] w-full type-body`}
             >
               <SplitWords>
-                A newly born digital studio built on one belief: a strong beginning determines how far a journey can go.
+                Every journey starts small — a first step that often goes unnoticed, yet quietly holds the shape of everything that follows. No beginning is too small to matter; it only needs to be taken. That's where Mulatama begins.
               </SplitWords>
             </p>
           </div>
@@ -108,7 +108,7 @@ export default function AboutSection() {
               className={`font-normal leading-[1.1] tracking-tight text-white text-right md:pl-[2%] w-full type-body`}
             >
               <SplitWords>
-                <i className="font-serif italic text-white/70">Mula</i>, from the mule — steady and dependable across any terrain. <i className="font-serif italic text-white/70">Tama</i>, from utama — the sunrise that never tires of shining. Together: a trusted vehicle for your digital journey.
+                <i className="font-serif italic text-white/70">Mula</i> means the beginning. <i className="font-serif italic text-white/70">Tama</i>, from utama, means first, foremost. Together: a first step, taken with care — and every step since, a steady walk of growing, learning, and going further than before.
               </SplitWords>
             </p>
           </div>

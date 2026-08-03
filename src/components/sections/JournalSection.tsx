@@ -157,7 +157,7 @@ export default function JournalSection() {
           
           <div className="flex flex-col gap-4 mb-section-gap w-full">
             <h2 className="hs-intro-title ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
-              <AnimatedText text="Notes From Our Road" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+              <AnimatedText text="Things I'm learning along the way." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
             <div className="ff-desc-anim hidden md:flex items-center justify-between w-full">

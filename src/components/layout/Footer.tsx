@@ -14,7 +14,8 @@ export default function Footer() {
           <div className="lg:col-span-2 flex flex-col items-start justify-center w-full relative">
             <TextLogo 
               as="h2"
-              className="text-[clamp(4rem,9vw,6.5rem)] text-left"
+              className="text-left"
+              style={{ fontSize: 'clamp(3.5rem, 8vw, 5.5rem)' }}
             />
             {/* Mobile Copyright: Muncul di bawah logo khusus mobile dengan font kecil */}
             <div className="block md:hidden mt-8 text-[11px] opacity-60 tracking-wide" style={{ color: 'var(--color-text-light)' }}>

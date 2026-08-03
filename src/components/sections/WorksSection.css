@@ -433,12 +433,12 @@
   
   .sticky-card-content {
     padding: 1.5rem;
-    padding-bottom: 2rem;
-    justify-content: center;
+    padding-bottom: 15svh;
+    justify-content: flex-end;
   }
   
   .sticky-overlay {
-    background: rgba(0, 0, 0, 0.75); /* Warna gelap merata di mobile karena teks di tengah layar */
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.1) 100%);
   }
   
   .sticky-col-right {
