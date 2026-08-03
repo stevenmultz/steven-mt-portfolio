@@ -2,11 +2,12 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  background-color: #000;
+  /* background-color: #000; */
 }
 
 .ff-carousel-viewport {
   width: 100%;
+  container-type: inline-size;
   margin-top: 4rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -22,13 +23,13 @@
 .ff-carousel-track {
   display: flex;
   gap: 2rem;
-  --slide-width: calc(25% - 1.5rem); /* Desktop: 4 items */
   padding-right: 2rem;
+  --slide-width: calc((100cqw - 4rem) / 3); /* Desktop: 3 items */
 }
 
 @media (max-width: 991px) {
   .ff-carousel-track {
-    --slide-width: calc(33.333% - 1.333rem); /* Tablet: 3 items */
+    --slide-width: calc((100cqw - 2rem) / 2); /* Tablet: 2 items */
   }
 }
 
@@ -91,7 +92,6 @@
   font-weight: 700;
   color: #fff;
   margin: 0;
-  text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 

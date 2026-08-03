@@ -2,10 +2,8 @@
 
 .sticky-works-section {
   position: relative;
-  background-color: #000;
-  /* Add padding to the top so the first card doesn't stick immediately if scrolling fast */
-  padding-top: 10dvh;
-  padding-bottom: var(--layout-padding-y); /* Add the massive section spacing here instead */
+  padding-top: var(--layout-padding-y);
+  padding-bottom: var(--layout-padding-y);
 }
 
 .sticky-header {
@@ -416,7 +414,6 @@
 
 .sticky-credit-key {
   font-size: var(--text-caption);
-  text-transform: uppercase;
   color: rgba(255,255,255,0.4);
   letter-spacing: 0.05em;
 }
@@ -428,11 +425,7 @@
   line-height: 1.4;
 }
 
-/* Mobile Overrides for Cleaner Look */
 @media (max-width: 768px) {
-  .sticky-works-section {
-    padding-top: 5dvh;
-  }
   .sticky-header {
     top: max(2dvh, 1rem);
     left: 4vw;

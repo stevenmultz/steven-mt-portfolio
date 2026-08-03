@@ -29,10 +29,10 @@ const TextLogo = forwardRef<HTMLElement, TextLogoProps>(
           <span 
             className="block font-light tracking-normal italic font-body whitespace-nowrap"
             style={{
-              fontSize: '0.22em', /* Ukuran 22% dari MULATAMA */
+              fontSize: '0.14em', /* Ukuran 14% dari MULATAMA */
               color: 'rgba(255,255,255,0.7)',
               marginTop: '0', 
-              transform: 'translateY(-50%)', /* Memaksa elemen naik secara visual (50% dari tingginya sendiri) */
+              transform: 'translateY(-120%)', /* Memaksa elemen naik secara visual agar lebih dekat */
               paddingLeft: '0.05em',
               textShadow: 'none'
             }}

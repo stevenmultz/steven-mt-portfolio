@@ -36,9 +36,9 @@ export default function JournalSection() {
       if (window.innerWidth <= 767) {
         setItemsPerView(1);
       } else if (window.innerWidth <= 991) {
-        setItemsPerView(3);
+        setItemsPerView(2); // Tablet: 2 items
       } else {
-        setItemsPerView(4);
+        setItemsPerView(3); // Desktop: 3 items
       }
     };
     
@@ -148,24 +148,24 @@ export default function JournalSection() {
   };
 
   return (
-    <section className="section free-features-section bg-black" id="features" ref={sectionRef}>
+    <section className="section free-features-section" id="features" ref={sectionRef}>
       <div className="container">
         <div className="services-header text-left flex flex-col">
           <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
             <AnimatedText text="Journal" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
-          <div className="flex flex-col gap-4 mb-6 w-full">
+          <div className="flex flex-col gap-4 mb-section-gap w-full">
             <h2 className="hs-intro-title ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
               <AnimatedText text="Notes From Our Road" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             </h2>
             
             <div className="ff-desc-anim hidden md:flex items-center justify-between w-full">
-              <span className="type-caption flex items-center gap-[0.4rem] select-none">
+              <span className="type-caption !normal-case flex items-center gap-[0.4rem] select-none">
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
-                <strong style={{ color: '#fff' }}>{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}</strong>
+                <strong style={{ color: '#fff' }}>[{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}]</strong>
                 <span style={{ opacity: 0.5 }}>of</span>
-                <strong style={{ color: '#fff' }}>{FEATURES_LIST.length} items</strong>
+                <strong style={{ color: '#fff' }}>[{FEATURES_LIST.length}] items</strong>
               </span>
               <div className="flex gap-4 relative z-20">
                 <button 

@@ -204,7 +204,7 @@ export default function WorksSection() {
   }, { scope: containerRef, dependencies: [isMobile] });
 
   return (
-    <section ref={containerRef} id="works" className="sticky-works-section bg-black" style={{ paddingTop: isMobile ? 'var(--layout-padding-y)' : 0 }}>
+    <section ref={containerRef} id="works" className="sticky-works-section">
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
       {!isMobile && (
@@ -248,7 +248,7 @@ export default function WorksSection() {
         </div>
       )}
 
-      <div className="container works-title-container pb-element-lg pt-element-md z-10 relative flex flex-wrap justify-between items-end gap-element-sm">
+      <div className="container works-title-container mb-section-gap z-10 relative flex flex-wrap justify-between items-end gap-element-sm">
         <div>
           <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
             {isMobile ? (

@@ -1,161 +1,43 @@
-/* Roadmap Mapping Layout for Services Section */
-.roadmap-container {
+/* ServicesSection.css - Hover Effects */
+
+.service-item-hover {
   position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 8rem 0; /* Memberi ruang di atas node pertama dan di bawah node terakhir agar garisnya lebih panjang */
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
-/* The vertical line */
-.roadmap-line {
+.service-item-hover::before {
+  content: "";
   position: absolute;
-  left: 24px;
   top: 0;
-  bottom: 0;
-  width: 2px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-}
-
-.roadmap-line-progress {
-  position: absolute;
   left: 0;
-  top: 0;
   width: 100%;
-  background-color: #fff;
-  height: 0%; /* Animated by GSAP */
-  border-radius: 2px;
+  height: 100%;
+  background-color: #111;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 0;
 }
 
-/* Roadmap nodes */
-.roadmap-node {
+.service-item-hover:hover::before {
+  transform: scaleX(1);
+}
+
+.service-item-hover > * {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 6rem;
-  padding-left: 60px; /* Space for the line on mobile */
+  z-index: 1;
+  transition: color 0.8s ease-in-out, transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.roadmap-node:last-child {
-  margin-bottom: 0;
+/* Ubah teks jadi terang saat background hitam */
+.service-item-hover:hover .hover-text {
+  color: #fff;
 }
 
-.roadmap-dot {
-  position: absolute;
-  left: 17px;
-  top: 10px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: #000;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  z-index: 2;
-}
-
-.roadmap-dot.active {
-  background-color: #fff;
-  border-color: #fff;
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
-}
-
-.roadmap-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.roadmap-step-num {
-  font-family: var(--font-heading, sans-serif);
-  font-size: var(--text-heading-4);
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1;
-}
-
-.roadmap-title {
-  font-family: var(--font-heading, sans-serif);
-  font-size: var(--text-heading-3);
-  font-weight: bold;
-  color: rgba(255, 255, 255, 0.15); /* Dim initially for scroll fill effect */
-  margin: 0;
-}
-
-.roadmap-desc {
-  font-family: var(--font-body, sans-serif);
-  font-size: var(--text-body-2);
-  color: rgba(255, 255, 255, 0.15); /* Dim initially for scroll fill effect */
-  filter: blur(8px); /* Initial blur for scroll effect */
-  line-height: 1.2;
-  margin-top: -0.75rem; /* Pull it closer to the title */
-  max-width: 320px;
-}
-
-
-/* Desktop layout: unified left-aligned (cleaner text) */
-@media (min-width: 992px) {
-  .services-inner {
-  }
-
-  .roadmap-line {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .roadmap-dot {
-    left: 50%;
-    transform: translateX(-50%);
-    top: 5px;
-  }
-
-  .roadmap-node {
-    padding-left: 0;
-    margin-bottom: 5rem;
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-  }
-
-  .roadmap-content {
-    width: calc(50% - 60px);
-  }
-
-  /* Left-aligned node (content goes to the left of the line) */
-  .roadmap-node.node-left {
-    justify-content: flex-start;
-  }
-  
-  .roadmap-node.node-left .roadmap-content {
-    text-align: right;
-    align-items: flex-end;
-  }
-
-  /* Right-aligned node (content goes to the right of the line) */
-  .roadmap-node.node-right {
-    justify-content: flex-end;
-  }
-
-  .roadmap-node.node-right .roadmap-content {
-    text-align: left;
-    align-items: flex-start;
-  }
-
-  .roadmap-desc {
-    /* text-wrap: balance removed to allow natural wrapping with max-width */
-  }
-}
-
-.services-title {
-  text-align: center;
-}
-
-@media (max-width: 768px) {
-  .services-title {
-    text-align: left;
-  }
-  .roadmap-node {
-    margin-bottom: 3rem;
-  }
+/* Geser teks sedikit ke kanan */
+.service-item-hover:hover .hover-title {
+  transform: translateX(10px);
 }

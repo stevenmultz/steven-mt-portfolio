@@ -12,28 +12,28 @@ if (typeof window !== 'undefined') {
 const ROADMAP_DATA = [
   { 
     id: "01",
-    title: "Planning & Strategy", 
-    desc: "Laying the First Steps. Mapping goals and structure before development begins."
+    title: "Web Design and Dev.", 
+    desc: "Crafting visually stunning and highly functional digital experiences."
   },
   { 
     id: "02",
-    title: "UI/UX Design", 
-    desc: "Shaping the Experience. Clear, intuitive interfaces designed to be easy to use."
+    title: "E-commerce Dev.", 
+    desc: "Building scalable online stores optimized for conversion and growth."
   },
   { 
     id: "03",
-    title: "Web Development", 
-    desc: "Building the Vehicle. Turning designs into a working, reliable website."
+    title: "Backend or CMS Dev.", 
+    desc: "Developing robust architectures and flexible content management systems."
   },
   { 
     id: "04",
-    title: "Deployment & Launch", 
-    desc: "Preparing the Road Ahead. Tested, live, and ready for your users."
+    title: "SEO Audit", 
+    desc: "Analyzing and optimizing your digital footprint for maximum visibility."
   },
   { 
     id: "05",
-    title: "Support & Maintenance", 
-    desc: "Staying by Your Side. Updates and fixes, whenever you need them."
+    title: "Integration Services", 
+    desc: "Connecting tools and platforms seamlessly to streamline your operations."
   }
 ];
 
@@ -49,118 +49,42 @@ export default function ServicesSection() {
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } }
     );
 
-    // Roadmap Line animation
-    const roadmapContainer = containerRef.current.querySelector('.roadmap-container');
-    if (roadmapContainer) {
-      // Animate line progress
-      gsap.to('.roadmap-line-progress', {
-        height: '100%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: roadmapContainer,
-          start: 'top 30%',
-          end: 'bottom 70%',
-          scrub: 1
-        }
-      });
-
-      // Animate each node
-      const nodes = gsap.utils.toArray('.roadmap-node') as Element[];
-      nodes.forEach((node: Element) => {
-        // Dot activation
-        const dot = node.querySelector('.roadmap-dot');
-        ScrollTrigger.create({
-          trigger: node,
-          start: 'top 60%',
-          onEnter: () => dot?.classList.add('active'),
-          onLeaveBack: () => dot?.classList.remove('active'),
-        });
-
-        // Content fade & slide
-        gsap.fromTo(node, 
-          { opacity: 0, y: 50 },
-          { 
-            opacity: 1, 
-            y: 0, 
-            duration: 0.8, 
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: node,
-              start: 'top 85%'
-            }
-          }
-        );
-
-        // Text color fill effect for title
-        const title = node.querySelector('.roadmap-title');
-        gsap.to(title, {
-          color: 'rgba(255, 255, 255, 1)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: node,
-            start: 'top 65%',
-            end: 'top 35%',
-            scrub: 1
-          }
-        });
-
-        const desc = node.querySelector('.roadmap-desc');
-        
-        // Immediately unblur when entering the screen
-        gsap.to(desc, {
-          filter: 'blur(0px)',
-          duration: 0.6,
+    // List Stagger animation
+    const listItems = gsap.utils.toArray('.service-item') as Element[];
+    if (listItems.length > 0) {
+      gsap.fromTo(listItems, 
+        { opacity: 0, y: 40 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          duration: 0.8, 
+          stagger: 0.15,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: node,
-            start: 'top 85%',
+            trigger: '.services-grid',
+            start: 'top 80%',
           }
-        });
-
-        // Text color fill effect for description
-        gsap.to(desc, {
-          color: 'rgba(255, 255, 255, 1)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: node,
-            start: 'top 65%',
-            end: 'top 35%',
-            scrub: 1
-          }
-        });
-      });
+        }
+      );
     }
-
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="section bg-black">
-      <div className="container">
+    <section ref={containerRef} id="services" className="section !bg-[#f5f5f5]">
+      <div className="container text-black">
         <div className="section-header-top works-label-anim services-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
-          <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
+          <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0} />
         </div>
-        <h2 className="hs-intro-title works-title-anim services-title mb-[clamp(1.5rem,5vw,4rem)] text-white overflow-hidden">
-          <AnimatedText text="Every Step, Together" as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
+        <h2 className="hs-intro-title works-title-anim services-title mb-section-gap text-black overflow-hidden">
+          <AnimatedText text="Capabilities" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0.2} />
         </h2>
         
-        {/* Roadmap Map Layout */}
-        <div className="roadmap-container">
-          <div className="roadmap-line">
-            <div className="roadmap-line-progress"></div>
-          </div>
-          
-          {ROADMAP_DATA.map((item, index) => (
-            <div key={item.id} className={`roadmap-node ${index % 2 === 0 ? 'node-left' : 'node-right'}`}>
-              <div className="roadmap-dot"></div>
-              
-              <div className="roadmap-content">
-                <h3 className="roadmap-title">
-                  <AnimatedText text={`${item.id}. ${item.title}`} as="span" splitType="chars" colorfulAppearance={true} duration={0.6} stagger={0.015} />
-                </h3>
-                <p className="roadmap-desc">{item.desc}</p>
-              </div>
-              
-
+        {/* Simple Two-Column List Layout */}
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-0 w-full border-t border-black/10">
+          {ROADMAP_DATA.map((item) => (
+            <div key={item.id} className="service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 py-10 md:py-12 cursor-pointer">
+              <div className="hover-text font-body text-black/40 font-light flex-shrink-0 transition-colors duration-300 !m-0" style={{ fontSize: 'var(--text-body-1)', width: '4rem' }}>[{item.id}]</div>
+              <div className="hover-text hover-title font-body text-black font-light !m-0 transition-all duration-300" style={{ fontSize: 'var(--text-body-1)' }}>{item.title}</div>
             </div>
           ))}
         </div>

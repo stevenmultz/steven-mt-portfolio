@@ -73,11 +73,11 @@ export default function AboutSection() {
     <section 
       id="about" 
       ref={containerRef} 
-      className="section w-full relative z-20 bg-transparent flex flex-col justify-center"
+      className="section w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start overflow-hidden">
         {/* Section Header */}
-        <div className="w-full mb-[clamp(1.5rem,5vw,4rem)] pt-12">
+        <div className="w-full mb-section-gap">
           <div className="section-header-top works-label-anim about-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
             <AnimatedText text="About" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
           </div>

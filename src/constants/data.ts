@@ -105,6 +105,7 @@ export const WORKS_DATA = [
 
 export const SOCIAL_LINKS = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
+  { name: 'GitHub', url: '#', comingSoon: true },
   { name: 'Instagram', url: '#', comingSoon: true },
   { name: 'Facebook', url: '#', comingSoon: true },
 ];
@@ -144,7 +145,7 @@ export const FEATURES_LIST = [
   { 
     src: '/explore-chatwoot.svg', 
     title: 'Chatwoot', 
-    date: 'June 2026',
+    date: '2026',
     desc: "Self-hosting Chatwoot as an omnichannel inbox — merging Telegram, WhatsApp, Instagram, TikTok, Tokopedia, and Shopee into one dashboard — has been a great learning experience, with n8n as middleware translating each platform's API and syncing key conversations to Slack, all without relying on any SaaS subscription.", 
     isLocked: false, 
     link: '#' 
@@ -152,7 +153,7 @@ export const FEATURES_LIST = [
   { 
     src: '/explore-nifi.svg', 
     title: 'Apache NiFi', 
-    date: 'May 2026',
+    date: '2026',
     desc: "Learning Apache NiFi to migrate tens of thousands of employee records from multiple source tables into Odoo has been a solid learning experience — its visual flow design, batch processing, and real-time provenance tracking made a complex, large-scale data migration far more manageable and transparent than writing manual ETL scripts.", 
     isLocked: false, 
     link: '#' 
@@ -160,7 +161,7 @@ export const FEATURES_LIST = [
   { 
     src: '/split-bill.webp', 
     title: 'Split Bill AI', 
-    date: 'May 2026',
+    date: '2026',
     desc: "Built a split-bill web app using Gemini AI and Antigravity — snap a photo of the receipt, AI extracts the items, prices, and tax into text, then you assign names and items per person, and it automatically calculates who owes what, cross-checking the summed totals against the original bill to catch any errors.", 
     isLocked: false, 
     link: 'https://splitbill-rust.vercel.app/' 
@@ -168,7 +169,7 @@ export const FEATURES_LIST = [
   { 
     src: '/explore-figma-weave.webp', 
     title: 'Figma Weave', 
-    date: 'July 2026',
+    date: '2026',
     desc: `Just starting to explore Figma Weave, recommended by my designer as a great entry point into AI-assisted design — since I come from a tech-heavy background, this feels like the right tool to finally get hands-on with design workflows instead of just admiring them from a distance.`, 
     isLocked: false, 
     link: '#' 
@@ -176,7 +177,7 @@ export const FEATURES_LIST = [
   { 
     src: '/explore-font.webp', 
     title: 'Typography Basics', 
-    date: 'June 2026',
+    date: '2026',
     desc: `Also diving into font fundamentals as a beginner — beyond layout and color theory, I've realized typography is just as critical to good design, so I'm leveling up on things like font pairing, hierarchy, and readability to stop being "design-blind" outside of pure tech tools.`, 
     isLocked: false, 
     link: '#' 

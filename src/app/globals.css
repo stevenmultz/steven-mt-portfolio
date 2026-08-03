@@ -45,6 +45,11 @@
   --spacing-element-lg: 12rem;
   --spacing-element-md: 6rem;
   --spacing-element-sm: 3rem;
+
+  /* Centralized Internal Section Spacing (Mobile to Desktop) */
+  --spacing-section-gap: clamp(2rem, 5vw, 4rem);
+  --spacing-section-gap-sm: clamp(1rem, 3vw, 2rem);
+  --spacing-section-gap-lg: clamp(4rem, 10vw, 8rem);
 }
 
 :root {
@@ -81,8 +86,8 @@
   --spacing-20: 10rem;
   --spacing-24: 12rem;
   
-  --layout-padding-x: clamp(1.5rem, 4vw, 4rem);
-  --layout-padding-y: clamp(15rem, 35svh, 25rem); /* Massively increased */
+  --layout-padding-x: clamp(1rem, 5vw, 3rem);
+  --layout-padding-y: clamp(6rem, 15svh, 12rem); /* Diperkecil agar section lebih dekat */
 
   --font-body: var(--font-lora), serif;
   --font-heading: 'Switzer', sans-serif;
@@ -152,10 +157,10 @@ a {
 
 @media (max-width: 768px) {
   :root {
-    --layout-padding-y: clamp(8rem, 20svh, 12rem); /* Massively increased */
-    --spacing-element-lg: 6rem;
-    --spacing-element-md: 3rem;
-    --spacing-element-sm: 1.5rem;
+    --layout-padding-y: clamp(4rem, 10svh, 8rem); /* Diperkecil untuk mobile */
+    --spacing-element-lg: 4rem;
+    --spacing-element-md: 2rem;
+    --spacing-element-sm: 1rem;
   }
 }
 
