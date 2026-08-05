@@ -376,37 +376,76 @@ export default function WorksSection() {
         ))}
       </div>
 
-      {/* Mobile Layout: Simplified Stacked List */}
-      <div className="mobile-works-wrapper block md:hidden w-full flex flex-col gap-16 mt-8 pb-16">
+      {/* Mobile Layout: Simplified Stacked Overlay List */}
+      <div className="mobile-works-wrapper block md:hidden w-full flex flex-col gap-8 mt-8 pb-16">
         {WORKS_DATA.map((work) => (
           <div 
             key={`mobile-${work.id}`} 
-            className="mobile-work-card w-full flex flex-col gap-5 cursor-pointer" 
-            onClick={() => window.open(work.link, '_blank')}
+            className="mobile-work-card w-full relative overflow-hidden bg-[#111]" 
+            style={{ borderRadius: '12px' }}
           >
-            {/* Video Container */}
-            <div className="w-full aspect-[4/5] relative overflow-hidden bg-[#111]">
+            {/* Video Container (Plays on click) */}
+            <div className="w-full aspect-[4/5] relative">
                <video 
                   src={`${work.video}#t=0.001`}
                   loop
-                  muted
                   playsInline
-                  autoPlay
                   className="w-full h-full object-cover"
+                  onClick={(e) => {
+                    const vid = e.currentTarget;
+                    if (vid.paused) vid.play();
+                    else vid.pause();
+                  }}
                 />
             </div>
             
-            {/* Info Container */}
-            <div className="flex flex-col gap-1 px-2">
-              <h3 className="type-body-1 font-heading text-white m-0 uppercase tracking-widest text-[1.2rem]">
-                {work.title}
-              </h3>
-              <p className="type-caption text-white/50 m-0 mt-1">
-                {work.category} <span className="mx-1">•</span> {work.country}
+            {/* Info Container Overlay (Menimpa video di bawah) */}
+            <div className="absolute bottom-0 left-0 w-full p-5 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
+              
+              {/* Logo & Title */}
+              <div className="flex items-center gap-3 mb-1">
+                {work.logo && (
+                  <div className="relative w-6 h-6 flex-shrink-0 flex items-center justify-center">
+                    <Image 
+                      src={work.logo} 
+                      alt={`${work.title} logo`} 
+                      fill
+                      style={{ 
+                        objectFit: 'contain',
+                        filter: 'brightness(0) invert(1)' 
+                      }} 
+                    />
+                  </div>
+                )}
+                <h3 className="type-body-1 font-heading text-white m-0 uppercase tracking-widest text-[1.1rem]">
+                  {work.title}
+                </h3>
+              </div>
+
+              {/* Category & Country */}
+              <p className="type-caption text-white/70 m-0 mt-1 tracking-wide">
+                {work.category} <span className="mx-1 opacity-50">•</span> {work.country}
               </p>
-              <p className="type-caption text-white/70 mt-2 m-0 uppercase tracking-widest">
+
+              {/* Services */}
+              <p className="type-caption text-white/50 mt-2 m-0 uppercase tracking-widest text-[0.65rem]">
                 {work.services.join(', ')}
               </p>
+
+              {/* Visit Link Button */}
+              <a 
+                href={work.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pointer-events-auto mt-5 px-5 py-2.5 border border-white/20 rounded-full flex items-center gap-2 text-white text-[10px] uppercase tracking-[0.2em] w-fit backdrop-blur-md bg-black/20 hover:bg-white hover:text-black transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              >
+                Visit Link
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              
             </div>
           </div>
         ))}
