@@ -155,7 +155,8 @@ a {
 
 @media (max-width: 768px) {
   :root {
-    --layout-padding-y: clamp(6rem, 15svh, 12rem); /* Diperbesar untuk mobile */
+    --layout-padding-x: 5vw;
+    --layout-padding-y: clamp(8rem, 20svh, 15rem); /* Diperbesar untuk mobile (permintaan user) */
     --spacing-element-lg: 4rem;
     --spacing-element-md: 2rem;
     --spacing-element-sm: 1rem;

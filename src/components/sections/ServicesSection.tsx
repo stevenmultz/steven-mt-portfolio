@@ -50,10 +50,11 @@ export default function ServicesSection() {
     grids.forEach((grid) => {
       const items = grid.querySelectorAll('.service-item');
       gsap.fromTo(items, 
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 40, filter: 'blur(10px)' },
         { 
           opacity: 1, 
           y: 0, 
+          filter: 'blur(0px)',
           duration: 0.8, 
           stagger: 0.15,
           ease: 'power3.out',

@@ -71,10 +71,11 @@ export default function WorksSection() {
       window.addEventListener("mousemove", moveCursor);
     }
 
-    // 3. Card Animations (enabled for ALL devices to match desktop smoothness)
-    const cards = gsap.utils.toArray('.sticky-card') as Element[];
-    
-    cards.forEach((card: Element, i: number) => {
+    // 3. Card Animations (Desktop Only)
+    if (!isMobileView) {
+      const cards = gsap.utils.toArray('.sticky-card') as Element[];
+      
+      cards.forEach((card: Element, i: number) => {
       
       // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element');
@@ -192,8 +193,8 @@ export default function WorksSection() {
           }
         },
       });
-      
     });
+    }
 
     return () => {
       if (moveCursor) {
@@ -267,7 +268,7 @@ export default function WorksSection() {
         </div>
       </div>
 
-      <div className="sticky-cards-wrapper">
+      <div className="sticky-cards-wrapper hidden md:block">
         {WORKS_DATA.map((work) => (
           <div 
             key={work.id} 
@@ -370,6 +371,42 @@ export default function WorksSection() {
 
               </div>
 
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile Layout: Simplified Stacked List */}
+      <div className="mobile-works-wrapper block md:hidden w-full flex flex-col gap-16 mt-8 pb-16">
+        {WORKS_DATA.map((work) => (
+          <div 
+            key={`mobile-${work.id}`} 
+            className="mobile-work-card w-full flex flex-col gap-5 cursor-pointer" 
+            onClick={() => window.open(work.link, '_blank')}
+          >
+            {/* Video Container */}
+            <div className="w-full aspect-[4/5] relative overflow-hidden bg-[#111]">
+               <video 
+                  src={`${work.video}#t=0.001`}
+                  loop
+                  muted
+                  playsInline
+                  autoPlay
+                  className="w-full h-full object-cover"
+                />
+            </div>
+            
+            {/* Info Container */}
+            <div className="flex flex-col gap-1 px-2">
+              <h3 className="type-body-1 font-heading text-white m-0 uppercase tracking-widest text-[1.2rem]">
+                {work.title}
+              </h3>
+              <p className="type-caption text-white/50 m-0 mt-1">
+                {work.category} <span className="mx-1">•</span> {work.country}
+              </p>
+              <p className="type-caption text-white/70 mt-2 m-0 uppercase tracking-widest">
+                {work.services.join(', ')}
+              </p>
             </div>
           </div>
         ))}

@@ -151,7 +151,7 @@ export default function AboutSection() {
           <div className="horse-sculpture-wrapper opacity-0 w-full -mt-4 md:-mt-10">
             <HorseSculptureAscii />
           </div>
-          <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto" style={{ marginTop: 'var(--spacing-section-gap)' }}>
+          <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto" style={{ marginTop: 'calc(var(--spacing-section-gap) + 4rem)' }}>
             <div className="font-body text-white font-semibold leading-relaxed flex flex-nowrap whitespace-nowrap justify-center items-center gap-x-2 sm:gap-x-4 md:gap-x-6" style={{ fontSize: 'clamp(0.85rem, 3.5vw, var(--text-heading-3))' }}>
               <span className="text-center">[5] Projects</span>
               <span className="text-white/20">*</span>
