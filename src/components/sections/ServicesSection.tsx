@@ -81,7 +81,7 @@ export default function ServicesSection() {
           <AnimatedText text="What I Can Help With" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0.4} />
         </div>
         
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-0 w-full border-t border-black/10 mb-section-gap-lg">
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-0 w-full border-t border-black/10 mb-section-gap">
           {SERVICES_DATA.map((item) => (
             <div key={`service-${item.id}`} className="service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 py-10 md:py-12 cursor-pointer">
               <div className="hover-text font-body text-black/40 font-light flex-shrink-0 transition-colors duration-300 !m-0" style={{ fontSize: 'var(--text-body-1)', width: '4rem' }}>[{item.id}]</div>

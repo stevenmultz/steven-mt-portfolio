@@ -28,28 +28,31 @@ function HorseSculptureModel() {
   const group = useRef<THREE.Group>(null);
   const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
   const currentVelocity = useRef(0);
+  const scrollDirection = useRef(1); // 1 for forward, -1 for backward
 
   useFrame((state, delta) => {
     if (group.current) {
       const currentScrollY = window.scrollY;
       const scrollDelta = currentScrollY - lastScrollY.current;
       
-      // Calculate target velocity based on scroll direction and speed
       let targetVelocity = 0;
       if (Math.abs(scrollDelta) > 0) {
-        targetVelocity = scrollDelta * 0.08; // Decreased sensitivity for more natural feel
+        if (scrollDelta > 0) scrollDirection.current = 1;
+        if (scrollDelta < 0) scrollDirection.current = -1;
+
+        // Reduced sensitivity so it's not too wild, but still noticeable
+        targetVelocity = scrollDelta * 0.15; 
         
-        // Clamp maximum spin speed to prevent wild rotations
-        if (targetVelocity > 3) targetVelocity = 3;
-        if (targetVelocity < -3.8) targetVelocity = -3.8; 
+        // Lower maximum spin speed so it doesn't become a helicopter
+        if (targetVelocity > 4) targetVelocity = 4;
+        if (targetVelocity < -4) targetVelocity = -4; 
       }
 
-      // Smoother interpolation (lowered from 0.1 to 0.04 for buttery smooth decay)
-      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.04;
+      // Snappier interpolation for immediate response, but still smooth decay
+      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.08;
 
-      // Base speed is 0.4. Scroll velocity adds to it. 
-      // If scrolling up (negative delta), it subtracts enough to reverse direction.
-      const baseRotationSpeed = 0.4;
+      // Base speed adapts to the last scroll direction
+      const baseRotationSpeed = 0.2 * scrollDirection.current;
       const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
       
       group.current.rotation.y += delta * totalRotationSpeed;
@@ -92,9 +95,7 @@ export default function HorseSculptureAscii() {
       alignItems: 'center',
       pointerEvents: 'none', 
       userSelect: 'none',
-      overflow: 'hidden',
-      marginTop: '2rem',
-      marginBottom: '2rem'
+      overflow: 'hidden'
     }}>
       <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={1} gl={{ alpha: true }}>
         <ambientLight intensity={1} />

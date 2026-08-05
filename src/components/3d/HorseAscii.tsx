@@ -4,23 +4,6 @@ import { Canvas } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
 
-// --- MONKEY PATCH TO FIX GETIMAGEDATA CRASH ---
-if (typeof window !== 'undefined' && typeof CanvasRenderingContext2D !== 'undefined') {
-  if (!(CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii) {
-    const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number, ...args: any[]) {
-      // Pastikan semua parameter diconvert ke integer (long) dan tangani NaN
-      const safeSx = Math.floor(Number(sx) || 0);
-      const safeSy = Math.floor(Number(sy) || 0);
-      const safeSw = Math.max(1, Math.floor(Number(sw) || 1));
-      const safeSh = Math.max(1, Math.floor(Number(sh) || 1));
-      return originalGetImageData.call(this, safeSx, safeSy, safeSw, safeSh, ...args);
-    };
-    (CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii = true;
-  }
-}
-// ----------------------------------------------
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -38,7 +21,7 @@ function HorseModel() {
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
       const firstActionKey = Object.keys(actions)[0];
-      actions[firstActionKey]?.play();
+      actions[firstActionKey]?.reset().play();
     }
     // Scene and animations are ready, notify the loading screen to start!
     window.dispatchEvent(new Event('3d-model-loaded'));

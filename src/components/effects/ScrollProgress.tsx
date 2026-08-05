@@ -11,34 +11,45 @@ if (typeof window !== 'undefined') {
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const ticksRef = useRef<(HTMLDivElement | null)[]>([]);
+  const bottomArrowRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const isDragging = useRef(false);
   const [isDraggingState, setIsDraggingState] = useState(false); // For reactivity on styles
 
-  const updateTicks = (progress: number) => {
-    ticksRef.current.forEach((el, idx) => {
-      if (el) {
-        const percentage = idx * 2;
-        const isMajor = percentage % 10 === 0;
-        if (progress * 100 >= percentage) {
-          el.style.backgroundColor = isMajor ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0.8)';
-        } else {
-          el.style.backgroundColor = isMajor ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.1)';
-        }
-      }
-    });
-  };
+  // No need for updateTicks, we use clipPath for the dash track
 
   useEffect(() => {
+    // Sembunyikan secara default saat di home/top
+    gsap.set(containerRef.current, { opacity: 0 });
+
+    // Animasi garis naik ke atas
+    gsap.fromTo('.arrow-up-fill-line',
+      { y: 15 },
+      { y: -40, duration: 1.5, ease: 'power2.inOut', repeat: -1 }
+    );
+
     const trigger = ScrollTrigger.create({
       start: 0,
       end: "max", 
       onUpdate: (self) => {
         if (!progressRef.current || isDragging.current) return;
-        // Use quick setter for high performance
+        // Gunakan scaleX untuk garis tipis solid
         gsap.set(progressRef.current, { scaleX: self.progress });
-        updateTicks(self.progress);
+
+        // Stage Logic
+        if (self.progress <= 0.01) { 
+          // Stage 1: Hero (Top)
+          gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
+          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 0, y: 20, duration: 0.3, pointerEvents: 'none', overwrite: 'auto' });
+        } else if (self.progress >= 0.99) { 
+          // Stage 3: Bottom
+          gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
+          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 1, y: 0, duration: 0.3, pointerEvents: 'auto', overwrite: 'auto' });
+        } else { 
+          // Stage 2: Middle (Scrolling)
+          gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
+          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 0, y: 20, duration: 0.3, pointerEvents: 'none', overwrite: 'auto' });
+        }
       }
     });
 
@@ -65,7 +76,6 @@ export default function ScrollProgress() {
     
     // Visually update immediately for responsiveness
     gsap.set(progressRef.current, { scaleX: percentage });
-    updateTicks(percentage);
     
     const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
@@ -93,8 +103,9 @@ export default function ScrollProgress() {
   const active = isHovered || isDraggingState;
 
   return (
-    <div 
-      className="scroll-progress-container"
+    <>
+      <div 
+        className="scroll-progress-container"
       ref={containerRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -115,69 +126,56 @@ export default function ScrollProgress() {
       }}
       title="Drag or click to scroll"
     >
-      {/* Ruler Ticks with Numbers */}
-      <div style={{
-        position: 'absolute',
-        bottom: '8px',
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none'
-      }}>
-        {[...Array(51)].map((_, index) => {
-          const percentage = index * 2; // 0, 2, 4 ... 100
-          const isMajor = percentage % 10 === 0;
-          
-          return (
-            <div 
-              key={percentage}
-              ref={(el) => {
-                ticksRef.current[index] = el;
-              }}
-              style={{
-                position: 'absolute',
-                left: `${percentage}%`,
-                bottom: 0,
-                width: '1px',
-                height: isMajor ? '5px' : '2px',
-                backgroundColor: isMajor ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)',
-                transform: 'translateX(-50%)',
-                transition: 'background-color 0.2s ease-in-out'
-              }}
-            >
-            </div>
-          );
-        })}
-      </div>
-
       {/* Track Background */}
       <div style={{
         position: 'absolute',
         left: 0,
-        bottom: '7px',
+        bottom: '8px',
         width: '100%',
-        height: active ? '2px' : '1px',
-        backgroundColor: 'rgba(255,255,255,0.1)',
-        transition: 'height 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        overflow: 'hidden'
-      }}>
-        {/* Progress Fill */}
-        <div 
-          ref={progressRef}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: '#ffffff',
-            transformOrigin: 'left center',
-            transform: 'scaleX(0)',
-            boxShadow: active ? '0 0 10px rgba(255,255,255,0.6)' : 'none',
-            transition: 'box-shadow 0.3s ease'
-          }}
-        />
-      </div>
+        height: '1px',
+        backgroundColor: 'rgba(255,255,255,0.1)'
+      }}></div>
+
+      {/* Progress Fill */}
+      <div 
+        ref={progressRef}
+        style={{
+          position: 'absolute',
+          left: 0,
+          bottom: '8px',
+          width: '100%',
+          height: '1px',
+          backgroundColor: '#ffffff',
+          transformOrigin: 'left center',
+          transform: 'scaleX(0)',
+          boxShadow: active ? '0 0 5px rgba(255,255,255,0.8)' : 'none',
+          transition: 'box-shadow 0.3s ease'
+        }}
+      />
     </div>
+
+      {/* Stage 3: Upward Scroll Indicator */}
+      <div 
+        ref={bottomArrowRef}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="flex flex-col items-center hover:opacity-70 transition-opacity"
+        style={{
+          position: 'fixed',
+          bottom: '8vh',
+          left: '50%',
+          transform: 'translateX(-50%) translateY(20px)',
+          opacity: 0,
+          zIndex: 60,
+          pointerEvents: 'none',
+          cursor: 'pointer'
+        }}
+      >
+        <div className="w-[1px] h-[40px] bg-white/20 relative overflow-hidden">
+          {/* Garis putih kecil yang naik ke atas secara berulang */}
+          <div className="arrow-up-fill-line absolute bottom-0 left-0 w-full h-[15px] bg-white" />
+        </div>
+      </div>
+
+    </>
   );
 }

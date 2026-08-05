@@ -6,8 +6,14 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer-simple pb-8 pt-16 relative overflow-hidden md:overflow-visible">
-      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 mb-16">
+    <footer 
+      className="footer-simple relative overflow-hidden md:overflow-visible"
+      style={{
+        paddingTop: 'var(--layout-padding-y)',
+        paddingBottom: 'var(--layout-padding-y)'
+      }}
+    >
+      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-20 w-full text-left items-start">
           
           {/* Column 1 & 2: Typography Logo */}

@@ -1,6 +1,4 @@
-@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800&display=swap');
 @import "tailwindcss";
-
 @font-face {
   font-family: 'DigitalDisco';
   src: url('/DigitalDisco.ttf') format('truetype');
@@ -23,9 +21,9 @@
   --color-gray-300: #bbbbbb;
   --color-gray-400: #999999;
 
-  --font-heading: 'Switzer', sans-serif;
+  --font-heading: var(--font-switzer), sans-serif;
   --font-body: var(--font-lora), serif;
-  --font-display: 'Switzer', sans-serif;
+  --font-display: var(--font-switzer), sans-serif;
   --font-digital: 'DigitalDisco', sans-serif;
 
   /* Unified Font Variables */
@@ -87,11 +85,11 @@
   --spacing-24: 12rem;
   
   --layout-padding-x: clamp(1rem, 5vw, 3rem);
-  --layout-padding-y: clamp(6rem, 15svh, 12rem); /* Diperkecil agar section lebih dekat */
+  --layout-padding-y: clamp(10rem, 25svh, 18rem); /* Diperbesar agar ruang napas lebih lega */
 
   --font-body: var(--font-lora), serif;
-  --font-heading: 'Switzer', sans-serif;
-  --font-display: 'Switzer', sans-serif;
+  --font-heading: var(--font-switzer), sans-serif;
+  --font-display: var(--font-switzer), sans-serif;
 
   /* Removed duplicated typography scale */
 }
@@ -157,7 +155,7 @@ a {
 
 @media (max-width: 768px) {
   :root {
-    --layout-padding-y: clamp(4rem, 10svh, 8rem); /* Diperkecil untuk mobile */
+    --layout-padding-y: clamp(6rem, 15svh, 12rem); /* Diperbesar untuk mobile */
     --spacing-element-lg: 4rem;
     --spacing-element-md: 2rem;
     --spacing-element-sm: 1rem;

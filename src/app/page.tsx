@@ -5,29 +5,42 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import dynamic from 'next/dynamic';
 
-const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHeroSection'), { ssr: false });
-const AboutSection = dynamic(() => import('@/components/sections/AboutSection'), { ssr: false });
-const StatsSection = dynamic(() => import('@/components/sections/StatsSection'), { ssr: false });
-const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'), { ssr: false });
-const WorksSection = dynamic(() => import('@/components/sections/WorksSection'), { ssr: false });
-const JournalSection = dynamic(() => import('@/components/sections/JournalSection'), { ssr: false });
+const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHeroSection'));
+const AboutSection = dynamic(() => import('@/components/sections/AboutSection'));
+const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'));
+const WorksSection = dynamic(() => import('@/components/sections/WorksSection'));
+const JournalSection = dynamic(() => import('@/components/sections/JournalSection'));
 
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
 import './home.css';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
 export default function Home() {
   useEffect(() => {
+    // Register GSAP plugins safely on client-side
+    gsap.registerPlugin(ScrollTrigger);
+
     // Explicitly scroll to top on mount
     window.scrollTo(0, 0);
 
     // Force scroll to top just before page unloads/refreshes
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
+    };
+
+    // Global GSAP Refresh: ensures that lazy-loaded images or fonts
+    // don't break the trigger calculations (the 'frozen horse' bug).
+    const handleLoad = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('load', handleLoad);
+    
+    // Also trigger refresh when landing animation finishes
+    window.addEventListener('landing-animation-complete', handleLoad);
+
+    return () => {
+      window.removeEventListener('load', handleLoad);
+      window.removeEventListener('landing-animation-complete', handleLoad);
     };
   }, []);
 
@@ -36,7 +49,6 @@ export default function Home() {
       <HorseAsciiBackground />
       <SimpleHeroSection />
       <AboutSection />
-      <StatsSection />
       <ServicesSection />
       <WorksSection />
       <JournalSection />

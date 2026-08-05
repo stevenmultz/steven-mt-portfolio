@@ -28,12 +28,6 @@
   width: 100%;
 }
 
-.sticky-cards-wrapper::after {
-  content: "";
-  display: block;
-  height: 50svh;
-}
-
 .sticky-card {
   position: sticky;
   top: 0;
@@ -433,7 +427,7 @@
   
   .sticky-card-content {
     padding: 1.5rem;
-    padding-bottom: 15svh;
+    padding-bottom: max(4svh, 2rem);
     justify-content: flex-end;
   }
   

@@ -4,6 +4,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import AnimatedText from '../ui/AnimatedText';
+import dynamic from 'next/dynamic';
+
+const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -29,6 +32,8 @@ export default function AboutSection() {
   const containerRef = useRef<HTMLElement>(null);
   const textRef1 = useRef<HTMLParagraphElement>(null);
   const textRef2 = useRef<HTMLParagraphElement>(null);
+  const textContainerRef = useRef<HTMLDivElement>(null);
+  const statsTextRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     // 1. Initial fade up for the whole section container
@@ -55,16 +60,42 @@ export default function AboutSection() {
     if (words && words.length > 0) {
       gsap.to(words, {
         opacity: 1,
-        stagger: 0.04,
+        stagger: 0.02,
         ease: 'none',
         scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 50%', 
-          end: 'bottom 80%', // Selesai lebih awal saat di-scroll
+          trigger: textContainerRef.current,
+          start: 'top 70%', 
+          end: 'bottom 60%', // Finishes much faster, purely based on the text block's height
           scrub: true,
         }
       });
     }
+
+    // Sculpture animation
+    gsap.fromTo('.horse-sculpture-wrapper',
+      { opacity: 0 },
+      { opacity: 1, duration: 1.2, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.horse-sculpture-wrapper',
+          start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse'
+        }
+      }
+    );
+
+    // Scroll trigger effect for stats text
+    gsap.fromTo(statsTextRef.current,
+      { opacity: 0.1, filter: 'blur(10px)', y: 60, scale: 0.9 },
+      { 
+        opacity: 1, filter: 'blur(0px)', y: 0, scale: 1, duration: 0.6, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: statsTextRef.current,
+          start: 'top 95%',
+          toggleActions: 'play reverse play reverse'
+        }
+      }
+    );
   }, { scope: containerRef });
 
   // Extracted SplitWords to outer scope
@@ -88,7 +119,8 @@ export default function AboutSection() {
 
         {/* Text Content */}
         <div 
-          className="flex flex-col flex-1 w-full pb-16 md:pb-32"
+          ref={textContainerRef}
+          className="flex flex-col flex-1 w-full"
           style={{ gap: '2vh' }}
         >
           <div className="flex w-full justify-start">
@@ -111,6 +143,22 @@ export default function AboutSection() {
                 <i className="font-serif italic text-white/70">Mula</i> means the beginning. <i className="font-serif italic text-white/70">Tama</i>, from utama, means first, foremost. Together: a first step, taken with care — and every step since, a steady walk of growing, learning, and going further than before.
               </SplitWords>
             </p>
+          </div>
+        </div>
+
+        {/* Horse Sculpture & Stats */}
+        <div className="w-full border-t border-white/5 mt-16 md:mt-32 pt-16 flex flex-col justify-center items-center">
+          <div className="horse-sculpture-wrapper opacity-0 w-full -mt-4 md:-mt-10">
+            <HorseSculptureAscii />
+          </div>
+          <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto" style={{ marginTop: 'var(--spacing-section-gap)' }}>
+            <div className="font-body text-white font-semibold leading-relaxed flex flex-nowrap whitespace-nowrap justify-center items-center gap-x-2 sm:gap-x-4 md:gap-x-6" style={{ fontSize: 'clamp(0.85rem, 3.5vw, var(--text-heading-3))' }}>
+              <span className="text-center">[5] Projects</span>
+              <span className="text-white/20">*</span>
+              <span className="text-center">[2] Countries</span>
+              <span className="text-white/20">*</span>
+              <span className="text-center">[5] Services</span>
+            </div>
           </div>
         </div>
       </div>

@@ -167,9 +167,6 @@
   .ff-image-col {
     aspect-ratio: 16/9; /* Much more natural than 2.5/1 */
   }
-  .free-features-section {
-    padding: 3rem 0 5rem 0;
-  }
   .carousel-controls {
     width: auto;
     justify-content: flex-start;
