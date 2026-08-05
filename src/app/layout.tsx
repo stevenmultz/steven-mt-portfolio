@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
+import Script from "next/script";
 
 
 const lora = Lora({
@@ -58,7 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${switzer.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{
+        <Script id="init-script" dangerouslySetInnerHTML={{
           __html: `
             if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
               window.history.scrollRestoration = 'manual';
