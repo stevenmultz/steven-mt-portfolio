@@ -16,29 +16,24 @@ export default function SimpleHeroSection() {
   const arrowRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const playEntrance = (delay = 0) => {
-      gsap.fromTo(textRef.current,
-        { 
-          opacity: 0, 
-          filter: 'blur(24px)',
-          scale: 1.05
-        },
-        {
-          opacity: 1,
-          filter: 'blur(0px)',
-          scale: 1,
-          duration: 3,
-          ease: 'power3.out',
-          delay: delay,
-          overwrite: 'auto'
-        }
-      );
+    // Set initial state to hidden so it's ready for the entrance
+    gsap.set(textRef.current, { opacity: 0, filter: 'blur(24px)', scale: 1.05 });
+    gsap.set(arrowRef.current, { opacity: 0, y: -20 });
+
+    const playEntrance = () => {
+      gsap.to(textRef.current, {
+        opacity: 1,
+        filter: 'blur(0px)',
+        scale: 1,
+        duration: 3,
+        ease: 'power3.out',
+        overwrite: 'auto'
+      });
       
       // Animate Arrow Entrance
-      gsap.fromTo(arrowRef.current,
-        { opacity: 0, y: -20 },
-        { opacity: 1, y: 0, duration: 1.5, ease: 'power3.out', delay: delay + 1, overwrite: 'auto' }
-      );
+      gsap.to(arrowRef.current, { 
+        opacity: 1, y: 0, duration: 1.5, ease: 'power3.out', delay: 1, overwrite: 'auto' 
+      });
       
       // Loop Line Falling Animation
       gsap.fromTo('.arrow-fill-line',
@@ -47,8 +42,9 @@ export default function SimpleHeroSection() {
       );
     };
 
-    // Main initial entrance (with loading screen delay)
-    playEntrance(2.9);
+    // Main initial entrance (syncs precisely when loading screen fades out)
+    const handleLandingComplete = () => playEntrance();
+    window.addEventListener('landing-animation-complete', handleLandingComplete);
 
     ScrollTrigger.create({
       trigger: containerRef.current,
@@ -65,8 +61,8 @@ export default function SimpleHeroSection() {
         });
       },
       onLeaveBack: () => {
-        // Play elegant entrance again when returning to top (no delay needed here)
-        playEntrance(0);
+        // Play elegant entrance again when returning to top
+        playEntrance();
       }
     });
 
@@ -76,6 +72,10 @@ export default function SimpleHeroSection() {
       onEnter: () => gsap.to(arrowRef.current, { opacity: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' }),
       onLeaveBack: () => gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' })
     });
+
+    return () => {
+      window.removeEventListener('landing-animation-complete', handleLandingComplete);
+    };
   }, { scope: containerRef });
 
   return (

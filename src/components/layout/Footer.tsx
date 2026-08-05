@@ -21,10 +21,10 @@ export default function Footer() {
             <TextLogo 
               as="h2"
               className="text-left"
-              style={{ fontSize: 'clamp(3.5rem, 8vw, 5.5rem)' }}
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 4rem)' }}
             />
             {/* Mobile Copyright: Muncul di bawah logo khusus mobile dengan font kecil */}
-            <div className="block md:hidden mt-8 text-[11px] opacity-60 tracking-wide" style={{ color: 'var(--color-text-light)' }}>
+            <div className="block md:hidden mt-2 text-[11px] opacity-60 tracking-wide" style={{ color: 'var(--color-text-light)' }}>
               &copy; {currentYear} Mulatama
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Footer() {
       </div>
 
       {/* Massive spacing and clear border for Copyright section - Desktop Only */}
-      <div className="w-full mt-32 hidden md:block" style={{ marginTop: '8rem' }}>
+      <div className="w-full mt-16 hidden md:block" style={{ marginTop: '4rem' }}>
         <div className="footer-center-content type-body-2 flex flex-col items-center justify-center pt-8" style={{ color: 'var(--color-text-light)', width: '100%' }}>
           &copy; {currentYear} Mulatama. A portfolio by Steven Mulya Tjendratama.
         </div>

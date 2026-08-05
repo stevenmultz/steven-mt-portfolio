@@ -207,16 +207,7 @@ export default function JournalSection() {
                     <div className="ff-image-main absolute top-0 left-0 w-full h-full flex items-center justify-center z-10" style={{ 
                       backgroundColor: item.src.includes('.svg') ? 'white' : '#111' 
                     }}>
-                      {item.title === 'Split Bill AI' && (
-                        <a 
-                          href={item.link} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="visit-site-badge"
-                        >
-                          Visit Site ↗
-                        </a>
-                      )}
+
                       <Image 
                         src={item.src} 
                         alt={item.title} 
@@ -239,7 +230,17 @@ export default function JournalSection() {
                   </div>
                   <div className="ff-text-content">
                     <div className="flex justify-between items-baseline w-full mb-1">
-                      <h3 className="ff-item-title">{item.title}</h3>
+                      <h3 className="ff-item-title flex items-center gap-2">
+                        {item.title}
+                        {item.title === 'Split Bill AI' && item.link && (
+                          <a href={item.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-60">
+                              <line x1="7" y1="17" x2="17" y2="7"></line>
+                              <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                          </a>
+                        )}
+                      </h3>
                       <div className="flex justify-between items-start mb-2">
                         <span className="opacity-60 type-caption">{item.date}</span>
                       </div>

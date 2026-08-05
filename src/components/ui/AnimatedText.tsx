@@ -84,8 +84,7 @@ export default function AnimatedText({
 
   // Simple split implementation since we can't guarantee GSAP SplitText is available
   const renderSplit = () => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-    const effectiveSplitType = isMobile && splitType === 'chars' ? 'words' : splitType;
+    const effectiveSplitType = splitType;
 
     const handleToggle = (e: React.MouseEvent<HTMLSpanElement>) => {
       e.currentTarget.classList.toggle('active-color');

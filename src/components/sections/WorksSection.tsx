@@ -259,7 +259,10 @@ export default function WorksSection() {
           </div>
           <h2 className="hs-intro-title works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
             {isMobile ? (
-              <span>Some of the work I&apos;ve done so far.</span>
+              <>
+                <span className="block">Some of the work</span>
+                <span className="block">I&apos;ve done so far.</span>
+              </>
             ) : (
               <AnimatedText text="Some of the work I've done so far." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
             )}
@@ -271,8 +274,19 @@ export default function WorksSection() {
         {WORKS_DATA.map((work) => (
           <div 
             key={work.id} 
-            className="sticky-card"
-            onClick={() => window.open(work.link, '_blank')}
+            className="sticky-card cursor-pointer"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('a')) return;
+              if (isMobile) {
+                const vid = e.currentTarget.querySelector('video');
+                if (vid) {
+                  if (vid.paused) vid.play();
+                  else vid.pause();
+                }
+              } else {
+                window.open(work.link, '_blank');
+              }
+            }}
             onMouseEnter={() => {
               if (work.logo) {
                 setHoveredLogo({ src: work.logo, size: work.logoSize || 60 });
@@ -296,7 +310,7 @@ export default function WorksSection() {
                 loop
                 muted
                 playsInline
-                preload={isMobile ? "none" : "metadata"}
+                preload="metadata"
                 className="sticky-image"
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
@@ -337,6 +351,14 @@ export default function WorksSection() {
                       <h2 className="sticky-title" style={{ margin: 0 }}>
                         {work.title}
                       </h2>
+                      {isMobile && (
+                        <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-2 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-60">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                          </svg>
+                        </a>
+                      )}
                     </div>
                     <span className="sticky-country flex items-center gap-[0.4em]">
                       {work.category} <span className="opacity-50">•</span> {work.country} 

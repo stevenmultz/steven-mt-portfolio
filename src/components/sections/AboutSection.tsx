@@ -152,12 +152,12 @@ export default function AboutSection() {
             <HorseSculptureAscii />
           </div>
           <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto" style={{ marginTop: 'calc(var(--spacing-section-gap) + 4rem)' }}>
-            <div className="font-body text-white font-semibold leading-relaxed flex flex-nowrap whitespace-nowrap justify-center items-center gap-x-2 sm:gap-x-4 md:gap-x-6" style={{ fontSize: 'clamp(0.85rem, 3.5vw, var(--text-heading-3))' }}>
-              <span className="text-center">[5] Projects</span>
-              <span className="text-white/20">*</span>
-              <span className="text-center">[2] Countries</span>
-              <span className="text-white/20">*</span>
-              <span className="text-center">[5] Services</span>
+            <div className="font-[family-name:var(--font-heading)] text-white font-normal leading-tight flex flex-col md:flex-row flex-nowrap whitespace-nowrap justify-center items-center gap-y-6 md:gap-y-0 gap-x-2 sm:gap-x-4 md:gap-x-6 text-[length:var(--text-heading-2)] md:text-[clamp(0.85rem,3.5vw,var(--text-heading-3))] px-4 md:px-0">
+              <span className="text-center">5 Projects</span>
+              <span className="text-white/20 hidden md:inline">*</span>
+              <span className="text-center">2 Countries</span>
+              <span className="text-white/20 hidden md:inline">*</span>
+              <span className="text-center">5 Services</span>
             </div>
           </div>
         </div>
