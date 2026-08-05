@@ -34,6 +34,12 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
+    // Initial Entrance: Blur In & Fade In
+    gsap.fromTo(textRef.current,
+      { opacity: 0, filter: 'blur(20px)', scale: 1.1 },
+      { opacity: 0.8, filter: 'blur(0px)', scale: 1, duration: 1.2, ease: 'power3.out' }
+    );
+
     // Smoothly animate the displayed number to match the real progress
     // If progress jumps from 0 to 100, this will smoothly count up in 0.5s
     gsap.to(progressObj.current, {
@@ -63,9 +69,11 @@ export default function LandingExperience() {
         })
         .to(textRef.current, {
           opacity: 0,
+          filter: 'blur(20px)',
+          scale: 1.1,
           y: -20,
-          duration: 0.6,
-          delay: 0.4, // Small pause at 100% for aesthetic satisfaction
+          duration: 0.8,
+          delay: 0.3, // Small pause at 100% for aesthetic satisfaction
           ease: 'power3.inOut'
         })
         .to(containerRef.current, {
@@ -89,7 +97,8 @@ export default function LandingExperience() {
     >
       <div 
         ref={textRef}
-        className="font-[family-name:var(--font-heading)] text-white text-[clamp(2rem,6vw,4rem)] opacity-80 tracking-widest tabular-nums"
+        className="font-[family-name:var(--font-heading)] text-white text-[clamp(2rem,6vw,4rem)] tracking-widest tabular-nums"
+        style={{ opacity: 0, filter: 'blur(20px)' }}
       >
         0%
       </div>
