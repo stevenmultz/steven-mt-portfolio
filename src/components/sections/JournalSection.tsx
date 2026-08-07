@@ -148,20 +148,18 @@ export default function JournalSection() {
   };
 
   return (
-    <section className="section free-features-section" id="features" ref={sectionRef}>
+    <section className="section-spacing overflow-x-hidden free-features-section" id="features" ref={sectionRef}>
       <div className="container">
         <div className="services-header text-left flex flex-col">
           <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
-            <AnimatedText text="Journal" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+            <AnimatedText text="Journal" as="span" className="section-header-label text-label uppercase tracking-[0.15em]" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           
           <div className="flex flex-col gap-4 mb-section-gap w-full">
-            <h2 className="hs-intro-title ff-title-anim m-0 text-white overflow-hidden pb-[0.1em]">
-              <AnimatedText text="Things I'm learning along the way." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
-            </h2>
+
             
             <div className="ff-desc-anim hidden md:flex items-center justify-between w-full">
-              <span className="type-caption !normal-case flex items-center gap-[0.4rem] select-none">
+              <span className="font-heading text-label uppercase tracking-[0.1em] !normal-case flex items-center gap-[0.4rem] select-none">
                 <span style={{ color: 'var(--color-primary, #ccc)' }}>Showing</span>
                 <strong style={{ color: '#fff' }}>[{currentIndex + 1}&ndash;{Math.min(currentIndex + itemsPerView, FEATURES_LIST.length)}]</strong>
                 <span style={{ opacity: 0.5 }}>of</span>
@@ -171,7 +169,7 @@ export default function JournalSection() {
                 <button 
                   onClick={handlePrev} 
                   disabled={currentIndex === 0}
-                  className={`type-caption btn-link-hover whitespace-nowrap pb-1 ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
+                  className={`font-heading text-label uppercase tracking-[0.1em] btn-link-hover whitespace-nowrap pb-1 ${currentIndex === 0 ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
                   style={{ width: 'auto', fontFamily: 'var(--font-heading)' }}
                   aria-label="Previous item"
                 >
@@ -180,7 +178,7 @@ export default function JournalSection() {
                 <button 
                   onClick={handleNext} 
                   disabled={currentIndex === maxIndex}
-                  className={`type-caption btn-link-hover whitespace-nowrap pb-1 ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
+                  className={`font-heading text-label uppercase tracking-[0.1em] btn-link-hover whitespace-nowrap pb-1 ${currentIndex === maxIndex ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
                   style={{ width: 'auto', fontFamily: 'var(--font-heading)' }}
                 >
                   Next
@@ -242,7 +240,7 @@ export default function JournalSection() {
                         )}
                       </h3>
                       <div className="flex justify-between items-start mb-2">
-                        <span className="opacity-60 type-caption">{item.date}</span>
+                        <span className="opacity-60 font-heading text-label uppercase tracking-[0.1em]">{item.date}</span>
                       </div>
                     </div>
                     <div className="flex flex-col items-start">
@@ -256,7 +254,7 @@ export default function JournalSection() {
                       </p>
                       <button 
                         onClick={(e) => toggleExpand(idx, e)}
-                        className="type-caption btn-link-hover"
+                        className="font-heading text-label uppercase tracking-[0.1em] btn-link-hover"
                         style={{ 
                           background: 'none', border: 'none', color: '#fff', 
                           padding: '0.25rem 0', marginTop: '0.5rem', 
@@ -282,4 +280,5 @@ export default function JournalSection() {
     </section>
   );
 }
+
 

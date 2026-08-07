@@ -88,11 +88,25 @@ export default function SimpleHeroSection() {
         perspective: '1000px'
       }}
     >
-      <TextLogo 
-        ref={textRef}
-        as="h1"
-        className="type-hero text-center"
-      />
+      <div className="container grid grid-cols-12 gap-4 items-center w-full max-w-[1440px] mx-auto px-[var(--layout-padding-x)]">
+        
+        {/* Spacer kiri (3 Kolom) - Sama seperti Logo Navbar */}
+        <div className="hidden md:block md:col-span-3 lg:col-span-3"></div>
+
+        {/* Teks MULATAMA (6 Kolom di tengah) - Sama seperti Web Dev Info */}
+        <div className="col-span-12 md:col-span-6 lg:col-span-6 flex justify-center items-center w-full" style={{ containerType: 'inline-size' }}>
+          <TextLogo 
+            ref={textRef}
+            as="h1"
+            className="text-center w-full"
+            style={{ fontSize: '21cqw' }}
+          />
+        </div>
+
+        {/* Spacer kanan (3 Kolom) - Sama seperti Menu Navbar */}
+        <div className="hidden md:block md:col-span-3 lg:col-span-3"></div>
+        
+      </div>
 
       <div 
         ref={arrowRef}
@@ -106,12 +120,14 @@ export default function SimpleHeroSection() {
           zIndex: 60
         }}
       >
-        <div className="w-[1px] h-[40px] bg-white/20 relative overflow-hidden">
+        <div className="w-[2px] h-[40px] bg-white/20 relative overflow-hidden rounded-full">
           {/* Garis putih kecil yang jatuh ke bawah secara berulang */}
-          <div className="arrow-fill-line absolute top-0 left-0 w-full h-[15px] bg-white" />
+          <div className="arrow-fill-line absolute top-0 left-0 w-full h-[15px] bg-white rounded-full" />
         </div>
       </div>
 
     </div>
   );
 }
+
+

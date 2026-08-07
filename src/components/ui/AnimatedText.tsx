@@ -43,9 +43,8 @@ export default function AnimatedText({
     const elements = containerRef.current.querySelectorAll('.animate-item');
     
     gsap.fromTo(elements,
-      { yPercent: 100, opacity: 0 },
+      { opacity: 0 },
       {
-        yPercent: 0,
         opacity: 1,
         duration,
         stagger,
@@ -147,3 +146,4 @@ export default function AnimatedText({
     </Tag>
   );
 }
+

@@ -167,3 +167,4 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
     />
   );
 }
+

@@ -204,7 +204,7 @@ export default function WorksSection() {
   }, { scope: containerRef, dependencies: [isMobile] });
 
   return (
-    <section ref={containerRef} id="works" className="sticky-works-section">
+    <section ref={containerRef} id="works" className="sticky-works-section section-spacing">
       
       {/* Custom Floating Logo Cursor with Ghost Snake Effect */}
       {!isMobile && (
@@ -248,25 +248,34 @@ export default function WorksSection() {
         </div>
       )}
 
-      <div className="container works-title-container mb-section-gap z-10 relative flex flex-wrap justify-between items-end gap-element-sm">
-        <div>
+      <div className="container works-title-container mb-section-gap z-10 relative grid-12 items-start">
+        <div className="col-span-12 md:col-span-12">
           <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
             {isMobile ? (
-              <span className="section-header-label type-label">Projects</span>
+              <span className="text-label uppercase tracking-[0.15em]">Projects</span>
             ) : (
-              <AnimatedText text="Projects" as="span" className="section-header-label type-label" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
+              <AnimatedText text="Projects" as="span" className="text-label uppercase tracking-[0.15em]" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
             )}
           </div>
-          <h2 className="hs-intro-title works-title-anim mb-0 text-white overflow-hidden font-[family-name:var(--font-heading)] font-normal tracking-[2px] antialiased [WebkitTextStroke:1px_currentColor]">
-            {isMobile ? (
-              <>
-                <span className="block">Some of the work</span>
-                <span className="block">I&apos;ve done so far.</span>
-              </>
-            ) : (
-              <AnimatedText text="Some of the work I've done so far." as="span" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0.2} />
-            )}
-          </h2>
+          
+          <div className="projects-quick-links works-label-anim flex flex-wrap items-center gap-2 mt-4 text-white text-body-main font-body uppercase">
+            {WORKS_DATA.map((work, index) => (
+               <React.Fragment key={`quick-link-${work.id}`}>
+                 <a 
+                   href={work.link} 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   className="project-quick-link transition-opacity duration-300 hover:text-white"
+                 >
+                   {work.title}
+                 </a>
+                 {index < WORKS_DATA.length - 1 && (
+                   <span className="opacity-30 mx-1">/</span>
+                 )}
+               </React.Fragment>
+            ))}
+          </div>
+
         </div>
       </div>
 
@@ -324,66 +333,77 @@ export default function WorksSection() {
             </div>
 
             {/* Content inside the card */}
-            <div className="sticky-card-content container">
+            <div className="sticky-card-content section-spacing-pt container">
               
-              <div className="sticky-content-inner">
+              {/* Card Inner - 12 Column Grid */}
+              <div className="grid-12 max-w-[1500px] mx-auto">
                 
-                {/* Left Column: Identity & Tags */}
-                <div className="sticky-col-left card-anim-element">
+                {/* ROW 1: Title & Logo */}
+                <div className="col-span-12 md:col-span-5 flex items-center gap-[0.5em] card-anim-element">
+                  {work.logo && (
+                    <Image 
+                      src={work.logo} 
+                      alt={`${work.title} logo`} 
+                      width={100}
+                      height={20}
+                      style={{ 
+                        height: '1.2em', 
+                        width: 'auto', 
+                        objectFit: 'contain',
+                        filter: 'brightness(0) invert(1)'
+                      }} 
+                    />
+                  )}
+                  <h2 className="sticky-title" style={{ margin: 0 }}>
+                    {work.title}
+                  </h2>
+                  {isMobile && (
+                    <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-2 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-60">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </a>
+                  )}
+                </div>
 
-                  {/* Strict 2-line layout: Brand+Logo on top, Country below */}
-                  <div className="sticky-title-container">
-                    <div className="sticky-title-row flex items-center gap-[0.5em]">
-                      {work.logo && (
-                        <Image 
-                          src={work.logo} 
-                          alt={`${work.title} logo`} 
-                          width={100}
-                          height={20}
-                          style={{ 
-                            height: '1.2em', 
-                            width: 'auto', 
-                            objectFit: 'contain',
-                            filter: 'brightness(0) invert(1)'
-                          }} 
-                        />
-                      )}
-                      <h2 className="sticky-title" style={{ margin: 0 }}>
-                        {work.title}
-                      </h2>
-                      {isMobile && (
-                        <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-2 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-60">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                          </svg>
-                        </a>
-                      )}
-                    </div>
-                    <span className="sticky-country flex items-center gap-[0.4em]">
-                      {work.category} <span className="opacity-50">•</span> {work.country} 
-                    </span>
-                  </div>
+                {/* ROW 2: Category & Country */}
+                <div className="col-span-12 md:col-span-5 flex items-center gap-[0.4em] card-anim-element">
+                  <span className="sticky-country flex items-center gap-[0.4em]">
+                    {work.category} <span className="opacity-50">•</span> {work.country} 
+                  </span>
+                </div>
 
+                {/* ROW 3: Description */}
+                <div className="col-span-12 md:col-span-5 card-anim-element">
                   {work.description && (
-                    <p className="my-4 text-[var(--color-text-light)] type-body-2 leading-relaxed max-w-[90%] md:max-w-[400px]">
+                    <p className="sticky-desc max-w-[90%] md:max-w-[400px]">
                       {work.description}
                     </p>
                   )}
-                  
-                  <div className="sticky-tags">
-                    {work.services.map((svc, i) => (
-                      <span key={i} className="sticky-tag">{svc}</span>
-                    ))}
-                  </div>
+                </div>
+                
+                {/* ROW 4: Tags */}
+                <div className="col-span-12 md:col-span-5 flex flex-wrap gap-2 card-anim-element">
+                  {work.services.map((svc, i) => (
+                    <span key={i} className="sticky-tag">{svc}</span>
+                  ))}
                 </div>
 
+                {/* MIDDLE COLUMN: Credits 1-2 (Spans all 4 rows) */}
+                <div className="col-span-12 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
+                  {work.credits && work.credits.slice(0, 2).map((credit, i) => (
+                    <div key={i} className="sticky-credit-item grid grid-cols-3 gap-2 items-start w-full">
+                      <span className="sticky-credit-key">{credit.key}</span>
+                      <span className="sticky-credit-value">{credit.value}</span>
+                    </div>
+                  ))}
+                </div>
 
-
-                {/* Right Column: Credits */}
-                <div className="sticky-col-right card-anim-element">
-                  {work.credits && work.credits.map((credit, i) => (
-                    <div key={i} className="sticky-credit-item">
+                {/* RIGHT COLUMN: Credits 3-4 (Spans all 4 rows) */}
+                <div className="col-span-12 md:col-span-3 md:col-start-10 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
+                  {work.credits && work.credits.slice(2, 4).map((credit, i) => (
+                    <div key={i} className="sticky-credit-item grid grid-cols-3 gap-2 items-start w-full">
                       <span className="sticky-credit-key">{credit.key}</span>
                       <span className="sticky-credit-value">{credit.value}</span>
                     </div>
@@ -400,3 +420,5 @@ export default function WorksSection() {
     </section>
   );
 }
+
+

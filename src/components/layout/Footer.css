@@ -1,7 +1,7 @@
 .footer-simple {
   background-color: var(--color-bg);
   color: var(--color-text);
-  padding: 6rem 4vw 8rem; /* Added extra bottom padding for the scroll progress */
+  padding: 0; /* Horizontal padding handled by .container now */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -66,7 +66,7 @@
 
 .footer-credits-center {
   font-family: var(--font-body);
-  font-size: var(--text-body-1);
+  font-size: var(--text-body-main);
   color: var(--color-text-light);
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -85,7 +85,7 @@
 
 .footer-copyright-center {
   font-family: var(--font-body);
-  font-size: var(--text-caption);
+  font-size: var(--text-label);
   color: var(--color-text-light);
   letter-spacing: 0.1em;
   margin-top: 0.5rem;

@@ -51,8 +51,7 @@ export default function Home() {
       <AboutSection />
       <ServicesSection />
       <WorksSection />
-      <JournalSection />
-
+      {/* <JournalSection /> */}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Lora } from "next/font/google";
-import localFont from "next/font/local";
+
 import "./globals.css";
 import "@/lib/polyfills";
 import Navbar from "@/components/layout/Navbar";
@@ -16,24 +16,11 @@ const lora = Lora({
   display: 'swap',
 });
 
-const switzer = localFont({
-  src: [
-    { path: '../../public/fonts/Switzer-Light.woff2', weight: '300', style: 'normal' },
-    { path: '../../public/fonts/Switzer-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../../public/fonts/Switzer-Medium.woff2', weight: '500', style: 'normal' },
-    { path: '../../public/fonts/Switzer-SemiBold.woff2', weight: '600', style: 'normal' },
-    { path: '../../public/fonts/Switzer-Bold.woff2', weight: '700', style: 'normal' },
-    { path: '../../public/fonts/Switzer-ExtraBold.woff2', weight: '800', style: 'normal' },
-  ],
-  variable: '--font-switzer',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: "Steven Mulya | Portfolio",
+  title: "Mulatama",
   description: "A space to create something. Portfolio of Steven Mulya (mulatama).",
   openGraph: {
-    title: 'Steven Mulya | Portfolio',
+    title: 'Mulatama',
     description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
     url: 'https://stevenmulya.com',
     siteName: 'Steven Mulya Portfolio',
@@ -57,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lora.variable} ${switzer.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${lora.variable}`} suppressHydrationWarning>
       <head>
         <Script id="init-script" dangerouslySetInnerHTML={{
           __html: `

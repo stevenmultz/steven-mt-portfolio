@@ -24,9 +24,8 @@ export default function Logo({ iconOnly = false, text }: LogoProps) {
       </span>
       {text && (
         <span 
-          className="font-normal italic lowercase absolute -right-2 top-0 transform translate-x-full opacity-60 font-body transition-all" 
+          className="font-normal text-label italic lowercase absolute -right-2 top-0 transform translate-x-full opacity-60 font-body transition-all" 
           style={{ 
-            fontSize: 'var(--text-nav-caption)',
             letterSpacing: '0.02em',
             lineHeight: 1,
             color: '#ffffff',
@@ -47,3 +46,4 @@ export default function Logo({ iconOnly = false, text }: LogoProps) {
     </Link>
   );
 }
+

@@ -13,6 +13,8 @@ export default function LandingExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   
+  const [isCounterDone, setIsCounterDone] = useState(false);
+  
   // Tween target for smooth 0-100 animation
   const progressObj = useRef({ val: 0 });
   const isFadingOut = useRef(false);
@@ -34,46 +36,41 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
-    // Initial Entrance: Blur In & Fade In
+    // 1. Initial Entrance: Smooth Fade In Only (Tanpa perpindahan posisi)
     gsap.fromTo(textRef.current,
-      { opacity: 0, filter: 'blur(20px)', scale: 1.1 },
-      { opacity: 0.8, filter: 'blur(0px)', scale: 1, duration: 1.2, ease: 'power3.out' }
+      { opacity: 0 },
+      { opacity: 1, duration: 1, ease: 'power3.out' }
     );
 
-    // Smoothly animate the displayed number to match the real progress
-    // If progress jumps from 0 to 100, this will smoothly count up in 0.5s
+    // 2. Penghitung Paksa 0-100 (Simulasi minimum loading 2.5 detik untuk estetika)
     gsap.to(progressObj.current, {
-      val: progress,
-      duration: 0.5,
-      ease: 'power2.out',
+      val: 100,
+      duration: 2.5,
+      ease: 'power2.inOut',
       onUpdate: () => {
         if (textRef.current && !isFadingOut.current) {
           textRef.current.innerText = Math.round(progressObj.current.val) + '%';
         }
+      },
+      onComplete: () => {
+        setIsCounterDone(true);
       }
     });
+  }, []); // <-- Array kosong sangat penting: Animasi ini HANYA JALAN SEKALI, tidak akan restart dan bikin glitch
 
-    // Both useProgress hitting 100% and our manual 3D model parsing event must fire
-    // Or if useProgress isn't active (meaning it loaded instantly from cache)
+  // 3. Pengecekan status akhir untuk memicu efek Fade Out
+  useEffect(() => {
     const isProgressComplete = progress === 100 || (!active && progress === 0 && isModelReady);
 
-    if (isProgressComplete && isModelReady && !isFadingOut.current && !isComplete) {
+    if (isProgressComplete && isModelReady && isCounterDone && !isFadingOut.current && !isComplete) {
       isFadingOut.current = true;
       
       const tl = gsap.timeline();
       
-      // Force text to show 100% before fading out, just in case the smooth tween lagged behind
-      tl.set(progressObj.current, { val: 100 })
-        .call(() => {
-          if (textRef.current) textRef.current.innerText = '100%';
-        })
-        .to(textRef.current, {
+      // Animasi keluar yang bersih (Hanya Fade out, tanpa pergerakan)
+      tl.to(textRef.current, {
           opacity: 0,
-          filter: 'blur(20px)',
-          scale: 1.1,
-          y: -20,
           duration: 0.8,
-          delay: 0.3, // Small pause at 100% for aesthetic satisfaction
           ease: 'power3.inOut'
         })
         .to(containerRef.current, {
@@ -84,9 +81,9 @@ export default function LandingExperience() {
             setIsComplete(true);
             window.dispatchEvent(new Event('landing-animation-complete'));
           }
-        });
+        }, "-=0.4"); // Mulai sedikit lebih awal sebelum teks benar-benar hilang
     }
-  }, { dependencies: [progress, isModelReady, active] });
+  }, [progress, active, isModelReady, isCounterDone, isComplete]);
 
   if (isComplete) return null;
 
@@ -97,11 +94,12 @@ export default function LandingExperience() {
     >
       <div 
         ref={textRef}
-        className="font-[family-name:var(--font-heading)] text-white text-[clamp(2rem,6vw,4rem)] tracking-widest tabular-nums"
-        style={{ opacity: 0, filter: 'blur(20px)' }}
+        className="font-digital text-white text-heading-1 tabular-nums lining-nums"
+        style={{ opacity: 0 }}
       >
         0%
       </div>
     </div>
   );
 }
+

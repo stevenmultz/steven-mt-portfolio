@@ -11,7 +11,6 @@ if (typeof window !== 'undefined') {
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const bottomArrowRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const isDragging = useRef(false);
   const [isDraggingState, setIsDraggingState] = useState(false); // For reactivity on styles
@@ -22,11 +21,7 @@ export default function ScrollProgress() {
     // Sembunyikan secara default saat di home/top
     gsap.set(containerRef.current, { opacity: 0 });
 
-    // Animasi garis naik ke atas
-    gsap.fromTo('.arrow-up-fill-line',
-      { y: 15 },
-      { y: -40, duration: 1.5, ease: 'power2.inOut', repeat: -1 }
-    );
+    // Animasi garis naik ke atas dihapus
 
     const trigger = ScrollTrigger.create({
       start: 0,
@@ -37,18 +32,12 @@ export default function ScrollProgress() {
         gsap.set(progressRef.current, { scaleX: self.progress });
 
         // Stage Logic
-        if (self.progress <= 0.01) { 
-          // Stage 1: Hero (Top)
+        if (self.progress <= 0.01 || self.progress >= 0.99) { 
+          // Sembunyikan saat di paling atas atau paling bawah
           gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
-          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 0, y: 20, duration: 0.3, pointerEvents: 'none', overwrite: 'auto' });
-        } else if (self.progress >= 0.99) { 
-          // Stage 3: Bottom
-          gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
-          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 1, y: 0, duration: 0.3, pointerEvents: 'auto', overwrite: 'auto' });
         } else { 
-          // Stage 2: Middle (Scrolling)
+          // Tampilkan saat sedang scroll di tengah-tengah
           gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
-          if (bottomArrowRef.current) gsap.to(bottomArrowRef.current, { opacity: 0, y: 20, duration: 0.3, pointerEvents: 'none', overwrite: 'auto' });
         }
       }
     });
@@ -124,7 +113,6 @@ export default function ScrollProgress() {
         mixBlendMode: 'difference',
         zIndex: 50
       }}
-      title="Drag or click to scroll"
     >
       {/* Track Background */}
       <div style={{
@@ -154,28 +142,9 @@ export default function ScrollProgress() {
       />
     </div>
 
-      {/* Stage 3: Upward Scroll Indicator */}
-      <div 
-        ref={bottomArrowRef}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="flex flex-col items-center hover:opacity-70 transition-opacity"
-        style={{
-          position: 'fixed',
-          bottom: '8vh',
-          left: '50%',
-          transform: 'translateX(-50%) translateY(20px)',
-          opacity: 0,
-          zIndex: 60,
-          pointerEvents: 'none',
-          cursor: 'pointer'
-        }}
-      >
-        <div className="w-[1px] h-[40px] bg-white/20 relative overflow-hidden">
-          {/* Garis putih kecil yang naik ke atas secara berulang */}
-          <div className="arrow-up-fill-line absolute bottom-0 left-0 w-full h-[15px] bg-white" />
-        </div>
-      </div>
+
 
     </>
   );
 }
+

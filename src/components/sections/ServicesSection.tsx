@@ -68,41 +68,52 @@ export default function ServicesSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="section !bg-[#f5f5f5]">
-      <div className="container text-black">
+    <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
+      <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start gap-[var(--spacing-content-gap)] overflow-hidden text-white">
         
-        {/* Category 1: Services */}
-        <div className="section-header-top works-label-anim services-title mb-[clamp(0.5rem,2vw,1rem)] opacity-0 overflow-hidden">
-          <AnimatedText text="Services" as="span" className="section-header-label type-label" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0} />
+        {/* ROW 1: Section Header */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
+            <div className="section-header-top works-label-anim services-title opacity-0 overflow-hidden">
+              <AnimatedText text="Services" as="span" className="section-header-label text-label uppercase tracking-[0.15em]" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0} />
+            </div>
+          </div>
         </div>
-        <h2 className="hs-intro-title works-title-anim services-title text-black overflow-hidden" style={{ marginBottom: 'min(15vh, 10rem)' }}>
-          <AnimatedText text="Open to freelance projects or full-time work." as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0.2} />
-        </h2>
-        <div className="works-title-anim mb-8 overflow-hidden font-body font-normal text-black/50" style={{ fontSize: 'var(--text-body-2)' }}>
-          <AnimatedText text="What I Can Help With" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0.4} />
+
+        {/* ROW 2: Subheading 1 */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col items-start">
+            <div className="works-title-anim overflow-hidden font-body font-normal text-white/50 text-label uppercase tracking-[0.15em]">
+              <AnimatedText text="What I Can Help With" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0.4} />
+            </div>
+          </div>
         </div>
         
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-0 w-full border-t border-black/10 mb-section-gap">
+        {/* ROW 3: Services Grid */}
+        <div className="services-grid grid-12 gap-y-0 w-full border-t border-white/10 pt-[var(--spacing-item-py)]">
           {SERVICES_DATA.map((item) => (
-            <div key={`service-${item.id}`} className="service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 py-10 md:py-12 cursor-pointer">
-              <div className="hover-text font-body text-black/40 font-light flex-shrink-0 transition-colors duration-300 !m-0" style={{ fontSize: 'var(--text-body-1)', width: '4rem' }}>[{item.id}]</div>
-              <div className="hover-text hover-title font-body text-black font-light !m-0 transition-all duration-300" style={{ fontSize: 'var(--text-body-1)' }}>{item.title}</div>
+            <div key={`service-${item.id}`} className="col-span-12 md:col-span-6 service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 pb-[var(--spacing-item-py)] cursor-pointer">
+              <div className="hover-text font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
+              <div className="hover-text hover-title font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
             </div>
           ))}
         </div>
 
-        {/* Category 2: Roles */}
-        <div className="w-full" style={{ marginTop: 'min(15vh, 10rem)' }}>
-          <div className="works-title-anim mb-8 overflow-hidden font-body font-normal text-black/50" style={{ fontSize: 'var(--text-body-2)' }}>
-            <AnimatedText text="Open To Roles Like" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0} />
+        {/* ROW 4: Subheading 2 */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col items-start">
+            <div className="works-title-anim overflow-hidden font-body font-normal text-white/50 text-label uppercase tracking-[0.15em]">
+              <AnimatedText text="also, Open To Roles Like" as="span" splitType="chars" colorfulAppearance={false} duration={0.8} stagger={0.02} delay={0} />
+            </div>
           </div>
         </div>
         
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-16 gap-y-0 w-full border-t border-black/10">
+        {/* ROW 5: Roles Grid */}
+        <div className="services-grid grid-12 gap-y-0 w-full border-t border-white/10 pt-[var(--spacing-item-py)]">
           {ROLES_DATA.map((item) => (
-            <div key={`role-${item.id}`} className="service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 py-10 md:py-12 cursor-pointer">
-              <div className="hover-text font-body text-black/40 font-light flex-shrink-0 transition-colors duration-300 !m-0" style={{ fontSize: 'var(--text-body-1)', width: '4rem' }}>[{item.id}]</div>
-              <div className="hover-text hover-title font-body text-black font-light !m-0 transition-all duration-300" style={{ fontSize: 'var(--text-body-1)' }}>{item.title}</div>
+            <div key={`role-${item.id}`} className="col-span-12 md:col-span-6 service-item service-item-hover flex flex-row items-center gap-4 md:gap-6 pb-[var(--spacing-item-py)] cursor-pointer">
+              <div className="hover-text font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
+              <div className="hover-text hover-title font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
             </div>
           ))}
         </div>
@@ -111,3 +122,5 @@ export default function ServicesSection() {
     </section>
   );
 }
+
+

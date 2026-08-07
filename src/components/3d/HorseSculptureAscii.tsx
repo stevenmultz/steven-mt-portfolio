@@ -72,10 +72,15 @@ function HorseSculptureModel() {
         });
       }
     });
+    
+    if (typeof window !== 'undefined') {
+      // Memberitahu LandingExperience bahwa 3D model sudah selesai di-*render*
+      window.dispatchEvent(new Event('3d-model-loaded'));
+    }
   }, [scene]);
 
   return (
-    <group ref={group} scale={0.040} position={[0.8, -0.2, 0]}>
+    <group ref={group} scale={0.036} position={[1.2, 0.4, 0]}>
       <Center>
         <primitive object={scene} />
       </Center>
@@ -103,16 +108,17 @@ export default function HorseSculptureAscii() {
         
         <HorseSculptureModel />
         
-        <AsciiRenderer 
-          fgColor="#ffffff" 
-          bgColor="transparent" 
-          characters="  .,-~:;=!*#$@01" 
-          resolution={0.25}
-          invert={false} 
-        />
-      </Canvas>
-    </div>
+          <AsciiRenderer 
+            fgColor="#ffffff" 
+            bgColor="transparent" 
+            characters="  .,-~:;=!*#$@01" 
+            resolution={0.25}
+            invert={false} 
+          />
+        </Canvas>
+      </div>
   );
 }
 
 useGLTF.preload('/horse_sculpture.glb');
+

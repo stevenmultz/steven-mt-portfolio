@@ -161,3 +161,4 @@ export default function HorseAsciiBackground() {
 }
 
 useGLTF.preload('/source/horse.glb');
+

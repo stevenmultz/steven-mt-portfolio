@@ -97,7 +97,7 @@
 
 .ff-item-desc {
   font-family: var(--font-body);
-  font-size: var(--text-body-2);
+  font-size: var(--text-body-main);
   color: rgba(255, 255, 255, 0.6);
   margin: 0;
   line-height: 1.5;
@@ -144,7 +144,7 @@
   background: rgba(0, 0, 0, 0.8);
   color: #fff;
   padding: 0.3rem 0.6rem;
-  font-size: var(--text-caption);
+  font-size: var(--text-label);
   border-radius: 4px;
   text-decoration: none;
   z-index: 4;

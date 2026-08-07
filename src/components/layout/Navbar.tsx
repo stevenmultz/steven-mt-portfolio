@@ -186,32 +186,46 @@ export default function Navbar() {
   return (
     <>
       <nav ref={navRef} className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${isMenuOpen ? 'menu-open-mode' : ''}`}>
-        <div className="container flex justify-between items-center w-full max-w-[1440px] mx-auto px-[4vw]">
-          <div className="navbar-left">
-          <Logo iconOnly={!isHeroPassed} />
-          <div className="header-info-container">
-            <div className="header-info-block">
+        <div className="container grid-12 items-center">
+          
+          {/* LOGO (3 Kolom di layar besar) */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center">
+            <Logo iconOnly={!isHeroPassed} />
+          </div>
+
+          {/* WEB DEV INFO (6 Kolom - Sembunyi di Mobile) */}
+          {/* INFO 1 (2 Kolom) */}
+          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
+            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
               <span>WEB DEV.</span>
               <span>DIGITAL STUDIO</span>
             </div>
-            <div className="header-info-block">
+          </div>
+
+          {/* INFO 2 (2 Kolom) */}
+          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
+            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
               <span>based in</span>
               <span>Indonesia</span>
             </div>
-            <div className="header-info-block uppercase">
+          </div>
+
+          {/* INFO 3 (2 Kolom) */}
+          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
+            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
               <span>OPEN TO WORK</span>
               <span className="text-inherit" suppressHydrationWarning>{currentTime || 'LOCAL TIME'}</span>
             </div>
           </div>
-        </div>
-        <div className="navbar-right flex items-center justify-end">
-          {/* Contact moved to menu */}
-          <button 
-            className={`menu-toggle-btn flex justify-end items-center ${isMenuOpen ? 'active' : ''}`} 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-          >
-            <span className="btn-link-hover type-caption uppercase tracking-widest font-medium font-[family-name:var(--font-heading)]">
+
+          {/* MENU BUTTON (3 Kolom di layar besar) */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center justify-end">
+            <button 
+              className={`menu-toggle-btn flex justify-end items-center ${isMenuOpen ? 'active' : ''}`} 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+            >
+            <span className="btn-link-hover text-label uppercase tracking-widest font-heading">
               {isMenuOpen ? 'Close' : 'Menu'}
             </span>
           </button>
@@ -234,14 +248,17 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
-        <div className="mobile-menu-content container w-full max-w-[1440px] mx-auto px-[4vw] h-full flex flex-col justify-center">
+      <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''} `}>
+        <div className="mobile-menu-content container h-full flex flex-col justify-between">
           
-          <div className="menu-grid">
+          {/* Elemen kosong sebagai jangkar atas agar justify-between bekerja seimbang */}
+          <div aria-hidden="true" className="w-full h-px opacity-0 pointer-events-none"></div>
+
+          <div className="grid-12-loose">
             {/* 1. Navigation */}
-            <div className="menu-section">
-              <h4 className="menu-section-title">Nav.</h4>
-              <nav className="menu-nav-links">
+            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Nav.</div>
+              <nav className="flex flex-col items-start menu-item-spacing">
                 <a href="#about" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#about')}>
                   About
                 </a>
@@ -251,30 +268,30 @@ export default function Navbar() {
                 <a href="#works" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#works')}>
                   Projects
                 </a>
-                <a href="#features" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#features')}>
+                {/* <a href="#features" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#features')}>
                   Journal
-                </a>
+                </a> */}
               </nav>
             </div>
 
-            <div className="menu-section">
-              <h4 className="menu-section-title">Contact</h4>
-              <div className="menu-contact-links">
+            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Contact</div>
+              <div className="flex flex-col items-start menu-item-spacing">
                 <a href="mailto:stevenmulya@gmail.com" className="menu-sub-link btn-link-hover">
-                  <span className="menu-sub-label text-[length:var(--text-nav-caption)]">Email</span>
+                  <span className="menu-sub-label text-label">Email</span>
                   <span className="menu-sub-value">stevenmulya@gmail.com</span>
                 </a>
                 <a href="https://wa.me/6287773298907" target="_blank" rel="noopener noreferrer" className="menu-sub-link btn-link-hover">
-                  <span className="menu-sub-label text-[length:var(--text-nav-caption)]">WhatsApp</span>
+                  <span className="menu-sub-label text-label">WhatsApp</span>
                   <span className="menu-sub-value">+62 877-7329-8907</span>
                 </a>
               </div>
             </div>
 
             {/* 3. Connect */}
-            <div className="menu-section">
-              <h4 className="menu-section-title">Connect</h4>
-              <div className="menu-social-links">
+            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Connect</div>
+              <div className="flex flex-col items-start menu-item-spacing">
                 {SOCIAL_LINKS.map((social) => (
                   <a 
                     key={social.name}
@@ -297,12 +314,16 @@ export default function Navbar() {
           </div>
           
           {/* Big Logo in Menu */}
-          <div className="menu-section flex justify-start pb-8 md:pb-12 mt-auto">
-            <TextLogo 
-              as="h2"
-              className="text-left"
-              style={{ fontSize: 'clamp(2.5rem, 10vw, 6rem)' }}
-            />
+          <div className="grid-12 pb-8 md:pb-12">
+            <div className="col-span-12 menu-section flex flex-col justify-start items-start">
+            <h2 className="text-left font-heading text-heading-2 tracking-widest text-white uppercase leading-none">
+              MULATAMA
+            </h2>
+            {/* Copyright */}
+            <div className="mt-0 pt-1 text-label opacity-60 tracking-wide uppercase font-heading" style={{ color: 'var(--color-text-light)' }}>
+              &copy; {new Date().getFullYear()} Mulatama
+            </div>
+          </div>
           </div>
 
         </div>
@@ -317,3 +338,6 @@ export default function Navbar() {
     </>
   );
 }
+
+
+
