@@ -42,8 +42,13 @@ export default function WorksSection() {
     
     // 1. Entrance animations for section titles (enabled for ALL devices now)
     gsap.fromTo('.works-label-anim', 
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
+      { opacity: 0, filter: 'blur(10px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
+    );
+
+    gsap.fromTo('.quick-link-anim', 
+      { opacity: 0, filter: 'blur(10px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
     );
 
 
@@ -79,12 +84,12 @@ export default function WorksSection() {
       // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element');
       gsap.fromTo(textElements, 
-        { y: 80, opacity: 0 }, 
+        { filter: 'blur(10px)', opacity: 0 }, 
         {
-          y: 0, 
+          filter: 'blur(0px)', 
           opacity: 1, 
-          duration: 1.2, 
-          stagger: 0.15, 
+          duration: 0.8, 
+          stagger: 0.1, 
           ease: 'power3.out',
           scrollTrigger: {
             trigger: card,
@@ -258,19 +263,19 @@ export default function WorksSection() {
             )}
           </div>
           
-          <div className="projects-quick-links works-label-anim flex flex-wrap items-center gap-2 mt-4 text-white text-body-main font-body uppercase">
+          <div className="projects-quick-links flex flex-wrap items-center gap-2 mt-4 text-white text-body-main font-body uppercase">
             {WORKS_DATA.map((work, index) => (
                <React.Fragment key={`quick-link-${work.id}`}>
                  <a 
                    href={work.link} 
                    target="_blank" 
                    rel="noopener noreferrer"
-                   className="project-quick-link transition-opacity duration-300 hover:text-white"
+                   className="project-quick-link quick-link-anim transition-opacity duration-300 hover:text-white"
                  >
                    {work.title}
                  </a>
                  {index < WORKS_DATA.length - 1 && (
-                   <span className="opacity-30 mx-1">/</span>
+                   <span className="opacity-30 mx-1 quick-link-anim">/</span>
                  )}
                </React.Fragment>
             ))}

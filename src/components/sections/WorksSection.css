@@ -450,9 +450,29 @@
 }
 
 .projects-quick-links:hover .project-quick-link {
-  opacity: 0.3;
+  opacity: 0.3 !important;
 }
 .projects-quick-links .project-quick-link:hover {
-  opacity: 1;
+  opacity: 1 !important;
+}
+
+
+.project-quick-link {
+  position: relative;
+}
+.project-quick-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom left;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.project-quick-link:hover::after {
+  transform: scaleX(1);
 }
 

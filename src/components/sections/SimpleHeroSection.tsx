@@ -61,8 +61,14 @@ export default function SimpleHeroSection() {
         });
       },
       onLeaveBack: () => {
-        // Play elegant entrance again when returning to top
-        playEntrance();
+        gsap.to(textRef.current, {
+          opacity: 1,
+          filter: 'blur(0px)',
+          scale: 1,
+          duration: 2,
+          ease: 'power3.out',
+          overwrite: 'auto'
+        });
       }
     });
 
