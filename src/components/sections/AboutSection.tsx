@@ -149,7 +149,7 @@ export default function AboutSection() {
         </div>
 
         {/* ROW 4: Horse Sculpture */}
-        <div className="grid-12 border-t border-white/5 pt-[var(--spacing-content-gap)] mt-[50vh] relative z-20">
+        <div className="grid-12 pt-[var(--spacing-content-gap)] mt-[50vh] relative z-20">
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center">
             <div className="horse-sculpture-wrapper opacity-0 w-full flex justify-center items-center">
               <HorseSculptureAscii />
