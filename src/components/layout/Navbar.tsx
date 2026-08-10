@@ -257,8 +257,8 @@ export default function Navbar() {
           <div className="grid-12-loose w-full py-4 md:py-0">
             {/* 1. Navigation */}
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title mb-8 md:mb-12 text-label font-heading">Nav.</div>
-              <nav className="flex flex-col items-start gap-4 md:gap-6">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Nav.</div>
+              <nav className="flex flex-col items-start menu-item-spacing">
                 <a href="#about" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#about')}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
@@ -275,8 +275,8 @@ export default function Navbar() {
             </div>
 
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title mb-8 md:mb-12 text-label font-heading">Contact</div>
-              <div className="flex flex-col items-start gap-6 md:gap-8">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Contact</div>
+              <div className="flex flex-col items-start menu-item-spacing">
                 <a href="mailto:stevenmulya@gmail.com" className="menu-sub-link btn-link-hover">
                   <span className="menu-sub-label text-label">Email</span>
                   <span className="menu-sub-value">stevenmulya@gmail.com</span>
@@ -290,8 +290,8 @@ export default function Navbar() {
 
             {/* 3. Connect */}
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title mb-8 md:mb-12 text-label font-heading">Connect</div>
-              <div className="flex flex-col items-start gap-4 md:gap-6">
+              <div className="menu-section-title menu-title-spacing text-label font-heading">Connect</div>
+              <div className="flex flex-col items-start menu-item-spacing">
                 {SOCIAL_LINKS.map((social) => (
                   <a 
                     key={social.name}
