@@ -319,8 +319,8 @@ export default function Navbar() {
             </div>
           </div>
           
-          {/* Bottom spacer: menjamin jarak MINIMAL 120px di mobile agar tidak menempel, dan mendorong logo ke bawah di desktop/layar besar */}
-          <div className="w-full flex-grow min-h-[120px] md:min-h-0"></div>
+          {/* Bottom spacer: menjamin jarak MINIMAL 48px di mobile agar tidak terlalu jauh namun tidak menempel, dan mendorong logo ke bawah di desktop/layar besar */}
+          <div className="w-full flex-grow min-h-[48px] md:min-h-0"></div>
 
           {/* Big Logo in Menu */}
           <div className="grid-12 pb-8 md:pb-12">
