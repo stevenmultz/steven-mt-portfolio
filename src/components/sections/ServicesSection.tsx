@@ -66,9 +66,9 @@ export default function ServicesSection() {
 
 
         {/* ROW 3: Services Grid */}
-        <div className="services-grid grid-12 gap-y-0 w-full pt-[var(--spacing-item-py)]">
+        <div className="services-grid grid-12 gap-y-2 md:gap-y-0 w-full pt-8 md:pt-[var(--spacing-item-py)]">
           {SERVICES_DATA.map((item) => (
-            <div key={`service-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-[var(--spacing-item-py)]">
+            <div key={`service-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-8 md:pb-[var(--spacing-item-py)]">
               <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
               <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
             </div>
@@ -85,9 +85,9 @@ export default function ServicesSection() {
         </div>
         
         {/* ROW 5: Roles Grid */}
-        <div className="services-grid grid-12 gap-y-0 w-full pt-[var(--spacing-item-py)]">
+        <div className="services-grid grid-12 gap-y-2 md:gap-y-0 w-full pt-8 md:pt-[var(--spacing-item-py)]">
           {ROLES_DATA.map((item) => (
-            <div key={`role-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-[var(--spacing-item-py)]">
+            <div key={`role-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-8 md:pb-[var(--spacing-item-py)]">
               <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
               <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
             </div>

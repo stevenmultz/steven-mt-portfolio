@@ -433,19 +433,6 @@
     background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.1) 100%);
   }
   
-  .sticky-col-right {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-  }
-
-  .sticky-tag {
-    padding: 0.3rem 0.8rem;
-  }
-}
-@media (max-width: 480px) {
-  .sticky-col-right {
-    grid-template-columns: repeat(2, 1fr); /* Memaksa tetap 2 kolom di layar terkecil */
-  }
 }
 
 .projects-quick-links:hover .project-quick-link {

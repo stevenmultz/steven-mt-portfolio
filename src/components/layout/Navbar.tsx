@@ -320,7 +320,7 @@ export default function Navbar() {
           </div>
           
           {/* Big Logo in Menu */}
-          <div className="grid-12 pb-8 md:pb-12">
+          <div className="grid-12 mt-12 md:mt-auto pb-8 md:pb-12">
             <div className="col-span-12 menu-section flex flex-col justify-start items-start">
             <h2 className="text-left font-heading text-heading-2 tracking-widest text-white uppercase leading-none">
               MULATAMA

@@ -44,8 +44,8 @@
   --spacing-section-gap-lg: clamp(4rem, 10vw, 8rem);
   
   /* Centralized Menu Title Spacing */
-  --spacing-menu-title-gap: 24px;
-  --spacing-menu-item-gap: 16px;
+  --spacing-menu-title-gap: 32px;
+  --spacing-menu-item-gap: 28px;
 
   /* Fluid Content Spacing (Tier 2) */
   --spacing-content-gap: clamp(1.5rem, 3vw, 3rem);
