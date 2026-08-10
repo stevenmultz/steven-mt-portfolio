@@ -12,8 +12,9 @@ if (typeof window !== 'undefined') {
 
 export default function SimpleHeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     // Set initial state to hidden so it's ready for the entrance
@@ -79,8 +80,40 @@ export default function SimpleHeroSection() {
       onLeaveBack: () => gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' })
     });
 
+    // Custom X-Ray Cursor Logic
+    gsap.set(cursorRef.current, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
+    
+    const xTo = gsap.quickTo(cursorRef.current, "x", { duration: 0.15, ease: "power3" });
+    const yTo = gsap.quickTo(cursorRef.current, "y", { duration: 0.15, ease: "power3" });
+    
+    const handleMouseMove = (e: MouseEvent) => {
+      xTo(e.clientX);
+      yTo(e.clientY);
+    };
+
+    const handleMouseEnter = () => {
+      gsap.to(cursorRef.current, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" });
+    };
+
+    const handleMouseLeave = () => {
+      gsap.to(cursorRef.current, { scale: 0, opacity: 0, duration: 0.3, ease: "power2.in" });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    
+    const textEl = textRef.current;
+    if (textEl) {
+      textEl.addEventListener("mouseenter", handleMouseEnter);
+      textEl.addEventListener("mouseleave", handleMouseLeave);
+    }
+
     return () => {
       window.removeEventListener('landing-animation-complete', handleLandingComplete);
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (textEl) {
+        textEl.removeEventListener("mouseenter", handleMouseEnter);
+        textEl.removeEventListener("mouseleave", handleMouseLeave);
+      }
     };
   }, { scope: containerRef });
 
@@ -131,6 +164,12 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
+      {/* X-Ray Spotlight Cursor */}
+      <div 
+        ref={cursorRef}
+        className="fixed top-0 left-0 w-[120px] h-[120px] md:w-[250px] md:h-[250px] rounded-full bg-white pointer-events-none z-[100]"
+        style={{ mixBlendMode: 'difference' }}
+      ></div>
     </div>
   );
 }
