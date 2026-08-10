@@ -1,7 +1,8 @@
 .footer-simple {
   background-color: var(--color-bg);
   color: var(--color-text);
-  padding: 0; /* Horizontal padding handled by .container now */
+  padding-top: calc(var(--section-spacing-y) * 2);
+  padding-bottom: calc(var(--section-spacing-y) / 4);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -96,5 +97,8 @@
 @media (max-width: 768px) {
   .footer-credits-center {
     letter-spacing: 0.1em;
+  }
+  .footer-simple {
+    padding-top: var(--section-spacing-y);
   }
 }

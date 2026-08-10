@@ -257,8 +257,8 @@ export default function Navbar() {
           <div className="grid-12-loose">
             {/* 1. Navigation */}
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Nav.</div>
-              <nav className="flex flex-col items-start menu-item-spacing">
+              <div className="menu-section-title mb-6 md:mb-8 text-label font-heading">Nav.</div>
+              <nav className="flex flex-col items-start gap-4 md:gap-6">
                 <a href="#about" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#about')}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
@@ -275,8 +275,8 @@ export default function Navbar() {
             </div>
 
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Contact</div>
-              <div className="flex flex-col items-start menu-item-spacing">
+              <div className="menu-section-title mb-6 md:mb-8 text-label font-heading">Contact</div>
+              <div className="flex flex-col items-start gap-6 md:gap-8">
                 <a href="mailto:stevenmulya@gmail.com" className="menu-sub-link btn-link-hover">
                   <span className="menu-sub-label text-label">Email</span>
                   <span className="menu-sub-value">stevenmulya@gmail.com</span>
@@ -290,8 +290,8 @@ export default function Navbar() {
 
             {/* 3. Connect */}
             <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Connect</div>
-              <div className="flex flex-col items-start menu-item-spacing">
+              <div className="menu-section-title mb-6 md:mb-8 text-label font-heading">Connect</div>
+              <div className="flex flex-col items-start gap-4 md:gap-6">
                 {SOCIAL_LINKS.map((social) => (
                   <a 
                     key={social.name}
@@ -320,7 +320,7 @@ export default function Navbar() {
           </div>
           
           {/* Big Logo in Menu */}
-          <div className="grid-12 mt-12 md:mt-auto pb-8 md:pb-12">
+          <div className="grid-12 mt-20 md:mt-auto pt-8 border-t border-white/10 md:border-none pb-8 md:pb-12">
             <div className="col-span-12 menu-section flex flex-col justify-start items-start">
             <h2 className="text-left font-heading text-heading-2 tracking-widest text-white uppercase leading-none">
               MULATAMA

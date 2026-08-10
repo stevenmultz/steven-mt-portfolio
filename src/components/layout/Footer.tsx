@@ -7,15 +7,11 @@ export default function Footer() {
     <footer 
       id="contact"
       className="footer-simple relative overflow-hidden md:overflow-visible"
-      style={{
-        paddingTop: 'calc(var(--section-spacing-y) * 2)',
-        paddingBottom: 'calc(var(--section-spacing-y) / 4)'
-      }}
     >
       <div className="container flex flex-col gap-[var(--spacing-content-gap)]">
         
         {/* ROW 0: Core Values */}
-        <div className="grid-12">
+        <div className="grid-12 hidden md:grid">
           <div className="col-span-12 md:col-span-3 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
               <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Foundation</span>
