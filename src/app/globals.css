@@ -252,6 +252,11 @@ p {
   .btn-link-hover:hover::after {
     width: 100%;
   }
+
+  /* Dim other links when hovering the container */
+  .menu-item-spacing:hover > .btn-link-hover:not(:hover) {
+    opacity: 0.25 !important;
+  }
 }
 
 
@@ -290,3 +295,58 @@ section,
   }
 }
 
+/* Debugging Grid */
+.debug-grid > [class*="col-span-"] {
+  background-color: rgba(255, 0, 0, 0.2);
+  border: 1px dashed rgba(255, 0, 0, 0.5);
+  min-height: 2rem;
+}
+
+/* Shared Menu Classes from Navbar */
+.menu-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-section-title {
+  color: var(--color-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.mobile-nav-link {
+  font-size: var(--text-heading-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.1;
+  display: inline-block;
+}
+
+.menu-sub-link {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-2);
+}
+
+.menu-sub-label {
+  color: var(--color-gray-300);
+  margin-bottom: 2px;
+}
+
+.menu-sub-value {
+  font-size: var(--text-body-main);
+  color: var(--color-text);
+}
+
+.menu-social-link {
+  font-size: var(--text-body-main);
+  color: var(--color-text);
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .menu-social-link:hover {
+    color: var(--color-gray-300);
+  }
+}

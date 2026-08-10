@@ -202,55 +202,7 @@ body.menu-is-open .global-clock {
   /* Removed custom grid so Tailwind grid-cols-12 works */
 }
 
-.menu-section {
-  display: flex;
-  flex-direction: column;
-}
 
-.menu-section-title {
-  color: var(--color-gray-400);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-/* Removed list gap styles in favor of Tailwind gap-menu-item-gap */
-
-.mobile-nav-link {
-  font-size: var(--text-heading-2);
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--color-text);
-  line-height: 1.1;
-  display: inline-block;
-}
-
-.menu-sub-link {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: var(--spacing-2);
-}
-
-.menu-sub-label {
-  color: var(--color-gray-300);
-  margin-bottom: 2px;
-}
-
-.menu-sub-value {
-  font-size: var(--text-body-main);
-  color: var(--color-text);
-}
-
-.menu-social-link {
-  font-size: var(--text-body-main);
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
-
-@media (hover: hover) {
-  .menu-social-link:hover {
-    color: var(--color-gray-300);
-  }
-}
 
 @media (max-width: 768px) {
   .mobile-menu-overlay {

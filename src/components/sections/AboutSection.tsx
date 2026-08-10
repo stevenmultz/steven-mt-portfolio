@@ -49,12 +49,6 @@ export default function AboutSection() {
       }
     );
 
-    // Header animation
-    gsap.fromTo('.works-label-anim', 
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } }
-    );
-
     // 2. Scrub animation for words (dark to light)
     const words = containerRef.current?.querySelectorAll('.scrub-word');
     if (words && words.length > 0) {
@@ -65,24 +59,28 @@ export default function AboutSection() {
         scrollTrigger: {
           trigger: textContainerRef.current,
           start: 'top 70%', 
-          end: 'bottom 60%', // Finishes much faster, purely based on the text block's height
+          end: 'bottom 60%',
           scrub: true,
         }
       });
     }
 
-    // Sculpture animation
-    gsap.fromTo('.horse-sculpture-wrapper',
-      { opacity: 0 },
-      { opacity: 1, duration: 1.2, ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.horse-sculpture-wrapper',
-          start: 'top 85%',
-          end: 'bottom 15%',
-          toggleActions: 'play reverse play reverse'
+    // 3. Blur fade animation for paragraphs and sculpture
+    const elementsToAnimate = [textRef1.current, textRef2.current, '.horse-sculpture-wrapper'];
+    elementsToAnimate.forEach((el) => {
+      if (!el) return;
+      gsap.fromTo(el,
+        { opacity: 0, filter: 'blur(20px)' },
+        { 
+          opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 95%',
+            toggleActions: 'play reverse play reverse'
+          }
         }
-      }
-    );
+      );
+    });
 
     // Scroll trigger effect for stats text (Blur In Fade In)
     gsap.fromTo(statsTextRef.current,
@@ -104,22 +102,22 @@ export default function AboutSection() {
     <section 
       id="about" 
       ref={containerRef} 
-      className="section-spacing overflow-x-hidden w-full relative z-20 flex flex-col justify-center"
+      className="section-spacing w-full relative z-20 flex flex-col justify-center"
     >
-      <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start gap-[var(--spacing-content-gap)] overflow-hidden">
+      <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start gap-[var(--spacing-content-gap)]">
         
         {/* ROW 1: Section Header */}
         <div className="grid-12">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
-            <div className="section-header-top works-label-anim opacity-0 overflow-hidden">
-              <AnimatedText text="About" as="span" className="section-header-label text-label uppercase tracking-[0.15em]" splitType="chars" colorfulAppearance={true} duration={0.8} stagger={0.02} delay={0} />
+            <div className="section-header-top overflow-hidden">
+              <span className="section-header-label text-label uppercase tracking-[0.15em]">About</span>
             </div>
 
           </div>
         </div>
 
         {/* ROW 2 & 3 Wrapper (Untuk Animasi GSAP textContainerRef) */}
-        <div ref={textContainerRef} className="w-full flex flex-col gap-[var(--spacing-content-gap)]">
+        <div ref={textContainerRef} className="w-full flex flex-col gap-[var(--spacing-content-gap)] relative z-10">
           
           {/* ROW 2: Text Kiri */}
           <div className="grid-12">
@@ -151,7 +149,7 @@ export default function AboutSection() {
         </div>
 
         {/* ROW 4: Horse Sculpture */}
-        <div className="grid-12 border-t border-white/5 pt-[var(--spacing-content-gap)]">
+        <div className="grid-12 border-t border-white/5 pt-[var(--spacing-content-gap)] mt-[50vh] relative z-20">
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center">
             <div className="horse-sculpture-wrapper opacity-0 w-full flex justify-center items-center">
               <HorseSculptureAscii />
@@ -165,12 +163,12 @@ export default function AboutSection() {
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
               <div className="font-serif text-white lining-nums font-normal leading-none flex flex-col md:flex-row flex-nowrap whitespace-nowrap justify-center items-center gap-y-6 md:gap-y-0 gap-x-3 sm:gap-x-6 md:gap-x-8 text-heading-2 px-4 md:px-0">
                 <span className="text-center flex items-center">5 Projects</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="hidden md:block opacity-100 mx-2 text-white/80">
-                  <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-white/80">
+                  <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
                 </svg>
                 <span className="text-center flex items-center">2 Countries</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="hidden md:block opacity-100 mx-2 text-white/80">
-                  <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-white/80">
+                  <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
                 </svg>
                 <span className="text-center flex items-center">5 Services</span>
               </div>

@@ -151,7 +151,7 @@ export default function JournalSection() {
     <section className="section-spacing overflow-x-hidden free-features-section" id="features" ref={sectionRef}>
       <div className="container">
         <div className="services-header text-left flex flex-col">
-          <div className="section-header-top ff-label-anim mb-4 opacity-50 overflow-hidden">
+          <div className="section-header-top ff-label-anim mb-4 overflow-hidden">
             <AnimatedText text="Journal" as="span" className="section-header-label text-label uppercase tracking-[0.15em]" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
           </div>
           

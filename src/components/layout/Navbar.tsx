@@ -260,13 +260,13 @@ export default function Navbar() {
               <div className="menu-section-title menu-title-spacing text-label font-heading">Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
                 <a href="#about" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#about')}>
-                  About
+                  <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
                 <a href="#services" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#services')}>
-                  Services
+                  <span className="text-label font-body opacity-50 mr-4">II. </span>Services
                 </a>
                 <a href="#works" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#works')}>
-                  Projects
+                  <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
                 {/* <a href="#features" className="mobile-nav-link btn-link-hover" onClick={(e) => handleNavClick(e, '#features')}>
                   Journal
@@ -301,7 +301,13 @@ export default function Navbar() {
                     rel={social.comingSoon ? undefined : "noopener noreferrer"}
                     className="menu-social-link btn-link-hover group relative w-fit"
                   >
-                    {social.name}
+                    <span className="inline-flex items-center">
+                      {social.name}
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-2 opacity-30 group-hover:opacity-100 transition-opacity group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transform duration-300">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
                     {social.comingSoon && (
                       <span className="absolute left-[calc(100%+20px)] top-1/2 -translate-y-1/2 bg-[#1a1a1a] border border-white/10 text-white text-[10px] px-2.5 py-1 rounded opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none uppercase tracking-widest font-sans shadow-lg">
                         Coming Soon

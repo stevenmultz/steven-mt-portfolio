@@ -104,8 +104,7 @@ export default function SimpleHeroSection() {
           <TextLogo 
             ref={textRef}
             as="h1"
-            className="text-center w-full"
-            style={{ fontSize: '21cqw' }}
+            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[21cqw]"
           />
         </div>
 

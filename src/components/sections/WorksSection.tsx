@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import AnimatedText from '../ui/AnimatedText';
+import BitmapAsterisk from '../ui/BitmapAsterisk';
 import './WorksSection.css';
 import { WORKS_DATA } from '@/constants/data';
 
@@ -39,16 +39,21 @@ export default function WorksSection() {
     if (!containerRef.current) return;
     
     const isMobileView = isMobile || (typeof window !== 'undefined' && window.innerWidth <= 991);
-    
-    // 1. Entrance animations for section titles (enabled for ALL devices now)
-    gsap.fromTo('.works-label-anim', 
-      { opacity: 0, filter: 'blur(10px)' },
-      { opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
-    );
 
     gsap.fromTo('.quick-link-anim', 
-      { opacity: 0, filter: 'blur(10px)' },
-      { opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: '.works-title-container', start: 'top 85%' } }
+      { opacity: 0, filter: 'blur(20px)' },
+      {
+        opacity: 1, 
+        filter: 'blur(0px)', 
+        duration: 1.2, 
+        stagger: 0.05, 
+        ease: 'power2.out', 
+        scrollTrigger: { 
+          trigger: '.works-title-container', 
+          start: 'top 95%',
+          toggleActions: 'play reverse play reverse'
+        }
+      }
     );
 
 
@@ -88,12 +93,12 @@ export default function WorksSection() {
         {
           filter: 'blur(0px)', 
           opacity: 1, 
-          duration: 0.8, 
-          stagger: 0.1, 
+          duration: 1.0, 
+          stagger: 0.15, 
           ease: 'power3.out',
           scrollTrigger: {
             trigger: card,
-            start: "top 65%", 
+            start: "top 35%", 
             end: "bottom top",
             toggleActions: "play reverse play reverse",
           }
@@ -123,25 +128,7 @@ export default function WorksSection() {
       }
       enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
-      // Final Card Exit Shrink Animation
-      if (i === cards.length - 1) {
-        const exitTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "bottom bottom", 
-            end: "bottom top",      
-            scrub: 1,
-          }
-        });
-        
-        exitTl.to(content, { opacity: 0, scale: 0, ease: 'none', duration: 0.2 }, 0);
-        exitTl.fromTo(bg, { scale: 1, opacity: 1 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0);
-        if (!isMobileView) {
-          exitTl.fromTo(g1, { scale: 1, opacity: 1.0 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.1);
-          exitTl.fromTo(g2, { scale: 1, opacity: 0.6 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.2);
-          exitTl.fromTo(g3, { scale: 1, opacity: 0.3 }, { scale: 0, opacity: 0, ease: 'none', immediateRender: false }, 0.3);
-        }
-      }
+      // Final Card will natively scroll out of view (no exit animation needed)
       
       const bgImage = card.querySelector('.sticky-image');
       
@@ -253,35 +240,48 @@ export default function WorksSection() {
         </div>
       )}
 
-      <div className="container works-title-container mb-section-gap z-10 relative grid-12 items-start">
-        <div className="col-span-12 md:col-span-12">
-          <div className="section-header-top works-label-anim mb-[clamp(0.5rem,2vw,1rem)] opacity-50 overflow-hidden">
-            {isMobile ? (
+      <div className="container works-title-container mb-section-gap z-10 relative w-full flex flex-col items-start gap-[var(--spacing-content-gap)]">
+        
+        {/* ROW 1: Section Header */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
+            <div className="section-header-top overflow-hidden">
               <span className="text-label uppercase tracking-[0.15em]">Projects</span>
-            ) : (
-              <AnimatedText text="Projects" as="span" className="text-label uppercase tracking-[0.15em]" splitType="chars" duration={0.8} stagger={0.02} delay={0} />
-            )}
+            </div>
           </div>
-          
-          <div className="projects-quick-links flex flex-wrap items-center gap-2 mt-4 text-white text-body-main font-body uppercase">
-            {WORKS_DATA.map((work, index) => (
-               <React.Fragment key={`quick-link-${work.id}`}>
-                 <a 
-                   href={work.link} 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   className="project-quick-link quick-link-anim transition-opacity duration-300 hover:text-white"
-                 >
-                   {work.title}
-                 </a>
-                 {index < WORKS_DATA.length - 1 && (
-                   <span className="opacity-30 mx-1 quick-link-anim">/</span>
-                 )}
-               </React.Fragment>
-            ))}
-          </div>
-
         </div>
+        
+        {/* ROW 2: Quick Links */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
+            <div className="projects-quick-links flex flex-wrap items-center gap-2 text-white text-body-main font-body uppercase">
+              {WORKS_DATA.map((work, index) => (
+                 <React.Fragment key={`quick-link-${work.id}`}>
+                   <div className="quick-link-anim inline-block">
+                     <a 
+                       href={work.link} 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       className="project-quick-link transition-opacity duration-300 hover:text-white"
+                     >
+                       {work.title}
+                     </a>
+                   </div>
+                   {index < WORKS_DATA.length - 1 && (
+                     <div className="quick-link-anim inline-block flex items-center justify-center">
+                       <div className="opacity-50 mx-2 flex items-center justify-center">
+                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                           <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
+                         </svg>
+                       </div>
+                     </div>
+                   )}
+                 </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div className="sticky-cards-wrapper">
@@ -396,21 +396,21 @@ export default function WorksSection() {
                 </div>
 
                 {/* MIDDLE COLUMN: Credits 1-2 (Spans all 4 rows) */}
-                <div className="col-span-12 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
+                <div className="col-span-6 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
                   {work.credits && work.credits.slice(0, 2).map((credit, i) => (
-                    <div key={i} className="sticky-credit-item grid grid-cols-3 gap-2 items-start w-full">
-                      <span className="sticky-credit-key">{credit.key}</span>
-                      <span className="sticky-credit-value">{credit.value}</span>
+                    <div key={i} className="sticky-credit-item flex flex-col md:grid md:grid-cols-3 gap-1 md:gap-2 items-start w-full">
+                      <span className="sticky-credit-key text-white/50 text-[10px] md:text-[var(--text-label)] md:text-white uppercase tracking-wider font-heading">{credit.key}</span>
+                      <span className="sticky-credit-value text-xs md:text-body-main md:col-span-2">{credit.value}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* RIGHT COLUMN: Credits 3-4 (Spans all 4 rows) */}
-                <div className="col-span-12 md:col-span-3 md:col-start-10 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
+                <div className="col-span-6 md:col-span-3 md:col-start-10 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
                   {work.credits && work.credits.slice(2, 4).map((credit, i) => (
-                    <div key={i} className="sticky-credit-item grid grid-cols-3 gap-2 items-start w-full">
-                      <span className="sticky-credit-key">{credit.key}</span>
-                      <span className="sticky-credit-value">{credit.value}</span>
+                    <div key={i} className="sticky-credit-item flex flex-col md:grid md:grid-cols-3 gap-1 md:gap-2 items-start w-full">
+                      <span className="sticky-credit-key text-white/50 text-[10px] md:text-[var(--text-label)] md:text-white uppercase tracking-wider font-heading">{credit.key}</span>
+                      <span className="sticky-credit-value text-xs md:text-body-main md:col-span-2">{credit.value}</span>
                     </div>
                   ))}
                 </div>

@@ -49,7 +49,7 @@ export default function LandingExperience() {
       ease: 'power2.inOut',
       onUpdate: () => {
         if (textRef.current && !isFadingOut.current) {
-          textRef.current.innerText = Math.round(progressObj.current.val) + '%';
+          textRef.current.innerText = String(Math.round(progressObj.current.val)).padStart(3, '0');
         }
       },
       onComplete: () => {
@@ -94,10 +94,10 @@ export default function LandingExperience() {
     >
       <div 
         ref={textRef}
-        className="font-digital text-white text-heading-1 tabular-nums lining-nums"
+        className="font-digital text-white text-body-main tabular-nums lining-nums"
         style={{ opacity: 0 }}
       >
-        0%
+        000
       </div>
     </div>
   );

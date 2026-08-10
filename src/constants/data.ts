@@ -10,12 +10,12 @@ export const WORKS_DATA = [
     invertLogo: false,
     category: "Architecture & Interior Design",
     services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
-    tech: ["Next.js", "Vercel", "Supabase"],
+    tech: ["Next.js"],
     credits: [
       { key: "Design by", value: "Jeremy Aditya" },
       { key: "Development by", value: "Steven Mulya" },
       { key: "Managed by", value: "Steven Mulya, Jeremy Aditya" },
-      { key: "Tech Stack", value: "Next.js, Vercel, Supabase" }
+      { key: "Tech Stack", value: "Next.js" }
     ],
     description: "Portfolio site with a custom admin panel. Client manages layouts freely — not just fills in data.",
     link: "https://www.andrewgohte.com/",
@@ -50,12 +50,12 @@ export const WORKS_DATA = [
     invertLogo: false,
     category: "Construction Materials Distribution",
     services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
-    tech: ["Laravel", "PHP", "React", "TypeScript", "MySQL"],
+    tech: ["Laravel", "PHP"],
     credits: [
       { key: "Design by", value: "Airyne Liu" },
       { key: "Development by", value: "Steven Mulya" },
       { key: "Managed by", value: "Steven Mulya" },
-      { key: "Tech Stack", value: "Laravel, PHP, React, TypeScript, MySQL" }
+      { key: "Tech Stack", value: "Laravel, PHP" }
     ],
     description: "Semi-e-commerce built around how the client sells. Flexible pricing, WhatsApp checkout, full admin for orders.",
     link: "https://hutamamajusukses.com/",
@@ -90,12 +90,12 @@ export const WORKS_DATA = [
     invertLogo: false, 
     category: "Fashion Consultant",
     services: ["Web Development", "Deployment & Launch"],
-    tech: ["Astro", "React", "Node.js", "Vercel", "Supabase"],
+    tech: ["Astro", "JavaScript"],
     credits: [
       { key: "Design by", value: "Dama Studio" },
       { key: "Development by", value: "Steven Mulya" },
       { key: "Managed by", value: "Efata Solutions" },
-      { key: "Tech Stack", value: "Astro, React, Node.js, Vercel, Supabase" }
+      { key: "Tech Stack", value: "Astro, JavaScript" }
     ],
     description: "Portfolio and blog site with a custom admin panel. Client updates everything independently, no outside help needed.",
     link: "https://www.damastudio.id/",
