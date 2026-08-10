@@ -159,8 +159,7 @@
   background-color: rgba(5, 5, 5, 0.6);
   backdrop-filter: blur(0px); /* will be animated by GSAP */
   z-index: 90;
-  display: flex;
-  flex-direction: column;
+  display: block;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;

@@ -249,10 +249,10 @@ export default function Navbar() {
       </div>
 
       <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''} `}>
-        <div className="mobile-menu-content container min-h-[100dvh] md:h-full flex flex-col justify-between">
+        <div className="mobile-menu-content container">
           
-          {/* Elemen kosong sebagai jangkar atas agar justify-between bekerja seimbang */}
-          <div aria-hidden="true" className="w-full h-px opacity-0 pointer-events-none"></div>
+          {/* Top spacer (Desktop only) untuk memosisikan menu ke tengah */}
+          <div className="w-full hidden md:block md:flex-grow"></div>
 
           <div className="grid-12-loose w-full py-4 md:py-0">
             {/* 1. Navigation */}
@@ -319,8 +319,11 @@ export default function Navbar() {
             </div>
           </div>
           
+          {/* Bottom spacer: menjamin jarak MINIMAL 120px di mobile agar tidak menempel, dan mendorong logo ke bawah di desktop/layar besar */}
+          <div className="w-full flex-grow min-h-[120px] md:min-h-0"></div>
+
           {/* Big Logo in Menu */}
-          <div className="grid-12 pt-24 md:pt-0 pb-8 md:pb-12">
+          <div className="grid-12 pb-8 md:pb-12">
             <div className="col-span-12 menu-section flex flex-col justify-start items-start">
             <h2 className="text-left font-heading text-heading-2 tracking-widest text-white uppercase leading-none">
               MULATAMA
