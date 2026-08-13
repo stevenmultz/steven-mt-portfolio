@@ -13,22 +13,22 @@ export default function Footer() {
         <div className="grid-12 hidden md:grid">
           <div className="col-span-12 md:col-span-3 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Foundation</span>
+              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Planning</span>
             </div>
           </div>
           <div className="col-span-12 md:col-span-3 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Presence</span>
+              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Design</span>
             </div>
           </div>
           <div className="col-span-12 md:col-span-3 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Grow</span>
+              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Development</span>
             </div>
           </div>
           <div className="col-span-12 md:col-span-3 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Evolve</span>
+              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Deployment</span>
             </div>
           </div>
         </div>
