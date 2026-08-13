@@ -40,8 +40,8 @@ export const WORKS_DATA: WorkItem[] = [
     tech: ["Next.js"],
     credits: [
       { key: "Design by", value: "Jeremy Aditya" },
-      { key: "Development by", value: "Steven Mulya" },
-      { key: "Managed by", value: "Steven Mulya, Jeremy Aditya" },
+      { key: "Development by", value: "Mulatama" },
+      { key: "Managed by", value: "Mulatama" },
       { key: "Tech Stack", value: "Next.js" }
     ],
     description: "Portfolio site with a custom admin panel. Client manages layouts freely — not just fills in data.",
@@ -60,7 +60,7 @@ export const WORKS_DATA: WorkItem[] = [
     tech: ["WordPress", "WooCommerce"],
     credits: [
       { key: "Design by", value: "Davinc Studio" },
-      { key: "Development by", value: "Steven Mulya" },
+      { key: "Development by", value: "Mulatama" },
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "WordPress, WooCommerce" }
     ],
@@ -80,8 +80,8 @@ export const WORKS_DATA: WorkItem[] = [
     tech: ["Laravel", "PHP"],
     credits: [
       { key: "Design by", value: "Airyne Liu" },
-      { key: "Development by", value: "Steven Mulya" },
-      { key: "Managed by", value: "Steven Mulya" },
+      { key: "Development by", value: "Mulatama" },
+      { key: "Managed by", value: "Mulatama" },
       { key: "Tech Stack", value: "Laravel, PHP" }
     ],
     description: "Semi-e-commerce built around how the client sells. Flexible pricing, WhatsApp checkout, full admin for orders.",
@@ -100,7 +100,7 @@ export const WORKS_DATA: WorkItem[] = [
     tech: ["Wix"],
     credits: [
       { key: "Design by", value: "Davinc Studio" },
-      { key: "Development by", value: "Steven Mulya" },
+      { key: "Development by", value: "Mulatama" },
       { key: "Managed by", value: "Davinc Studio" },
       { key: "Tech Stack", value: "Wix" }
     ],
@@ -120,7 +120,7 @@ export const WORKS_DATA: WorkItem[] = [
     tech: ["Astro", "JavaScript"],
     credits: [
       { key: "Design by", value: "Dama Studio" },
-      { key: "Development by", value: "Steven Mulya" },
+      { key: "Development by", value: "Mulatama" },
       { key: "Managed by", value: "Efata Solutions" },
       { key: "Tech Stack", value: "Astro, JavaScript" }
     ],
