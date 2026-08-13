@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent } from 'react';
 import './Logo.css';
 import Link from 'next/link';
 
@@ -11,7 +12,7 @@ interface LogoProps {
 }
 
 export default function Logo({ iconOnly = false, text }: LogoProps) {
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e: MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     window.history.pushState(null, '', '/');
@@ -24,14 +25,14 @@ export default function Logo({ iconOnly = false, text }: LogoProps) {
       </span>
       {text && (
         <span 
-          className="font-normal text-label italic lowercase absolute -right-2 top-0 transform translate-x-full opacity-60 font-body transition-all" 
+          className="font-normal text-label italic lowercase absolute -right-2 top-0 transform translate-x-full font-body transition-all" 
           style={{ 
             letterSpacing: '0.02em',
             lineHeight: 1,
             color: '#ffffff',
             textShadow: 'none',
             opacity: iconOnly ? 0 : 0.6,
-            filter: iconOnly ? 'blur(10px)' : 'blur(0px)',
+            filter: iconOnly ? 'blur(10px)' : 'none',
             transform: iconOnly ? 'scale(0.95)' : 'scale(1)',
             pointerEvents: iconOnly ? 'none' : 'auto',
             display: 'inline-block',

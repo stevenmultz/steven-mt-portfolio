@@ -18,20 +18,3 @@
   position: relative;
   top: 1px; /* Reduced from 3px to move it back up */
 }
-
-.logo-text {
-  font-family: var(--font-body);
-  font-size: var(--text-heading-4);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  color: inherit;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  position: relative;
-  top: 1px;
-}
-
-@keyframes spin {
-  100% { transform: rotate(360deg); }
-}

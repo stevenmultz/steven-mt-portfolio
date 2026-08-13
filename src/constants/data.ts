@@ -1,6 +1,33 @@
+// Type definitions untuk data constants
 
+interface CreditItem {
+  key: string;
+  value: string;
+}
 
-export const WORKS_DATA = [
+export interface WorkItem {
+  id: number;
+  title: string;
+  country: string;
+  logo: string;
+  logoSize: number;
+  invertLogo: boolean;
+  category: string;
+  services: string[];
+  tech: string[];
+  credits: CreditItem[];
+  description: string;
+  link: string;
+  video: string;
+}
+
+export interface SocialLink {
+  name: string;
+  url: string;
+  comingSoon: boolean;
+}
+
+export const WORKS_DATA: WorkItem[] = [
   {
     id: 1,
     title: "Gohte Architects",
@@ -87,7 +114,7 @@ export const WORKS_DATA = [
     country: "Indonesia",
     logo: "/logo-dama.webp",
     logoSize: 60,
-    invertLogo: false, 
+    invertLogo: false,
     category: "Fashion Consultant",
     services: ["Web Development", "Deployment & Launch"],
     tech: ["Astro", "JavaScript"],
@@ -103,83 +130,9 @@ export const WORKS_DATA = [
   }
 ];
 
-export const SOCIAL_LINKS = [
+export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
   { name: 'GitHub', url: '#', comingSoon: true },
   { name: 'Instagram', url: '#', comingSoon: true },
   { name: 'Facebook', url: '#', comingSoon: true },
 ];
-export const FEATURES_LIST = [
-  {
-    src: '/videotron-deadpanel-detect.webp',
-    title: 'Computer Vision',
-    date: '2025',
-    desc: "My thesis project focused on detecting dead panels on LED videotrons using a Roboflow-trained AI model deployed on Jetson Nano. The system captures frames every 5 minutes for power efficiency and sends instant alerts via Telegram.",
-    isLocked: false,
-    link: '#'
-  },
-  {
-    src: '/flutter-homepage.webp',
-    title: 'IoT Mobile Apps',
-    date: '2024',
-    desc: "For a university project, I built an ESP32-based device with a custom PCB and multi-sensor input (humidity, light, air quality) synced to Firebase, paired with a self-built Flutter app for real-time remote environmental monitoring.",
-    isLocked: false,
-    link: '#'
-  },
-  {
-    src: '/mechanical-trigger.webp',
-    title: 'Mechanical Triggers',
-    date: '2024',
-    desc: "A university project where I designed and assembled a microcontroller-free PCB to automate curtain movement using light sensors, a servo motor, and limit switches — closing at night, opening at dawn to save energy, inspired by daylight use in hospitals and glass buildings.",
-    isLocked: false,
-    link: '#'
-  },
-  {
-    src: '/autocad.webp',
-    title: '3D CAD Design',
-    date: '2024',
-    desc: "As part of a university project, I engineered a 3-tier stacked casing in AutoCAD for a smart air purifier, housing a custom PCB, centrifugal fan, and filter system — built for airflow efficiency, secure assembly, and easy maintenance.",
-    isLocked: false,
-    link: '#'
-  },
-  { 
-    src: '/explore-chatwoot.svg', 
-    title: 'Chatwoot', 
-    date: '2026',
-    desc: "Self-hosting Chatwoot as an omnichannel inbox — merging Telegram, WhatsApp, Instagram, TikTok, Tokopedia, and Shopee into one dashboard — has been a great learning experience, with n8n as middleware translating each platform's API and syncing key conversations to Slack, all without relying on any SaaS subscription.", 
-    isLocked: false, 
-    link: '#' 
-  },
-  { 
-    src: '/explore-nifi.svg', 
-    title: 'Apache NiFi', 
-    date: '2026',
-    desc: "Learning Apache NiFi to migrate tens of thousands of employee records from multiple source tables into Odoo has been a solid learning experience — its visual flow design, batch processing, and real-time provenance tracking made a complex, large-scale data migration far more manageable and transparent than writing manual ETL scripts.", 
-    isLocked: false, 
-    link: '#' 
-  },
-  { 
-    src: '/split-bill.webp', 
-    title: 'Split Bill AI', 
-    date: '2026',
-    desc: "Built a split-bill web app using Gemini AI and Antigravity — snap a photo of the receipt, AI extracts the items, prices, and tax into text, then you assign names and items per person, and it automatically calculates who owes what, cross-checking the summed totals against the original bill to catch any errors.", 
-    isLocked: false, 
-    link: 'https://splitbill-rust.vercel.app/' 
-  },
-  { 
-    src: '/explore-figma-weave.webp', 
-    title: 'Figma Weave', 
-    date: '2026',
-    desc: `Just starting to explore Figma Weave, recommended by my designer as a great entry point into AI-assisted design — since I come from a tech-heavy background, this feels like the right tool to finally get hands-on with design workflows instead of just admiring them from a distance.`, 
-    isLocked: false, 
-    link: '#' 
-  },
-  { 
-    src: '/explore-font.webp', 
-    title: 'Typography Basics', 
-    date: '2026',
-    desc: `Also diving into font fundamentals as a beginner — beyond layout and color theory, I've realized typography is just as critical to good design, so I'm leveling up on things like font pairing, hierarchy, and readability to stop being "design-blind" outside of pure tech tools.`, 
-    isLocked: false, 
-    link: '#' 
-  }
-].reverse();

@@ -9,11 +9,8 @@ const SimpleHeroSection = dynamic(() => import('@/components/sections/SimpleHero
 const AboutSection = dynamic(() => import('@/components/sections/AboutSection'));
 const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection'));
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'));
-const JournalSection = dynamic(() => import('@/components/sections/JournalSection'));
-
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
-import './home.css';
 
 export default function Home() {
   useEffect(() => {
@@ -45,13 +42,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home-fluid-body" style={{ position: 'relative', isolation: 'isolate' }}>
+    <div className="pb-0" style={{ position: 'relative', isolation: 'isolate' }}>
       <HorseAsciiBackground />
       <SimpleHeroSection />
       <AboutSection />
       <ServicesSection />
       <WorksSection />
-      {/* <JournalSection /> */}
     </div>
   );
 }

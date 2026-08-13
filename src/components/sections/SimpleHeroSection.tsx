@@ -12,9 +12,9 @@ if (typeof window !== 'undefined') {
 
 export default function SimpleHeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const arrowFillRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     // Set initial state to hidden so it's ready for the entrance
@@ -37,15 +37,14 @@ export default function SimpleHeroSection() {
       });
       
       // Loop Line Falling Animation
-      gsap.fromTo('.arrow-fill-line',
+      gsap.fromTo(arrowFillRef.current,
         { y: -15 },
         { y: 40, duration: 1.5, ease: 'power2.inOut', repeat: -1 }
       );
     };
 
     // Main initial entrance (syncs precisely when loading screen fades out)
-    const handleLandingComplete = () => playEntrance();
-    window.addEventListener('landing-animation-complete', handleLandingComplete);
+    window.addEventListener('landing-animation-complete', playEntrance);
 
     ScrollTrigger.create({
       trigger: containerRef.current,
@@ -80,40 +79,8 @@ export default function SimpleHeroSection() {
       onLeaveBack: () => gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' })
     });
 
-    // Custom X-Ray Cursor Logic
-    gsap.set(cursorRef.current, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 });
-    
-    const xTo = gsap.quickTo(cursorRef.current, "x", { duration: 0.15, ease: "power3" });
-    const yTo = gsap.quickTo(cursorRef.current, "y", { duration: 0.15, ease: "power3" });
-    
-    const handleMouseMove = (e: MouseEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-    };
-
-    const handleMouseEnter = () => {
-      gsap.to(cursorRef.current, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" });
-    };
-
-    const handleMouseLeave = () => {
-      gsap.to(cursorRef.current, { scale: 0, opacity: 0, duration: 0.3, ease: "power2.in" });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    
-    const textEl = textRef.current;
-    if (textEl) {
-      textEl.addEventListener("mouseenter", handleMouseEnter);
-      textEl.addEventListener("mouseleave", handleMouseLeave);
-    }
-
     return () => {
-      window.removeEventListener('landing-animation-complete', handleLandingComplete);
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (textEl) {
-        textEl.removeEventListener("mouseenter", handleMouseEnter);
-        textEl.removeEventListener("mouseleave", handleMouseLeave);
-      }
+      window.removeEventListener('landing-animation-complete', playEntrance);
     };
   }, { scope: containerRef });
 
@@ -129,20 +96,20 @@ export default function SimpleHeroSection() {
     >
       <div className="container grid grid-cols-12 gap-4 items-center w-full max-w-[1440px] mx-auto px-[var(--layout-padding-x)]">
         
-        {/* Spacer kiri (3 Kolom) - Sama seperti Logo Navbar */}
-        <div className="hidden md:block md:col-span-3 lg:col-span-3"></div>
+        {/* Spacer kiri (2 Kolom) */}
+        <div className="hidden md:block md:col-span-2 lg:col-span-2"></div>
 
-        {/* Teks MULATAMA (6 Kolom di tengah) - Sama seperti Web Dev Info */}
-        <div className="col-span-12 md:col-span-6 lg:col-span-6 flex justify-center items-center w-full" style={{ containerType: 'inline-size' }}>
+        {/* Teks MULATAMA (8 Kolom di tengah) */}
+        <div className="col-span-12 md:col-span-8 lg:col-span-8 flex justify-center items-center w-full" style={{ containerType: 'inline-size' }}>
           <TextLogo 
             ref={textRef}
             as="h1"
-            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[21cqw]"
+            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[18cqw] tracking-[-0.02em]"
           />
         </div>
 
-        {/* Spacer kanan (3 Kolom) - Sama seperti Menu Navbar */}
-        <div className="hidden md:block md:col-span-3 lg:col-span-3"></div>
+        {/* Spacer kanan (2 Kolom) */}
+        <div className="hidden md:block md:col-span-2 lg:col-span-2"></div>
         
       </div>
 
@@ -160,16 +127,10 @@ export default function SimpleHeroSection() {
       >
         <div className="w-[2px] h-[40px] bg-white/20 relative overflow-hidden rounded-full">
           {/* Garis putih kecil yang jatuh ke bawah secara berulang */}
-          <div className="arrow-fill-line absolute top-0 left-0 w-full h-[15px] bg-white rounded-full" />
+          <div ref={arrowFillRef} className="arrow-fill-line absolute top-0 left-0 w-full h-[15px] bg-white rounded-full" />
         </div>
       </div>
 
-      {/* X-Ray Spotlight Cursor */}
-      <div 
-        ref={cursorRef}
-        className="fixed top-0 left-0 w-[120px] h-[120px] md:w-[250px] md:h-[250px] rounded-full bg-white pointer-events-none z-[100]"
-        style={{ mixBlendMode: 'difference' }}
-      ></div>
     </div>
   );
 }

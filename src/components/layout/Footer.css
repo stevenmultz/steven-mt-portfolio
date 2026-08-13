@@ -1,5 +1,4 @@
 .footer-simple {
-  background-color: var(--color-bg);
   color: var(--color-text);
   padding-top: calc(var(--section-spacing-y) * 2);
   padding-bottom: calc(var(--section-spacing-y) / 4);
@@ -11,93 +10,7 @@
   overflow: hidden;
 }
 
-/* --- Marquee --- */
-.footer-marquee-container {
-  width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid var(--color-border);
-  padding: 1rem 0;
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  white-space: nowrap;
-}
-
-.footer-marquee-content {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: marquee-scroll 25s linear infinite;
-}
-
-.footer-marquee-text {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  color: var(--color-text);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0 1rem;
-}
-
-@keyframes marquee-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.footer-center-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.footer-title-massive {
-  font-family: var(--font-heading);
-  font-size: var(--text-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
-  margin: 0;
-  text-transform: uppercase;
-  color: var(--color-text);
-  text-align: center;
-}
-
-.footer-credits-center {
-  font-family: var(--font-body);
-  font-size: var(--text-body-main);
-  color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-top: 1rem;
-  text-align: center;
-}
-
-.footer-logo-wrapper {
-  margin-top: 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: scale(0.8);
-  opacity: 0.8;
-}
-
-.footer-copyright-center {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  color: var(--color-text-light);
-  letter-spacing: 0.1em;
-  margin-top: 0.5rem;
-  text-align: center;
-  opacity: 0.7;
-}
-
 @media (max-width: 768px) {
-  .footer-credits-center {
-    letter-spacing: 0.1em;
-  }
   .footer-simple {
     padding-top: var(--section-spacing-y);
   }

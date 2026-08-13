@@ -11,9 +11,10 @@ if (typeof window !== 'undefined') {
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const numberRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const isDragging = useRef(false);
-  const [isDraggingState, setIsDraggingState] = useState(false); // For reactivity on styles
+  const [isDraggingState, setIsDraggingState] = useState(false);
 
   // No need for updateTicks, we use clipPath for the dash track
 
@@ -28,8 +29,13 @@ export default function ScrollProgress() {
       end: "max", 
       onUpdate: (self) => {
         if (!progressRef.current || isDragging.current) return;
-        // Gunakan scaleX untuk garis tipis solid
+        // Gunakan scaleX untuk garis tipis solid dan update angka secara real-time
         gsap.set(progressRef.current, { scaleX: self.progress });
+        
+        if (numberRef.current) {
+          gsap.set(numberRef.current, { left: `${self.progress * 100}%`, xPercent: -50 });
+          numberRef.current.innerText = Math.round(self.progress * 100).toString().padStart(3, '0');
+        }
 
         // Stage Logic
         if (self.progress <= 0.01 || self.progress >= 0.99) { 
@@ -65,6 +71,10 @@ export default function ScrollProgress() {
     
     // Visually update immediately for responsiveness
     gsap.set(progressRef.current, { scaleX: percentage });
+    if (numberRef.current) {
+      gsap.set(numberRef.current, { left: `${percentage * 100}%`, xPercent: -50 });
+      numberRef.current.innerText = Math.round(percentage * 100).toString().padStart(3, '0');
+    }
     
     const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
@@ -94,7 +104,7 @@ export default function ScrollProgress() {
   return (
     <>
       <div 
-        className="scroll-progress-container"
+        className="scroll-progress-container relative w-full h-6 flex items-center z-50 mix-blend-difference"
       ref={containerRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -103,41 +113,33 @@ export default function ScrollProgress() {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       style={{ 
-        position: 'relative',
-        width: '100%', 
-        height: '20px', 
-        display: 'flex',
-        alignItems: 'center',
         cursor: active ? 'grabbing' : 'pointer',
         touchAction: 'none',
-        mixBlendMode: 'difference',
-        zIndex: 50
       }}
     >
-      {/* Track Background */}
-      <div style={{
-        position: 'absolute',
-        left: 0,
-        bottom: '8px',
-        width: '100%',
-        height: '1px',
-        backgroundColor: 'rgba(255,255,255,0.1)'
-      }}></div>
+      {/* Floating Measurement Number */}
+      <div
+        ref={numberRef}
+        className="font-heading tracking-widest text-white opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
+        style={{
+          left: 0,
+          transform: 'translateX(-50%)',
+          fontVariantNumeric: 'tabular-nums',
+        }}
+      >
+        000
+      </div>
 
-      {/* Progress Fill */}
+      {/* Track Background Line */}
+      <div className="absolute left-0 bottom-1 w-full h-[1px] bg-white/10" />
+
+      {/* Progress Fill Line */}
       <div 
         ref={progressRef}
+        className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left transition-[box-shadow] duration-300"
         style={{
-          position: 'absolute',
-          left: 0,
-          bottom: '8px',
-          width: '100%',
-          height: '1px',
-          backgroundColor: '#ffffff',
-          transformOrigin: 'left center',
           transform: 'scaleX(0)',
           boxShadow: active ? '0 0 5px rgba(255,255,255,0.8)' : 'none',
-          transition: 'box-shadow 0.3s ease'
         }}
       />
     </div>

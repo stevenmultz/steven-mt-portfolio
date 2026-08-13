@@ -1,9 +1,8 @@
 "use client";
-import React, { useRef } from 'react';
+import { useRef, Children, isValidElement, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import AnimatedText from '../ui/AnimatedText';
 import dynamic from 'next/dynamic';
 
 const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
@@ -12,8 +11,8 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SplitWords = ({ children }: { children: React.ReactNode }) => {
-  return React.Children.map(children, (child, index) => {
+const SplitWords = ({ children }: { children: ReactNode }) => {
+  return Children.map(children, (child, index) => {
     if (typeof child === 'string') {
       const tokens = child.split(/(\s+)/);
       return tokens.map((token, i) => {
@@ -21,7 +20,7 @@ const SplitWords = ({ children }: { children: React.ReactNode }) => {
         return <span key={`${index}-${i}`} className="scrub-word opacity-20 inline-block">{token}</span>;
       });
     }
-    if (React.isValidElement(child)) {
+    if (isValidElement(child)) {
       return <span key={index} className="scrub-word opacity-20 inline-block">{child}</span>;
     }
     return child;
@@ -104,7 +103,7 @@ export default function AboutSection() {
       ref={containerRef} 
       className="section-spacing w-full relative z-20 flex flex-col justify-center"
     >
-      <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start gap-[var(--spacing-content-gap)]">
+      <div className="container section-rows">
         
         {/* ROW 1: Section Header */}
         <div className="grid-12">
@@ -112,12 +111,11 @@ export default function AboutSection() {
             <div className="section-header-top overflow-hidden">
               <span className="section-header-label text-label uppercase tracking-[0.15em]">About</span>
             </div>
-
           </div>
         </div>
 
         {/* ROW 2 & 3 Wrapper (Untuk Animasi GSAP textContainerRef) */}
-        <div ref={textContainerRef} className="w-full flex flex-col gap-[var(--spacing-content-gap)] relative z-10">
+        <div ref={textContainerRef} className="section-rows">
           
           {/* ROW 2: Text Kiri */}
           <div className="grid-12">
@@ -127,7 +125,7 @@ export default function AboutSection() {
                 className={`font-normal tracking-tight text-white text-left w-full max-w-none text-body-main leading-relaxed mb-0`}
               >
                 <SplitWords>
-                  Every journey starts small — a first step that often goes unnoticed, yet quietly holds the shape of everything that follows. No beginning is too small to matter; it only needs to be taken. That's where Mulatama begins.
+                  Mulatama is an independent studio designing and developing websites for businesses and individuals, accompanying you from day one in your digital journey, from first idea to finished product.
                 </SplitWords>
               </p>
             </div>
@@ -141,7 +139,7 @@ export default function AboutSection() {
                 className={`font-normal tracking-tight text-white text-right md:text-right w-full max-w-none text-body-main leading-relaxed mb-0`}
               >
                 <SplitWords>
-                  <i className="font-serif italic text-white/70">Mula</i> means the beginning. <i className="font-serif italic text-white/70">Tama</i>, from utama, means first, foremost. Together: a first step, taken with care — and every step since, a steady walk of growing, learning, and going further than before.
+                  We handle the full software development life cycle (SDLC), from planning and design to development and deployment, delivering a website built around your specific needs.
                 </SplitWords>
               </p>
             </div>
@@ -149,7 +147,7 @@ export default function AboutSection() {
         </div>
 
         {/* ROW 4: Horse Sculpture */}
-        <div className="grid-12 pt-[var(--spacing-content-gap)] mt-[50vh] relative z-20">
+        <div className="grid-12 relative z-20">
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center">
             <div className="horse-sculpture-wrapper opacity-0 w-full flex justify-center items-center">
               <HorseSculptureAscii />

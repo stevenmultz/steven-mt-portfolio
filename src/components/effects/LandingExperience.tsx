@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { useProgress } from '@react-three/drei';
-import './LandingExperience.css';
 
 export default function LandingExperience() {
   const { progress, active } = useProgress();

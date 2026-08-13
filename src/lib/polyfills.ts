@@ -1,5 +1,5 @@
-"use client";
-
+// Polyfill untuk CanvasRenderingContext2D.getImageData agar aman dari nilai NaN
+// yang bisa terjadi pada WebGL canvas di beberapa browser/device.
 if (typeof window !== 'undefined' && typeof CanvasRenderingContext2D !== 'undefined') {
   if (!(CanvasRenderingContext2D.prototype as { _isPatchedForAscii?: boolean })._isPatchedForAscii) {
     const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;

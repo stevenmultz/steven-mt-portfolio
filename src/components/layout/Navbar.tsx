@@ -10,15 +10,8 @@ import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS } from '@/constants/data';
 import './Navbar.css';
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isHeroPassed, setIsHeroPassed] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isNavTransitioning, setIsNavTransitioning] = useState(false);
+const LocalTimeDisplay = () => {
   const [currentTime, setCurrentTime] = useState<string>('');
-  const navRef = useRef<HTMLElement>(null);
-  const bottomNavRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -33,6 +26,16 @@ export default function Navbar() {
     const timer = setInterval(updateTime, 60000);
     return () => clearInterval(timer);
   }, []);
+  return <span className="text-inherit" suppressHydrationWarning>{currentTime || 'LOCAL TIME'}</span>;
+};
+
+export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeroPassed, setIsHeroPassed] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isNavTransitioning, setIsNavTransitioning] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const bottomNavRef = useRef<HTMLDivElement>(null);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -64,75 +67,40 @@ export default function Navbar() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 769px)", () => {
-      // Immersive entrance animation, delayed to sync with LandingExperience
-      const tl = gsap.timeline({ delay: 1.0 });
-      
-      tl.fromTo(navRef.current, 
-        {
-          yPercent: -50,
-          opacity: 0,
-        },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          clearProps: 'all'
-        }
-      )
-      .fromTo(['.brutalist-logo', '.header-info-container', '.icon-btn'],
-        { 
-          y: -30, 
-          opacity: 0,
-          rotationX: -45
-        },
-        { 
-          y: 0, 
-          opacity: 1, 
-          rotationX: 0,
-          duration: 0.9, 
-          stagger: 0.08, 
-          ease: 'back.out(1.5)', 
-          clearProps: 'all' 
-        },
-        "-=0.5"
-      )
-      .fromTo(bottomNavRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
-        "-=0.5"
-      );
-    });
+    // 1. Initial State (Blur & Hidden) - Setup instantly on mount
+    gsap.set(navRef.current, { opacity: 0, filter: 'blur(16px)' });
+    gsap.set(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], { opacity: 0, filter: 'blur(8px)', y: -10 });
+    gsap.set(bottomNavRef.current, { opacity: 0, filter: 'blur(16px)', y: 20 });
 
-    mm.add("(max-width: 768px)", () => {
-      // For mobile, we don't animate the navRef.current to prevent the scroll progress from sliding in.
-      const tl = gsap.timeline({ delay: 1.0 });
-      
-      tl.fromTo(['.brutalist-logo', '.header-info-container', '.icon-btn'],
-        { 
-          y: -30, 
-          opacity: 0,
-          rotationX: -45
-        },
-        { 
-          y: 0, 
-          opacity: 1, 
-          rotationX: 0,
-          duration: 0.9, 
-          stagger: 0.08, 
-          ease: 'back.out(1.5)', 
-          clearProps: 'all' 
-        }
-      )
-      .fromTo(bottomNavRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
-        "-=0.5"
-      );
-    });
+    const handleLandingComplete = () => {
+      // Desktop
+      mm.add("(min-width: 769px)", () => {
+        const tl = gsap.timeline();
+        tl.to(navRef.current, { opacity: 1, filter: 'blur(0px)', duration: 3, ease: 'power3.out', clearProps: 'all' }, 0)
+          .to(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], { 
+            opacity: 1, filter: 'blur(0px)', y: 0, duration: 2, stagger: 0.1, ease: 'power3.out', clearProps: 'all' 
+          }, 0.5)
+          .to(bottomNavRef.current, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
+      });
 
-    return () => mm.revert();
+      // Mobile (header-info-container di-hide di CSS, jadi tidak perlu dianimasikan, tapi aman jika ditargetkan)
+      mm.add("(max-width: 768px)", () => {
+        const tl = gsap.timeline();
+        tl.to(navRef.current, { opacity: 1, filter: 'blur(0px)', duration: 3, ease: 'power3.out', clearProps: 'all' }, 0)
+          .to(['.brutalist-logo', '.menu-toggle-btn'], { 
+            opacity: 1, filter: 'blur(0px)', y: 0, duration: 2, stagger: 0.1, ease: 'power3.out', clearProps: 'all' 
+          }, 0.5)
+          .to(bottomNavRef.current, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
+      });
+    };
+
+    // Tunggu event dari LandingExperience
+    window.addEventListener('landing-animation-complete', handleLandingComplete);
+
+    return () => {
+      window.removeEventListener('landing-animation-complete', handleLandingComplete);
+      mm.revert();
+    };
   }, { scope: navRef });
 
   useGSAP(() => {
@@ -214,7 +182,7 @@ export default function Navbar() {
           <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
             <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
               <span>OPEN TO WORK</span>
-              <span className="text-inherit" suppressHydrationWarning>{currentTime || 'LOCAL TIME'}</span>
+              <LocalTimeDisplay />
             </div>
           </div>
 
@@ -325,9 +293,9 @@ export default function Navbar() {
           {/* Big Logo in Menu */}
           <div className="grid-12 pb-8 md:pb-12">
             <div className="col-span-12 menu-section flex flex-col justify-start items-start">
-            <h2 className="text-left font-heading text-heading-2 tracking-widest text-white uppercase leading-none">
+            <div className="text-left font-heading text-heading-2 tracking-tight text-white uppercase leading-none">
               MULATAMA
-            </h2>
+            </div>
             {/* Copyright */}
             <div className="mt-0 pt-1 text-label opacity-60 tracking-wide uppercase font-heading" style={{ color: 'var(--color-text-light)' }}>
               &copy; {new Date().getFullYear()} Mulatama

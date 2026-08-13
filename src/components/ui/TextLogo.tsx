@@ -10,13 +10,13 @@ interface TextLogoProps {
 
 const TextLogo = forwardRef<HTMLElement, TextLogoProps>(
   ({ className = '', as = 'h2', style = {} }, ref) => {
-    // Cast to any to prevent TS 'never' children error on dynamic tags
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const Tag = as as any;
     
     return (
       <Tag 
         ref={ref}
-        className={`tracking-widest transform-gpu ${className}`}
+        className={`transform-gpu ${className}`}
         style={{ 
           fontFamily: 'var(--font-digital, "KK Topo", sans-serif)',
           fontWeight: 'normal',

@@ -26,13 +26,11 @@
   --text-scale-28: 1.75rem;
   --text-scale-32: 2rem;
   --text-scale-40: 2.5rem;
-  --text-scale-48: 3rem;
   --text-scale-56: 3.5rem;
   --text-scale-64: 4rem;
   --text-scale-128: 8rem;
   --text-scale-160: 10rem;
 
-  --spacing-section: clamp(10rem, 25svh, 20rem);
   --spacing-element-lg: 12rem;
   --spacing-element-md: 6rem;
   --spacing-element-sm: 3rem;
@@ -40,17 +38,38 @@
   /* Centralized Internal Section Spacing (Mobile to Desktop) */
   --spacing-section-gap-sm: clamp(1rem, 3vw, 2rem);
   --spacing-section-gap: clamp(2rem, 5vw, 4rem);
-  --spacing-section-gap-md: clamp(3rem, 7vw, 6rem); /* Ukuran penengah antara gap biasa dan lg */
+  --spacing-section-gap-md: clamp(3rem, 7vw, 6rem);
   --spacing-section-gap-lg: clamp(4rem, 10vw, 8rem);
   
   /* Centralized Menu Title Spacing */
-  --spacing-menu-title-gap: 32px;
-  --spacing-menu-item-gap: 28px;
+  --spacing-menu-title-gap: 1.25rem; /* Jarak judul → list di menu */
+  --spacing-menu-item-gap: 1.75rem;
 
-  /* Fluid Content Spacing (Tier 2) */
-  --spacing-content-gap: clamp(1.5rem, 3vw, 3rem);
-  --spacing-item-py: clamp(1.5rem, 2vw, 2rem);
-  --spacing-subheading-gap: clamp(1rem, 2vw, 1.5rem);
+  /* ============================================
+   * SECTION INTERNAL SPACING HIERARCHY
+   * ============================================
+   * Level 2: Row-to-Row gap dalam satu section
+   * (antara section label, heading, konten, dll.)
+   */
+  --spacing-content-gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  /*
+   * Level 3: Judul/label ke konten pertama
+   * (lebih kecil dari content-gap, untuk visual "attachment")
+   */
+  --spacing-title-to-content: clamp(1.5rem, 3vw, 2.5rem);
+
+  /*
+   * Level 4: Per-item padding vertical (list / grid items)
+   * (jarak antar baris dalam sebuah daftar)
+   */
+  --spacing-item-py: clamp(0.75rem, 1.25vw, 1.1rem);
+
+  /*
+   * Level 5: Micro / inline gap
+   * (jarak antar badge, icon kecil, elemen inline)
+   */
+  --spacing-item-gap: clamp(0.5rem, 1vw, 0.875rem);
 
   /* TIER 2: RESPONSIVE SEMANTICS (Mobile First) */
   --text-hero: var(--text-scale-56);
@@ -66,24 +85,23 @@
   --color-text: #ffffff;
   --color-text-light: #a0a0a0;
   --color-border: #333333;
-  --color-background-secondary: #111111;
   --color-ghost-1: #ffffff;
   --color-ghost-2: #888888;
   --color-ghost-3: #333333;
-  --z-background: -10;
-  --z-base: 0;
-  --z-above: 10;
-  --z-overlay: 50;
-  --z-modal: 100;
-  --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-xl: 24px;
   --layout-padding-x: clamp(1rem, 5vw, 3rem);
   --section-spacing-y: clamp(10rem, 25svh, 18rem);
 }
 
 @layer base {
   /* Removed empty :root from layer base */
+
+  /* Global Reset — di dalam @layer base agar tidak override @layer components */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   /* TIER 2: RESPONSIVE SEMANTICS (Desktop md: 768px+) */
   @media (min-width: 768px) {
@@ -104,10 +122,18 @@
 @layer components {
   /* Bulletproof Spacing Utilities */
   .menu-title-spacing {
-    margin-bottom: var(--spacing-menu-title-gap) !important;
+    margin-bottom: var(--spacing-menu-title-gap);
   }
   .menu-item-spacing {
-    gap: var(--spacing-menu-item-gap) !important;
+    gap: var(--spacing-menu-item-gap);
+  }
+
+  /* Section internal layout utilities */
+  .section-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-content-gap);
+    width: 100%;
   }
 
   .grid-12 {
@@ -130,12 +156,19 @@
   padding-top: var(--section-spacing-y);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
+/*
+ * Margin-based utilities — harus di luar @layer agar menang
+ * atas * { margin: 0 } yang ada di @layer base.
+ * (Unlayered CSS selalu mengalahkan layered CSS di CSS Cascade Level 5)
+ */
+.menu-title-spacing {
+  margin-bottom: var(--spacing-menu-title-gap);
 }
+.section-label-gap {
+  margin-bottom: var(--spacing-title-to-content);
+}
+
+
 
 html {
   overflow-x: clip;
@@ -183,6 +216,12 @@ a {
   padding: 0 var(--layout-padding-x);
 }
 
+.layout-wrapper {
+  overflow-x: clip;
+  width: 100%;
+  position: relative;
+}
+
 
 
 
@@ -194,32 +233,39 @@ a {
     --spacing-element-lg: 4rem;
     --spacing-element-md: 2rem;
     --spacing-element-sm: 1rem;
+    /* Mobile: kurangi semua gap agar tidak terlalu luas di layar kecil */
+    --spacing-content-gap: clamp(2rem, 5vw, 3rem);
+    --spacing-title-to-content: clamp(1rem, 3vw, 1.75rem);
+    --spacing-item-py: clamp(0.625rem, 2vw, 0.875rem);
+    --spacing-item-gap: 0.5rem;
   }
 }
 
 /* Typography Base */
-h1 {
-  @apply text-heading-1 font-normal leading-[1.1] tracking-[-0.02em];
-}
-h2 {
-  @apply text-heading-2 font-normal leading-[1.15] tracking-[-0.01em];
-}
-h3 {
-  @apply text-heading-3 font-normal leading-[1.2];
-}
-h4 {
-  @apply text-heading-4 font-normal leading-[1.3];
-}
-h5 {
-  @apply text-heading-5 font-normal leading-[1.4];
-}
-h6 {
-  @apply text-heading-6 font-normal leading-[1.5];
-}
-p {
-  @apply text-body-main font-normal;
-  color: var(--color-text-light);
-  max-width: 60ch;
+@layer base {
+  h1 {
+    @apply text-heading-1 font-normal leading-[1.1] tracking-[-0.02em];
+  }
+  h2 {
+    @apply text-heading-2 font-normal leading-[1.15] tracking-[-0.01em];
+  }
+  h3 {
+    @apply text-heading-3 font-normal leading-[1.2];
+  }
+  h4 {
+    @apply text-heading-4 font-normal leading-[1.3];
+  }
+  h5 {
+    @apply text-heading-5 font-normal leading-[1.4];
+  }
+  h6 {
+    @apply text-heading-6 font-normal leading-[1.5];
+  }
+  p {
+    @apply text-body-main font-normal;
+    color: var(--color-text-light);
+    max-width: 60ch;
+  }
 }
 
 
@@ -255,7 +301,7 @@ p {
 
   /* Dim other links when hovering the container */
   .menu-item-spacing:hover > .btn-link-hover:not(:hover) {
-    opacity: 0.25 !important;
+    opacity: 0.25;
   }
 }
 
@@ -274,33 +320,26 @@ html {
 }
 
 /* Transparent Sections for Topography */
-section, 
-.footer-simple, 
-.free-features-section {
-  background-color: transparent !important;
+section,
+.footer-simple {
+  background-color: transparent;
 }
 
 @media (max-width: 768px) {
   .hide-on-mobile {
-    display: none !important;
+    display: none;
   }
   
   /* Prevent ugly text breaking on mobile, but allow long words to wrap */
   * {
-    word-break: break-word !important;
-    overflow-wrap: break-word !important; 
-    word-wrap: break-word !important;
-    -webkit-hyphens: auto !important;
-    hyphens: auto !important;
+    word-break: break-word;
+    overflow-wrap: break-word; 
+    word-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
 }
 
-/* Debugging Grid */
-.debug-grid > [class*="col-span-"] {
-  background-color: rgba(255, 0, 0, 0.2);
-  border: 1px dashed rgba(255, 0, 0, 0.5);
-  min-height: 2rem;
-}
 
 /* Shared Menu Classes from Navbar */
 .menu-section {
@@ -326,7 +365,7 @@ section,
 .menu-sub-link {
   display: flex;
   flex-direction: column;
-  margin-bottom: var(--spacing-2);
+  margin-bottom: 0.5rem;
 }
 
 .menu-sub-label {

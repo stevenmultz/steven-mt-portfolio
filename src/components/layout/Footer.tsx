@@ -1,14 +1,13 @@
 import './Footer.css';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer 
       id="contact"
       className="footer-simple relative overflow-hidden md:overflow-visible"
     >
-      <div className="container flex flex-col gap-[var(--spacing-content-gap)]">
+      <div className="container section-rows">
         
         {/* ROW 0: Core Values */}
         <div className="grid-12 hidden md:grid">

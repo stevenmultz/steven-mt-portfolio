@@ -11,8 +11,7 @@ if (typeof window !== 'undefined') {
 
 interface AnimatedTextProps {
   text: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  as?: any;
+  as?: React.ElementType;
   className?: string;
   delay?: number;
   duration?: number;
@@ -25,7 +24,7 @@ interface AnimatedTextProps {
 
 export default function AnimatedText({
   text,
-  as: Tag = 'p',
+  as = 'p',
   className = '',
   delay = 0,
   duration = 1,
@@ -81,15 +80,9 @@ export default function AnimatedText({
     );
   }, { scope: containerRef });
 
-  // Simple split implementation since we can't guarantee GSAP SplitText is available
+  // Simple split implementation
   const renderSplit = () => {
-    const effectiveSplitType = splitType;
-
-    const handleToggle = (e: React.MouseEvent<HTMLSpanElement>) => {
-      e.currentTarget.classList.toggle('active-color');
-    };
-
-    if (effectiveSplitType === 'chars') {
+    if (splitType === 'chars') {
       return text.split(' ').map((word, wordIndex, wordsArray) => (
         <React.Fragment key={`word-frag-${wordIndex}`}>
           <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
@@ -98,7 +91,6 @@ export default function AnimatedText({
                 <span 
                   className="animate-item" 
                   style={{ display: 'inline-block' }}
-                  onClick={handleToggle}
                 >
                   {char}
                 </span>
@@ -110,7 +102,6 @@ export default function AnimatedText({
               <span 
                 className="animate-item" 
                 style={{ display: 'inline-block', whiteSpace: 'pre' }}
-                onClick={handleToggle}
               >
                 {' '}
               </span>
@@ -120,10 +111,10 @@ export default function AnimatedText({
       ));
     }
     
-    if (effectiveSplitType === 'words') {
+    if (splitType === 'words') {
       return text.split(' ').map((word, i) => (
         <span key={i} style={{ overflow: 'hidden', display: 'inline-block', marginRight: '0.25em' }}>
-          <span className="animate-item" style={{ display: 'inline-block' }} onClick={handleToggle}>
+          <span className="animate-item" style={{ display: 'inline-block' }}>
             {word}
           </span>
         </span>
@@ -133,12 +124,15 @@ export default function AnimatedText({
     // Default to lines (naive split by \n)
     return text.split('\n').map((line, i) => (
       <span key={i} style={{ overflow: 'hidden', display: 'block' }}>
-        <span className="animate-item" style={{ display: 'block' }} onClick={handleToggle}>
+        <span className="animate-item" style={{ display: 'block' }}>
           {line}
         </span>
       </span>
     ));
   };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Tag = as as any;
 
   return (
     <Tag ref={containerRef as React.Ref<HTMLElement>} className={className} style={style}>

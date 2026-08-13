@@ -1,27 +1,9 @@
 "use client";
-import React, { useRef, useEffect, useState } from 'react';
+import '@/lib/polyfills';
+import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, Center } from '@react-three/drei';
 import * as THREE from 'three';
-
-// --- MONKEY PATCH TO FIX GETIMAGEDATA CRASH ---
-if (typeof window !== 'undefined' && typeof CanvasRenderingContext2D !== 'undefined') {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  if (!(CanvasRenderingContext2D.prototype as any)._isPatchedForAscii) {
-    const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    CanvasRenderingContext2D.prototype.getImageData = function(sx: number, sy: number, sw: number, sh: number, ...args: any[]) {
-      const safeSx = Math.floor(Number(sx) || 0);
-      const safeSy = Math.floor(Number(sy) || 0);
-      const safeSw = Math.max(1, Math.floor(Number(sw) || 1));
-      const safeSh = Math.max(1, Math.floor(Number(sh) || 1));
-      return originalGetImageData.call(this, safeSx, safeSy, safeSw, safeSh, ...args);
-    };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (CanvasRenderingContext2D.prototype as any)._isPatchedForAscii = true;
-  }
-}
-// ----------------------------------------------
 
 function HorseSculptureModel() {
   const { scene } = useGLTF('/horse_sculpture.glb');

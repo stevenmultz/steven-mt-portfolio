@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+"use client";
+
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import './ServicesSection.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -53,7 +54,7 @@ export default function ServicesSection() {
 
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
-      <div className="container w-full max-w-[1600px] mx-auto px-4 md:px-8 flex flex-col items-start gap-[var(--spacing-content-gap)] overflow-hidden text-white">
+      <div className="container section-rows overflow-hidden text-white">
         
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
@@ -64,34 +65,44 @@ export default function ServicesSection() {
           </div>
         </div>
 
-
-        {/* ROW 3: Services Grid */}
-        <div className="services-grid grid-12 gap-y-2 md:gap-y-0 w-full pt-8 md:pt-[var(--spacing-item-py)]">
+        {/* ROW 2: Services Grid */}
+        <div className="services-grid grid-12 w-full">
           {SERVICES_DATA.map((item) => (
-            <div key={`service-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-8 md:pb-[var(--spacing-item-py)]">
+            <div
+              key={`service-${item.id}`}
+              className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 border-t border-white/10"
+              style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
+            >
               <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
               <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
             </div>
           ))}
         </div>
 
-        {/* ROW 4: Subheading 2 */}
-        <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col items-start">
-            <div className="overflow-hidden font-body font-normal text-white text-label uppercase tracking-[0.15em]">
-              <span>also, Open To Roles Like</span>
+        {/* ROW 3 + 4: Roles Label + Grid (digroup agar berpasangan rapat) */}
+        <div className="flex flex-col w-full" style={{ gap: 'var(--spacing-title-to-content)' }}>
+          {/* Label */}
+          <div className="grid-12 w-full">
+            <div className="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col items-start">
+              <div className="overflow-hidden font-body font-normal text-white text-label uppercase tracking-[0.15em]">
+                <span>also, Open To Roles Like</span>
+              </div>
             </div>
           </div>
-        </div>
-        
-        {/* ROW 5: Roles Grid */}
-        <div className="services-grid grid-12 gap-y-2 md:gap-y-0 w-full pt-8 md:pt-[var(--spacing-item-py)]">
-          {ROLES_DATA.map((item) => (
-            <div key={`role-${item.id}`} className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 pb-8 md:pb-[var(--spacing-item-py)]">
-              <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
-              <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
-            </div>
-          ))}
+
+          {/* Roles Grid */}
+          <div className="services-grid grid-12 w-full">
+            {ROLES_DATA.map((item) => (
+              <div
+                key={`role-${item.id}`}
+                className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 border-t border-white/10"
+                style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
+              >
+                <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
+                <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Lora } from "next/font/google";
+import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
 import "@/lib/polyfills";
@@ -7,8 +9,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
+import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 import Script from "next/script";
-
 
 const lora = Lora({
   subsets: ['latin'],
@@ -19,16 +21,23 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "Mulatama",
   description: "A space to create something. Portfolio of Steven Mulya (mulatama).",
+  metadataBase: new URL("https://stevenmulya.com"),
   openGraph: {
     title: 'Mulatama',
     description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
     url: 'https://stevenmulya.com',
     siteName: 'Steven Mulya Portfolio',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mulatama',
+    description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
   }
 };
 
 export const viewport = {
+  themeColor: '#000000',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -36,17 +45,16 @@ export const viewport = {
   viewportFit: 'cover',
 };
 
-import { Analytics } from '@vercel/analytics/next';
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lora.variable}`} suppressHydrationWarning>
+    <html lang="en" className={lora.variable} suppressHydrationWarning>
       <head>
-        <Script id="init-script" dangerouslySetInnerHTML={{
+        <Script id="init-script" strategy="beforeInteractive" dangerouslySetInnerHTML={{
           __html: `
             if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
               window.history.scrollRestoration = 'manual';
@@ -67,8 +75,9 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <LandingExperience />
         <SmoothScroll>
-          <div className="layout-wrapper" style={{ overflowX: 'clip', width: '100%', position: 'relative' }}>
+          <div className="layout-wrapper">
             <Navbar />
+            <WhatsAppFloat />
             <main className="main-content">
               {children}
             </main>

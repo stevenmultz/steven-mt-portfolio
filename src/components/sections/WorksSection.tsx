@@ -22,15 +22,24 @@ export default function WorksSection() {
 
   useEffect(() => {
     const timer = setTimeout(() => setMounted(true), 0);
+    let resizeTimer: ReturnType<typeof setTimeout>;
     const checkMobile = () => {
-      const isTouch = window.matchMedia('(pointer: coarse)').matches;
-      const isSmallScreen = window.innerWidth <= 991;
-      setIsMobile(isTouch || isSmallScreen);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const isTouch = window.matchMedia('(pointer: coarse)').matches;
+        const isSmallScreen = window.innerWidth <= 991;
+        setIsMobile(isTouch || isSmallScreen);
+      }, 150);
     };
-    checkMobile();
+    // Run immediately without delay for initial check
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isSmallScreen = window.innerWidth <= 991;
+    setIsMobile(isTouch || isSmallScreen);
+
     window.addEventListener('resize', checkMobile);
     return () => {
       clearTimeout(timer);
+      clearTimeout(resizeTimer);
       window.removeEventListener('resize', checkMobile);
     };
   }, []);
@@ -240,7 +249,7 @@ export default function WorksSection() {
         </div>
       )}
 
-      <div className="container works-title-container mb-section-gap z-10 relative w-full flex flex-col items-start gap-[var(--spacing-content-gap)]">
+      <div className="container works-title-container section-rows">
         
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
@@ -268,7 +277,7 @@ export default function WorksSection() {
                      </a>
                    </div>
                    {index < WORKS_DATA.length - 1 && (
-                     <div className="quick-link-anim inline-block flex items-center justify-center">
+                     <div className="quick-link-anim inline-flex items-center justify-center">
                        <div className="opacity-50 mx-2 flex items-center justify-center">
                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                            <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
