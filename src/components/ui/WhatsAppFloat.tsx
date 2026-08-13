@@ -29,7 +29,7 @@ export default function WhatsAppFloat() {
   }, { scope: containerRef });
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[80] flex justify-center">
+    <div className="fixed inset-0 pointer-events-none z-[80] hidden md:flex justify-center">
       <div className="container relative w-full h-full mx-auto">
         <div ref={containerRef} className="absolute right-[var(--layout-padding-x)] top-1/2 -translate-y-1/2 flex flex-col items-center gap-3 pointer-events-auto mix-blend-difference">
           <a 
