@@ -104,7 +104,7 @@ export default function SimpleHeroSection() {
           <TextLogo 
             ref={textRef}
             as="h1"
-            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[18cqw] tracking-[-0.02em]"
+            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
           />
         </div>
 
