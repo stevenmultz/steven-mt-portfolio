@@ -34,7 +34,7 @@ export default function WhatsAppFloat() {
         <div ref={containerRef} className="absolute right-[var(--layout-padding-x)] top-1/2 -translate-y-1/2 flex flex-col items-center gap-3 pointer-events-auto mix-blend-difference">
           <a 
             href="mailto:stevenmulya@gmail.com"
-            className="group relative w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
+            className="group relative w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
             aria-label="Email"
           >
             <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-white">
@@ -53,7 +53,7 @@ export default function WhatsAppFloat() {
             href="https://wa.me/6287773298907" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
+            className="group relative w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
             aria-label="WhatsApp"
           >
             <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-white">

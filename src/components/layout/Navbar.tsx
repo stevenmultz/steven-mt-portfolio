@@ -146,7 +146,7 @@ export default function Navbar() {
       document.body.style.overflow = 'hidden';
       document.body.classList.add('menu-is-open');
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
       document.body.classList.remove('menu-is-open');
     }
   }, [isMenuOpen]);

@@ -21,9 +21,8 @@ export default function Home() {
     window.scrollTo(0, 0);
 
     // Force scroll to top just before page unloads/refreshes
-    window.onbeforeunload = function () {
-      window.scrollTo(0, 0);
-    };
+    const handleBeforeUnload = () => window.scrollTo(0, 0);
+    window.addEventListener('beforeunload', handleBeforeUnload);
 
     // Global GSAP Refresh: ensures that lazy-loaded images or fonts
     // don't break the trigger calculations (the 'frozen horse' bug).
@@ -36,6 +35,7 @@ export default function Home() {
     window.addEventListener('landing-animation-complete', handleLoad);
 
     return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('load', handleLoad);
       window.removeEventListener('landing-animation-complete', handleLoad);
     };

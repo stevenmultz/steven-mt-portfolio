@@ -148,10 +148,10 @@ export default function HorseAsciiBackground() {
   return (
     <div style={{ 
       position: 'fixed', 
-      top: '-5vh', 
+      top: '-5svh', 
       left: '-5vw', 
       width: '110vw', 
-      height: '110vh', 
+      height: '110svh', 
       pointerEvents: 'none', 
       userSelect: 'none',
       overflow: 'hidden'

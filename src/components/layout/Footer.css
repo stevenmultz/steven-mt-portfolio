@@ -1,7 +1,8 @@
 .footer-simple {
   color: var(--color-text);
-  padding-top: calc(var(--section-spacing-y) * 2);
-  padding-bottom: calc(var(--section-spacing-y) / 4);
+  min-height: 100dvh;  /* Desktop: full viewport height */
+  padding-top: var(--section-spacing-y);
+  padding-bottom: var(--section-spacing-y);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -10,8 +11,26 @@
   overflow: hidden;
 }
 
+/* Footer inner container — rata tengah */
+.footer-simple .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-content-gap);
+  width: 100%;
+  text-align: center;
+}
+
+/* Row di footer juga center */
+.footer-simple .grid-12 {
+  align-items: center;
+}
+
 @media (max-width: 768px) {
   .footer-simple {
+    min-height: 70dvh; /* Mobile: 70vh */
     padding-top: var(--section-spacing-y);
+    padding-bottom: var(--section-spacing-y);
   }
 }

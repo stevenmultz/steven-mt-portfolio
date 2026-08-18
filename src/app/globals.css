@@ -161,9 +161,6 @@
  * atas * { margin: 0 } yang ada di @layer base.
  * (Unlayered CSS selalu mengalahkan layered CSS di CSS Cascade Level 5)
  */
-.menu-title-spacing {
-  margin-bottom: var(--spacing-menu-title-gap);
-}
 .section-label-gap {
   margin-bottom: var(--spacing-title-to-content);
 }
@@ -188,7 +185,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+  /* overflow-x hanya perlu di html — tidak duplikat di body */
   width: 100%;
   position: relative;
 }
@@ -330,13 +327,19 @@ section,
     display: none;
   }
   
-  /* Prevent ugly text breaking on mobile, but allow long words to wrap */
-  * {
+  /* Prevent ugly text breaking on mobile — hanya pada paragraf dan list item */
+  p, li {
     word-break: break-word;
-    overflow-wrap: break-word; 
+    overflow-wrap: break-word;
     word-wrap: break-word;
     -webkit-hyphens: auto;
     hyphens: auto;
+  }
+  /* Judul tidak perlu hyphen — biarkan wrapping natural */
+  h1, h2, h3, h4, h5, h6 {
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 }
 

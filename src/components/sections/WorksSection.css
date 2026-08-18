@@ -181,7 +181,7 @@
 @media (max-width: 768px) {
   .sticky-card-content {
     padding: var(--layout-padding-x);
-    padding-bottom: var(--spacing-section-gap-md);
+    padding-bottom: calc(var(--spacing-section-gap-md) + 3.5rem);
     justify-content: flex-end;
   }
 

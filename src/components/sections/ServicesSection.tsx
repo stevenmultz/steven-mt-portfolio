@@ -64,13 +64,16 @@ export default function ServicesSection() {
 
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
-      <div className="container section-rows overflow-hidden text-white">
+      <div className="container section-rows text-white">
         
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
             <div className="section-header-top services-title overflow-hidden">
-              <span className="section-header-label font-heading text-label uppercase tracking-[0.15em]">MT002 / SERVICES</span>
+              <span className="section-header-label inline-flex items-center gap-3 font-heading text-label uppercase tracking-[0.15em]">
+                <span className="w-1.5 h-1.5 bg-[var(--color-text)] inline-block -translate-y-[1px]"></span>
+                MT002 / SERVICES
+              </span>
             </div>
           </div>
         </div>

@@ -269,7 +269,10 @@ export default function WorksSection() {
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="text-label font-heading uppercase tracking-[0.15em]">MT003 / PROJECTS</span>
+              <span className="text-label inline-flex items-center gap-3 font-heading uppercase tracking-[0.15em]">
+                <span className="w-1.5 h-1.5 bg-[var(--color-text)] inline-block -translate-y-[1px]"></span>
+                MT003 / PROJECTS
+              </span>
             </div>
           </div>
         </div>

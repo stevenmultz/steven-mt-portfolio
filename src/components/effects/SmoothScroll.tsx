@@ -8,7 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
+  // ignoreMobileResize dimatikan agar ScrollTrigger refresh saat addressbar muncul/hilang
+  ScrollTrigger.config({ ignoreMobileResize: false });
 }
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
@@ -20,32 +21,42 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
 
     let lenis: Lenis | null = null;
+    // rafCallback didefinisikan satu kali — ditambah/hapus dari ticker sesuai kebutuhan
+    const rafCallback = (time: number) => {
+      if (lenis) lenis.raf(time * 1000);
+    };
 
     const initLenis = () => {
-      if (window.innerWidth <= 991) {
+      const isMobileView = window.innerWidth <= 991;
+
+      if (isMobileView) {
+        // Mobile: matikan Lenis dan pastikan GSAP ticker tidak berjalan
         if (lenis) {
           lenis.destroy();
           lenis = null;
-          gsap.ticker.lagSmoothing(500, 33); // Re-enable for mobile native scroll
+          gsap.ticker.remove(rafCallback);
+          gsap.ticker.lagSmoothing(500, 33);
         }
         return;
       }
 
+      // Desktop: aktifkan Lenis jika belum ada
       if (!lenis) {
         lenis = new Lenis({
           duration: 2.0,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
           gestureOrientation: 'vertical',
           smoothWheel: true,
           wheelMultiplier: 0.8,
           syncTouch: false,
-          touchMultiplier: 1.5,
         });
 
         lenis.on('scroll', ScrollTrigger.update);
         lenis.scrollTo(0, { immediate: true });
-        gsap.ticker.lagSmoothing(0); // Disable lag smoothing for Lenis sync
+        gsap.ticker.lagSmoothing(0);
+        // Pasang ticker hanya setelah Lenis dibuat
+        gsap.ticker.add(rafCallback);
       }
     };
 
@@ -57,14 +68,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     window.addEventListener('resize', handleResize);
 
-    // Sync Lenis RAF with GSAP Ticker for perfect synchronization
-    const rafCallback = (time: number) => {
-      if (lenis) lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(rafCallback);
-    
-
-
     return () => {
       window.removeEventListener('resize', handleResize);
       gsap.ticker.remove(rafCallback);
@@ -74,4 +77,3 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
   return <>{children}</>;
 }
-

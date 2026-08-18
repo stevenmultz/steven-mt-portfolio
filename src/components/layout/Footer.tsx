@@ -9,38 +9,12 @@ export default function Footer() {
     >
       <div className="container section-rows">
         
-        {/* ROW 0: Core Values */}
-        <div className="grid-12 hidden md:grid">
-          <div className="col-span-12 md:col-span-3 flex flex-col items-start">
-            <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Planning</span>
-            </div>
-          </div>
-          <div className="col-span-12 md:col-span-3 flex flex-col items-start">
-            <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Design</span>
-            </div>
-          </div>
-          <div className="col-span-12 md:col-span-3 flex flex-col items-start">
-            <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Development</span>
-            </div>
-          </div>
-          <div className="col-span-12 md:col-span-3 flex flex-col items-start">
-            <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50">Deployment</span>
-            </div>
-          </div>
-        </div>
-
-        {/* ROW 1: CTA & Links */}
-        <div className="grid-12">
-          <div className="col-span-12 md:col-span-6 flex flex-col items-start justify-center">
-            <h3 className="text-body-main uppercase text-[var(--color-text)] leading-relaxed">
-              Ready to build your own website?
-            </h3>
-          </div>
-          <div className="col-span-12 md:col-span-6 flex flex-row flex-wrap items-center justify-start md:justify-end gap-4 text-body-main">
+        {/* ROW 1: CTA & Links — centered */}
+        <div className="flex flex-col items-center text-center gap-6">
+          <h3 className="text-body-main uppercase text-[var(--color-text)] leading-relaxed">
+            Ready to build your own website?
+          </h3>
+          <div className="flex flex-row flex-wrap items-center justify-center gap-6 text-body-main">
             <a href="mailto:stevenmulya@gmail.com" className="btn-link-hover text-[var(--color-text)]">
               Email
             </a>
@@ -50,13 +24,20 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        {/* ROW 2: Core Values — desktop only, centered */}
+        <div className="hidden md:flex flex-row items-center justify-center gap-8 md:gap-12">
+          {['Planning', 'Design', 'Development', 'Deployment'].map((value) => (
+            <span 
+              key={value}
+              className="text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50"
+            >
+              {value}
+            </span>
+          ))}
+        </div>
+
       </div>
-
-
     </footer>
   );
 }
-
-
-
-
