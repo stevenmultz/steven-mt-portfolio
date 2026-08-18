@@ -72,7 +72,7 @@ export default function RootLayout({
           `
         }} />
       </head>
-      <body suppressHydrationWarning>
+      <body className="antialiased">
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper">

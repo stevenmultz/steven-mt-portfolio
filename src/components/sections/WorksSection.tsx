@@ -26,13 +26,13 @@ export default function WorksSection() {
     const checkMobile = () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const isTouch = window.matchMedia('(pointer: coarse)').matches;
+        const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
         const isSmallScreen = window.innerWidth <= 991;
         setIsMobile(isTouch || isSmallScreen);
       }, 150);
     };
     // Run immediately without delay for initial check
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
     const isSmallScreen = window.innerWidth <= 991;
     setIsMobile(isTouch || isSmallScreen);
 
