@@ -49,21 +49,27 @@ export default function WorksSection() {
     
     const isMobileView = isMobile || (typeof window !== 'undefined' && window.innerWidth <= 991);
 
-    gsap.fromTo('.quick-link-anim', 
-      { opacity: 0, filter: 'blur(20px)' },
-      {
-        opacity: 1, 
-        filter: 'blur(0px)', 
-        duration: 1.2, 
-        stagger: 0.05, 
-        ease: 'power2.out', 
-        scrollTrigger: { 
-          trigger: '.works-title-container', 
-          start: 'top 95%',
-          toggleActions: 'play reverse play reverse'
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+      gsap.fromTo('.quick-link-anim', 
+        { opacity: 0, filter: 'blur(20px)' },
+        {
+          opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.05, ease: 'power2.out', 
+          scrollTrigger: { trigger: '.works-title-container', start: 'top 95%', toggleActions: 'play reverse play reverse' }
         }
-      }
-    );
+      );
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      gsap.fromTo('.quick-link-anim', 
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1, y: 0, duration: 1.2, stagger: 0.05, ease: 'power2.out', 
+          scrollTrigger: { trigger: '.works-title-container', start: 'top 95%', toggleActions: 'play reverse play reverse' }
+        }
+      );
+    });
 
 
 
@@ -97,22 +103,30 @@ export default function WorksSection() {
       
       // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element');
-      gsap.fromTo(textElements, 
-        { filter: 'blur(10px)', opacity: 0 }, 
-        {
-          filter: 'blur(0px)', 
-          opacity: 1, 
-          duration: 1.0, 
-          stagger: 0.15, 
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: "top 35%", 
-            end: "bottom top",
-            toggleActions: "play reverse play reverse",
+      
+      mm.add("(min-width: 769px)", () => {
+        gsap.fromTo(textElements, 
+          { filter: 'blur(10px)', opacity: 0 }, 
+          {
+            filter: 'blur(0px)', opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card, start: "top 35%", end: "bottom top", toggleActions: "play reverse play reverse",
+            }
           }
-        }
-      );
+        );
+      });
+
+      mm.add("(max-width: 768px)", () => {
+        gsap.fromTo(textElements, 
+          { y: 10, opacity: 0 }, 
+          {
+            y: 0, opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card, start: "top 35%", end: "bottom top", toggleActions: "play reverse play reverse",
+            }
+          }
+        );
+      });
       
       // Card Background & Ghost Entrance Scaling
       const bg = card.querySelector('.sticky-card-bg');
@@ -255,7 +269,7 @@ export default function WorksSection() {
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="text-label uppercase tracking-[0.15em]">Projects</span>
+              <span className="text-label font-heading uppercase tracking-[0.15em]">MT003 / PROJECTS</span>
             </div>
           </div>
         </div>

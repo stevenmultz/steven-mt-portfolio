@@ -17,8 +17,9 @@ export default function SimpleHeroSection() {
   const arrowFillRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    const isMobile = window.innerWidth <= 768;
     // Set initial state to hidden so it's ready for the entrance
-    gsap.set(textRef.current, { opacity: 0, filter: 'blur(24px)', scale: 1.05 });
+    gsap.set(textRef.current, { opacity: 0, filter: isMobile ? 'blur(0px)' : 'blur(24px)', scale: 1.05 });
     gsap.set(arrowRef.current, { opacity: 0, y: -20 });
 
     const playEntrance = () => {
@@ -53,7 +54,7 @@ export default function SimpleHeroSection() {
         // Fade out dengan lebih lambat dan elegan saat sudah di luar layar
         gsap.to(textRef.current, {
           opacity: 0,
-          filter: 'blur(16px)',
+          filter: isMobile ? 'blur(0px)' : 'blur(16px)',
           scale: 0.95,
           duration: 2,
           ease: 'power3.inOut',

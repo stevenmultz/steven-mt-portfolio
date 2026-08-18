@@ -64,16 +64,63 @@ export default function AboutSection() {
       });
     }
 
-    // 3. Blur fade animation for paragraphs and sculpture
-    const elementsToAnimate = [textRef1.current, textRef2.current, '.horse-sculpture-wrapper'];
-    elementsToAnimate.forEach((el) => {
+    const mm = gsap.matchMedia();
+
+    // 3. Blur fade animation for paragraphs
+    const textElements = [textRef1.current, textRef2.current];
+    textElements.forEach((el) => {
       if (!el) return;
-      gsap.fromTo(el,
+      
+      mm.add("(min-width: 769px)", () => {
+        gsap.fromTo(el,
+          { opacity: 0, filter: 'blur(20px)' },
+          { 
+            opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              toggleActions: 'play reverse play reverse'
+            }
+          }
+        );
+      });
+
+      mm.add("(max-width: 768px)", () => {
+        gsap.fromTo(el,
+          { opacity: 0, y: 20 },
+          { 
+            opacity: 1, y: 0, duration: 1.2, ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              toggleActions: 'play reverse play reverse'
+            }
+          }
+        );
+      });
+    });
+
+    // 4. Sculpture fade only (NO BLUR for performance)
+    gsap.fromTo('.horse-sculpture-wrapper',
+      { opacity: 0 },
+      { 
+        opacity: 1, duration: 1.2, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.horse-sculpture-wrapper',
+          start: 'top 95%',
+          toggleActions: 'play reverse play reverse'
+        }
+      }
+    );
+
+    // Scroll trigger effect for stats text
+    mm.add("(min-width: 769px)", () => {
+      gsap.fromTo(statsTextRef.current,
         { opacity: 0, filter: 'blur(20px)' },
         { 
           opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
           scrollTrigger: {
-            trigger: el,
+            trigger: statsTextRef.current,
             start: 'top 95%',
             toggleActions: 'play reverse play reverse'
           }
@@ -81,18 +128,19 @@ export default function AboutSection() {
       );
     });
 
-    // Scroll trigger effect for stats text (Blur In Fade In)
-    gsap.fromTo(statsTextRef.current,
-      { opacity: 0, filter: 'blur(20px)' },
-      { 
-        opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
-        scrollTrigger: {
-          trigger: statsTextRef.current,
-          start: 'top 95%',
-          toggleActions: 'play reverse play reverse'
+    mm.add("(max-width: 768px)", () => {
+      gsap.fromTo(statsTextRef.current,
+        { opacity: 0, y: 20 },
+        { 
+          opacity: 1, y: 0, duration: 1.2, ease: 'power2.out',
+          scrollTrigger: {
+            trigger: statsTextRef.current,
+            start: 'top 95%',
+            toggleActions: 'play reverse play reverse'
+          }
         }
-      }
-    );
+      );
+    });
   }, { scope: containerRef });
 
   // Extracted SplitWords to outer scope
@@ -109,7 +157,7 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
             <div className="section-header-top overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em]">About</span>
+              <span className="section-header-label font-heading text-label uppercase tracking-[0.15em]">MT001 / ABOUT</span>
             </div>
           </div>
         </div>

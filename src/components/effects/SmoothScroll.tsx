@@ -26,6 +26,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         if (lenis) {
           lenis.destroy();
           lenis = null;
+          gsap.ticker.lagSmoothing(500, 33); // Re-enable for mobile native scroll
         }
         return;
       }
@@ -44,6 +45,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
         lenis.on('scroll', ScrollTrigger.update);
         lenis.scrollTo(0, { immediate: true });
+        gsap.ticker.lagSmoothing(0); // Disable lag smoothing for Lenis sync
       }
     };
 
@@ -61,8 +63,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
     gsap.ticker.add(rafCallback);
     
-    // Prevent GSAP from introducing lag to Lenis
-    gsap.ticker.lagSmoothing(0);
+
 
     return () => {
       window.removeEventListener('resize', handleResize);

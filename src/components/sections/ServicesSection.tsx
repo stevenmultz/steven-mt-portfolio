@@ -30,25 +30,35 @@ export default function ServicesSection() {
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    // Grid Items Stagger animation, independent per grid
+    const mm = gsap.matchMedia();
     const grids = gsap.utils.toArray('.services-grid') as Element[];
+    
     grids.forEach((grid) => {
       const items = grid.querySelectorAll('.service-item');
-      gsap.fromTo(items, 
-        { opacity: 0, filter: 'blur(20px)' },
-        { 
-          opacity: 1, 
-          filter: 'blur(0px)',
-          duration: 1.2, 
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 95%',
-            toggleActions: 'play reverse play reverse'
+      
+      mm.add("(min-width: 769px)", () => {
+        gsap.fromTo(items, 
+          { opacity: 0, filter: 'blur(20px)' },
+          { 
+            opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.1, ease: 'power2.out',
+            scrollTrigger: {
+              trigger: grid, start: 'top 95%', toggleActions: 'play reverse play reverse'
+            }
           }
-        }
-      );
+        );
+      });
+
+      mm.add("(max-width: 768px)", () => {
+        gsap.fromTo(items, 
+          { opacity: 0, y: 15 },
+          { 
+            opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'power2.out',
+            scrollTrigger: {
+              trigger: grid, start: 'top 95%', toggleActions: 'play reverse play reverse'
+            }
+          }
+        );
+      });
     });
   }, { scope: containerRef });
 
@@ -60,7 +70,7 @@ export default function ServicesSection() {
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
             <div className="section-header-top services-title overflow-hidden">
-              <span className="section-header-label text-label uppercase tracking-[0.15em]">Services</span>
+              <span className="section-header-label font-heading text-label uppercase tracking-[0.15em]">MT002 / SERVICES</span>
             </div>
           </div>
         </div>
