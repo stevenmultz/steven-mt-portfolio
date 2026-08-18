@@ -16,49 +16,47 @@ export default function ScrollProgress() {
   const isDragging = useRef(false);
   const [isDraggingState, setIsDraggingState] = useState(false);
 
-  // No need for updateTicks, we use clipPath for the dash track
-
   useEffect(() => {
     // Sembunyikan secara default saat di home/top
     gsap.set(containerRef.current, { opacity: 0 });
 
-    // Animasi garis naik ke atas dihapus
-
     const trigger = ScrollTrigger.create({
       start: 0,
-      end: "max", 
+      end: "max",
       onUpdate: (self) => {
         if (!progressRef.current || isDragging.current) return;
-        // Gunakan scaleX untuk garis tipis solid dan update angka secara real-time
         gsap.set(progressRef.current, { scaleX: self.progress });
-        
+
         if (numberRef.current) {
           gsap.set(numberRef.current, { left: `${self.progress * 100}%`, xPercent: -50 });
           numberRef.current.innerText = Math.round(self.progress * 100).toString().padStart(3, '0');
         }
 
-        // Stage Logic
-        if (self.progress <= 0.01 || self.progress >= 0.99) { 
-          // Sembunyikan saat di paling atas atau paling bawah
+        if (self.progress <= 0.01 || self.progress >= 0.99) {
           gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
-        } else { 
-          // Tampilkan saat sedang scroll di tengah-tengah
+        } else {
           gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
         }
       }
     });
 
-    // Handle dynamic height changes from Lazy Loading
+    // ResizeObserver dengan debounce — mencegah ScrollTrigger.refresh() dipanggil terlalu sering
+    // saat layout berubah (lazy loading, font load, dll). Khusus desktop only.
+    let resizeTimeout: ReturnType<typeof setTimeout>;
     const resizeObserver = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 250);
     });
-    
+
     if (document.documentElement) {
       resizeObserver.observe(document.documentElement);
     }
 
     return () => {
       trigger.kill();
+      clearTimeout(resizeTimeout);
       resizeObserver.disconnect();
     };
   }, []);
@@ -68,14 +66,13 @@ export default function ScrollProgress() {
     const rect = containerRef.current.getBoundingClientRect();
     const clickX = clientX - rect.left;
     const percentage = Math.max(0, Math.min(1, clickX / rect.width));
-    
-    // Visually update immediately for responsiveness
+
     gsap.set(progressRef.current, { scaleX: percentage });
     if (numberRef.current) {
       gsap.set(numberRef.current, { left: `${percentage * 100}%`, xPercent: -50 });
       numberRef.current.innerText = Math.round(percentage * 100).toString().padStart(3, '0');
     }
-    
+
     const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
   };
@@ -103,50 +100,48 @@ export default function ScrollProgress() {
 
   return (
     <>
-      <div 
-        className="scroll-progress-container relative w-full h-6 flex items-center z-50 mix-blend-difference"
-      ref={containerRef}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      style={{ 
-        cursor: active ? 'grabbing' : 'pointer',
-        touchAction: 'none',
-      }}
-    >
-      {/* Floating Measurement Number */}
       <div
-        ref={numberRef}
-        className="font-heading tracking-widest text-white opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
+        className="scroll-progress-container relative w-full h-6 flex items-center z-50 mix-blend-difference"
+        ref={containerRef}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         style={{
-          left: 0,
-          transform: 'translateX(-50%)',
-          fontVariantNumeric: 'tabular-nums',
+          cursor: active ? 'grabbing' : 'pointer',
+          // touchAction: 'pan-y' — izinkan browser scroll native secara vertikal.
+          // Jangan gunakan 'none' karena akan memblokir native scroll path browser.
+          touchAction: 'pan-y',
         }}
       >
-        000
+        {/* Floating Measurement Number */}
+        <div
+          ref={numberRef}
+          className="font-heading tracking-widest text-white opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
+          style={{
+            left: 0,
+            transform: 'translateX(-50%)',
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
+          000
+        </div>
+
+        {/* Track Background Line */}
+        <div className="absolute left-0 bottom-1 w-full h-[1px] bg-white/10" />
+
+        {/* Progress Fill Line */}
+        <div
+          ref={progressRef}
+          className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left transition-[box-shadow] duration-300"
+          style={{
+            transform: 'scaleX(0)',
+            boxShadow: active ? '0 0 5px rgba(255,255,255,0.8)' : 'none',
+          }}
+        />
       </div>
-
-      {/* Track Background Line */}
-      <div className="absolute left-0 bottom-1 w-full h-[1px] bg-white/10" />
-
-      {/* Progress Fill Line */}
-      <div 
-        ref={progressRef}
-        className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left transition-[box-shadow] duration-300"
-        style={{
-          transform: 'scaleX(0)',
-          boxShadow: active ? '0 0 5px rgba(255,255,255,0.8)' : 'none',
-        }}
-      />
-    </div>
-
-
-
     </>
   );
 }
-

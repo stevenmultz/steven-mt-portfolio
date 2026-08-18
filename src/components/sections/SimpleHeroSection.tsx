@@ -88,7 +88,7 @@ export default function SimpleHeroSection() {
   return (
     <div 
       ref={containerRef}
-      className="flex items-center justify-center w-full h-[70svh] md:h-[100svh] pointer-events-none overflow-hidden"
+      className="flex items-center justify-center w-full h-[100svh] pointer-events-none overflow-hidden"
       style={{ 
         position: 'relative', 
         zIndex: 50, 

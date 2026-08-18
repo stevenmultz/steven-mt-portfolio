@@ -9,7 +9,7 @@ export default function Footer() {
     >
       <div className="container section-rows">
         
-        {/* ROW 1: CTA & Links — centered */}
+        {/* CTA & Links — centered */}
         <div className="flex flex-col items-center text-center gap-6">
           <h3 className="text-body-main uppercase text-[var(--color-text)] leading-relaxed">
             Ready to build your own website?
@@ -23,18 +23,6 @@ export default function Footer() {
               WhatsApp
             </a>
           </div>
-        </div>
-
-        {/* ROW 2: Core Values — desktop only, centered */}
-        <div className="hidden md:flex flex-row items-center justify-center gap-8 md:gap-12">
-          {['Planning', 'Design', 'Development', 'Deployment'].map((value) => (
-            <span 
-              key={value}
-              className="text-label uppercase tracking-[0.15em] text-[var(--color-text)] opacity-50"
-            >
-              {value}
-            </span>
-          ))}
         </div>
 
       </div>

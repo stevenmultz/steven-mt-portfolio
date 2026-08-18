@@ -8,8 +8,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  // ignoreMobileResize dimatikan agar ScrollTrigger refresh saat addressbar muncul/hilang
-  ScrollTrigger.config({ ignoreMobileResize: false });
+  // ignoreMobileResize: true = jangan refresh semua trigger saat addressbar mobile muncul/hilang.
+  // Ini critical untuk mencegah scroll jank — setiap scroll di mobile memicu resize event.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
