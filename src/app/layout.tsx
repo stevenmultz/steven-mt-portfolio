@@ -40,8 +40,9 @@ export const viewport = {
   themeColor: '#000000',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // maximumScale dan userScalable SENGAJA dihapus:
+  // iOS Safari menonaktifkan address bar auto-hide saat user-scalable=no.
+  // Tanpa ini, browser bebas menyembunyikan addressbar saat scroll ke bawah.
   viewportFit: 'cover',
 };
 
