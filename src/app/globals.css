@@ -393,10 +393,10 @@ section,
   }
 }
 
-/* Mobile menu — perbesar ukuran teks Contact dan Connect */
+/* Mobile menu — perkecil ukuran teks Contact dan Connect */
 @media (max-width: 768px) {
   .menu-sub-value {
-    font-size: 1.125rem; /* Naik dari 1rem (text-body-main) → lebih mudah dibaca */
+    font-size: 0.875rem; /* text-sm */
     line-height: 1.4;
   }
 }

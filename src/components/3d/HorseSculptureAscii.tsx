@@ -9,7 +9,7 @@ function HorseSculptureModel() {
   const { scene } = useGLTF('/horse_sculpture.glb');
   const group = useRef<THREE.Group>(null);
   const scrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
-  const lastScrollY = useRef(scrollY.current);
+  const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
   const currentVelocity = useRef(0);
   const scrollDirection = useRef(1); // 1 for forward, -1 for backward
 

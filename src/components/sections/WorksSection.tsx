@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import BitmapAsterisk from '../ui/BitmapAsterisk';
 import './WorksSection.css';
 import { WORKS_DATA } from '@/constants/data';
 
@@ -31,10 +30,13 @@ export default function WorksSection() {
         setIsMobile(isTouch || isSmallScreen);
       }, 150);
     };
-    // Run immediately without delay for initial check
-    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    const isSmallScreen = window.innerWidth <= 991;
-    setIsMobile(isTouch || isSmallScreen);
+    
+    // Run immediately without delay for initial check, but queued to avoid cascading render error
+    setTimeout(() => {
+      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      const isSmallScreen = window.innerWidth <= 991;
+      setIsMobile(isTouch || isSmallScreen);
+    }, 0);
 
     window.addEventListener('resize', checkMobile);
     return () => {
@@ -99,7 +101,7 @@ export default function WorksSection() {
     // 3. Card Animations (enabled for ALL devices to match desktop smoothness)
     const cards = gsap.utils.toArray('.sticky-card') as Element[];
     
-    cards.forEach((card: Element, i: number) => {
+    cards.forEach((card: Element) => {
       
       // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element');
