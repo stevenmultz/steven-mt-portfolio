@@ -28,29 +28,25 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
 
     const initLenis = () => {
-      const isMobileView = window.innerWidth <= 991;
+      // Deteksi touch device — bukan hanya ukuran layar
+      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      const isSmallScreen = window.innerWidth <= 991;
+      const isMobileDevice = isTouch || isSmallScreen;
 
-      if (isMobileView) {
-        // Mobile: matikan Lenis dan pastikan GSAP ticker tidak berjalan
-        if (lenis) {
-          lenis.destroy();
-          lenis = null;
-          gsap.ticker.remove(rafCallback);
-          gsap.ticker.lagSmoothing(500, 33);
-        }
-        return;
-      }
-
-      // Desktop: aktifkan Lenis jika belum ada
       if (!lenis) {
         lenis = new Lenis({
-          duration: 2.0,
+          duration: isMobileDevice ? 1.2 : 2.0,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
           gestureOrientation: 'vertical',
           smoothWheel: true,
-          wheelMultiplier: 0.8,
-          syncTouch: false,
+          wheelMultiplier: isMobileDevice ? 1.0 : 0.8,
+          // syncTouch: true — aktifkan smooth scroll di touch device.
+          // Lenis akan "menyinkronkan" dengan native touch scrolling iOS/Android
+          // memberikan feel yang lebih cinematic dengan deceleration yang terkontrol.
+          syncTouch: isMobileDevice,
+          // touchMultiplier hanya relevan ketika syncTouch: true
+          touchMultiplier: 1.0,
         });
 
         lenis.on('scroll', ScrollTrigger.update);
@@ -64,6 +60,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     initLenis();
 
     const handleResize = () => {
+      // Destroy dan re-init Lenis ketika berpindah antara mobile/desktop
+      // agar konfigurasi duration/syncTouch yang benar diterapkan
+      if (lenis) {
+        lenis.destroy();
+        lenis = null;
+        gsap.ticker.remove(rafCallback);
+      }
       initLenis();
     };
 

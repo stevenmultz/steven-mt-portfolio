@@ -52,6 +52,9 @@ function HorseModel() {
 
   useGSAP(() => {
     if (!group.current || !elementsReady) return;
+    // Di mobile, kuda tetap terlihat dan animasi skeletal berjalan,
+    // tapi tidak ada scrub ScrollTrigger agar tidak bersaing dengan scroll native.
+    if (isMobile) return;
 
     // Babak 1: Dari atas halaman sampai menyentuh bagian atas komponen #works
     const tl1 = gsap.timeline({
@@ -68,7 +71,7 @@ function HorseModel() {
     tl1.to(group.current.position, {
       y: -1.5, 
       z: 0,
-      x: isMobile ? 0 : 0.8, 
+      x: 0.8, 
       ease: 'power2.inOut'
     }, 0)
     .to(group.current.rotation, {
@@ -106,7 +109,7 @@ function HorseModel() {
       ease: 'power1.inOut'
     }, 0)
     .to(group.current.position, {
-      x: isMobile ? 0 : -0.5,
+      x: -0.5,
       y: 0,
       ease: 'power1.inOut'
     }, 0)

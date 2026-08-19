@@ -129,27 +129,30 @@ export default function WorksSection() {
       });
       
       // Card Background & Ghost Entrance Scaling
-      const bg = card.querySelector('.sticky-card-bg');
-      const g1 = card.querySelector('.ghost-1');
-      const g2 = card.querySelector('.ghost-2');
-      const g3 = card.querySelector('.ghost-3');
-      const content = card.querySelector('.sticky-card-content');
-      
-      const enterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: card,
-          start: "top bottom",
-          end: "top top",
-          scrub: 1
-        }
-      });
-      
+      // Mobile: SKIP seluruh enterTl — tidak ada scale-in scrub.
+      // Kartu langsung muncul full-size; sticky stacking effect tetap berjalan.
+      // Ini menghilangkan 5 scrub ScrollTrigger (update transform per frame) dari mobile.
       if (!isMobileView) {
+        const bg = card.querySelector('.sticky-card-bg');
+        const g1 = card.querySelector('.ghost-1');
+        const g2 = card.querySelector('.ghost-2');
+        const g3 = card.querySelector('.ghost-3');
+        const content = card.querySelector('.sticky-card-content');
+
+        const enterTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top bottom",
+            end: "top top",
+            scrub: 1
+          }
+        });
+
         enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
         enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
         enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
+        enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
       }
-      enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
       // Final Card will natively scroll out of view (no exit animation needed)
       

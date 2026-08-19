@@ -49,18 +49,41 @@ export default function AboutSection() {
     );
 
     // 2. Scrub animation for words (dark to light)
+    // Desktop: per-kata scrub (opacity menyala satu per satu saat scroll — efek utama)
+    // Mobile: simple fade sekali jalan saat masuk viewport — tidak ada scrub per frame
     const words = containerRef.current?.querySelectorAll('.scrub-word');
     if (words && words.length > 0) {
-      gsap.to(words, {
-        opacity: 1,
-        stagger: 0.02,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: textContainerRef.current,
-          start: 'top 70%', 
-          end: 'bottom 60%',
-          scrub: true,
-        }
+      const mm2 = gsap.matchMedia();
+
+      // Desktop: animasi per-kata dengan scrub real-time
+      mm2.add("(min-width: 769px)", () => {
+        gsap.to(words, {
+          opacity: 1,
+          stagger: 0.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: textContainerRef.current,
+            start: 'top 70%',
+            end: 'bottom 60%',
+            scrub: true,
+          }
+        });
+      });
+
+      // Mobile: seluruh teks fade-in sekaligus, tidak ada scrub per frame
+      mm2.add("(max-width: 768px)", () => {
+        gsap.set(words, { opacity: 0.2 });
+        gsap.to(words, {
+          opacity: 1,
+          stagger: 0,
+          duration: 1.0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: textContainerRef.current,
+            start: 'top 70%',
+            toggleActions: 'play none none reverse',
+          }
+        });
       });
     }
 
@@ -210,7 +233,7 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-10 lg:col-span-10 md:col-start-2 lg:col-start-2 flex flex-col justify-center items-center">
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
-              <div className="font-serif text-white lining-nums font-normal leading-none flex flex-col md:flex-row flex-nowrap whitespace-nowrap justify-center items-center gap-y-6 md:gap-y-0 gap-x-3 sm:gap-x-6 md:gap-x-8 text-heading-2 px-4 md:px-0">
+              <div className="font-serif text-white lining-nums font-normal leading-none flex flex-col md:flex-row flex-nowrap whitespace-nowrap justify-center items-center gap-y-6 md:gap-y-0 gap-x-3 sm:gap-x-6 md:gap-x-8 text-body-main md:text-heading-2 px-4 md:px-0">
                 <span className="text-center flex items-center">5 Projects</span>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-white/80">
                   <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>

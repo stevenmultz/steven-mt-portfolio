@@ -206,7 +206,7 @@ export default function Navbar() {
       {/* Global Fixed Bottom Navigation (Scroll Progress) — Desktop Only */}
       <div 
         ref={bottomNavRef} 
-        className="global-bottom-nav fixed bottom-8 left-0 w-full z-50 pointer-events-none hidden md:flex justify-center"
+        className="global-bottom-nav fixed bottom-8 left-0 w-full z-50 pointer-events-none flex justify-center"
         style={{ mixBlendMode: 'difference' }}
       >
         <div className="container w-full max-w-[1440px] mx-auto px-[5vw]">
