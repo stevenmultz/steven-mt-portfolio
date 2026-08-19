@@ -280,33 +280,35 @@ export default function WorksSection() {
           </div>
         </div>
         
-        {/* ROW 2: Quick Links */}
-        <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
-            <div className="projects-quick-links flex flex-wrap items-center gap-2 text-white text-body-main font-body uppercase">
-              {WORKS_DATA.map((work, index) => (
-                 <React.Fragment key={`quick-link-${work.id}`}>
-                   <div className="quick-link-anim inline-block">
-                     <a 
-                       href={work.link} 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       className="project-quick-link transition-opacity duration-300 hover:text-white"
-                     >
-                       {work.title}
-                     </a>
-                   </div>
-                   {index < WORKS_DATA.length - 1 && (
-                     <div className="quick-link-anim inline-flex items-center justify-center">
-                       <div className="opacity-50 mx-2 flex items-center justify-center">
-                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                           <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
-                         </svg>
-                       </div>
+        {/* ROW 2: Quick Links — Desktop only, hidden on mobile */}
+        <div className="hidden md:block">
+          <div className="grid-12 w-full">
+            <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
+              <div className="projects-quick-links flex flex-wrap items-center gap-2 text-white text-body-main font-body uppercase">
+                {WORKS_DATA.map((work, index) => (
+                   <React.Fragment key={`quick-link-${work.id}`}>
+                     <div className="quick-link-anim inline-block">
+                       <a 
+                         href={work.link} 
+                         target="_blank" 
+                         rel="noopener noreferrer"
+                         className="project-quick-link transition-opacity duration-300 hover:text-white"
+                       >
+                         {work.title}
+                       </a>
                      </div>
-                   )}
-                 </React.Fragment>
-              ))}
+                     {index < WORKS_DATA.length - 1 && (
+                       <div className="quick-link-anim inline-flex items-center justify-center">
+                         <div className="opacity-50 mx-2 flex items-center justify-center">
+                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                             <path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>
+                           </svg>
+                         </div>
+                       </div>
+                     )}
+                   </React.Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </div>

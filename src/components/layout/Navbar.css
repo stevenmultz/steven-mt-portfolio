@@ -34,12 +34,21 @@
   width: 100%;
   height: 100dvh;
   background-color: rgba(5, 5, 5, 0.6);
-  backdrop-filter: blur(0px); /* will be animated by GSAP */
+  /* backdrop-filter via CSS transition — lebih smooth dari GSAP karena
+     dikerjakan di compositor thread, tidak memblokir main thread */
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.4s ease;
   z-index: 90;
   display: block;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
+}
+
+.mobile-menu-overlay.open {
+  pointer-events: auto;
+  /* CSS class toggle untuk backdrop-filter — tidak perlu GSAP animate ini */
+  backdrop-filter: blur(20px);
 }
 
 /* Blur header elements when menu is open */
@@ -57,10 +66,6 @@ body.menu-is-open .global-clock {
 .scroll-progress-nav,
 .global-clock {
   transition: filter 0.5s ease, opacity 0.5s ease;
-}
-
-.mobile-menu-overlay.open {
-  pointer-events: auto;
 }
 
 .mobile-menu-content {
@@ -128,6 +133,22 @@ body.menu-is-open .global-clock {
 @media (max-width: 768px) {
   .navbar {
     padding: 1rem 0;
+  }
+
+  /* Override grid-12 ke flexbox di mobile untuk alignment logo & menu yang presisi */
+  .navbar .container {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  /* Reset grid column spans — tidak relevan di flex context */
+  .navbar .container > div {
+    width: auto;
+    grid-column: unset;
+    align-self: center;
   }
 
   .mobile-menu-overlay {

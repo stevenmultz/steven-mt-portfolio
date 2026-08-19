@@ -105,16 +105,17 @@ export default function Navbar() {
 
   useGSAP(() => {
     if (isMenuOpen) {
-      // Menu Entrance Animation
-      gsap.to('.mobile-menu-overlay', { opacity: 1, backdropFilter: 'blur(24px)', duration: 0.4, ease: 'power2.out' });
+      // Menu Entrance — opacity only untuk overlay (backdrop-filter via CSS .open class)
+      // Sections: opacity + translateY (GPU composited, tidak ada repaint blur)
+      gsap.to('.mobile-menu-overlay', { opacity: 1, duration: 0.3, ease: 'power2.out' });
       gsap.fromTo('.menu-section', 
-        { opacity: 0, filter: 'blur(16px)' },
-        { opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1, clearProps: 'filter' }
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out', delay: 0.08 }
       );
     } else {
-      // Menu Exit Animation
-      gsap.to('.menu-section', { opacity: 0, filter: 'blur(8px)', duration: 0.3, stagger: 0.05, ease: 'power2.in' });
-      gsap.to('.mobile-menu-overlay', { opacity: 0, backdropFilter: 'blur(0px)', duration: 0.4, ease: 'power2.in', delay: 0.2 });
+      // Menu Exit
+      gsap.to('.menu-section', { opacity: 0, y: -6, duration: 0.2, stagger: 0.04, ease: 'power2.in' });
+      gsap.to('.mobile-menu-overlay', { opacity: 0, duration: 0.3, ease: 'power2.in', delay: 0.12 });
     }
   }, [isMenuOpen]);
 

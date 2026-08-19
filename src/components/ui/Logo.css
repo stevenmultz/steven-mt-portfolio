@@ -16,5 +16,4 @@
   line-height: 1;
   transform-origin: center center;
   position: relative;
-  top: 1px; /* Reduced from 3px to move it back up */
 }
