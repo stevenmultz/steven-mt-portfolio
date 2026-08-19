@@ -154,10 +154,10 @@ export default function Navbar() {
   return (
     <>
       <nav ref={navRef} className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${isMenuOpen ? 'menu-open-mode' : ''}`}>
-        <div className="container grid-12 items-center">
+        <div className="container grid-12 items-center h-full">
           
-          {/* LOGO (3 Kolom di layar besar) */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center">
+          {/* LOGO (3 Kolom di layar besar, 6 di mobile) */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center self-center">
             <Logo iconOnly={!isHeroPassed} />
           </div>
 
@@ -186,8 +186,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* MENU BUTTON (3 Kolom di layar besar) */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center justify-end">
+          {/* MENU BUTTON (3 Kolom di layar besar, 6 di mobile) */}
+          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center self-center justify-end">
             <button 
               className={`menu-toggle-btn flex justify-end items-center ${isMenuOpen ? 'active' : ''}`} 
               onClick={() => setIsMenuOpen(!isMenuOpen)}

@@ -313,7 +313,8 @@ export default function WorksSection() {
 
       </div>
 
-      <div className="sticky-cards-wrapper">
+      {/* Spacer konsisten antara judul/quick-links dan sticky cards */}
+      <div className="sticky-cards-wrapper" style={{ marginTop: 'var(--spacing-section-gap)' }}>
         {WORKS_DATA.map((work) => (
           <div 
             key={work.id} 

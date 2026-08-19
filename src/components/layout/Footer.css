@@ -1,6 +1,6 @@
 .footer-simple {
   color: var(--color-text);
-  min-height: 100dvh;  /* Desktop: full viewport height */
+  min-height: 100svh;  /* Desktop: full viewport height — svh stabil di semua device */
   padding-top: var(--section-spacing-y);
   padding-bottom: var(--section-spacing-y);
   display: flex;
@@ -29,8 +29,8 @@
 
 @media (max-width: 768px) {
   .footer-simple {
-    min-height: 70dvh; /* Mobile: 70vh */
-    padding-top: var(--section-spacing-y);
-    padding-bottom: var(--section-spacing-y);
+    /* 100svh di mobile — svh tidak berubah saat addressbar iOS/Android muncul/hilang,
+       sehingga layout tidak loncat. dvh berubah dinamis — hindari untuk min-height. */
+    min-height: 100svh;
   }
 }
