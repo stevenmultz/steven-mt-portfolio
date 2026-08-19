@@ -4,6 +4,12 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export default function WhatsAppFloat() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -17,11 +23,35 @@ export default function WhatsAppFloat() {
         filter: 'blur(0px)',
         duration: 3,
         ease: 'power3.out',
-        clearProps: 'all',
+        overwrite: 'auto',
       });
     };
 
     window.addEventListener('landing-animation-complete', handleLandingComplete);
+
+    // Fade out and blur when reaching footer
+    ScrollTrigger.create({
+      trigger: '#contact',
+      start: 'top 90%', // Mulai fade out ketika footer bagian atas masuk 90% dari tinggi layar
+      onEnter: () => {
+        gsap.to(containerRef.current, {
+          opacity: 0,
+          filter: 'blur(10px)',
+          duration: 0.5,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      },
+      onLeaveBack: () => {
+        gsap.to(containerRef.current, {
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.5,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      }
+    });
 
     return () => {
       window.removeEventListener('landing-animation-complete', handleLandingComplete);
