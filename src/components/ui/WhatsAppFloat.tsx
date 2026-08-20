@@ -23,35 +23,26 @@ export default function WhatsAppFloat() {
         filter: 'blur(0px)',
         duration: 3,
         ease: 'power3.out',
-        overwrite: 'auto',
+        onComplete: () => {
+          // Fade out and blur smoothly scrubbed with scroll
+          gsap.to(containerRef.current, {
+            opacity: 0,
+            filter: 'blur(10px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.footer-simple',
+              start: 'top bottom', // Mulai persis saat ujung atas footer menyentuh bawah layar
+              end: 'bottom bottom', // Selesai saat footer sepenuhnya mentok
+              scrub: 1, // Memberikan efek smooth delay 1 detik (sangat halus)
+            }
+          });
+          // Refresh trigger positions after creating
+          ScrollTrigger.refresh();
+        }
       });
     };
 
     window.addEventListener('landing-animation-complete', handleLandingComplete);
-
-    // Fade out and blur when reaching footer
-    ScrollTrigger.create({
-      trigger: '#contact',
-      start: 'top 90%', // Mulai fade out ketika footer bagian atas masuk 90% dari tinggi layar
-      onEnter: () => {
-        gsap.to(containerRef.current, {
-          opacity: 0,
-          filter: 'blur(10px)',
-          duration: 0.5,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      },
-      onLeaveBack: () => {
-        gsap.to(containerRef.current, {
-          opacity: 1,
-          filter: 'blur(0px)',
-          duration: 0.5,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      }
-    });
 
     return () => {
       window.removeEventListener('landing-animation-complete', handleLandingComplete);

@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import CRTOverlay from "@/components/effects/CRTOverlay";
 import Script from "next/script";
 
 const lora = Lora({
@@ -61,19 +62,11 @@ export default function RootLayout({
               window.history.scrollRestoration = 'manual';
             }
             window.scrollTo(0, 0);
-
-            // Mute THREE.Clock deprecation warning from R3F
-            if (typeof window !== 'undefined') {
-              const originalWarn = console.warn;
-              console.warn = function(...args) {
-                if (args[0] && typeof args[0] === 'string' && args[0].includes('THREE.Clock: This module has been deprecated')) return;
-                originalWarn.apply(console, args);
-              };
-            }
           `
         }} />
       </head>
       <body className="antialiased">
+        <CRTOverlay />
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper">

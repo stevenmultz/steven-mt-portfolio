@@ -1,0 +1,92 @@
+﻿/* CRT Effect Variables */
+:root {
+  --crt-scanline-color: rgba(0, 0, 0, 0.3);
+  --crt-vignette-color: rgba(0, 0, 0, 0.85);
+  --crt-flicker-color: rgba(255, 255, 255, 0.015);
+}
+
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 1. Scanlines & RGB Mask */
+.crt-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, var(--crt-scanline-color) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 3px 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2. Curved Screen Vignette & Bezel (Layar Cekung) */
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 40%, var(--crt-vignette-color) 110%);
+  box-shadow: inset 0 0 30px rgba(0,0,0,1);
+  /* Faking the curved tube with border radius + inset shadow on a slightly scaled down pseudo element */
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 3. Screen Flicker */
+.crt-flicker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99997;
+  background: var(--crt-flicker-color);
+  opacity: 0;
+  animation: crt-flicker-anim 0.15s infinite;
+  pointer-events: none;
+}
+
+@keyframes crt-flicker-anim {
+  0% { opacity: 0.1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.1; }
+}
+
+/* 4. Barrel Distortion Trick (Optional - apply to layout wrapper) */
+/* We won't apply true transform barrel distortion as it breaks fixed position children, 
+   we'll rely on the vignette to give the depth illusion */
+
+/* Bezel rounded corners */
+.crt-bezel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999; /* Highest */
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1vw #000; /* Simulated TV plastic bezel */
+  border-radius: 4vw; /* Screen curvature at corners */
+}
+
+@media (max-width: 768px) {
+  .crt-bezel {
+    box-shadow: inset 0 0 0 2vw #000;
+    border-radius: 6vw;
+  }
+}

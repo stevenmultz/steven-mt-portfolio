@@ -1,5 +1,5 @@
 "use client";
-import { useRef, Children, isValidElement, type ReactNode } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -11,21 +11,7 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const SplitWords = ({ children }: { children: ReactNode }) => {
-  return Children.map(children, (child, index) => {
-    if (typeof child === 'string') {
-      const tokens = child.split(/(\s+)/);
-      return tokens.map((token, i) => {
-        if (token.trim() === '') return token;
-        return <span key={`${index}-${i}`} className="scrub-word opacity-20 inline-block">{token}</span>;
-      });
-    }
-    if (isValidElement(child)) {
-      return <span key={index} className="scrub-word opacity-20 inline-block">{child}</span>;
-    }
-    return child;
-  });
-};
+import { SplitWords } from '../ui/SplitWords';
 
 export default function AboutSection() {
   const containerRef = useRef<HTMLElement>(null);
