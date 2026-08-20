@@ -11,6 +11,7 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 import CRTOverlay from "@/components/effects/CRTOverlay";
+import GlobalCursor from "@/components/ui/GlobalCursor";
 import Script from "next/script";
 
 const lora = Lora({
@@ -66,6 +67,7 @@ export default function RootLayout({
         }} />
       </head>
       <body className="antialiased">
+        <GlobalCursor />
         <CRTOverlay />
         <LandingExperience />
         <SmoothScroll>

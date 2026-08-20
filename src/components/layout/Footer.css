@@ -34,3 +34,39 @@
     min-height: 100svh;
   }
 }
+
+.marquee-container {
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  padding: 1rem 0;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  pointer-events: none;
+}
+
+.marquee-content {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 3vw, 2rem); /* Diperkecil */
+  opacity: 0.4; /* Teks dibikin lebih redup */
+  transition: opacity 0.3s ease;
+  color: var(--color-text);
+}

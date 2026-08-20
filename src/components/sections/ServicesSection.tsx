@@ -10,18 +10,11 @@ if (typeof window !== 'undefined') {
 }
 
 const SERVICES_DATA = [
-  { id: "01", title: "Web Design & Development" },
-  { id: "02", title: "E-commerce Development" },
-  { id: "03", title: "Backend & CMS Development" },
-  { id: "04", title: "SEO Audit" },
-  { id: "05", title: "Integration Services" }
-];
-
-const ROLES_DATA = [
-  { id: "01", title: "Full-Stack Developer" },
-  { id: "02", title: "Front-End Developer" },
-  { id: "03", title: "Back-End Developer" },
-  { id: "04", title: "Software Engineer" }
+  { id: "001", title: "Web Design & Development", subtitle: "WordPress, Wix, Custom" },
+  { id: "002", title: "E-commerce Development", subtitle: "WooCommerce, Shopify, Custom" },
+  { id: "003", title: "Backend & CMS Development", subtitle: "Custom Admin Panel, Database Management" },
+  { id: "004", title: "SEO Audit", subtitle: "Google Ranking, Speed Optimization, Analytics" },
+  { id: "005", title: "Integration Services", subtitle: "Payment Systems, CRM, Third-Party Tools" }
 ];
 
 export default function ServicesSection() {
@@ -72,7 +65,7 @@ export default function ServicesSection() {
             <div className="section-header-top services-title overflow-hidden">
               <span className="section-header-label inline-flex items-center gap-3 font-heading text-label uppercase tracking-[0.15em]">
                 <span className="w-1.5 h-1.5 bg-[var(--color-text)] inline-block -translate-y-[1px]"></span>
-                MT002 / SERVICES
+                MT002-SERVICES
               </span>
             </div>
           </div>
@@ -83,39 +76,18 @@ export default function ServicesSection() {
           {SERVICES_DATA.map((item) => (
             <div
               key={`service-${item.id}`}
-              className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 border-t border-white/10"
+              className="col-span-12 md:col-span-6 service-item flex flex-row items-start md:items-center gap-4 md:gap-6 border-t border-white/10"
               style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
             >
               <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
-              <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
+              <div className="flex flex-col gap-1 md:gap-2">
+                <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main leading-tight">{item.title}</div>
+                {item.subtitle && (
+                  <div className="font-body text-white/50 text-label font-normal tracking-wide">{item.subtitle}</div>
+                )}
+              </div>
             </div>
           ))}
-        </div>
-
-        {/* ROW 3 + 4: Roles Label + Grid (digroup agar berpasangan rapat) */}
-        <div className="flex flex-col w-full" style={{ gap: 'var(--spacing-title-to-content)' }}>
-          {/* Label */}
-          <div className="grid-12 w-full">
-            <div className="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col items-start">
-              <div className="overflow-hidden font-body font-normal text-white text-label uppercase tracking-[0.15em]">
-                <span>also, Open To Roles Like</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Roles Grid */}
-          <div className="services-grid grid-12 w-full">
-            {ROLES_DATA.map((item) => (
-              <div
-                key={`role-${item.id}`}
-                className="col-span-12 md:col-span-6 service-item flex flex-row items-center gap-4 md:gap-6 border-t border-white/10"
-                style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
-              >
-                <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
-                <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main">{item.title}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
       </div>

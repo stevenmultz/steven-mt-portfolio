@@ -276,7 +276,7 @@ export default function WorksSection() {
             <div className="section-header-top overflow-hidden">
               <span className="text-label inline-flex items-center gap-3 font-heading uppercase tracking-[0.15em]">
                 <span className="w-1.5 h-1.5 bg-[var(--color-text)] inline-block -translate-y-[1px]"></span>
-                MT003 / PROJECTS
+                MT003-PROJECTS
               </span>
             </div>
           </div>
