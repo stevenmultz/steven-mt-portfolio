@@ -13,13 +13,13 @@ const LocalTimeDisplay = () => {
   const [currentTime, setCurrentTime] = useState<string>('');
   useEffect(() => {
     const updateTime = () => {
-      const now = new Date();
+      try { const now = new Date();
       setCurrentTime(now.toLocaleTimeString('en-US', {
         timeZone: 'Asia/Jakarta',
         hour: '2-digit',
         minute: '2-digit',
         hour12: true
-      }) + ' GMT+7');
+      }) + ' GMT+7'); } catch (e) { setCurrentTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })); }
     };
     updateTime();
     const timer = setInterval(updateTime, 60000);

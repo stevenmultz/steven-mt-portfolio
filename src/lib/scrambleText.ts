@@ -2,7 +2,7 @@ import gsap from 'gsap';
 
 export function scrambleTextNodes(element: HTMLElement, durationSeconds: number) {
   const textNodes: { node: Node; original: string }[] = [];
-  const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
+  const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, { acceptNode: () => NodeFilter.FILTER_ACCEPT });
   let n;
   while ((n = walk.nextNode())) {
     if (n.nodeValue && n.nodeValue.trim() !== '') {
