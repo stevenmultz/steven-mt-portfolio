@@ -77,12 +77,25 @@ export default function SimpleHeroSection() {
         <div className="hidden md:block md:col-span-2 lg:col-span-2"></div>
 
         {/* Teks MULATAMA (8 Kolom di tengah) */}
-        <div className="col-span-12 md:col-span-8 lg:col-span-8 flex justify-center items-center w-full" style={{ containerType: 'inline-size' }}>
+        <div 
+          ref={textRef}
+          className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-start md:items-center w-full" 
+          style={{ containerType: 'inline-size' }}
+        >
           <TextLogo 
-            ref={textRef}
             as="h1"
-            className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
+            className="text-left md:text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
           />
+          
+          {/* Info Khusus Mobile */}
+          <div className="flex flex-col mt-12 md:hidden text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
+            <span>WEB DEV.</span>
+            <span>& DESIGN</span>
+          </div>
+          <div className="flex flex-col mt-6 md:hidden text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
+            <span>PORTFOLIO BY</span>
+            <span>STEVEN MULYA</span>
+          </div>
         </div>
 
         {/* Spacer kanan (2 Kolom) */}

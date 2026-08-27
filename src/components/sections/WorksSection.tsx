@@ -110,9 +110,6 @@ export default function WorksSection() {
           gsap.to(textElements, {
             filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto'
           });
-          textElements.forEach((el, i) => {
-            setTimeout(() => scrambleTextNodes(el, 1.2), i * 100);
-          });
         }
       });
       

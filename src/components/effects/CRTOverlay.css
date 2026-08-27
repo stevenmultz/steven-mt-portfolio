@@ -34,10 +34,10 @@
     to bottom,
     rgba(255, 255, 255, 0),
     rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.15) 50%,
-    rgba(0, 0, 0, 0.15)
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(0, 0, 0, 0.08)
   );
-  background-size: 100% 4px;
+  background-size: 100% 3px;
   z-index: 3;
 }
 
