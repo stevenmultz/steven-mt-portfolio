@@ -76,7 +76,7 @@ export default function ServicesSection() {
           {SERVICES_DATA.map((item) => (
             <div
               key={`service-${item.id}`}
-              className="col-span-12 md:col-span-6 service-item flex flex-row items-start md:items-center gap-4 md:gap-6 border-t border-white/10"
+              className="col-span-12 md:col-span-6 service-item flex flex-row items-start md:items-center gap-4 md:gap-6"
               style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
             >
               <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>

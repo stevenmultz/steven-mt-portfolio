@@ -12,14 +12,6 @@ function HorseSculptureModel() {
   const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
   const currentVelocity = useRef(0);
   const scrollDirection = useRef(1); // 1 for forward, -1 for backward
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,7 +71,7 @@ function HorseSculptureModel() {
   }, [scene]);
 
   return (
-    <group ref={group} scale={isMobile ? 0.02 : 0.036} position={isMobile ? [0, 0, 0] : [1.2, 0.4, 0]}>
+    <group ref={group} scale={0.036} position={[1.2, 0.4, 0]}>
       <Center>
         <primitive object={scene} />
       </Center>

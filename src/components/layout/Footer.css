@@ -1,8 +1,7 @@
 .footer-simple {
   color: var(--color-text);
-  min-height: 100svh;  /* Desktop: full viewport height — svh stabil di semua device */
-  padding-top: var(--section-spacing-y);
-  padding-bottom: var(--section-spacing-y);
+  min-height: 100svh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -11,7 +10,6 @@
   overflow: hidden;
 }
 
-/* Footer inner container — rata tengah */
 .footer-simple .container {
   display: flex;
   flex-direction: column;
@@ -22,53 +20,39 @@
   text-align: center;
 }
 
-/* Row di footer juga center */
 .footer-simple .grid-12 {
   align-items: center;
 }
 
 @media (max-width: 768px) {
   .footer-simple {
-    /* 100svh di mobile — svh tidak berubah saat addressbar iOS/Android muncul/hilang,
-       sehingga layout tidak loncat. dvh berubah dinamis — hindari untuk min-height. */
     min-height: 100svh;
+    height: 100dvh;
   }
 }
 
-.marquee-container {
+.footer-mulatama-text {
   width: 100vw;
-  overflow: hidden;
   display: flex;
-  padding: 1rem 0;
+  justify-content: center;
+  align-items: center;
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   z-index: 80;
   pointer-events: none;
-}
-
-.marquee-content {
-  display: flex;
-  white-space: nowrap;
-  align-items: center;
-  animation: marquee-scroll 40s linear infinite;
-  /* Hint browser untuk pre-allocate compositor layer */
-  will-change: transform;
-}
-
-@keyframes marquee-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-item {
-  display: flex;
-  align-items: center;
   font-family: var(--font-heading);
   text-transform: uppercase;
-  font-size: clamp(1.2rem, 3vw, 2rem); /* Diperkecil */
-  opacity: 0.4; /* Teks dibikin lebih redup */
-  transition: opacity 0.3s ease;
+  font-size: 19.5vw;
+  line-height: 0.8;
   color: var(--color-text);
+  opacity: 0.1;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .footer-mulatama-text {
+    font-size: 21vw;
+  }
 }

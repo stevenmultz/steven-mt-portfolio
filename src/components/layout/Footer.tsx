@@ -27,35 +27,9 @@ export default function Footer() {
 
       </div>
 
-      {/* Scrolling Marquee */}
-      <div className="marquee-container">
-        <div className="marquee-content">
-          {/* Double the list to make the infinite scroll seamless */}
-          {[1, 2].map((group) => (
-            <div key={group} className="flex">
-              <div className="marquee-item">Web Design & Development<span className="opacity-100 flex items-center justify-center text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></svg>
-                </span>
-              </div>
-              <div className="marquee-item">E-commerce Development<span className="opacity-100 flex items-center justify-center text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></svg>
-                </span>
-              </div>
-              <div className="marquee-item">Backend & CMS Development<span className="opacity-100 flex items-center justify-center text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></svg>
-                </span>
-              </div>
-              <div className="marquee-item">SEO Audit<span className="opacity-100 flex items-center justify-center text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></svg>
-                </span>
-              </div>
-              <div className="marquee-item">Integration Services<span className="opacity-100 flex items-center justify-center text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></svg>
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* Full width MULATAMA Text */}
+      <div className="footer-mulatama-text">
+        MULATAMA
       </div>
     </footer>
   );
