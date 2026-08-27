@@ -82,19 +82,21 @@ export default function SimpleHeroSection() {
           className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-center w-full" 
           style={{ containerType: 'inline-size' }}
         >
+          {/* Info Atas (Khusus Mobile) */}
+          <div className="flex flex-col mb-6 md:hidden text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
+            <span>WEB DEV.</span>
+            <span>& DESIGN</span>
+          </div>
+          
           <TextLogo 
             as="h1"
             className="text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
           />
           
-          {/* Info Khusus Mobile */}
-          <div className="flex flex-col mt-12 md:hidden text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-            <span>WEB DEV.</span>
-            <span>& DESIGN</span>
-          </div>
+          {/* Info Bawah (Khusus Mobile) */}
           <div className="flex flex-col mt-6 md:hidden text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-            <span>PORTFOLIO BY</span>
-            <span>STEVEN MULYA</span>
+            <span>A PORTFOLIO</span>
+            <span>BY STEVEN MULYA</span>
           </div>
         </div>
 
