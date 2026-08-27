@@ -22,6 +22,16 @@ export function useAppearanceEffect(
     const timer = setTimeout(() => {
       const words = Array.from(el.querySelectorAll('.split-word')) as HTMLElement[];
       
+      if (typeof IntersectionObserver === 'undefined') {
+        // Fallback for very old browsers (iOS < 12.2)
+        if (words.length > 0) {
+          gsap.to(words, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 });
+        } else {
+          gsap.to(el, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 });
+        }
+        return;
+      }
+
       if (words.length > 0) {
         words.forEach((word, i) => {
           word.dataset.wordIndex = i.toString();
