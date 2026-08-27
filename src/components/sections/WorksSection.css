@@ -21,8 +21,6 @@
   overflow: hidden;
   /* Promosikan ke compositor layer agar scroll tidak trigger repaint */
   will-change: transform;
-  /* Beritahu browser bahwa elemen ini hanya scroll vertikal */
-  touch-action: pan-y;
 }
 
 /* Ensure the first card doesn't cast a shadow on the section above it */
@@ -109,6 +107,17 @@
   border-radius: 0;
   background-color: transparent;
   margin-right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sticky-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: white;
 }
 
 .sticky-country {

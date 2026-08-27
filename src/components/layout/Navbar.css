@@ -163,34 +163,4 @@ body.menu-is-open .header-info-container {
   .header-info-container {
     display: none;
   }
-
-  /* ─── Mobile Menu Color Hierarchy ───────────────────────────────────────
-   * Title list  (Nav., Contact, Connect) → sudah gray via .menu-section-title
-   * Item list   (About, Services, dll.)  → override opacity btn-link-hover ke 1
-   * Tujuan: kontras jelas antara label kategori dan link yang bisa diklik.
-   * ────────────────────────────────────────────────────────────────────── */
-
-  /* Section titles: perkecil & pertegas sebagai label abu-abu */
-  .menu-section-title {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--color-gray-400);
-    opacity: 0.7;
-  }
-
-  /* Nav items besar (About / Services / Projects): full white */
-  .mobile-nav-link.btn-link-hover {
-    opacity: 1;
-    color: var(--color-text);
-  }
-
-  /* Sub-items Contact (email, whatsapp): putih jelas */
-  .menu-sub-link.btn-link-hover {
-    opacity: 0.9;
-  }
-
-  /* Hover dim effect tidak relevan di touch — nonaktifkan */
-  .menu-item-spacing:hover > .btn-link-hover:not(:hover) {
-    opacity: 1;
-  }
 }

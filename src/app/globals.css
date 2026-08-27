@@ -190,7 +190,7 @@ body {
   position: relative;
   /* Cegah pull-to-refresh dan scroll chaining di mobile
      yang bisa menyebabkan jank saat berada di ujung atas/bawah halaman */
-  overscroll-behavior: none;
+  /* overscroll-behavior: none; removed to avoid stuck scroll */
 }
 
 
@@ -354,7 +354,7 @@ section,
 }
 
 .menu-section-title {
-  color: var(--color-gray-400);
+  color: #666666; /* Distinct gray color to separate from white list items */
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
