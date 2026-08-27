@@ -320,16 +320,7 @@ export default function Navbar() {
           {/* Bottom spacer: menjamin jarak MINIMAL 48px di mobile agar tidak terlalu jauh namun tidak menempel, dan mendorong logo ke bawah di desktop/layar besar */}
           <div className="w-full flex-grow min-h-[48px] md:min-h-0"></div>
 
-          {/* Big Logo in Menu — Desktop only */}
-          <div className="hidden md:grid grid-cols-12 pb-8 md:pb-12">
-            <div className="col-span-12 menu-section flex flex-col justify-start items-start">
 
-            {/* Copyright */}
-            <div className="mt-0 pt-1 text-label opacity-60 tracking-wide uppercase font-heading" style={{ color: 'var(--color-text-light)' }}>
-              &copy; {new Date().getFullYear()} Mulatama
-            </div>
-          </div>
-          </div>
 
         </div>
       </div>
