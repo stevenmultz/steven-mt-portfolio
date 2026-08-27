@@ -27,9 +27,8 @@ export default function Footer() {
           </div>
         </div>
 
-        
         {/* Copyright */}
-        <div className="mt-16 md:mt-24 pb-6 w-full flex justify-start md:justify-center">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full container flex justify-start md:justify-center">
           <div className="text-label opacity-40 font-heading uppercase tracking-widest" style={{ color: 'var(--color-text-light)' }}>
             &copy; {new Date().getFullYear()} Mulatama
           </div>
