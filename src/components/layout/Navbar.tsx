@@ -326,9 +326,7 @@ export default function Navbar() {
           {/* Big Logo in Menu — Desktop only */}
           <div className="hidden md:grid grid-cols-12 pb-8 md:pb-12">
             <div className="col-span-12 menu-section flex flex-col justify-start items-start">
-            <div className="text-left font-heading text-heading-2 tracking-tight text-white uppercase leading-none">
-              MULATAMA
-            </div>
+
             {/* Copyright */}
             <div className="mt-0 pt-1 text-label opacity-60 tracking-wide uppercase font-heading" style={{ color: 'var(--color-text-light)' }}>
               &copy; {new Date().getFullYear()} Mulatama
