@@ -21,18 +21,37 @@ export default function AboutSection() {
   const statsTextRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    const mm = gsap.matchMedia();
+
     // 1. Initial fade up for the whole section container
-    gsap.fromTo(containerRef.current,
-      { y: 40, opacity: 0, filter: 'blur(10px)' },
-      {
-        y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
+    mm.add("(min-width: 769px)", () => {
+      gsap.fromTo(containerRef.current,
+        { y: 40, opacity: 0, filter: 'blur(10px)' },
+        {
+          y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse'
+          }
         }
-      }
-    );
+      );
+    });
+
+    // Mobile: tanpa blur — cukup opacity + y agar tidak membebani compositing
+    mm.add("(max-width: 768px)", () => {
+      gsap.fromTo(containerRef.current,
+        { y: 20, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 1.0, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+    });
 
     // 2. Scrub animation for words (dark to light)
     // Desktop: per-kata scrub (opacity menyala satu per satu saat scroll — efek utama)
@@ -72,8 +91,6 @@ export default function AboutSection() {
         });
       });
     }
-
-    const mm = gsap.matchMedia();
 
     // 3. Blur fade animation for paragraphs
     const textElements = [textRef1.current, textRef2.current];

@@ -13,7 +13,19 @@ function HorseSculptureModel() {
   const currentVelocity = useRef(0);
   const scrollDirection = useRef(1); // 1 for forward, -1 for backward
 
+  // Deteksi mobile sekali saat mount — disimpan di ref agar bisa diakses di useFrame
+  // tanpa memicu re-render (ref tidak re-render komponen saat berubah)
+  const isMobileRef = useRef(false);
   useEffect(() => {
+    isMobileRef.current =
+      window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+      window.innerWidth <= 991;
+  }, []);
+
+  useEffect(() => {
+    // Mobile: tidak perlu listen scroll — useFrame tidak akan pakai scrollY
+    if (isMobileRef.current) return;
+
     const onScroll = () => {
       scrollY.current = window.scrollY;
     };
@@ -22,34 +34,34 @@ function HorseSculptureModel() {
   }, []);
 
   useFrame((state, delta) => {
-    if (group.current) {
-      const currentScrollY = scrollY.current;
-      const scrollDelta = currentScrollY - lastScrollY.current;
-      
-      let targetVelocity = 0;
-      if (Math.abs(scrollDelta) > 0) {
-        if (scrollDelta > 0) scrollDirection.current = 1;
-        if (scrollDelta < 0) scrollDirection.current = -1;
+    if (!group.current) return;
 
-        // Reduced sensitivity so it's not too wild, but still noticeable
-        targetVelocity = scrollDelta * 0.15; 
-        
-        // Lower maximum spin speed so it doesn't become a helicopter
-        if (targetVelocity > 4) targetVelocity = 4;
-        if (targetVelocity < -4) targetVelocity = -4; 
-      }
-
-      // Snappier interpolation for immediate response, but still smooth decay
-      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.08;
-
-      // Base speed adapts to the last scroll direction
-      const baseRotationSpeed = 0.2 * scrollDirection.current;
-      const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
-      
-      group.current.rotation.y += delta * totalRotationSpeed;
-      
-      lastScrollY.current = currentScrollY;
+    // MOBILE: rotasi konstan pelan tanpa membaca scrollY.
+    // Scroll-reactive animation (baca scrollY diff, hitung velocity) sangat berat
+    // di mobile karena berjalan setiap frame dan bersaing dengan scroll compositing.
+    if (isMobileRef.current) {
+      group.current.rotation.y += delta * 0.25;
+      return;
     }
+
+    // DESKTOP: scroll-reactive velocity animation seperti semula
+    const currentScrollY = scrollY.current;
+    const scrollDelta = currentScrollY - lastScrollY.current;
+    
+    let targetVelocity = 0;
+    if (Math.abs(scrollDelta) > 0) {
+      if (scrollDelta > 0) scrollDirection.current = 1;
+      if (scrollDelta < 0) scrollDirection.current = -1;
+      targetVelocity = scrollDelta * 0.15;
+      if (targetVelocity > 4) targetVelocity = 4;
+      if (targetVelocity < -4) targetVelocity = -4;
+    }
+
+    currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.08;
+    const baseRotationSpeed = 0.2 * scrollDirection.current;
+    const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
+    group.current.rotation.y += delta * totalRotationSpeed;
+    lastScrollY.current = currentScrollY;
   });
 
   useEffect(() => {
@@ -81,11 +93,13 @@ function HorseSculptureModel() {
 
 export default function HorseSculptureAscii() {
   return (
+    // Mobile: diperkecil (35vh, max 280px) dan DPR diturunkan ke 0.5
+    // untuk mengurangi beban GPU yang bersaing dengan scroll compositing.
+    // Desktop: tetap 60vh, 500px, DPR 1.
     <div className="horse-sculpture-container" style={{ 
       position: 'relative',
       width: '100%', 
-      height: '60vh',
-      minHeight: '500px',
+      height: 'clamp(260px, 35svh, 500px)',
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
@@ -93,7 +107,13 @@ export default function HorseSculptureAscii() {
       userSelect: 'none',
       overflow: 'hidden'
     }}>
-      <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={1} gl={{ alpha: true }}>
+      <Canvas
+        camera={{ position: [0, 0, 20], fov: 50 }}
+        // dpr responsive: mobile 0.5 (setengah resolusi render = 75% less GPU work),
+        // desktop 1. Pakai array untuk breakpoint otomatis dari R3F.
+        dpr={[0.5, 1]}
+        gl={{ alpha: true }}
+      >
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 10]} intensity={3} />
         
@@ -112,4 +132,3 @@ export default function HorseSculptureAscii() {
 }
 
 useGLTF.preload('/horse_sculpture.glb');
-
