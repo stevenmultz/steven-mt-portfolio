@@ -83,7 +83,7 @@ export default function AboutSection() {
                 className={`font-normal tracking-tight text-white text-right md:text-right w-full max-w-none text-body-main leading-relaxed mb-0`}
               >
                 <SplitWords>
-                  We handle the full "<span className="italic">Software</span> <span className="italic">Development</span> <span className="italic">Life</span> <span className="italic">Cycle</span>", from planning and design to development and deployment, delivering a website built around your specific needs.
+                  We handle the full &quot;<span className="italic">Software</span> <span className="italic">Development</span> <span className="italic">Life</span> <span className="italic">Cycle</span>&quot;, from planning and design to development and deployment, delivering a website built around your specific needs.
                 </SplitWords>
               </p>
             </div>

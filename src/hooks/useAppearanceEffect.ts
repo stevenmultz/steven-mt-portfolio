@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, RefObject } from 'react';
+import { useEffect, RefObject, DependencyList } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrambleTextNodes } from '@/lib/scrambleText';
@@ -11,7 +11,7 @@ if (typeof window !== 'undefined') {
 
 export function useAppearanceEffect(
   ref: RefObject<HTMLElement | null>,
-  dependencies: any[] = []
+  dependencies: DependencyList = []
 ) {
   useEffect(() => {
     if (!ref.current) return;
@@ -81,5 +81,6 @@ export function useAppearanceEffect(
     }, 100);
 
     return () => clearTimeout(timer);
-  }, dependencies);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, ...dependencies]);
 }

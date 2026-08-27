@@ -6,11 +6,7 @@ import Link from 'next/link';
 
 import BitmapAsterisk from './BitmapAsterisk';
 
-interface LogoProps {
-  iconOnly?: boolean;
-}
-
-export default function Logo({ iconOnly = false }: LogoProps) {
+export default function Logo() {
   const handleClick = (e: MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });

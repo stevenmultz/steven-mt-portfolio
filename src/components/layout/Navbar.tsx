@@ -30,7 +30,6 @@ const LocalTimeDisplay = () => {
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHeroPassed, setIsHeroPassed] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNavTransitioning, setIsNavTransitioning] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -123,7 +122,6 @@ export default function Navbar() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 50);
-          setIsHeroPassed(window.scrollY > window.innerHeight * 0.5);
           ticking = false;
         });
         ticking = true;
@@ -156,7 +154,7 @@ export default function Navbar() {
           
           {/* LOGO (3 Kolom di layar besar, 6 di mobile) */}
           <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center self-center">
-            <Logo iconOnly={!isHeroPassed} />
+          <Logo />
           </div>
 
           {/* WEB DEV INFO (6 Kolom - Sembunyi di Mobile) */}
@@ -339,7 +337,7 @@ export default function Navbar() {
       {/* Navigation Transition Overlay */}
       <div className={`nav-transition-overlay ${isNavTransitioning ? 'active' : ''}`}>
         <div className="nav-transition-logo">
-          <Logo iconOnly={true} />
+          <Logo />
         </div>
       </div>
     </>

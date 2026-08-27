@@ -1,6 +1,6 @@
 "use client";
 import '@/lib/polyfills';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, Center } from '@react-three/drei';
 import * as THREE from 'three';
