@@ -160,19 +160,18 @@ export default function Navbar() {
           </div>
 
           {/* WEB DEV INFO (6 Kolom - Sembunyi di Mobile) */}
-          {/* INFO 1 (2 Kolom) */}
           <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
             <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
               <span>WEB DEV.</span>
-              <span>DIGITAL STUDIO</span>
+              <span>& DESIGN</span>
             </div>
           </div>
 
           {/* INFO 2 (2 Kolom) */}
           <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
             <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-              <span>based in</span>
-              <span>Indonesia</span>
+              <span>portfolio by</span>
+              <span>Steven Mulya</span>
             </div>
           </div>
 

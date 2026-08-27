@@ -47,31 +47,7 @@ export default function SimpleHeroSection() {
     // Main initial entrance (syncs precisely when loading screen fades out)
     window.addEventListener('landing-animation-complete', playEntrance);
 
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: 'top -60%', // Trigger saat teks MULATAMA (di tengah 50vh) sudah keluar batas atas layar
-      onEnter: () => {
-        // Fade out dengan lebih lambat dan elegan saat sudah di luar layar
-        gsap.to(textRef.current, {
-          opacity: 0,
-          filter: isMobile ? 'blur(0px)' : 'blur(16px)',
-          scale: 0.95,
-          duration: 2,
-          ease: 'power3.inOut',
-          overwrite: 'auto'
-        });
-      },
-      onLeaveBack: () => {
-        gsap.to(textRef.current, {
-          opacity: 1,
-          filter: 'blur(0px)',
-          scale: 1,
-          duration: 2,
-          ease: 'power3.out',
-          overwrite: 'auto'
-        });
-      }
-    });
+
 
     // Arrow fade out on scroll
     ScrollTrigger.create({

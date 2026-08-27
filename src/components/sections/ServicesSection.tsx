@@ -16,6 +16,7 @@ const SERVICES_DATA = [
   { id: "004", title: "SEO Audit", subtitle: "Google Ranking, Speed Optimization, Analytics" },
   { id: "005", title: "Integration Services", subtitle: "Payment Systems, CRM, Third-Party Tools" }
 ];
+import { scrambleTextNodes } from '@/lib/scrambleText';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,34 +24,35 @@ export default function ServicesSection() {
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    const mm = gsap.matchMedia();
     const grids = gsap.utils.toArray('.services-grid') as Element[];
     
     grids.forEach((grid) => {
       const items = grid.querySelectorAll('.service-item');
       
-      mm.add("(min-width: 769px)", () => {
-        gsap.fromTo(items, 
-          { opacity: 0, filter: 'blur(20px)' },
-          { 
-            opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.1, ease: 'power2.out',
-            scrollTrigger: {
-              trigger: grid, start: 'top 95%', toggleActions: 'play reverse play reverse'
-            }
-          }
-        );
-      });
-
-      mm.add("(max-width: 768px)", () => {
-        gsap.fromTo(items, 
-          { opacity: 0, y: 15 },
-          { 
-            opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'power2.out',
-            scrollTrigger: {
-              trigger: grid, start: 'top 95%', toggleActions: 'play reverse play reverse'
-            }
-          }
-        );
+      // Set initial state
+      gsap.set(items, { opacity: 0, filter: 'blur(20px)', y: 20 });
+      
+      ScrollTrigger.create({
+        trigger: grid,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => {
+          gsap.to(items, {
+            opacity: 1, 
+            filter: 'blur(0px)', 
+            y: 0,
+            duration: 1.5, 
+            stagger: 0.15, 
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+          
+          items.forEach((item, i) => {
+            setTimeout(() => {
+              scrambleTextNodes(item as HTMLElement, 1.2);
+            }, i * 150);
+          });
+        }
       });
     });
   }, { scope: containerRef });

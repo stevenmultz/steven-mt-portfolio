@@ -44,8 +44,9 @@ export default function GlobalCursor() {
     const onMouseMove = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const isHoveringCard = !!target.closest('.sticky-card');
+      const isLoadingScreen = !!target.closest('#landing-experience');
 
-      if (isHoveringCard) {
+      if (isHoveringCard || isLoadingScreen) {
         hideGhosts();
       } else {
         showGhosts();
@@ -53,7 +54,7 @@ export default function GlobalCursor() {
 
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       
-      if (!isHoveringCard) {
+      if (!isHoveringCard && !isLoadingScreen) {
         timeoutRef.current = setTimeout(() => {
           hideGhosts();
         }, 150);

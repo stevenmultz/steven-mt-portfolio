@@ -11,6 +11,8 @@ export default function LandingExperience() {
   const [isModelReady, setIsModelReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const elementsContainerRef = useRef<HTMLDivElement>(null);
   
   const [isCounterDone, setIsCounterDone] = useState(false);
   
@@ -36,7 +38,7 @@ export default function LandingExperience() {
 
   useGSAP(() => {
     // 1. Initial Entrance: Smooth Fade In Only (Tanpa perpindahan posisi)
-    gsap.fromTo(textRef.current,
+    gsap.fromTo(elementsContainerRef.current,
       { opacity: 0 },
       { opacity: 1, duration: 1, ease: 'power3.out' }
     );
@@ -49,6 +51,9 @@ export default function LandingExperience() {
       onUpdate: () => {
         if (textRef.current && !isFadingOut.current) {
           textRef.current.innerText = String(Math.round(progressObj.current.val)).padStart(3, '0');
+        }
+        if (barRef.current && !isFadingOut.current) {
+          barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
         }
       },
       onComplete: () => {
@@ -67,7 +72,7 @@ export default function LandingExperience() {
       const tl = gsap.timeline();
       
       // Animasi keluar yang bersih (Hanya Fade out, tanpa pergerakan)
-      tl.to(textRef.current, {
+      tl.to(elementsContainerRef.current, {
           opacity: 0,
           duration: 0.8,
           ease: 'power3.inOut'
@@ -88,15 +93,30 @@ export default function LandingExperience() {
 
   return (
     <div 
+      id="landing-experience"
       ref={containerRef}
-      className="fixed top-0 left-0 w-full h-full bg-[#050505] z-[9999] flex items-center justify-center pointer-events-none"
+      className="fixed top-0 left-0 w-full h-full bg-[#050505] z-[9999] flex items-center justify-center cursor-none"
     >
+      {/* Full width Progress Bar at the Top */}
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-white/10 overflow-hidden">
+        <div 
+          ref={barRef}
+          className="h-full bg-white w-full origin-left" 
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
+
       <div 
-        ref={textRef}
-        className="font-digital text-white text-body-main tabular-nums lining-nums"
+        ref={elementsContainerRef}
+        className="absolute bottom-8 left-0 px-[var(--layout-padding-x)] w-full"
         style={{ opacity: 0 }}
       >
-        000
+        <div 
+          ref={textRef}
+          className="font-digital text-white text-body-main tabular-nums lining-nums"
+        >
+          000
+        </div>
       </div>
     </div>
   );

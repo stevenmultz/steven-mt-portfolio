@@ -6,11 +6,11 @@ export const SplitWords = ({ children }: { children: ReactNode }) => {
       const tokens = child.split(/(\s+)/);
       return tokens.map((token, i) => {
         if (token.trim() === '') return token;
-        return <span key={`${index}-${i}`} className="scrub-word opacity-20 inline-block">{token}</span>;
+        return <span key={`${index}-${i}`} className="split-word inline-block">{token}</span>;
       });
     }
     if (isValidElement(child)) {
-      return <span key={index} className="scrub-word opacity-20 inline-block">{child}</span>;
+      return <span key={index} className="split-word inline-block">{child}</span>;
     }
     return child;
   });

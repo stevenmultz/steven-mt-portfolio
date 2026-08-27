@@ -11,9 +11,11 @@ export default function Footer() {
         
         {/* CTA & Links — centered */}
         <div className="flex flex-col items-center text-center gap-6">
-          <h3 className="text-body-main uppercase text-[var(--color-text)] leading-relaxed">
-            Let's turn your vision into something the world can see
-          </h3>
+          <div className="text-body-main text-[var(--color-text)] leading-relaxed">
+            Turn your Vision<br/>
+            into Something<br/>
+            the World Can See
+          </div>
           <div className="flex flex-row flex-wrap items-center justify-center gap-6 text-body-main">
             <a href="mailto:stevenmulya@gmail.com" className="btn-link-hover text-[var(--color-text)]">
               Email

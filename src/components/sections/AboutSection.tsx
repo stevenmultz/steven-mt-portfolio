@@ -4,112 +4,27 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import dynamic from 'next/dynamic';
+import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 
 const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
+import { SplitWords } from '../ui/SplitWords';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-import { SplitWords } from '../ui/SplitWords';
-
 export default function AboutSection() {
   const containerRef = useRef<HTMLElement>(null);
   const textRef1 = useRef<HTMLParagraphElement>(null);
   const textRef2 = useRef<HTMLParagraphElement>(null);
-  const textContainerRef = useRef<HTMLDivElement>(null);
   const statsTextRef = useRef<HTMLDivElement>(null);
 
+  useAppearanceEffect(textRef1);
+  useAppearanceEffect(textRef2);
+  useAppearanceEffect(statsTextRef);
+
   useGSAP(() => {
-    // 1. Initial fade up for the whole section container
-    gsap.fromTo(containerRef.current,
-      { y: 40, opacity: 0, filter: 'blur(10px)' },
-      {
-        y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      }
-    );
-
-    // 2. Scrub animation for words (dark to light)
-    // Desktop: per-kata scrub (opacity menyala satu per satu saat scroll — efek utama)
-    // Mobile: simple fade sekali jalan saat masuk viewport — tidak ada scrub per frame
-    const words = containerRef.current?.querySelectorAll('.scrub-word');
-    if (words && words.length > 0) {
-      const mm2 = gsap.matchMedia();
-
-      // Desktop: animasi per-kata dengan scrub real-time
-      mm2.add("(min-width: 769px)", () => {
-        gsap.to(words, {
-          opacity: 1,
-          stagger: 0.02,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: textContainerRef.current,
-            start: 'top 70%',
-            end: 'bottom 60%',
-            scrub: true,
-          }
-        });
-      });
-
-      // Mobile: seluruh teks fade-in sekaligus, tidak ada scrub per frame
-      mm2.add("(max-width: 768px)", () => {
-        gsap.set(words, { opacity: 0.2 });
-        gsap.to(words, {
-          opacity: 1,
-          stagger: 0,
-          duration: 1.0,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: textContainerRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
-          }
-        });
-      });
-    }
-
-    const mm = gsap.matchMedia();
-
-    // 3. Blur fade animation for paragraphs
-    const textElements = [textRef1.current, textRef2.current];
-    textElements.forEach((el) => {
-      if (!el) return;
-      
-      mm.add("(min-width: 769px)", () => {
-        gsap.fromTo(el,
-          { opacity: 0, filter: 'blur(20px)' },
-          { 
-            opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              toggleActions: 'play reverse play reverse'
-            }
-          }
-        );
-      });
-
-      mm.add("(max-width: 768px)", () => {
-        gsap.fromTo(el,
-          { opacity: 0, y: 20 },
-          { 
-            opacity: 1, y: 0, duration: 1.2, ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 95%',
-              toggleActions: 'play reverse play reverse'
-            }
-          }
-        );
-      });
-    });
-
-    // 4. Sculpture fade only (NO BLUR for performance)
+    // Horse sculpture fade in
     gsap.fromTo('.horse-sculpture-wrapper',
       { opacity: 0 },
       { 
@@ -117,42 +32,11 @@ export default function AboutSection() {
         scrollTrigger: {
           trigger: '.horse-sculpture-wrapper',
           start: 'top 95%',
-          toggleActions: 'play reverse play reverse'
+          toggleActions: 'play none none none'
         }
       }
     );
-
-    // Scroll trigger effect for stats text
-    mm.add("(min-width: 769px)", () => {
-      gsap.fromTo(statsTextRef.current,
-        { opacity: 0, filter: 'blur(20px)' },
-        { 
-          opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
-          scrollTrigger: {
-            trigger: statsTextRef.current,
-            start: 'top 95%',
-            toggleActions: 'play reverse play reverse'
-          }
-        }
-      );
-    });
-
-    mm.add("(max-width: 768px)", () => {
-      gsap.fromTo(statsTextRef.current,
-        { opacity: 0, y: 20 },
-        { 
-          opacity: 1, y: 0, duration: 1.2, ease: 'power2.out',
-          scrollTrigger: {
-            trigger: statsTextRef.current,
-            start: 'top 95%',
-            toggleActions: 'play reverse play reverse'
-          }
-        }
-      );
-    });
   }, { scope: containerRef });
-
-  // Extracted SplitWords to outer scope
 
   return (
     <section 
@@ -174,8 +58,8 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* ROW 2 & 3 Wrapper (Untuk Animasi GSAP textContainerRef) */}
-        <div ref={textContainerRef} className="section-rows">
+        {/* ROW 2 & 3 Wrapper */}
+        <div className="section-rows">
           
           {/* ROW 2: Text Kiri */}
           <div className="grid-12">
@@ -185,7 +69,7 @@ export default function AboutSection() {
                 className={`font-normal tracking-tight text-white text-left w-full max-w-none text-body-main leading-relaxed mb-0`}
               >
                 <SplitWords>
-                  Mulatama is an independent studio designing and developing websites for businesses and individuals, accompanying you from day one in your digital journey, from first idea to finished product.
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mulatama is an independent studio designing and developing websites for businesses and individuals, accompanying you from day one in your digital journey, from first idea to finished product.
                 </SplitWords>
               </p>
             </div>
@@ -199,7 +83,7 @@ export default function AboutSection() {
                 className={`font-normal tracking-tight text-white text-right md:text-right w-full max-w-none text-body-main leading-relaxed mb-0`}
               >
                 <SplitWords>
-                  We handle the full <span className="italic">Software</span> <span className="italic">Development</span> <span className="italic">Life</span> <span className="italic">Cycle</span> (SDLC), from planning and design to development and deployment, delivering a website built around your specific needs.
+                  We handle the full "<span className="italic">Software</span> <span className="italic">Development</span> <span className="italic">Life</span> <span className="italic">Cycle</span>", from planning and design to development and deployment, delivering a website built around your specific needs.
                 </SplitWords>
               </p>
             </div>

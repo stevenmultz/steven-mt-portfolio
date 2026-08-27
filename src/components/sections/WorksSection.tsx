@@ -8,6 +8,8 @@ import Image from 'next/image';
 import './WorksSection.css';
 import { WORKS_DATA } from '@/constants/data';
 
+import { scrambleTextNodes } from '@/lib/scrambleText';
+
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -51,29 +53,22 @@ export default function WorksSection() {
     
     const isMobileView = isMobile || (typeof window !== 'undefined' && window.innerWidth <= 991);
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 769px)", () => {
-      gsap.fromTo('.quick-link-anim', 
-        { opacity: 0, filter: 'blur(20px)' },
-        {
-          opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: 0.05, ease: 'power2.out', 
-          scrollTrigger: { trigger: '.works-title-container', start: 'top 95%', toggleActions: 'play reverse play reverse' }
-        }
-      );
+    // Quick links
+    const quickLinks = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
+    gsap.set(quickLinks, { opacity: 0, filter: 'blur(10px)', y: 10 });
+    ScrollTrigger.create({
+      trigger: '.works-title-container',
+      start: 'top 95%',
+      once: true,
+      onEnter: () => {
+        gsap.to(quickLinks, {
+          opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto'
+        });
+        quickLinks.forEach((el, i) => {
+          setTimeout(() => scrambleTextNodes(el, 1.2), i * 100);
+        });
+      }
     });
-
-    mm.add("(max-width: 768px)", () => {
-      gsap.fromTo('.quick-link-anim', 
-        { opacity: 0, y: 10 },
-        {
-          opacity: 1, y: 0, duration: 1.2, stagger: 0.05, ease: 'power2.out', 
-          scrollTrigger: { trigger: '.works-title-container', start: 'top 95%', toggleActions: 'play reverse play reverse' }
-        }
-      );
-    });
-
-
 
     // 2. Custom Cursor tracking (Desktop ONLY - saves battery and pointless on touch)
     let moveCursor: ((e: MouseEvent) => void) | null = null;
@@ -103,31 +98,22 @@ export default function WorksSection() {
     
     cards.forEach((card: Element) => {
       
-      // Text Entrance Animation
-      const textElements = card.querySelectorAll('.card-anim-element');
+      // Text Entrance Animation (Appearance Only)
+      const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
+      gsap.set(textElements, { filter: 'blur(10px)', opacity: 0, y: 10 });
       
-      mm.add("(min-width: 769px)", () => {
-        gsap.fromTo(textElements, 
-          { filter: 'blur(10px)', opacity: 0 }, 
-          {
-            filter: 'blur(0px)', opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card, start: "top 35%", end: "bottom top", toggleActions: "play reverse play reverse",
-            }
-          }
-        );
-      });
-
-      mm.add("(max-width: 768px)", () => {
-        gsap.fromTo(textElements, 
-          { y: 10, opacity: 0 }, 
-          {
-            y: 0, opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card, start: "top 35%", end: "bottom top", toggleActions: "play reverse play reverse",
-            }
-          }
-        );
+      ScrollTrigger.create({
+        trigger: card,
+        start: "top 70%", 
+        once: true,
+        onEnter: () => {
+          gsap.to(textElements, {
+            filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto'
+          });
+          textElements.forEach((el, i) => {
+            setTimeout(() => scrambleTextNodes(el, 1.2), i * 100);
+          });
+        }
       });
       
       // Card Background & Ghost Entrance Scaling
