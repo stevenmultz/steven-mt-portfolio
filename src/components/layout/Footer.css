@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-.footer-simple .container {
+.footer-simple .section-rows {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -31,28 +31,3 @@
   }
 }
 
-.footer-mulatama-text {
-  width: 100vw;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 80;
-  pointer-events: none;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  font-size: 19.5vw;
-  line-height: 0.8;
-  color: var(--color-text);
-  opacity: 0.1;
-  white-space: nowrap;
-}
-
-@media (max-width: 768px) {
-  .footer-mulatama-text {
-    font-size: 21vw;
-  }
-}
