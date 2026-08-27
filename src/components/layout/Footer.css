@@ -53,6 +53,8 @@
   white-space: nowrap;
   align-items: center;
   animation: marquee-scroll 40s linear infinite;
+  /* Hint browser untuk pre-allocate compositor layer */
+  will-change: transform;
 }
 
 @keyframes marquee-scroll {

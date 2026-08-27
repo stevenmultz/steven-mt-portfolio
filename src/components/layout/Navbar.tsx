@@ -51,8 +51,6 @@ export default function Navbar() {
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           targetElement.scrollIntoView({ behavior: 'instant' });
-        } else {
-          console.warn(`Target element ${targetId} not found.`);
         }
       }
       

@@ -188,6 +188,9 @@ body {
   /* overflow-x hanya perlu di html — tidak duplikat di body */
   width: 100%;
   position: relative;
+  /* Cegah pull-to-refresh dan scroll chaining di mobile
+     yang bisa menyebabkan jank saat berada di ujung atas/bawah halaman */
+  overscroll-behavior: none;
 }
 
 

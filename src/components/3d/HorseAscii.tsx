@@ -149,7 +149,11 @@ function HorseModel() {
 
 export default function HorseAsciiBackground() {
   return (
-    <div style={{ 
+    // hide-on-mobile: Sembunyikan seluruh WebGL canvas di mobile.
+    // Three.js + AsciiRenderer berjalan di main thread dan merender ulang
+    // setiap frame, membuat scroll mobile menjadi berat (jank).
+    // Native iOS/Android scroll sudah smooth tanpa beban WebGL ini.
+    <div className="hide-on-mobile" style={{ 
       position: 'fixed', 
       top: '-5svh', 
       left: '-5vw', 

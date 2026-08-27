@@ -19,6 +19,10 @@
   margin-bottom: 50dvh;
   cursor: none;
   overflow: hidden;
+  /* Promosikan ke compositor layer agar scroll tidak trigger repaint */
+  will-change: transform;
+  /* Beritahu browser bahwa elemen ini hanya scroll vertikal */
+  touch-action: pan-y;
 }
 
 /* Ensure the first card doesn't cast a shadow on the section above it */

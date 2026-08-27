@@ -52,19 +52,13 @@
 }
 
 /* Blur header elements when menu is open */
-body.menu-is-open .header-info-container,
-body.menu-is-open .grid-button,
-body.menu-is-open .scroll-progress-nav,
-body.menu-is-open .global-clock {
+body.menu-is-open .header-info-container {
   filter: blur(20px);
   opacity: 0.1;
   pointer-events: none;
 }
 
-.header-info-container,
-.grid-button,
-.scroll-progress-nav,
-.global-clock {
+.header-info-container {
   transition: filter 0.5s ease, opacity 0.5s ease;
 }
 

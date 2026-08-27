@@ -8,10 +8,9 @@ import BitmapAsterisk from './BitmapAsterisk';
 
 interface LogoProps {
   iconOnly?: boolean;
-  text?: string;
 }
 
-export default function Logo({ iconOnly = false, text }: LogoProps) {
+export default function Logo({ iconOnly = false }: LogoProps) {
   const handleClick = (e: MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -23,28 +22,6 @@ export default function Logo({ iconOnly = false, text }: LogoProps) {
       <span className="logo-symbol" style={{ color: '#ffffff', textShadow: 'none' }}>
         <BitmapAsterisk size={22} />
       </span>
-      {text && (
-        <span 
-          className="font-normal text-label italic lowercase absolute -right-2 top-0 transform translate-x-full font-body transition-all" 
-          style={{ 
-            letterSpacing: '0.02em',
-            lineHeight: 1,
-            color: '#ffffff',
-            textShadow: 'none',
-            opacity: iconOnly ? 0 : 0.6,
-            filter: iconOnly ? 'blur(10px)' : 'none',
-            transform: iconOnly ? 'scale(0.95)' : 'scale(1)',
-            pointerEvents: iconOnly ? 'none' : 'auto',
-            display: 'inline-block',
-            transition: iconOnly 
-              ? 'all 0.5s ease-out' // Smooth blur-out and fade-out
-              : 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)' 
-          }}
-        >
-          {text}
-        </span>
-      )}
     </Link>
   );
 }
-

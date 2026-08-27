@@ -365,7 +365,7 @@ export default function WorksSection() {
               
               {(!mounted || isMobile) && (
                 <div className="mobile-video-placeholder" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.1, position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
-                  <Image src={work.logo} alt={work.title} width={200} height={100} style={{ width: '40%', height: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                  <Image src={work.logo} alt={work.title} width={200} height={100} loading="lazy" style={{ width: '40%', height: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
                 </div>
               )}
               <div className="sticky-overlay"></div>

@@ -14,7 +14,6 @@ export interface WorkItem {
   invertLogo: boolean;
   category: string;
   services: string[];
-  tech: string[];
   credits: CreditItem[];
   description: string;
   link: string;
@@ -37,7 +36,6 @@ export const WORKS_DATA: WorkItem[] = [
     invertLogo: false,
     category: "Architecture & Interior Design",
     services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
-    tech: ["Next.js"],
     credits: [
       { key: "Design by", value: "Jeremy Aditya" },
       { key: "Development by", value: "Mulatama" },
@@ -57,7 +55,6 @@ export const WORKS_DATA: WorkItem[] = [
     invertLogo: false,
     category: "Body & Essential Oils",
     services: ["Web Development", "Deployment & Launch"],
-    tech: ["WordPress", "WooCommerce"],
     credits: [
       { key: "Design by", value: "Davinc Studio" },
       { key: "Development by", value: "Mulatama" },
@@ -77,7 +74,6 @@ export const WORKS_DATA: WorkItem[] = [
     invertLogo: false,
     category: "Construction Materials Distribution",
     services: ["Planning & Strategy", "Web Development", "Deployment & Launch"],
-    tech: ["Laravel", "PHP"],
     credits: [
       { key: "Design by", value: "Airyne Liu" },
       { key: "Development by", value: "Mulatama" },
@@ -97,7 +93,6 @@ export const WORKS_DATA: WorkItem[] = [
     invertLogo: false,
     category: "Trust & Financial Services",
     services: ["Web Development", "Deployment & Launch"],
-    tech: ["Wix"],
     credits: [
       { key: "Design by", value: "Davinc Studio" },
       { key: "Development by", value: "Mulatama" },
@@ -117,7 +112,6 @@ export const WORKS_DATA: WorkItem[] = [
     invertLogo: false,
     category: "Fashion Consultant",
     services: ["Web Development", "Deployment & Launch"],
-    tech: ["Astro", "JavaScript"],
     credits: [
       { key: "Design by", value: "Dama Studio" },
       { key: "Development by", value: "Mulatama" },
