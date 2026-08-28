@@ -116,15 +116,8 @@ function HorseModel() {
 }
 
 export default function HorseAsciiBackground() {
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
-
-  if (isMobile) {
-    return null;
-  }
-
   return (
     <div
-      className="hide-on-mobile"
       style={{
         position: 'fixed',
         top: '-5svh',

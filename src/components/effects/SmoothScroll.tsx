@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
@@ -22,29 +22,22 @@ import { useIsMobile } from '@/hooks/useIsMobile';
  *   desktop ? mobile: destroys Lenis
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
-  const isMobile = useIsMobile();
-
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
 
-    if (isMobile) {
-      // Native scroll on mobile � let iOS/Android handle it natively
-      gsap.ticker.lagSmoothing(500, 33);
-      return;
-    }
-
-    // Desktop: enable Lenis smooth wheel scroll
+    // Enable Lenis smooth scroll for all devices
     const lenis = new Lenis({
-      duration: 2.0,
+      duration: 1.5, // Slightly faster duration for better touch feel
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.8,
-      syncTouch: false,
+      syncTouch: true, // Crucial for mobile smooth scroll to sync with touch
+      touchMultiplier: 2, // Helps mobile scrolling feel more natural
     });
 
     const rafCallback = (time: number) => lenis.raf(time * 1000);
@@ -58,7 +51,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gsap.ticker.remove(rafCallback);
       lenis.destroy();
     };
-  }, [isMobile]);
+  }, []);
 
   return <>{children}</>;
 }

@@ -10,12 +10,12 @@
 export default function MobileAura() {
   return (
     <div
-      className="md:hidden fixed inset-0 pointer-events-none z-[-1] overflow-hidden"
+      className="md:hidden fixed inset-0 pointer-events-none z-0 overflow-hidden"
       style={{
         background: [
-          'radial-gradient(ellipse 90% 60% at 15% 10%, rgba(255,255,255,0.05) 0%, transparent 65%)',
-          'radial-gradient(ellipse 90% 60% at 85% 90%, rgba(255,255,255,0.04) 0%, transparent 65%)',
-          'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%)',
+          'radial-gradient(ellipse 80% 80% at 15% -10%, rgba(120, 150, 255, 0.15) 0%, transparent 60%)',
+          'radial-gradient(ellipse 80% 80% at 85% 100%, rgba(255, 120, 150, 0.12) 0%, transparent 60%)',
+          'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%)',
         ].join(', '),
       }}
     />

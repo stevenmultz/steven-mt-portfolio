@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import '@/lib/polyfills';
 import { useRef, useEffect } from 'react';
@@ -90,16 +90,6 @@ function HorseSculptureModel() {
 }
 
 export default function HorseSculptureAscii() {
-  // Use centralized hook (MOBILE_CSS = 768, matches Tailwind md: breakpoint).
-  // Default to false on first render to avoid flash � canvas shown until hook resolves.
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
-
-  // MOBILE PERFORMANCE FIX:
-  // Don't render the WebGL Canvas on mobile. Three.js + useFrame runs on the
-  // main thread every animation frame and competes with native scroll rendering,
-  // causing severe jank on touch devices.
-  if (isMobile) return null;
-
   return (
     <div
       className="horse-sculpture-container"
