@@ -58,39 +58,71 @@ function HorseModel() {
 
   useGSAP(() => {
     if (!group.current || !elementsReady) return;
-    // On mobile: horse animation runs but no scroll scrub (avoids competing with native scroll)
-    if (isMobile) return;
 
-    // Act 1: From top of page to #works
-    const tl1 = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.layout-wrapper',
-        start: 'top top',
-        endTrigger: '#works',
-        end: 'top top',
-        scrub: 1.5,
-      },
-    });
+    if (isMobile) {
+      // Mobile-specific animation timeline
+      // Act 1: From top of page to #works
+      const tl1 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.layout-wrapper',
+          start: 'top top',
+          endTrigger: '#works',
+          end: 'top top',
+          scrub: 1.5,
+        },
+      });
 
-    tl1.to(group.current.position, { y: -1.5, z: 0, x: 0.8, ease: 'power2.inOut' }, 0)
-      .to(group.current.rotation, { x: 0.2, y: Math.PI - 0.4, z: 0, ease: 'power1.inOut' }, 0)
-      .to(group.current.scale, { x: 2.2, y: 2.2, z: 2.2, ease: 'power1.inOut' }, 0);
+      tl1.to(group.current.position, { y: -1.0, z: 1.0, x: 0, ease: 'power2.inOut' }, 0)
+        .to(group.current.rotation, { x: 0.1, y: Math.PI - 0.2, z: 0, ease: 'power1.inOut' }, 0)
+        .to(group.current.scale, { x: 2.0, y: 2.0, z: 2.0, ease: 'power1.inOut' }, 0);
 
-    // Act 2: From end of #works to bottom of page
-    const tl2 = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#works',
-        start: 'bottom bottom',
-        endTrigger: document.body,
-        end: 'bottom bottom',
-        scrub: 1.5,
-      },
-    });
+      // Act 2: From end of #works to bottom of page
+      const tl2 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#works',
+          start: 'bottom bottom',
+          endTrigger: document.body,
+          end: 'bottom bottom',
+          scrub: 1.5,
+        },
+      });
 
-    tl2.to(group.current.rotation, { x: -0.2, y: Math.PI / 2, z: -0.1, ease: 'power1.inOut' }, 0)
-      .to(group.current.position, { x: -0.5, y: 0, ease: 'power1.inOut' }, 0)
-      .to(group.current.scale, { x: 2.5, y: 2.5, z: 2.5, ease: 'power1.inOut' }, 0);
+      tl2.to(group.current.rotation, { x: -0.1, y: Math.PI + 0.4, z: -0.1, ease: 'power1.inOut' }, 0)
+        .to(group.current.position, { x: 0, y: 0.5, ease: 'power1.inOut' }, 0)
+        .to(group.current.scale, { x: 1.8, y: 1.8, z: 1.8, ease: 'power1.inOut' }, 0);
 
+    } else {
+      // Desktop animation timeline
+      // Act 1: From top of page to #works
+      const tl1 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.layout-wrapper',
+          start: 'top top',
+          endTrigger: '#works',
+          end: 'top top',
+          scrub: 1.5,
+        },
+      });
+
+      tl1.to(group.current.position, { y: -1.5, z: 0, x: 0.8, ease: 'power2.inOut' }, 0)
+        .to(group.current.rotation, { x: 0.2, y: Math.PI - 0.4, z: 0, ease: 'power1.inOut' }, 0)
+        .to(group.current.scale, { x: 2.2, y: 2.2, z: 2.2, ease: 'power1.inOut' }, 0);
+
+      // Act 2: From end of #works to bottom of page
+      const tl2 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#works',
+          start: 'bottom bottom',
+          endTrigger: document.body,
+          end: 'bottom bottom',
+          scrub: 1.5,
+        },
+      });
+
+      tl2.to(group.current.rotation, { x: -0.2, y: Math.PI / 2, z: -0.1, ease: 'power1.inOut' }, 0)
+        .to(group.current.position, { x: -0.5, y: 0, ease: 'power1.inOut' }, 0)
+        .to(group.current.scale, { x: 2.5, y: 2.5, z: 2.5, ease: 'power1.inOut' }, 0);
+    }
   }, { dependencies: [isMobile, elementsReady] });
 
   useEffect(() => {

@@ -10,8 +10,6 @@ const ServicesSection = dynamic(() => import('@/components/sections/ServicesSect
 const WorksSection = dynamic(() => import('@/components/sections/WorksSection'));
 const HorseAsciiBackground = dynamic(() => import('@/components/3d/HorseAscii'), { ssr: false });
 
-const MobileAura = dynamic(() => import('@/components/effects/MobileAura'));
-
 export default function Home() {
   useEffect(() => {
     // ScrollTrigger is already registered in lib/gsap.ts
@@ -36,7 +34,6 @@ export default function Home() {
 
   return (
     <div className="pb-0" style={{ position: 'relative', isolation: 'isolate' }}>
-      <MobileAura />
       <HorseAsciiBackground />
       <SimpleHeroSection />
       <AboutSection />

@@ -30,14 +30,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     // Enable Lenis smooth scroll for all devices
     const lenis = new Lenis({
-      duration: 1.5, // Slightly faster duration for better touch feel
+      duration: 1.8, // Increased duration for a slower, smoother stop
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.8,
-      syncTouch: true, // Crucial for mobile smooth scroll to sync with touch
-      touchMultiplier: 2, // Helps mobile scrolling feel more natural
+      syncTouch: true, // Syncs with mobile touch
+      touchMultiplier: 1, // Reduced from 2 to 1 to fix overly sensitive mobile scroll
     });
 
     const rafCallback = (time: number) => lenis.raf(time * 1000);
