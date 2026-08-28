@@ -31,3 +31,13 @@
   }
 }
 
+/* Peer hover effect for contact links */
+@media (hover: hover) {
+  .footer-contact-links:has(.contact-link:hover) .contact-link:not(:hover) {
+    opacity: 0.2;
+  }
+  .footer-contact-links .contact-link:hover {
+    color: white !important;
+  }
+}
+

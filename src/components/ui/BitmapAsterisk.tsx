@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useEffect, useRef } from 'react';
 
@@ -11,54 +11,66 @@ interface BitmapAsteriskProps {
   armLength?: number;
   armThickness?: number;
   enableGradient?: boolean;
+  hideOffDots?: boolean;
 }
 
-export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', className = '', gridSize = 15, dotScale, armLength = 0.433, armThickness = 0.04, enableGradient = false }: BitmapAsteriskProps) {
+export default function BitmapAsterisk({
+  size = 48,
+  color = '255, 255, 255',
+  className = '',
+  gridSize = 15,
+  dotScale,
+  armLength = 0.433,
+  armThickness = 0.04,
+  enableGradient = false,
+  hideOffDots = false,
+}: BitmapAsteriskProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // To handle high-DPI screens
+    // Handle high-DPI screens
     const dpr = window.devicePixelRatio || 1;
     canvas.width = size * dpr;
     canvas.height = size * dpr;
     ctx.scale(dpr, dpr);
 
-    let animationFrameId: number;
+    // FIX: initialize to 0 (not undefined) so the `=== 0` guard works correctly.
+    // requestAnimationFrame can return 0 as a valid ID, and `!animationFrameId`
+    // would incorrectly treat ID=0 as "not running".
+    let animationFrameId: number = 0;
 
     const grid = gridSize;
     const spacing = size / grid;
-    
+
     // Preserve old behavior if dotScale isn't provided (for Logo component)
-    // When size=18 and grid=15, old spacing is 1.2, old dotRadius was 1.2.
-    // So old ratio was 1.0. For larger sizes, we want dots to scale proportionally.
     const actualDotScale = dotScale || (size <= 24 ? 1.0 : 0.35);
     const dotRadius = spacing * actualDotScale;
-    const maxRadius = grid * armLength; // Scales proportional to grid size
+    const maxRadius = grid * armLength;
 
     const draw = () => {
       ctx.clearRect(0, 0, size, size);
 
-      const time = performance.now() / 1500; // Speed of rotation
-      
+      const time = performance.now() / 1500;
+
       const cx = grid / 2;
       const cy = grid / 2;
 
-      const onDots: {x: number, y: number}[] = [];
-      const offDots: {x: number, y: number}[] = [];
+      const onDots: { x: number; y: number }[] = [];
+      const offDots: { x: number; y: number }[] = [];
 
-      // OPTIMIZATION: Pre-calculate the 3 line angles and normals outside the 62,500-iteration loop
+      // OPTIMIZATION: Pre-calculate the 3 line angles and normals outside the loop
       const normals = [];
       for (let k = 0; k < 3; k++) {
         const angle = time + k * (Math.PI / 3);
         normals.push({
           x: -Math.sin(angle),
-          y: Math.cos(angle)
+          y: Math.cos(angle),
         });
       }
 
@@ -69,22 +81,19 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
         for (let j = 0; j < grid; j++) {
           const x = i + 0.5;
           const y = j + 0.5;
-          
+
           const dx = x - cx;
           const dy = y - cy;
-          
-          // OPTIMIZATION: Use squared distance to avoid Math.sqrt() 62,500 times per frame
+
+          // OPTIMIZATION: squared distance avoids Math.sqrt per iteration
           const distSq = dx * dx + dy * dy;
 
           let isOn = false;
 
-          // Only evaluate within a circular boundary
           if (distSq <= maxRadiusSq) {
-            // Check against the 3 pre-calculated lines
             for (let k = 0; k < 3; k++) {
               const normal = normals[k];
               const distToLine = Math.abs(dx * normal.x + dy * normal.y);
-
               if (distToLine < armThick) {
                 isOn = true;
                 break;
@@ -104,19 +113,21 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
       }
 
       // Batch draw OFF dots
-      ctx.fillStyle = `rgba(${color}, 0.15)`;
-      ctx.shadowBlur = 0;
-      ctx.beginPath();
-      for (let i = 0; i < offDots.length; i++) {
-        const dot = offDots[i];
-        ctx.moveTo(dot.x + dotRadius, dot.y);
-        ctx.arc(dot.x, dot.y, dotRadius, 0, Math.PI * 2);
+      if (!hideOffDots) {
+        ctx.fillStyle = `rgba(${color}, 0.15)`;
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        for (let i = 0; i < offDots.length; i++) {
+          const dot = offDots[i];
+          ctx.moveTo(dot.x + dotRadius, dot.y);
+          ctx.arc(dot.x, dot.y, dotRadius, 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
-      ctx.fill();
 
       // Batch draw ON dots
       if (enableGradient) {
-        const radGrad = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+        const radGrad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
         radGrad.addColorStop(0, `rgba(${color}, 1)`);
         radGrad.addColorStop(0.5, `rgba(${color}, 0.5)`);
         radGrad.addColorStop(1, `rgba(${color}, 0)`);
@@ -125,7 +136,7 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
         ctx.fillStyle = `rgba(${color}, 1)`;
       }
       ctx.shadowColor = `rgba(${color}, 0.8)`;
-      ctx.shadowBlur = enableGradient ? 0 : 4; // Remove heavy shadow if gradient is used to preserve smoothness
+      ctx.shadowBlur = enableGradient ? 0 : 4;
       ctx.beginPath();
       for (let i = 0; i < onDots.length; i++) {
         const dot = onDots[i];
@@ -140,9 +151,11 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          if (!animationFrameId) draw();
+          // FIX: check === 0 instead of !animationFrameId
+          // because rAF ID=0 is technically valid (though rare)
+          if (animationFrameId === 0) draw();
         } else {
-          if (animationFrameId) {
+          if (animationFrameId !== 0) {
             cancelAnimationFrame(animationFrameId);
             animationFrameId = 0;
           }
@@ -154,17 +167,16 @@ export default function BitmapAsterisk({ size = 48, color = '255, 255, 255', cla
     observer.observe(canvas);
 
     return () => {
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
       observer.disconnect();
     };
   }, [size, color, gridSize, dotScale, armLength, armThickness, enableGradient]);
 
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       className={`bitmap-asterisk ${className}`}
-      style={{ width: size, height: size, display: 'block' }} 
+      style={{ width: size, height: size, display: 'block' }}
     />
   );
 }
-

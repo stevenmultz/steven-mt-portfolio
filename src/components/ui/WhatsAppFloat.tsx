@@ -1,14 +1,9 @@
-"use client";
+'use client';
 
 import React, { useRef } from 'react';
-import gsap from 'gsap';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import { CONTACT_INFO } from '@/constants/data';
 
 export default function WhatsAppFloat() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -24,21 +19,20 @@ export default function WhatsAppFloat() {
         duration: 3,
         ease: 'power3.out',
         onComplete: () => {
-          // Fade out and blur smoothly scrubbed with scroll
+          // Fade out scrubbed with scroll when footer appears
           gsap.to(containerRef.current, {
             opacity: 0,
             filter: 'blur(10px)',
             ease: 'none',
             scrollTrigger: {
               trigger: '.footer-simple',
-              start: 'top bottom', // Mulai persis saat ujung atas footer menyentuh bawah layar
-              end: 'bottom bottom', // Selesai saat footer sepenuhnya mentok
-              scrub: 1, // Memberikan efek smooth delay 1 detik (sangat halus)
-            }
+              start: 'top bottom',
+              end: 'bottom bottom',
+              scrub: 1,
+            },
           });
-          // Refresh trigger positions after creating
           ScrollTrigger.refresh();
-        }
+        },
       });
     };
 
@@ -53,35 +47,33 @@ export default function WhatsAppFloat() {
     <div className="fixed inset-0 pointer-events-none z-[80] hidden md:flex justify-center">
       <div className="container relative w-full h-full mx-auto">
         <div ref={containerRef} className="absolute right-[var(--layout-padding-x)] top-1/2 -translate-y-1/2 flex flex-col items-center gap-3 pointer-events-auto mix-blend-difference">
-          <a 
-            href="mailto:stevenmulya@gmail.com"
-            className="group relative w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
+          <a
+            href={`mailto:${CONTACT_INFO.email}`}
+            className="floating-btn group relative w-8 h-8 flex items-center justify-center text-white/50 transition-all duration-300 hover:scale-110 bg-transparent"
             aria-label="Email"
           >
-            <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-white">
-              stevenmulya@gmail.com
+            <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+              Email
             </span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect width="20" height="16" x="2" y="4" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM19.6 8.25L12.53 12.67C12.21 12.87 11.79 12.87 11.47 12.67L4.4 8.25C4.15 8.09 4 7.82 4 7.53C4 6.86 4.73 6.46 5.3 6.81L12 11L18.7 6.81C19.27 6.46 20 6.86 20 7.53C20 7.82 19.85 8.09 19.6 8.25Z" />
             </svg>
           </a>
-          
-          {/* Garis Pembatas */}
-          <div className="w-[1px] h-6 bg-white/30"></div>
-          
-          <a 
-            href="https://wa.me/6287773298907" 
-            target="_blank" 
+
+
+
+          <a
+            href={CONTACT_INFO.whatsapp.url}
+            target="_blank"
             rel="noopener noreferrer"
-            className="group relative w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-all duration-300 hover:scale-110 bg-transparent"
+            className="floating-btn group relative w-8 h-8 flex items-center justify-center text-white/50 transition-all duration-300 hover:scale-110 bg-transparent"
             aria-label="WhatsApp"
           >
-            <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-white">
-              +62 877-7329-8907
+            <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+              Chat
             </span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" />
             </svg>
           </a>
         </div>

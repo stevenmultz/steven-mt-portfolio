@@ -21,11 +21,11 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Mulatama",
+  title: "MULATAMA STUDIO",
   description: "A space to create something. Portfolio of Steven Mulya (mulatama).",
   metadataBase: new URL("https://stevenmulya.com"),
   openGraph: {
-    title: 'Mulatama',
+    title: 'MULATAMA STUDIO',
     description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
     url: 'https://stevenmulya.com',
     siteName: 'Steven Mulya Portfolio',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mulatama',
+    title: 'MULATAMA STUDIO',
     description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
   }
 };

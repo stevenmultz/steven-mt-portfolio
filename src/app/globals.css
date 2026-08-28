@@ -275,7 +275,7 @@ a {
   position: relative;
   opacity: 0.6;
   text-decoration: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, color 0.3s ease;
   cursor: pointer;
   display: inline-block;
 }
@@ -377,11 +377,13 @@ section,
 .menu-sub-label {
   color: var(--color-gray-300);
   margin-bottom: 2px;
+  transition: color 0.3s ease;
 }
 
 .menu-sub-value {
   font-size: var(--text-body-main);
   color: var(--color-text);
+  transition: color 0.3s ease;
 }
 
 .menu-social-link {
@@ -391,8 +393,21 @@ section,
 }
 
 @media (hover: hover) {
+  .mobile-nav-link:hover,
+  .menu-sub-link:hover,
+  .menu-sub-link:hover .menu-sub-label,
+  .menu-sub-link:hover .menu-sub-value,
   .menu-social-link:hover {
     color: var(--color-gray-300);
+  }
+
+  .floating-btn:hover {
+    color: white !important;
+    border-color: white !important;
+  }
+
+  .floating-btn:hover span {
+    color: white !important;
   }
 }
 

@@ -19,11 +19,15 @@
   margin-bottom: 50dvh;
   cursor: none;
   overflow: hidden;
-  /* Promosikan ke compositor layer agar scroll tidak trigger repaint */
+  /*
+   * will-change: transform promotes each card to its own compositor layer.
+   * On desktop this is fine; on mobile with 5 cards it forces 5 simultaneous
+   * GPU layers which exhausts VRAM and causes scroll jank.
+   * Mobile override below sets this back to 'auto'.
+   */
   will-change: transform;
 }
 
-/* Ensure the first card doesn't cast a shadow on the section above it */
 .sticky-card:first-child {
   box-shadow: none;
 }
@@ -112,13 +116,6 @@
   gap: 0.5rem;
 }
 
-.sticky-tag::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background-color: white;
-}
 
 .sticky-country {
   margin: 0;
@@ -130,15 +127,6 @@
   font-family: var(--font-heading);
   color: #fff;
   display: block;
-}
-
-/* Credits grid — 2 kolom di desktop */
-.sticky-col-right {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 2rem;
-  width: 100%;
-  max-width: 500px;
 }
 
 .sticky-credit-item {
@@ -200,5 +188,18 @@
 
   .sticky-overlay {
     background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.1) 100%);
+  }
+
+  /*
+   * MOBILE PERFORMANCE FIX:
+   * Disable will-change on mobile — 5 concurrent compositor layers
+   * on memory-constrained devices causes layer thrashing and scroll jank.
+   */
+  .sticky-card {
+    will-change: auto;
+  }
+
+  .sticky-image {
+    will-change: auto;
   }
 }

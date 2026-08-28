@@ -1,17 +1,10 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import type { ReactNode } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-  // ignoreMobileResize: true = jangan refresh semua trigger saat addressbar mobile muncul/hilang.
-  // Ini critical untuk mencegah scroll jank — setiap scroll di mobile memicu resize event.
-  ScrollTrigger.config({ ignoreMobileResize: true });
-}
+import { useEffect } from 'react';
+import type { ReactNode } from 'react';
+import Lenis from 'lenis';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
 
@@ -22,28 +15,34 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
 
     let lenis: Lenis | null = null;
+    let currentIsMobile: boolean | null = null;
+
     const rafCallback = (time: number) => {
       if (lenis) lenis.raf(time * 1000);
     };
 
-    const initLenis = () => {
-      // Deteksi touch device — bukan hanya ukuran layar
+    const isMobileDevice = () => {
       const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-      const isSmallScreen = window.innerWidth <= 991;
-      const isMobileDevice = isTouch || isSmallScreen;
+      const isSmallScreen = window.innerWidth <= BREAKPOINTS.TABLET;
+      return isTouch || isSmallScreen;
+    };
 
-      if (isMobileDevice) {
-        // MOBILE: matikan Lenis, biarkan native scroll sepenuhnya.
-        //
-        // Alasan: Lenis dengan syncTouch:true mengambil alih touch events dan
-        // menggerakkan scroll via JS (requestAnimationFrame/scrollTo).
-        // iOS Safari & Android Chrome mendeteksi address bar auto-hide HANYA dari
-        // native touch gesture velocity — bukan dari scroll position yang diubah JS.
-        // Dengan Lenis aktif di mobile, browser tidak pernah "melihat" native gesture
-        // → address bar tidak pernah auto-hide saat scroll ke bawah.
-        //
-        // Native iOS scroll sudah sangat smooth (momentum, rubber-band) —
-        // tidak perlu Lenis di mobile.
+    const initLenis = () => {
+      const mobile = isMobileDevice();
+
+      // Only re-init if device type actually changed (mobile ↔ desktop).
+      // This prevents Lenis from being destroyed and recreated every time the
+      // iOS/Android address bar shows/hides (which fires a resize event).
+      if (currentIsMobile === mobile) return;
+      currentIsMobile = mobile;
+
+      if (mobile) {
+        // MOBILE: disable Lenis, use native scroll.
+        // Lenis intercepts touch events and moves scroll via JS (rAF/scrollTo).
+        // iOS Safari & Android Chrome detect address bar auto-hide ONLY from
+        // native touch gesture velocity — not from JS-driven scroll position.
+        // With Lenis active on mobile, the address bar never auto-hides.
+        // Native iOS scroll already has momentum & rubber-band — no need for Lenis.
         if (lenis) {
           lenis.destroy();
           lenis = null;
@@ -53,7 +52,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         return;
       }
 
-      // DESKTOP: aktifkan Lenis dengan smooth wheel scroll
+      // DESKTOP: enable Lenis with smooth wheel scroll
       if (!lenis) {
         lenis = new Lenis({
           duration: 2.0,
@@ -62,7 +61,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
           gestureOrientation: 'vertical',
           smoothWheel: true,
           wheelMultiplier: 0.8,
-          syncTouch: false, // Desktop tidak perlu syncTouch
+          syncTouch: false,
         });
 
         lenis.on('scroll', ScrollTrigger.update);
@@ -74,14 +73,21 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     initLenis();
 
+    // Debounce resize so address bar toggle (very frequent on mobile) does
+    // not spam initLenis calls.
+    let resizeTimer: ReturnType<typeof setTimeout>;
     const handleResize = () => {
-      initLenis();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        initLenis();
+      }, 300);
     };
 
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      clearTimeout(resizeTimer);
       gsap.ticker.remove(rafCallback);
       if (lenis) lenis.destroy();
     };

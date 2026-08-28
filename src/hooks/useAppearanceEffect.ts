@@ -1,27 +1,25 @@
-"use client";
+'use client';
 
-import { useEffect, RefObject, DependencyList } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect } from 'react';
+import { gsap } from '@/lib/gsap';
 import { scrambleTextNodes } from '@/lib/scrambleText';
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
+  // Already registered in lib/gsap.ts — re-importing is safe (GSAP is idempotent)
 }
 
 export function useAppearanceEffect(
-  ref: RefObject<HTMLElement | null>,
-  dependencies: DependencyList = []
+  ref: React.RefObject<HTMLElement | null>,
+  dependencies: React.DependencyList = []
 ) {
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current;
 
-    // Tunggu sedikit agar layout selesai (terutama font yang loading)
-    // agar offsetTop yang dihitung benar.
+    // Small delay to let layout finish (especially font loading)
     const timer = setTimeout(() => {
       const words = Array.from(el.querySelectorAll('.split-word')) as HTMLElement[];
-      
+
       if (typeof IntersectionObserver === 'undefined') {
         // Fallback for very old browsers (iOS < 12.2)
         if (words.length > 0) {
@@ -47,15 +45,15 @@ export function useAppearanceEffect(
                 opacity: 1,
                 filter: 'blur(0px)',
                 y: 0,
-                duration: 1.5, // Faster
+                duration: 1.5,
                 ease: 'power3.out',
-                stagger: 0.04, // 40ms per word (word by word)
-                overwrite: 'auto'
+                stagger: 0.04,
+                overwrite: 'auto',
               });
 
               words.forEach((word, i) => {
                 setTimeout(() => {
-                  scrambleTextNodes(word, 1.2); // Faster scramble
+                  scrambleTextNodes(word, 1.2);
                 }, i * 40);
               });
             }
@@ -78,7 +76,7 @@ export function useAppearanceEffect(
                 y: 0,
                 duration: 1.5,
                 ease: 'power3.out',
-                overwrite: 'auto'
+                overwrite: 'auto',
               });
               scrambleTextNodes(el, 1.5);
             }

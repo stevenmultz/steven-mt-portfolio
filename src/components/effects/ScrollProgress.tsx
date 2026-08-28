@@ -1,28 +1,22 @@
-"use client";
+'use client';
 
-import { useRef, useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import { useRef } from 'react';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { useGSAP } from '@gsap/react';
 
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
   const isDragging = useRef(false);
-  const [isDraggingState, setIsDraggingState] = useState(false);
 
-  useEffect(() => {
-    // Sembunyikan secara default saat di home/top
+  useGSAP(() => {
+    // Hide by default at home/top
     gsap.set(containerRef.current, { opacity: 0 });
 
     const trigger = ScrollTrigger.create({
       start: 0,
-      end: "max",
+      end: 'max',
       onUpdate: (self) => {
         if (!progressRef.current || isDragging.current) return;
         gsap.set(progressRef.current, { scaleX: self.progress });
@@ -37,11 +31,10 @@ export default function ScrollProgress() {
         } else {
           gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
         }
-      }
+      },
     });
 
-    // ResizeObserver dengan debounce — mencegah ScrollTrigger.refresh() dipanggil terlalu sering
-    // saat layout berubah (lazy loading, font load, dll). Khusus desktop only.
+    // ResizeObserver with debounce to prevent ScrollTrigger.refresh() spam
     let resizeTimeout: ReturnType<typeof setTimeout>;
     const resizeObserver = new ResizeObserver(() => {
       clearTimeout(resizeTimeout);
@@ -59,7 +52,7 @@ export default function ScrollProgress() {
       clearTimeout(resizeTimeout);
       resizeObserver.disconnect();
     };
-  }, []);
+  });
 
   const handleSeek = (clientX: number) => {
     if (!containerRef.current || !progressRef.current) return;
@@ -79,7 +72,6 @@ export default function ScrollProgress() {
 
   const onPointerDown = (e: React.PointerEvent) => {
     isDragging.current = true;
-    setIsDraggingState(true);
     handleSeek(e.clientX);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -92,27 +84,20 @@ export default function ScrollProgress() {
 
   const onPointerUp = (e: React.PointerEvent) => {
     isDragging.current = false;
-    setIsDraggingState(false);
     e.currentTarget.releasePointerCapture(e.pointerId);
   };
-
-  const active = isHovered || isDraggingState;
 
   return (
     <>
       <div
         className="scroll-progress-container relative w-full h-6 flex items-center z-50 mix-blend-difference"
         ref={containerRef}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         style={{
-          cursor: active ? 'grabbing' : 'pointer',
-          // touchAction: 'pan-y' — izinkan browser scroll native secara vertikal.
-          // Jangan gunakan 'none' karena akan memblokir native scroll path browser.
+          cursor: 'pointer',
           touchAction: 'pan-y',
         }}
       >
@@ -135,11 +120,8 @@ export default function ScrollProgress() {
         {/* Progress Fill Line */}
         <div
           ref={progressRef}
-          className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left transition-[box-shadow] duration-300"
-          style={{
-            transform: 'scaleX(0)',
-            boxShadow: active ? '0 0 5px rgba(255,255,255,0.8)' : 'none',
-          }}
+          className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
     </>

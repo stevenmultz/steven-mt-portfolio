@@ -74,3 +74,17 @@
   50% { opacity: 0.04; }
   100% { opacity: 0.01; }
 }
+
+/*
+ * MOBILE PERFORMANCE FIX:
+ * Nonaktifkan animasi infinite di mobile.
+ * .crt-flicker (6x/detik) dan .crt-scanline terus-menerus membebani
+ * GPU compositor thread di mobile — menyebabkan scroll jank.
+ * Vignette + bezel (non-animated) tetap dipertahankan untuk estetika.
+ */
+@media (max-width: 768px) {
+  .crt-scanline,
+  .crt-flicker {
+    display: none;
+  }
+}

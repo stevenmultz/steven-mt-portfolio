@@ -1,22 +1,11 @@
-"use client";
+'use client';
 
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const SERVICES_DATA = [
-  { id: "001", title: "Web Design & Development", subtitle: "WordPress, Wix, Custom" },
-  { id: "002", title: "E-commerce Development", subtitle: "WooCommerce, Shopify, Custom" },
-  { id: "003", title: "Backend & CMS Development", subtitle: "Custom Admin Panel, Database Management" },
-  { id: "004", title: "SEO Audit", subtitle: "Google Ranking, Speed Optimization, Analytics" },
-  { id: "005", title: "Integration Services", subtitle: "Payment Systems, CRM, Third-Party Tools" }
-];
 import { scrambleTextNodes } from '@/lib/scrambleText';
+import { SERVICES_DATA } from '@/constants/data';
+import SectionLabel from '@/components/ui/SectionLabel';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,34 +14,31 @@ export default function ServicesSection() {
     if (!containerRef.current) return;
 
     const grids = gsap.utils.toArray('.services-grid') as Element[];
-    
+
     grids.forEach((grid) => {
       const items = grid.querySelectorAll('.service-item');
-      
-      // Set initial state
+
       gsap.set(items, { opacity: 0, filter: 'blur(20px)', y: 20 });
-      
+
       ScrollTrigger.create({
         trigger: grid,
         start: 'top 90%',
         once: true,
         onEnter: () => {
           gsap.to(items, {
-            opacity: 1, 
-            filter: 'blur(0px)', 
+            opacity: 1,
+            filter: 'blur(0px)',
             y: 0,
-            duration: 1.5, 
-            stagger: 0.15, 
+            duration: 1.5,
+            stagger: 0.15,
             ease: 'power3.out',
-            overwrite: 'auto'
+            overwrite: 'auto',
           });
-          
+
           items.forEach((item, i) => {
-            setTimeout(() => {
-              scrambleTextNodes(item as HTMLElement, 1.2);
-            }, i * 150);
+            gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 1.2));
           });
-        }
+        },
       });
     });
   }, { scope: containerRef });
@@ -60,16 +46,11 @@ export default function ServicesSection() {
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
       <div className="container section-rows text-white">
-        
+
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
-            <div className="section-header-top services-title overflow-hidden">
-              <span className="section-header-label inline-flex items-center gap-3 font-heading text-label uppercase tracking-[0.15em]">
-                <span className="w-1.5 h-1.5 bg-[var(--color-text)] inline-block -translate-y-[1px]"></span>
-                MT002-SERVICES
-              </span>
-            </div>
+            <SectionLabel code="MT002" label="SERVICES" />
           </div>
         </div>
 
@@ -96,5 +77,3 @@ export default function ServicesSection() {
     </section>
   );
 }
-
-

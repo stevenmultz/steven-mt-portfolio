@@ -1,38 +1,32 @@
-"use client";
+'use client';
 
 import '@/lib/polyfills';
 import { useRef, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
-
-
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import { BREAKPOINTS } from '@/constants/breakpoints';
+import { COLORS } from '@/constants/colors';
 
 function HorseModel() {
   const { scene, animations } = useGLTF('/source/horse.glb');
   const group = useRef<THREE.Group>(null);
-  
+
   const { actions } = useAnimations(animations, group);
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
       const firstActionKey = Object.keys(actions)[0];
       actions[firstActionKey]?.reset().play();
     }
-    // Scene and animations are ready, notify the loading screen to start!
     window.dispatchEvent(new Event('3d-model-loaded'));
   }, [actions]);
-  
+
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    const handleResize = () => setIsMobile(window.innerWidth < BREAKPOINTS.MOBILE_CSS);
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -52,11 +46,10 @@ function HorseModel() {
 
   useGSAP(() => {
     if (!group.current || !elementsReady) return;
-    // Di mobile, kuda tetap terlihat dan animasi skeletal berjalan,
-    // tapi tidak ada scrub ScrollTrigger agar tidak bersaing dengan scroll native.
+    // On mobile: horse animation runs but no scroll scrub (avoids competing with native scroll)
     if (isMobile) return;
 
-    // Babak 1: Dari atas halaman sampai menyentuh bagian atas komponen #works
+    // Act 1: From top of page to #works
     const tl1 = gsap.timeline({
       scrollTrigger: {
         trigger: '.layout-wrapper',
@@ -64,33 +57,14 @@ function HorseModel() {
         endTrigger: '#works',
         end: 'top top',
         scrub: 1.5,
-      }
+      },
     });
 
-    // POV: Berubah menuju "Third Player" (Kamera mengikuti dari belakang punggung)
-    tl1.to(group.current.position, {
-      y: -1.5, 
-      z: 0,
-      x: 0.8, 
-      ease: 'power2.inOut'
-    }, 0)
-    .to(group.current.rotation, {
-      x: 0.2, 
-      y: Math.PI - 0.4, 
-      z: 0, 
-      ease: 'power1.inOut'
-    }, 0)
-    .to(group.current.scale, {
-      x: 2.2,
-      y: 2.2,
-      z: 2.2, 
-      ease: 'power1.inOut'
-    }, 0);
+    tl1.to(group.current.position, { y: -1.5, z: 0, x: 0.8, ease: 'power2.inOut' }, 0)
+      .to(group.current.rotation, { x: 0.2, y: Math.PI - 0.4, z: 0, ease: 'power1.inOut' }, 0)
+      .to(group.current.scale, { x: 2.2, y: 2.2, z: 2.2, ease: 'power1.inOut' }, 0);
 
-    // FASE FREEZE: Selama berada di dalam #works, tidak ada scroll trigger yang berjalan, 
-    // sehingga kuda membeku dan hanya melakukan auto-rotasi bawaan yang lambat.
-
-    // Babak 2: Dari akhir komponen #works sampai dasar halaman
+    // Act 2: From end of #works to bottom of page
     const tl2 = gsap.timeline({
       scrollTrigger: {
         trigger: '#works',
@@ -98,27 +72,12 @@ function HorseModel() {
         endTrigger: document.body,
         end: 'bottom bottom',
         scrub: 1.5,
-      }
+      },
     });
 
-    // POV: "Cinematic Side Pan" atau Isometric (Berubah ke sudut pandang kamera pelacak dari samping)
-    tl2.to(group.current.rotation, {
-      x: -0.2, 
-      y: Math.PI / 2, 
-      z: -0.1,
-      ease: 'power1.inOut'
-    }, 0)
-    .to(group.current.position, {
-      x: -0.5,
-      y: 0,
-      ease: 'power1.inOut'
-    }, 0)
-    .to(group.current.scale, {
-      x: 2.5,
-      y: 2.5,
-      z: 2.5, 
-      ease: 'power1.inOut'
-    }, 0);
+    tl2.to(group.current.rotation, { x: -0.2, y: Math.PI / 2, z: -0.1, ease: 'power1.inOut' }, 0)
+      .to(group.current.position, { x: -0.5, y: 0, ease: 'power1.inOut' }, 0)
+      .to(group.current.scale, { x: 2.5, y: 2.5, z: 2.5, ease: 'power1.inOut' }, 0);
 
   }, { dependencies: [isMobile, elementsReady] });
 
@@ -129,16 +88,13 @@ function HorseModel() {
         mesh.material = new THREE.MeshStandardMaterial({
           color: 0xffffff,
           roughness: 0.1,
-          metalness: 0.9
+          metalness: 0.9,
         });
       }
     });
   }, [scene]);
 
   return (
-    // Posisi awal: POV Sudut Samping Bawah (Low Angle Side Cam) layaknya Opening Cutscene
-    // Skala raksasa (3.0), rotasi menghadap serong, dan kamera mendongak dari bawah kaki kuda
-    // Disesuaikan x=0 agar kuda berada di tengah layar pada mobile, menghindari blok hitam di satu sisi
     <group ref={group} position={[0, 0.5, 2.5]} rotation={[-0.3, Math.PI / 4, 0.1]} scale={3.0}>
       <Center>
         <primitive object={scene} />
@@ -149,32 +105,31 @@ function HorseModel() {
 
 export default function HorseAsciiBackground() {
   return (
-    // hide-on-mobile: Sembunyikan seluruh WebGL canvas di mobile.
-    // Three.js + AsciiRenderer berjalan di main thread dan merender ulang
-    // setiap frame, membuat scroll mobile menjadi berat (jank).
-    // Native iOS/Android scroll sudah smooth tanpa beban WebGL ini.
-    <div className="hide-on-mobile" style={{ 
-      position: 'fixed', 
-      top: '-5svh', 
-      left: '-5vw', 
-      width: '110vw', 
-      height: '110svh', 
-      pointerEvents: 'none', 
-      userSelect: 'none',
-      overflow: 'hidden'
-    }}>
+    // hide-on-mobile: Three.js + AsciiRenderer runs on the main thread every frame,
+    // making mobile scroll heavy (jank). Native iOS/Android scroll is already smooth.
+    <div
+      className="hide-on-mobile"
+      style={{
+        position: 'fixed',
+        top: '-5svh',
+        left: '-5vw',
+        width: '110vw',
+        height: '110svh',
+        pointerEvents: 'none',
+        userSelect: 'none',
+        overflow: 'hidden',
+      }}
+    >
       <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 10]} intensity={3} />
-        
         <HorseModel />
-        
-        <AsciiRenderer 
-          fgColor="#333333" 
-          bgColor="transparent" 
-          characters="  .,-~:;=!*#$@01" 
+        <AsciiRenderer
+          fgColor={COLORS.ASCII_DARK}
+          bgColor="transparent"
+          characters=" 01"
           resolution={0.25}
-          invert={false} 
+          invert={false}
         />
       </Canvas>
     </div>
@@ -182,4 +137,3 @@ export default function HorseAsciiBackground() {
 }
 
 useGLTF.preload('/source/horse.glb');
-

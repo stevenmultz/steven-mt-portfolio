@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+import { gsap } from '@/lib/gsap';
 
 export function scrambleTextNodes(element: HTMLElement, durationSeconds: number) {
   const textNodes: { node: Node; original: string }[] = [];
@@ -18,9 +18,9 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
   gsap.to(obj, {
     progress: 1,
     duration: durationSeconds,
-    ease: "power2.out",
+    ease: 'power2.out',
     onUpdate: () => {
-      textNodes.forEach(t => {
+      textNodes.forEach((t) => {
         let result = '';
         for (let i = 0; i < t.original.length; i++) {
           if (t.original[i] === ' ' || t.original[i] === '\n') {
@@ -37,9 +37,9 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
       });
     },
     onComplete: () => {
-      textNodes.forEach(t => {
+      textNodes.forEach((t) => {
         t.node.nodeValue = t.original;
       });
-    }
+    },
   });
 }
