@@ -55,7 +55,7 @@ export const CONTACT_INFO: ContactInfo = {
 // Services
 // ---------------------------------------------------------------------------
 export const SERVICES_DATA: ServiceItem[] = [
-  { id: '001', title: 'Web Design & Development', subtitle: 'Portfolio, company profile, or blog — on WordPress, Wix, or custom code.' },
+  { id: '001', title: 'Web Design & Development', subtitle: 'Portfolio, company profile, or blog sites, built on WordPress, Wix, or custom code.' },
   { id: '002', title: 'E-commerce Development', subtitle: 'Online stores built on WooCommerce, Shopify, or custom solutions.' },
   { id: '003', title: 'Backend & CMS Development', subtitle: 'Custom admin panels and databases for full content control.' },
   { id: '004', title: 'SEO Audit', subtitle: 'Better Google ranking, site speed, and analytics insights.' },
