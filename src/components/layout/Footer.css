@@ -1,5 +1,8 @@
 .footer-simple {
   color: var(--color-text);
+  /* Transparent to let the background topography (ASCII horse) show through.
+   * Previously set in globals.css alongside `section` — moved here for proper co-location. */
+  background-color: transparent;
   min-height: 100svh;
   height: 100dvh;
   display: flex;

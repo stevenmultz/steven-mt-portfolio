@@ -65,9 +65,9 @@ export default function Navbar() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    gsap.set(navRef.current, { opacity: 0, filter: 'blur(16px)' });
-    gsap.set(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], { opacity: 0, filter: 'blur(8px)', y: -10 });
-    gsap.set(bottomNavRef.current, { opacity: 0, filter: 'blur(16px)', y: 20 });
+    gsap.set(navRef.current, { opacity: 0, filter: 'blur(6px)' });
+    gsap.set(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], { opacity: 0, filter: 'blur(4px)', y: -10 });
+    gsap.set(bottomNavRef.current, { opacity: 0, filter: 'blur(6px)', y: 20 });
 
     const handleLandingComplete = () => {
       // Desktop

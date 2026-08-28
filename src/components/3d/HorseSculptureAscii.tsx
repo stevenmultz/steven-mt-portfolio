@@ -1,12 +1,13 @@
-'use client';
+﻿'use client';
 
 import '@/lib/polyfills';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, Center } from '@react-three/drei';
 import * as THREE from 'three';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 import { COLORS } from '@/constants/colors';
+import { useIsMobile } from '@/hooks/useIsMobile';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
 /**
  * GLB moved to /public/source/ to consolidate all 3D assets in one directory.
@@ -69,9 +70,14 @@ function HorseSculptureModel() {
       }
     });
 
-    if (typeof window !== 'undefined') {
+    // Delay dispatch to ensure the canvas has actually rendered a frame.
+    // Previously dispatched immediately on material setup, before the canvas had
+    // rendered � causing LandingExperience to close the loading screen too early.
+    const timer = setTimeout(() => {
       window.dispatchEvent(new Event('3d-model-loaded'));
-    }
+    }, 150);
+
+    return () => clearTimeout(timer);
   }, [scene]);
 
   return (
@@ -84,18 +90,9 @@ function HorseSculptureModel() {
 }
 
 export default function HorseSculptureAscii() {
-  const [isMobile, setIsMobile] = useState(true); // default true to avoid flash on mobile
-
-  useEffect(() => {
-    const check = () => {
-      const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-      const isSmall = window.innerWidth <= BREAKPOINTS.MOBILE_CSS;
-      setIsMobile(isTouch || isSmall);
-    };
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+  // Use centralized hook (MOBILE_CSS = 768, matches Tailwind md: breakpoint).
+  // Default to false on first render to avoid flash � canvas shown until hook resolves.
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   // MOBILE PERFORMANCE FIX:
   // Don't render the WebGL Canvas on mobile. Three.js + useFrame runs on the

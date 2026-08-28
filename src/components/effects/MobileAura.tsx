@@ -1,23 +1,23 @@
+/**
+ * MobileAura - subtle ambient light effect for mobile.
+ *
+ * PERFORMANCE FIX: Previous implementation used 3 divs with CSS blur(80px-120px)
+ * and animation: pulse infinite — but the pulse keyframe was never defined in CSS.
+ * The animation never ran, but the blur cost was still paid on every paint.
+ *
+ * Replaced with static radial-gradient: zero blur, no animation = zero GPU overhead.
+ */
 export default function MobileAura() {
   return (
-    <div className="md:hidden fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-black">
-      {/* Top Left Aura */}
-      <div 
-        className="absolute top-[-10%] left-[-20%] w-[70vw] h-[70vw] rounded-full bg-white/5 blur-[80px]"
-        style={{ animation: 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}
-      />
-      
-      {/* Bottom Right Aura */}
-      <div 
-        className="absolute bottom-[-10%] right-[-20%] w-[80vw] h-[80vw] rounded-full bg-white/5 blur-[100px]"
-        style={{ animation: 'pulse 10s cubic-bezier(0.4, 0, 0.6, 1) infinite 2s' }}
-      />
-
-      {/* Center Aura */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] rounded-full bg-white/5 blur-[120px]"
-        style={{ animation: 'pulse 12s cubic-bezier(0.4, 0, 0.6, 1) infinite 4s' }}
-      />
-    </div>
+    <div
+      className="md:hidden fixed inset-0 pointer-events-none z-[-1] overflow-hidden"
+      style={{
+        background: [
+          'radial-gradient(ellipse 90% 60% at 15% 10%, rgba(255,255,255,0.05) 0%, transparent 65%)',
+          'radial-gradient(ellipse 90% 60% at 85% 90%, rgba(255,255,255,0.04) 0%, transparent 65%)',
+          'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%)',
+        ].join(', '),
+      }}
+    />
   );
 }

@@ -15,6 +15,9 @@
 
   --font-heading: 'KK Topo', sans-serif;
   --font-body: var(--font-lora), serif;
+  /* NOTE: --font-display and --font-digital are intentional aliases for --font-heading.
+   * All three currently use KK Topo. They are kept separate so that a future designer
+   * can differentiate them (e.g. a different display font) without a large refactor. */
   --font-display: 'KK Topo', sans-serif;
   --font-digital: 'KK Topo', sans-serif;
 
@@ -319,9 +322,8 @@ html {
   scrollbar-width: none;  /* Firefox */
 }
 
-/* Transparent Sections for Topography */
-section,
-.footer-simple {
+/* Sections are transparent to let the background topography (ASCII horse) show through */
+section {
   background-color: transparent;
 }
 
@@ -347,60 +349,12 @@ section,
 }
 
 
-/* Shared Menu Classes from Navbar */
-.menu-section {
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-section-title {
-  color: #666666; /* Distinct gray color to separate from white list items */
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.mobile-nav-link {
-  font-size: var(--text-heading-2);
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--color-text);
-  line-height: 1.1;
-  display: inline-block;
-}
-
-.menu-sub-link {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 0.5rem;
-}
-
-.menu-sub-label {
-  color: var(--color-gray-300);
-  margin-bottom: 2px;
-  transition: color 0.3s ease;
-}
-
-.menu-sub-value {
-  font-size: var(--text-body-main);
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
-
-.menu-social-link {
-  font-size: var(--text-body-main);
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
+/* ===================================================
+ * Navbar menu classes moved to Navbar.css (their proper home).
+ * Only .floating-btn hover is kept here since WhatsAppFloat also uses it.
+ * =================================================== */
 
 @media (hover: hover) {
-  .mobile-nav-link:hover,
-  .menu-sub-link:hover,
-  .menu-sub-link:hover .menu-sub-label,
-  .menu-sub-link:hover .menu-sub-value,
-  .menu-social-link:hover {
-    color: var(--color-gray-300);
-  }
-
   .floating-btn:hover {
     color: white !important;
     border-color: white !important;
@@ -411,13 +365,6 @@ section,
   }
 }
 
-/* Mobile menu — perkecil ukuran teks Contact dan Connect */
-@media (max-width: 768px) {
-  .menu-sub-value {
-    font-size: 0.875rem; /* text-sm */
-    line-height: 1.4;
-  }
-}
 
 /* CRT Chromatic Aberration untuk Heading */
 h1, h2, h3, h4, h5, h6 {

@@ -6,68 +6,51 @@ import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import './WorksSection.css';
 import { WORKS_DATA } from '@/constants/data';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 import { scrambleTextNodes } from '@/lib/scrambleText';
 import SectionLabel from '@/components/ui/SectionLabel';
+import { BREAKPOINTS } from '@/constants/breakpoints';
+import { useIsMobile } from '@/hooks/useIsMobile';
 
 export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
   const [invertCursor, setInvertCursor] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => {
-    // Lazy initializer — runs once on mount client-side
-    if (typeof window === 'undefined') return false;
-    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    return isTouch || window.innerWidth <= BREAKPOINTS.TABLET;
-  });
   const [mounted, setMounted] = useState(false);
+
+  // Centralized mobile detection — replaces local useState + useEffect + resize listener.
+  // Uses MOBILE_CSS breakpoint to match feature-gating for hover effects & 3D animations consistently.
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   useEffect(() => {
     const mountTimer = setTimeout(() => setMounted(true), 0);
-
-    let resizeTimer: ReturnType<typeof setTimeout>;
-    const checkMobile = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-        const isSmallScreen = window.innerWidth <= BREAKPOINTS.TABLET;
-        setIsMobile(isTouch || isSmallScreen);
-      }, 150);
-    };
-
-    window.addEventListener('resize', checkMobile);
-    return () => {
-      clearTimeout(mountTimer);
-      clearTimeout(resizeTimer);
-      window.removeEventListener('resize', checkMobile);
-    };
+    return () => clearTimeout(mountTimer);
   }, []);
 
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    const isMobileView = isMobile || (typeof window !== 'undefined' && window.innerWidth <= BREAKPOINTS.TABLET);
-
     // Quick links
     const quickLinks = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
-    gsap.set(quickLinks, { opacity: 0, filter: 'blur(10px)', y: 10 });
+    gsap.set(quickLinks, { opacity: 0, filter: isMobile ? 'none' : 'blur(6px)', y: 10 });
     ScrollTrigger.create({
       trigger: '.works-title-container',
       start: 'top 95%',
       once: true,
       onEnter: () => {
         gsap.to(quickLinks, {
-          opacity: 1, filter: 'blur(0px)', y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
+          opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
         });
-        quickLinks.forEach((el, i) => {
-          gsap.delayedCall(i * 0.1, () => scrambleTextNodes(el, 1.2));
-        });
+        if (!isMobile) {
+          quickLinks.forEach((el, i) => {
+            gsap.delayedCall(i * 0.1, () => scrambleTextNodes(el, 1.2));
+          });
+        }
       },
     });
 
     // Custom Cursor tracking (Desktop ONLY)
     let moveCursor: ((e: MouseEvent) => void) | null = null;
-    if (!isMobileView) {
+    if (!isMobile) {
       const cursors = gsap.utils.toArray('.cursor-ghost') as Element[];
       gsap.set(cursors, { xPercent: -50, yPercent: -50 });
       const xTos = cursors.map((c: Element, i) => gsap.quickTo(c, 'x', { duration: 0.1 + i * 0.12, ease: 'power3.out' }));
@@ -93,9 +76,9 @@ export default function WorksSection() {
 
     cards.forEach((card: Element) => {
 
-      // Text Entrance Animation
+      // Text Entrance Animation — reduced blur from 10px to 6px
       const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
-      gsap.set(textElements, { filter: 'blur(10px)', opacity: 0, y: 10 });
+      gsap.set(textElements, { filter: isMobile ? 'none' : 'blur(6px)', opacity: 0, y: 10 });
 
       ScrollTrigger.create({
         trigger: card,
@@ -103,13 +86,13 @@ export default function WorksSection() {
         once: true,
         onEnter: () => {
           gsap.to(textElements, {
-            filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
+            filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
           });
         },
       });
 
       // Card Background & Ghost Entrance Scaling (Desktop only)
-      if (!isMobileView) {
+      if (!isMobile) {
         const bg = card.querySelector('.sticky-card-bg');
         const g1 = card.querySelector('.ghost-1');
         const g2 = card.querySelector('.ghost-2');
@@ -143,7 +126,7 @@ export default function WorksSection() {
             playPromise.then(() => {
               if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
             }).catch(() => {
-              // Autoplay blocked — silently ignore
+              // Autoplay blocked � silently ignore
             });
           } else {
             if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
@@ -231,7 +214,7 @@ export default function WorksSection() {
           </div>
         </div>
 
-        {/* ROW 2: Quick Links — Desktop only */}
+        {/* ROW 2: Quick Links � Desktop only */}
         <div className="hidden md:block">
           <div className="grid-12 w-full">
             <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
@@ -296,9 +279,9 @@ export default function WorksSection() {
           >
 
             {/* Echo Ghosts */}
-            <div className="sticky-card-ghost ghost-3 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-3, #333)', zIndex: 0 }} />
-            <div className="sticky-card-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2, #888)', zIndex: 1 }} />
-            <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1, #fff)', zIndex: 2 }} />
+            <div className="sticky-card-ghost ghost-3 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-3)', zIndex: 0 }} />
+            <div className="sticky-card-ghost ghost-2 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
+            <div className="sticky-card-ghost ghost-1 hide-on-mobile" style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
 
             <div className="sticky-card-bg z-[3] absolute top-0 left-0 w-full h-full" style={{ backgroundColor: '#111' }}>
               <video
@@ -356,7 +339,7 @@ export default function WorksSection() {
                 {/* ROW 2: Category & Country */}
                 <div className="col-span-12 md:col-span-5 flex items-center gap-[0.4em] card-anim-element">
                   <span className="sticky-country flex items-center gap-[0.4em]">
-                    {work.category} <span className="opacity-50">•</span> {work.country}
+                    {work.category} <span className="opacity-50">�</span> {work.country}
                   </span>
                 </div>
 
@@ -385,8 +368,8 @@ export default function WorksSection() {
                 <div className="col-span-6 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
                   {work.credits && work.credits.slice(0, 2).map((credit, i) => (
                     <div key={i} className="sticky-credit-item flex flex-col md:grid md:grid-cols-3 gap-1 md:gap-2 items-start w-full">
-                      <span className="sticky-credit-key text-white/50 text-[10px] md:text-[var(--text-label)] md:text-white uppercase tracking-wider font-heading">{credit.key}</span>
-                      <span className="sticky-credit-value text-xs md:text-body-main md:col-span-2">{credit.value}</span>
+                      <span className="sticky-credit-key text-white/50 text-label text-white uppercase tracking-wider font-heading">{credit.key}</span>
+                      <span className="sticky-credit-value text-body-main md:col-span-2">{credit.value}</span>
                     </div>
                   ))}
                 </div>
@@ -395,8 +378,8 @@ export default function WorksSection() {
                 <div className="col-span-6 md:col-span-3 md:col-start-10 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element">
                   {work.credits && work.credits.slice(2, 4).map((credit, i) => (
                     <div key={i} className="sticky-credit-item flex flex-col md:grid md:grid-cols-3 gap-1 md:gap-2 items-start w-full">
-                      <span className="sticky-credit-key text-white/50 text-[10px] md:text-[var(--text-label)] md:text-white uppercase tracking-wider font-heading">{credit.key}</span>
-                      <span className="sticky-credit-value text-xs md:text-body-main md:col-span-2">{credit.value}</span>
+                      <span className="sticky-credit-key text-white/50 text-label text-white uppercase tracking-wider font-heading">{credit.key}</span>
+                      <span className="sticky-credit-value text-body-main md:col-span-2">{credit.value}</span>
                     </div>
                   ))}
                 </div>

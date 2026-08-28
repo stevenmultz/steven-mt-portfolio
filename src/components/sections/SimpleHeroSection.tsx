@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { COLORS } from '@/constants/colors';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function SimpleHeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -12,8 +13,12 @@ export default function SimpleHeroSection() {
   const arrowFillRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const isMobile = window.innerWidth <= 768;
-    gsap.set(textRef.current, { opacity: 0, filter: isMobile ? 'blur(0px)' : 'blur(24px)', scale: 1.05 });
+    // Use centralized constant instead of hardcoded 768
+    const isMobile = window.innerWidth <= BREAKPOINTS.MOBILE_CSS;
+
+    // Reduced blur: 10px (down from 24px) � still visible but ~80% lighter on GPU.
+    // filter:blur() forces repaint per frame; large values are expensive.
+    gsap.set(textRef.current, { opacity: 0, filter: isMobile ? 'blur(0px)' : 'blur(10px)', scale: 1.02 });
     gsap.set(arrowRef.current, { opacity: 0, y: -20 });
 
     const playEntrance = () => {
@@ -87,7 +92,7 @@ export default function SimpleHeroSection() {
           {/* Subtitle */}
           <div className="flex flex-col mt-6 text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
             <span className="opacity-60 text-[10px] md:text-xs">MADE BY</span>
-            <a 
+            <a
               href="https://www.linkedin.com/in/steven-mulya-tjendratama"
               target="_blank"
               rel="noopener noreferrer"

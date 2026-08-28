@@ -8,7 +8,6 @@ export default function Logo() {
   const handleClick = (e: MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    window.history.pushState(null, '', '/');
   };
 
   return (

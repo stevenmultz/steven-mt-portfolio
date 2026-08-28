@@ -2,15 +2,17 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
+import { useIsMobile } from '@/hooks/useIsMobile';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function GlobalCursor() {
   const containerRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  // Match BREAKPOINTS.MOBILE_CSS since the container is hidden via `hidden md:block` (768px)
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   useEffect(() => {
-    // Don't activate on touch/mobile screens
-    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isTouch) return;
+    if (isMobile) return;
 
     const container = containerRef.current;
     if (!container) return;
@@ -76,7 +78,7 @@ export default function GlobalCursor() {
       window.removeEventListener('mousemove', onMouseMove);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, []);
+  }, [isMobile]);
 
   return (
     <div ref={containerRef} className="pointer-events-none fixed top-0 left-0 w-full h-full z-[99999] hidden md:block mix-blend-difference">

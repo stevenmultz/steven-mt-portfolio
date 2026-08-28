@@ -9,39 +9,51 @@ import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { COLORS } from '@/constants/colors';
+import { useIsMobile } from '@/hooks/useIsMobile';
 
 function HorseModel() {
   const { scene, animations } = useGLTF('/source/horse.glb');
   const group = useRef<THREE.Group>(null);
 
   const { actions } = useAnimations(animations, group);
+
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
       const firstActionKey = Object.keys(actions)[0];
       actions[firstActionKey]?.reset().play();
     }
-    window.dispatchEvent(new Event('3d-model-loaded'));
+    // Delay dispatch slightly to ensure canvas has rendered at least one frame.
+    // Previously dispatched immediately — causing loading screen to close before canvas was ready.
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('3d-model-loaded'));
+    }, 100);
+    return () => clearTimeout(timer);
   }, [actions]);
 
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < BREAKPOINTS.MOBILE_CSS);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  // Use centralized hook with MOBILE_CSS threshold (matches hide-on-mobile CSS breakpoint = 768px)
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   const [elementsReady, setElementsReady] = useState(false);
 
   useEffect(() => {
-    const checkInterval = setInterval(() => {
-      if (document.querySelector('#works')) {
-        setElementsReady(true);
-        clearInterval(checkInterval);
-      }
-    }, 100);
-    return () => clearInterval(checkInterval);
+    // Replace setInterval DOM polling with event-based detection.
+    // All sections are guaranteed to exist in the DOM by the time
+    // 'landing-animation-complete' fires — no polling needed.
+    if (document.querySelector('#works')) {
+      setElementsReady(true);
+      return;
+    }
+
+    const handleLandingComplete = () => setElementsReady(true);
+    window.addEventListener('landing-animation-complete', handleLandingComplete);
+
+    // Fallback: if event is somehow missed, try after 5 seconds
+    const fallbackTimer = setTimeout(() => setElementsReady(true), 5000);
+
+    return () => {
+      window.removeEventListener('landing-animation-complete', handleLandingComplete);
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   useGSAP(() => {
@@ -104,9 +116,13 @@ function HorseModel() {
 }
 
 export default function HorseAsciiBackground() {
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+
+  if (isMobile) {
+    return null;
+  }
+
   return (
-    // hide-on-mobile: Three.js + AsciiRenderer runs on the main thread every frame,
-    // making mobile scroll heavy (jank). Native iOS/Android scroll is already smooth.
     <div
       className="hide-on-mobile"
       style={{

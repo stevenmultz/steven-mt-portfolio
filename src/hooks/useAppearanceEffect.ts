@@ -3,15 +3,25 @@
 import { useEffect } from 'react';
 import { gsap } from '@/lib/gsap';
 import { scrambleTextNodes } from '@/lib/scrambleText';
+import { useIsMobile } from './useIsMobile';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
-if (typeof window !== 'undefined') {
-  // Already registered in lib/gsap.ts — re-importing is safe (GSAP is idempotent)
-}
-
+/**
+ * Animates an element into view when it enters the viewport.
+ * Uses IntersectionObserver to avoid animating off-screen elements.
+ *
+ * If the element contains `.split-word` spans (from SplitWords component),
+ * each word animates in with a stagger. Otherwise the whole element animates.
+ *
+ * Blur amounts are intentionally kept low (8px) to balance aesthetics vs GPU cost.
+ * CSS `filter: blur()` forces repaint on every frame — large values (20px+) are expensive.
+ */
 export function useAppearanceEffect(
   ref: React.RefObject<HTMLElement | null>,
   dependencies: React.DependencyList = []
 ) {
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current;
@@ -23,17 +33,16 @@ export function useAppearanceEffect(
       if (typeof IntersectionObserver === 'undefined') {
         // Fallback for very old browsers (iOS < 12.2)
         if (words.length > 0) {
-          gsap.to(words, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 });
+          gsap.to(words, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 0.5 });
         } else {
-          gsap.to(el, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 });
+          gsap.to(el, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 0.5 });
         }
         return;
       }
 
       if (words.length > 0) {
-        words.forEach((word, i) => {
-          word.dataset.wordIndex = i.toString();
-          gsap.set(word, { opacity: 0, filter: 'blur(20px)', y: 20 });
+        words.forEach((word) => {
+          gsap.set(word, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 20 });
         });
 
         const observer = new IntersectionObserver((entries) => {
@@ -43,7 +52,7 @@ export function useAppearanceEffect(
 
               gsap.to(words, {
                 opacity: 1,
-                filter: 'blur(0px)',
+                filter: isMobile ? 'none' : 'blur(0px)',
                 y: 0,
                 duration: 1.5,
                 ease: 'power3.out',
@@ -51,11 +60,13 @@ export function useAppearanceEffect(
                 overwrite: 'auto',
               });
 
-              words.forEach((word, i) => {
-                setTimeout(() => {
-                  scrambleTextNodes(word, 1.2);
-                }, i * 40);
-              });
+              if (!isMobile) {
+                words.forEach((word, i) => {
+                  setTimeout(() => {
+                    scrambleTextNodes(word, 1.2);
+                  }, i * 40);
+                });
+              }
             }
           });
         }, { threshold: 0.15 });
@@ -64,7 +75,7 @@ export function useAppearanceEffect(
         return () => observer.disconnect();
 
       } else {
-        gsap.set(el, { opacity: 0, filter: 'blur(20px)', y: 30 });
+        gsap.set(el, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 30 });
 
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -72,13 +83,16 @@ export function useAppearanceEffect(
               observer.unobserve(el);
               gsap.to(el, {
                 opacity: 1,
-                filter: 'blur(0px)',
+                filter: isMobile ? 'none' : 'blur(0px)',
                 y: 0,
                 duration: 1.5,
                 ease: 'power3.out',
                 overwrite: 'auto',
               });
-              scrambleTextNodes(el, 1.5);
+              
+              if (!isMobile) {
+                scrambleTextNodes(el, 1.5);
+              }
             }
           });
         }, { threshold: 0.15 });
@@ -89,6 +103,7 @@ export function useAppearanceEffect(
     }, 100);
 
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, ...dependencies]);
+  // ref is stable (useRef never changes), spreading dependencies is intentional here
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, isMobile, ...dependencies]);
 }

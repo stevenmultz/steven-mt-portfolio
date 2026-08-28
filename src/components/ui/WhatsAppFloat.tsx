@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
@@ -10,7 +10,7 @@ export default function WhatsAppFloat() {
 
   useGSAP(() => {
     // Initial state (Blur & Hidden)
-    gsap.set(containerRef.current, { opacity: 0, filter: 'blur(16px)' });
+    gsap.set(containerRef.current, { opacity: 0, filter: 'blur(6px)' });
 
     const handleLandingComplete = () => {
       gsap.to(containerRef.current, {
@@ -22,7 +22,7 @@ export default function WhatsAppFloat() {
           // Fade out scrubbed with scroll when footer appears
           gsap.to(containerRef.current, {
             opacity: 0,
-            filter: 'blur(10px)',
+            filter: 'blur(6px)',
             ease: 'none',
             scrollTrigger: {
               trigger: '.footer-simple',
@@ -60,8 +60,6 @@ export default function WhatsAppFloat() {
             </svg>
           </a>
 
-
-
           <a
             href={CONTACT_INFO.whatsapp.url}
             target="_blank"
@@ -72,8 +70,9 @@ export default function WhatsAppFloat() {
             <span className="absolute right-[calc(100%+12px)] text-[10px] font-body font-normal whitespace-nowrap opacity-0 pointer-events-none translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
               Chat
             </span>
+            {/* Official WhatsApp logo SVG */}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" />
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.05-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.66 0-3.21-.46-4.54-1.25l-.32-.19-3 .79.81-2.93-.21-.33A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.29-5.77c-.23-.12-1.37-.68-1.58-.75-.21-.08-.37-.12-.52.12-.16.23-.61.75-.75.91-.14.15-.28.17-.51.06-.23-.12-.98-.36-1.87-1.15-.69-.62-1.16-1.38-1.3-1.61-.13-.23-.01-.36.1-.47.1-.1.23-.26.35-.39.12-.13.16-.23.23-.38.08-.15.04-.29-.02-.41-.06-.12-.52-1.25-.71-1.72-.19-.45-.38-.39-.52-.4h-.44c-.15 0-.41.06-.62.29s-.82.8-.82 1.95.84 2.26.96 2.41c.12.16 1.66 2.53 4.02 3.55.56.24 1 .39 1.34.5.56.18 1.07.15 1.48.09.45-.07 1.37-.56 1.56-1.1.19-.54.19-1.01.14-1.1-.06-.1-.22-.16-.46-.28z"/>
             </svg>
           </a>
         </div>
