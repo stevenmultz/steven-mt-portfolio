@@ -17,3 +17,13 @@
   transform-origin: center center;
   position: relative;
 }
+
+.brutalist-logo svg {
+  animation: rotateLogo 8s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes rotateLogo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
