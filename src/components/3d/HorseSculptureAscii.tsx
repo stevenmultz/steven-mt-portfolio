@@ -47,7 +47,7 @@ function HorseSculptureModel() {
         if (targetVelocity < -4) targetVelocity = -4;
       }
 
-      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.08;
+      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.04;
 
       const baseRotationSpeed = 0.2 * scrollDirection.current;
       const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;

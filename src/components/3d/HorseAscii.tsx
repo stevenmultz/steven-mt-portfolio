@@ -59,7 +59,7 @@ function HorseModel() {
           start: 'top top',
           endTrigger: '#works',
           end: 'top top',
-          scrub: 1.5,
+          scrub: 2.5,
         },
       });
 
@@ -73,7 +73,7 @@ function HorseModel() {
           start: 'bottom bottom',
           endTrigger: document.body,
           end: 'bottom bottom',
-          scrub: 1.5,
+          scrub: 2.5,
         },
       });
 
@@ -90,7 +90,7 @@ function HorseModel() {
           start: 'top top',
           endTrigger: '#works',
           end: 'top top',
-          scrub: 1.5,
+          scrub: 2.5,
         },
       });
 
@@ -104,7 +104,7 @@ function HorseModel() {
           start: 'bottom bottom',
           endTrigger: document.body,
           end: 'bottom bottom',
-          scrub: 1.5,
+          scrub: 2.5,
         },
       });
 
