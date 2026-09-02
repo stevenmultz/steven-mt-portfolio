@@ -2,7 +2,7 @@
 
 import '@/lib/polyfills';
 import { useRef, useEffect, useState } from 'react';
-import { useThree, Canvas } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { useGLTF, AsciiRenderer, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
 import { gsap } from '@/lib/gsap';
@@ -14,7 +14,6 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 function HorseModel() {
   const { scene, animations } = useGLTF('/source/horse.glb');
   const group = useRef<THREE.Group>(null);
-  const { invalidate } = useThree();
 
   const { actions } = useAnimations(animations, group);
 
@@ -61,7 +60,6 @@ function HorseModel() {
           endTrigger: '#works',
           end: 'top top',
           scrub: 1.5,
-          onUpdate: () => invalidate(),
         },
       });
 
@@ -76,7 +74,6 @@ function HorseModel() {
           endTrigger: document.body,
           end: 'bottom bottom',
           scrub: 1.5,
-          onUpdate: () => invalidate(),
         },
       });
 
@@ -94,7 +91,6 @@ function HorseModel() {
           endTrigger: '#works',
           end: 'top top',
           scrub: 1.5,
-          onUpdate: () => invalidate(),
         },
       });
 
@@ -109,7 +105,6 @@ function HorseModel() {
           endTrigger: document.body,
           end: 'bottom bottom',
           scrub: 1.5,
-          onUpdate: () => invalidate(),
         },
       });
 
@@ -159,7 +154,7 @@ export default function HorseAsciiBackground() {
         overflow: 'hidden',
       }}
     >
-      <Canvas frameloop="demand" camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
+      <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 10]} intensity={3} />
         <HorseModel />
