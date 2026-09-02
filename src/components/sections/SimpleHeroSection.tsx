@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { COLORS } from '@/constants/colors';
+
 import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function SimpleHeroSection() {
@@ -95,17 +95,8 @@ export default function SimpleHeroSection() {
           </h1>
 
           {/* Subtitle */}
-          <div className="absolute top-full mt-6 flex flex-col text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-            <span className="opacity-60 text-[10px] md:text-xs">MADE BY</span>
-            <a
-              href="https://www.linkedin.com/in/steven-mulya-tjendratama"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-link-hover hover:opacity-100 transition-opacity duration-300"
-              style={{ color: COLORS.ASCII_BRIGHT }}
-            >
-              STEVEN MULYA
-            </a>
+          <div className="absolute top-full mt-6 flex flex-col text-center opacity-60 text-[10px] md:text-xs font-heading uppercase tracking-[0.3em]">
+            INDEPENDENT DIGITAL STUDIO
           </div>
         </div>
 
