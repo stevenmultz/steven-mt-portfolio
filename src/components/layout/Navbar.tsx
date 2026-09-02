@@ -166,8 +166,8 @@ export default function Navbar() {
           {/* INFO 2 (Desktop only) */}
           <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
             <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
+              <span>Jakarta,</span>
               <span>Indonesia</span>
-              <span>Malaysia</span>
             </div>
           </div>
 

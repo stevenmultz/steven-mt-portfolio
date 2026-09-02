@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
@@ -74,9 +74,14 @@ export default function SimpleHeroSection() {
         {/* MULATAMA text (8 cols centered) */}
         <div
           ref={textRef}
-          className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-center w-full"
+          className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-center w-full relative"
           style={{ containerType: 'inline-size' }}
         >
+          {/* Top Label */}
+          <div className="absolute bottom-full mb-6 flex flex-col text-center opacity-60 text-[10px] md:text-xs font-heading uppercase tracking-[0.3em]">
+            EST. 2025
+          </div>
+
           <h1
             className="transform-gpu text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
             style={{
@@ -90,7 +95,7 @@ export default function SimpleHeroSection() {
           </h1>
 
           {/* Subtitle */}
-          <div className="flex flex-col mt-6 text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
+          <div className="absolute top-full mt-6 flex flex-col text-center opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
             <span className="opacity-60 text-[10px] md:text-xs">MADE BY</span>
             <a
               href="https://www.linkedin.com/in/steven-mulya-tjendratama"
