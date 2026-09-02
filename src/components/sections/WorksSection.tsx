@@ -346,7 +346,7 @@ export default function WorksSection() {
                 {/* ROW 2: Category & Country */}
                 <div className="col-span-12 md:col-span-5 flex items-center gap-[0.4em] card-anim-element">
                   <span className="sticky-country flex items-center gap-[0.4em]">
-                    {work.category} <span className="opacity-50">�</span> {work.country}
+                    {work.category} <span className="opacity-50">-</span> {work.country}
                   </span>
                 </div>
 
