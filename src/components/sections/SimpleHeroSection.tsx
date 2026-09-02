@@ -96,7 +96,8 @@ export default function SimpleHeroSection() {
 
           {/* Subtitle */}
           <div className="absolute top-full mt-6 flex flex-col text-center opacity-60 text-[10px] md:text-xs font-heading uppercase tracking-[0.3em]">
-            INDEPENDENT DIGITAL STUDIO
+            <span>INDEPENDENT</span>
+            <span>DIGITAL STUDIO</span>
           </div>
         </div>
 
