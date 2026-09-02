@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '../ui/SplitWords';
 import SectionLabel from '@/components/ui/SectionLabel';
-import { COLORS } from '@/constants/colors';
+
 
 const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
 
@@ -65,7 +65,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-white text-left w-full max-w-none text-body-main leading-relaxed mb-0"
               >
                 <SplitWords>
-                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mulatama is an independent web development studio running the full <span className="italic font-medium" style={{ color: COLORS.ASCII_BRIGHT }}>software development life cycle</span>, from planning and analytics to development and deployment. We build portfolio sites, company profiles, and e-commerce stores, and when a project needs it, we work with trusted UI/UX designers, copywriters, and market researchers to get it right.
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mulatama is an independent web development studio, building portfolio, company, and e-commerce websites from planning to deployment. We bring in trusted UI/UX designers, copywriters, and researchers when needed.
                 </SplitWords>
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-white text-right md:text-right w-full max-w-none text-body-main leading-relaxed mb-0"
               >
                 <SplitWords>
-                  We build websites that are visually strong, comfortable to use, and genuinely useful. Each one comes with analytics and basic SEO built in, so you can measure, monitor, and understand how your customers actually behave, whether it&apos;s a personal portfolio or a full online store.
+                  Every site we build is visually strong, easy to use, and genuinely useful. Each one comes with analytics and basic SEO built in, so you always know how your customers find and use your site.
                 </SplitWords>
               </p>
             </div>

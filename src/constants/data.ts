@@ -55,11 +55,11 @@ export const CONTACT_INFO: ContactInfo = {
 // Services
 // ---------------------------------------------------------------------------
 export const SERVICES_DATA: ServiceItem[] = [
-  { id: '001', title: 'Web Design & Development', subtitle: 'Portfolio, company profile, or blog sites, built on WordPress, Wix, or custom code.' },
-  { id: '002', title: 'E-commerce Development', subtitle: 'Online stores built on WooCommerce, Shopify, or custom solutions.' },
-  { id: '003', title: 'Backend & CMS Development', subtitle: 'Custom admin panels and databases for full content control.' },
-  { id: '004', title: 'SEO Audit', subtitle: 'Better Google ranking, site speed, and analytics insights.' },
-  { id: '005', title: 'Integration Services', subtitle: 'Payment systems, CRM, and third-party tools, connected.' },
+  { id: '001', title: 'Website Design & Development', subtitle: 'Portfolio, company profile, or blog sites, designed to look sharp and built on WordPress, Wix, or custom code, whichever fits your project best.' },
+  { id: '002', title: 'E-commerce Development', subtitle: 'Online stores built to convert, on WooCommerce, Shopify, or a custom solution built around how you actually sell and manage orders.' },
+  { id: '003', title: 'Maintenance & Support', subtitle: 'Ongoing updates, security patches, and technical support after launch, so your site keeps running smoothly without extra effort on your end.' },
+  { id: '004', title: 'Analytics & SEO', subtitle: 'Analytics setup, SEO basics, and site speed audits, so you know exactly how visitors find, use, and move through your site.' },
+  { id: '005', title: 'Integrations', subtitle: 'Payment gateways, contact forms, CRM, WhatsApp Business, and other third-party tools, connected and working smoothly with your site.' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -81,7 +81,7 @@ export const WORKS_DATA: WorkItem[] = [
       { key: 'Managed by', value: 'Mulatama' },
       { key: 'Tech Stack', value: 'Next.js' },
     ],
-    description: 'Portfolio site with a custom admin panel. Client manages layouts freely — not just fills in data.',
+    description: 'A portfolio site with a custom admin panel, built so the client can rearrange layouts freely, not just fill in fields.',
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
   },
@@ -100,7 +100,7 @@ export const WORKS_DATA: WorkItem[] = [
       { key: 'Managed by', value: 'Davinc Studio' },
       { key: 'Tech Stack', value: 'WordPress, WooCommerce' },
     ],
-    description: 'WordPress hand-built to match the Figma design. WooCommerce fully intact, inquiries now coming from overseas.',
+    description: 'A WordPress and WooCommerce site hand-built to match the client\'s design. Inquiries are now coming in from overseas.',
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
   },
@@ -119,7 +119,7 @@ export const WORKS_DATA: WorkItem[] = [
       { key: 'Managed by', value: 'Mulatama' },
       { key: 'Tech Stack', value: 'Laravel, PHP' },
     ],
-    description: 'Semi-e-commerce built around how the client sells. Flexible pricing, WhatsApp checkout, full admin for orders.',
+    description: 'A semi-e-commerce build shaped around the client\'s sales flow, with flexible pricing, WhatsApp checkout, and full order management.',
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
   },
@@ -138,7 +138,7 @@ export const WORKS_DATA: WorkItem[] = [
       { key: 'Managed by', value: 'Davinc Studio' },
       { key: 'Tech Stack', value: 'Wix' },
     ],
-    description: 'Wix site built from an existing design under a tight deadline. Delivered on schedule, client happy with the final result.',
+    description: 'A Wix site built from an existing design under a tight deadline, delivered on time and ready to launch.',
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
   },
@@ -157,7 +157,7 @@ export const WORKS_DATA: WorkItem[] = [
       { key: 'Managed by', value: 'Efata Solutions' },
       { key: 'Tech Stack', value: 'Astro, JavaScript' },
     ],
-    description: 'Portfolio and blog site with a custom admin panel. Client updates everything independently, no outside help needed.',
+    description: 'A portfolio and blog site with a custom admin panel, built for the client to manage independently, no outside help needed.',
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
   },
