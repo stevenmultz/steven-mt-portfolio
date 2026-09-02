@@ -28,16 +28,20 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     }
     window.scrollTo(0, 0);
 
-    // Enable Lenis smooth scroll for all devices
+    // MOBILE PERFORMANCE FIX: Disable Lenis entirely on mobile to restore native scrolling
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (isMobile) return;
+
+    // Enable Lenis smooth scroll for desktop only
     const lenis = new Lenis({
-      duration: 1.8, // Increased duration for a slower, smoother stop
+      duration: 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.8,
-      syncTouch: true, // Syncs with mobile touch
-      touchMultiplier: 1, // Reduced from 2 to 1 to fix overly sensitive mobile scroll
+      syncTouch: false, // Disabled since we don't use it on mobile anymore
+      touchMultiplier: 1,
     });
 
     const rafCallback = (time: number) => lenis.raf(time * 1000);

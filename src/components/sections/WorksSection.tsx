@@ -119,6 +119,7 @@ export default function WorksSection() {
       const placeholder = card.querySelector('.mobile-video-placeholder');
 
       const playVideo = () => {
+        if (isMobile) return; // MOBILE PERFORMANCE FIX: Disable scroll autoplay
         const vid = bgImage as HTMLVideoElement;
         if (vid && typeof vid.play === 'function') {
           const playPromise = vid.play();
@@ -126,7 +127,7 @@ export default function WorksSection() {
             playPromise.then(() => {
               if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
             }).catch(() => {
-              // Autoplay blocked � silently ignore
+              // Autoplay blocked silently ignore
             });
           } else {
             if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 1 });
@@ -259,9 +260,15 @@ export default function WorksSection() {
               if ((e.target as HTMLElement).closest('a')) return;
               if (isMobile) {
                 const vid = e.currentTarget.querySelector('video');
+                const placeholder = e.currentTarget.querySelector('.mobile-video-placeholder');
                 if (vid) {
-                  if (vid.paused) vid.play();
-                  else vid.pause();
+                  if (vid.paused) {
+                    vid.play();
+                    if (placeholder) gsap.to(placeholder, { opacity: 0, duration: 0.5 });
+                  } else {
+                    vid.pause();
+                    if (placeholder) gsap.to(placeholder, { opacity: 0.1, duration: 0.5 });
+                  }
                 }
               } else {
                 window.open(work.link, '_blank');

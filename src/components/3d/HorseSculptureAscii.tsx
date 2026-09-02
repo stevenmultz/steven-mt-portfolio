@@ -90,6 +90,8 @@ function HorseSculptureModel() {
 }
 
 export default function HorseSculptureAscii() {
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+  
   return (
     <div
       className="horse-sculpture-container"
@@ -114,7 +116,7 @@ export default function HorseSculptureAscii() {
           fgColor={COLORS.ASCII_BRIGHT}
           bgColor="transparent"
           characters=" 01"
-          resolution={0.25}
+          resolution={isMobile ? 0.15 : 0.25}
           invert={false}
         />
       </Canvas>

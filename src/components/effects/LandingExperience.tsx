@@ -98,7 +98,7 @@ export default function LandingExperience() {
       className="fixed top-0 left-0 w-full h-full bg-[#050505] z-[9999] flex items-center justify-center cursor-none"
     >
       {/* Progress Bar */}
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-white/10 overflow-hidden">
+      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-white/10 overflow-hidden">
         <div
           ref={barRef}
           className="h-full bg-white w-full origin-left"
