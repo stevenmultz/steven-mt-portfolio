@@ -27,7 +27,7 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
     ease: 'power2.inOut', // Smoother easing
     onUpdate: () => {
       frameCount++;
-      const shouldUpdateRandom = frameCount % 3 === 0; // Update random letters every 3 frames
+      const shouldUpdateRandom = frameCount % 2 === 0; // Update random letters every 2 frames
 
       textNodes.forEach((t) => {
         let result = '';

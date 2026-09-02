@@ -42,7 +42,7 @@ export default function WorksSection() {
         });
         if (!isMobile) {
           quickLinks.forEach((el, i) => {
-            gsap.delayedCall(i * 0.1, () => scrambleTextNodes(el, 1.2));
+            gsap.delayedCall(i * 0.1, () => scrambleTextNodes(el, 0.7));
           });
         }
       },

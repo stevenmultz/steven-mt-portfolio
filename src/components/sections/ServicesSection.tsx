@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
@@ -37,7 +37,7 @@ export default function ServicesSection() {
           });
 
           items.forEach((item, i) => {
-            gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 1.2));
+            gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 0.7));
           });
         },
       });

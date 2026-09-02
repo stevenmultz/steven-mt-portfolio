@@ -54,7 +54,7 @@ export function useAppearanceEffect(
                 opacity: 1,
                 filter: isMobile ? 'none' : 'blur(0px)',
                 y: 0,
-                duration: 1.5,
+                duration: 0.9,
                 ease: 'power3.out',
                 stagger: 0.04,
                 overwrite: 'auto',
@@ -63,7 +63,7 @@ export function useAppearanceEffect(
               if (!isMobile) {
                 words.forEach((word, i) => {
                   setTimeout(() => {
-                    scrambleTextNodes(word, 1.2);
+                    scrambleTextNodes(word, 0.7);
                   }, i * 40);
                 });
               }
@@ -91,7 +91,7 @@ export function useAppearanceEffect(
               });
               
               if (!isMobile) {
-                scrambleTextNodes(el, 1.5);
+                scrambleTextNodes(el, 0.9);
               }
             }
           });
