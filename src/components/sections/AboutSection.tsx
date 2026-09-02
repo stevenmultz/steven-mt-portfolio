@@ -65,7 +65,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-white text-left w-full max-w-none text-body-main leading-relaxed mb-0"
               >
                 <SplitWords>
-                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mulatama is an independent studio designing and developing websites for businesses and individuals, accompanying you from day one in your digital journey, from first idea to finished product.
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mulatama is an independent web development studio running the full <span className="italic font-medium" style={{ color: COLORS.ASCII_BRIGHT }}>software development life cycle</span>, from planning and analytics to development and deployment. We build portfolio sites, company profiles, and e-commerce stores, and when a project needs it, we work with trusted UI/UX designers, copywriters, and market researchers to get it right.
                 </SplitWords>
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-white text-right md:text-right w-full max-w-none text-body-main leading-relaxed mb-0"
               >
                 <SplitWords>
-                  We handle the full <span className="italic font-medium" style={{ color: COLORS.ASCII_BRIGHT }}>&quot;Software Development Life Cycle&quot;</span>, from planning and design to development and deployment, delivering a website built around your specific needs.
+                  We build websites that are visually strong, comfortable to use, and genuinely useful. Each one comes with analytics and basic SEO built in, so you can measure, monitor, and understand how your customers actually behave, whether it&apos;s a personal portfolio or a full online store.
                 </SplitWords>
               </p>
             </div>
