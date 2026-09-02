@@ -12,25 +12,60 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
 
   if (textNodes.length === 0) return;
 
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*';
+  // Use only alphabets to prevent extreme width jumping (which causes layout jitter)
+  // Removed symbols (!@#$%) as requested.
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   const obj = { progress: 0 };
+  
+  // Throttle random character generation to make it look smoother, not like a 60fps strobe light
+  let frameCount = 0;
+  const scrambleCache = new Map<Node, string>();
 
   gsap.to(obj, {
     progress: 1,
     duration: durationSeconds,
-    ease: 'power2.out',
+    ease: 'power2.inOut', // Smoother easing
     onUpdate: () => {
+      frameCount++;
+      const shouldUpdateRandom = frameCount % 3 === 0; // Update random letters every 3 frames
+
       textNodes.forEach((t) => {
         let result = '';
-        for (let i = 0; i < t.original.length; i++) {
-          if (t.original[i] === ' ' || t.original[i] === '\n') {
-            result += t.original[i];
+        const original = t.original;
+        let currentRandom = scrambleCache.get(t.node) || '';
+
+        // Generate new random string cache every few frames
+        if (shouldUpdateRandom || currentRandom.length === 0) {
+          let newRandom = '';
+          for (let i = 0; i < original.length; i++) {
+            newRandom += chars[Math.floor(Math.random() * chars.length)];
+          }
+          currentRandom = newRandom;
+          scrambleCache.set(t.node, currentRandom);
+        }
+
+        const revealCount = Math.floor(obj.progress * original.length);
+
+        for (let i = 0; i < original.length; i++) {
+          if (original[i] === ' ' || original[i] === '\n') {
+            result += original[i];
             continue;
           }
-          if (obj.progress > (i / t.original.length)) {
-            result += t.original[i];
+
+          if (i < revealCount) {
+            // Already revealed
+            result += original[i];
+          } else if (i < revealCount + 4) {
+            // Scrambling window (only scramble the next few characters for neatness)
+            result += currentRandom[i];
           } else {
-            result += chars[Math.floor(Math.random() * chars.length)];
+            // Far ahead characters stay as original but hidden? 
+            // Or just keep them as original. If we want it neat, 
+            // showing original looks like a smooth reveal + tip scramble.
+            // But usually scramble text scrambles the whole word.
+            // Let's scramble the whole remaining word, but since we removed symbols 
+            // and throttled the updates, it will look much neater.
+            result += currentRandom[i];
           }
         }
         t.node.nodeValue = result;
@@ -40,6 +75,7 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
       textNodes.forEach((t) => {
         t.node.nodeValue = t.original;
       });
+      scrambleCache.clear();
     },
   });
 }
