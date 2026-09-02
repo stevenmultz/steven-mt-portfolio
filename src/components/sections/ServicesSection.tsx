@@ -30,7 +30,7 @@ export default function ServicesSection() {
             opacity: 1,
             filter: 'blur(0px)',
             y: 0,
-            duration: 1.5,
+            duration: 0.8,
             stagger: 0.15,
             ease: 'power3.out',
             overwrite: 'auto',

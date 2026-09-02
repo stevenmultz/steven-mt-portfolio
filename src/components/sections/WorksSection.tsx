@@ -38,7 +38,7 @@ export default function WorksSection() {
       once: true,
       onEnter: () => {
         gsap.to(quickLinks, {
-          opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 1.5, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
+          opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', overwrite: 'auto',
         });
         if (!isMobile) {
           quickLinks.forEach((el, i) => {

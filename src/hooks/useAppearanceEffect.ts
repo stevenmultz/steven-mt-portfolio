@@ -85,7 +85,7 @@ export function useAppearanceEffect(
                 opacity: 1,
                 filter: isMobile ? 'none' : 'blur(0px)',
                 y: 0,
-                duration: 1.5,
+                duration: 0.9,
                 ease: 'power3.out',
                 overwrite: 'auto',
               });
