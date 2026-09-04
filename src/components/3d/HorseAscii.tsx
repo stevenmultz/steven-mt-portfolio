@@ -65,7 +65,7 @@ function HorseModel() {
 
       tl1.to(group.current!.position, { y: -1.5, z: 0, x: 0, ease: 'power2.inOut' }, 0)
          .to(group.current!.rotation, { x: 0.2, y: Math.PI - 0.4, z: 0, ease: 'power1.inOut' }, 0)
-         .to(group.current!.scale, { x: 2.0, y: 2.0, z: 2.0, ease: 'power1.inOut' }, 0);
+         .to(group.current!.scale, { x: 1.5, y: 1.5, z: 1.5, ease: 'power1.inOut' }, 0);
 
       const tl2 = gsap.timeline({
         scrollTrigger: {
@@ -79,7 +79,7 @@ function HorseModel() {
 
       tl2.to(group.current!.rotation, { x: -0.2, y: Math.PI / 2, z: -0.1, ease: 'power1.inOut' }, 0)
          .to(group.current!.position, { x: -0.2, y: 0, ease: 'power1.inOut' }, 0)
-         .to(group.current!.scale, { x: 2.0, y: 2.0, z: 2.0, ease: 'power1.inOut' }, 0);
+         .to(group.current!.scale, { x: 1.5, y: 1.5, z: 1.5, ease: 'power1.inOut' }, 0);
     });
 
     mm.add('(min-width: 769px)', () => {
@@ -96,7 +96,7 @@ function HorseModel() {
 
       tl1.to(group.current!.position, { y: -1.5, z: 0, x: 0.8, ease: 'power2.inOut' }, 0)
          .to(group.current!.rotation, { x: 0.2, y: Math.PI - 0.4, z: 0, ease: 'power1.inOut' }, 0)
-         .to(group.current!.scale, { x: 2.2, y: 2.2, z: 2.2, ease: 'power1.inOut' }, 0);
+         .to(group.current!.scale, { x: 1.7, y: 1.7, z: 1.7, ease: 'power1.inOut' }, 0);
 
       const tl2 = gsap.timeline({
         scrollTrigger: {
@@ -110,27 +110,34 @@ function HorseModel() {
 
       tl2.to(group.current!.rotation, { x: -0.2, y: Math.PI / 2, z: -0.1, ease: 'power1.inOut' }, 0)
          .to(group.current!.position, { x: -0.5, y: 0, ease: 'power1.inOut' }, 0)
-         .to(group.current!.scale, { x: 2.5, y: 2.5, z: 2.5, ease: 'power1.inOut' }, 0);
+         .to(group.current!.scale, { x: 1.8, y: 1.8, z: 1.8, ease: 'power1.inOut' }, 0);
     });
 
     return () => mm.revert();
   }, { dependencies: [elementsReady] });
 
   useEffect(() => {
+    const materials: THREE.Material[] = [];
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.material = new THREE.MeshStandardMaterial({
+        const mat = new THREE.MeshStandardMaterial({
           color: 0xffffff,
           roughness: 0.1,
           metalness: 0.9,
         });
+        mesh.material = mat;
+        materials.push(mat);
       }
     });
+
+    return () => {
+      materials.forEach(mat => mat.dispose());
+    };
   }, [scene]);
 
   return (
-    <group ref={group} position={[0, 0.5, 2.5]} rotation={[-0.3, Math.PI / 4, 0.1]} scale={3.0}>
+    <group ref={group} position={[0, 0.5, 2.5]} rotation={[-0.3, Math.PI / 4, 0.1]} scale={2.2}>
       <Center>
         <primitive object={scene} />
       </Center>
@@ -155,13 +162,13 @@ export default function HorseAsciiBackground() {
       }}
     >
       <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
-        <ambientLight intensity={1} />
-        <directionalLight position={[10, 10, 10]} intensity={3} />
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[10, 10, 10]} intensity={5} />
         <HorseModel />
         <AsciiRenderer
           fgColor={COLORS.ASCII_DARK}
           bgColor="transparent"
-          characters=" 01"
+          characters=" 01111"
           resolution={isMobile ? 0.15 : 0.25}
           invert={false}
         />

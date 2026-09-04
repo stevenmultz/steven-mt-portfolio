@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @font-face {
   font-family: 'KK Topo';
-  src: url('/KK-Topo-Regular.otf') format('opentype');
+  src: url('/KK-Topo-Regular.woff2') format('woff2'),
+       url('/KK-Topo-Regular.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -96,8 +97,6 @@
 }
 
 @layer base {
-  /* Removed empty :root from layer base */
-
   /* Global Reset — di dalam @layer base agar tidak override @layer components */
   * {
     box-sizing: border-box;
@@ -175,10 +174,6 @@ html {
   width: 100%;
 }
 
-@keyframes waveScale {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-}
 
 body {
   font-family: var(--font-body);
@@ -309,8 +304,6 @@ a {
 }
 
 
-/* Removed manual mobile media queries for typography since fluid clamp is used globally */
-
 /* Hide scrollbar for Chrome, Safari and Opera */
 ::-webkit-scrollbar {
   display: none;
@@ -336,7 +329,6 @@ section {
   p, li {
     word-break: break-word;
     overflow-wrap: break-word;
-    word-wrap: break-word;
     -webkit-hyphens: auto;
     hyphens: auto;
   }

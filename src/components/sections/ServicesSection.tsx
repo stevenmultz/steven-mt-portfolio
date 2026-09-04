@@ -6,9 +6,12 @@ import { useGSAP } from '@gsap/react';
 import { scrambleTextNodes } from '@/lib/scrambleText';
 import { SERVICES_DATA } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
+import { useIsMobile } from '@/hooks/useIsMobile';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -18,8 +21,9 @@ export default function ServicesSection() {
     grids.forEach((grid) => {
       const items = grid.querySelectorAll('.service-item');
 
-      // Reduced blur: 8px (down from 20px) � same visual effect, ~85% lighter GPU cost.
-      gsap.set(items, { opacity: 0, filter: 'blur(8px)', y: 20 });
+      // MOBILE PERFORMANCE FIX: skip blur di mobile — filter:blur() adalah operasi GPU mahal.
+      // Semua section lain sudah skip blur di mobile, Services konsisten.
+      gsap.set(items, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 20 });
 
       ScrollTrigger.create({
         trigger: grid,
@@ -28,21 +32,24 @@ export default function ServicesSection() {
         onEnter: () => {
           gsap.to(items, {
             opacity: 1,
-            filter: 'blur(0px)',
+            filter: isMobile ? 'none' : 'blur(0px)',
             y: 0,
             duration: 0.8,
             stagger: 0.15,
             ease: 'power3.out',
             overwrite: 'auto',
+            clearProps: 'filter,transform',
           });
 
-          items.forEach((item, i) => {
-            gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 0.7));
-          });
+          if (!isMobile) {
+            items.forEach((item, i) => {
+              gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 0.7));
+            });
+          }
         },
       });
     });
-  }, { scope: containerRef });
+  }, { scope: containerRef, dependencies: [isMobile] });
 
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">

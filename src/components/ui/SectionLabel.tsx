@@ -1,5 +1,3 @@
-'use client';
-
 interface SectionLabelProps {
   /** Section code, e.g. "MT001" */
   code: string;

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -16,10 +16,12 @@ export default function SimpleHeroSection() {
     // Use centralized constant instead of hardcoded 768
     const isMobile = window.innerWidth <= BREAKPOINTS.MOBILE_CSS;
 
-    // Reduced blur: 10px (down from 24px) � still visible but ~80% lighter on GPU.
+    // Reduced blur: 10px (down from 24px)  still visible but ~80% lighter on GPU.
     // filter:blur() forces repaint per frame; large values are expensive.
     gsap.set(textRef.current, { opacity: 0, filter: isMobile ? 'blur(0px)' : 'blur(10px)', scale: 1.02 });
     gsap.set(arrowRef.current, { opacity: 0, y: -20 });
+
+    let arrowTween: gsap.core.Tween;
 
     const playEntrance = () => {
       gsap.to(textRef.current, {
@@ -35,7 +37,7 @@ export default function SimpleHeroSection() {
         opacity: 1, y: 0, duration: 1.5, ease: 'power3.out', delay: 1, overwrite: 'auto',
       });
 
-      gsap.fromTo(
+      arrowTween = gsap.fromTo(
         arrowFillRef.current,
         { y: -15 },
         { y: 40, duration: 1.5, ease: 'power2.inOut', repeat: -1 }
@@ -47,12 +49,19 @@ export default function SimpleHeroSection() {
     // Arrow fade out on scroll
     ScrollTrigger.create({
       start: '10px top',
-      onEnter: () => gsap.to(arrowRef.current, { opacity: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' }),
-      onLeaveBack: () => gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' }),
+      onEnter: () => {
+        gsap.to(arrowRef.current, { opacity: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+        if (arrowTween) arrowTween.pause();
+      },
+      onLeaveBack: () => {
+        gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' });
+        if (arrowTween) arrowTween.play();
+      },
     });
 
     return () => {
       window.removeEventListener('landing-animation-complete', playEntrance);
+      if (arrowTween) arrowTween.kill();
     };
   }, { scope: containerRef });
 
@@ -63,7 +72,6 @@ export default function SimpleHeroSection() {
       style={{
         position: 'relative',
         zIndex: 50,
-        perspective: '1000px',
       }}
     >
       <div className="container grid grid-cols-12 gap-4 items-center w-full max-w-[1440px] mx-auto px-[var(--layout-padding-x)]">
@@ -71,7 +79,7 @@ export default function SimpleHeroSection() {
         {/* Spacer left (2 cols) */}
         <div className="hidden md:block md:col-span-2 lg:col-span-2" />
 
-        {/* MULATAMA text (8 cols centered) */}
+        {/* MULAWORKS text (8 cols centered) */}
         <div
           ref={textRef}
           className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-center w-full relative"
@@ -91,7 +99,7 @@ export default function SimpleHeroSection() {
               lineHeight: 1,
             }}
           >
-            <span className="leading-none block">MULATAMA</span>
+            <span className="leading-none block">MULAWORKS</span>
           </h1>
 
           {/* Subtitle */}

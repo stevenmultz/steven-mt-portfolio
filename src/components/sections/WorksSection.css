@@ -28,10 +28,6 @@
   will-change: transform;
 }
 
-.sticky-card:first-child {
-  box-shadow: none;
-}
-
 .sticky-card:last-child {
   margin-bottom: 0;
 }
@@ -107,8 +103,6 @@
   font-size: var(--text-label);
   color: white;
   padding: 0.2rem 0;
-  border: none;
-  border-radius: 0;
   background-color: transparent;
   margin-right: 1rem;
   display: inline-flex;
@@ -149,12 +143,12 @@
 }
 
 /* --- Quick Links --- */
-.projects-quick-links:hover .project-quick-link {
-  opacity: 0.3 !important;
+div.projects-quick-links:hover a.project-quick-link {
+  opacity: 0.3;
 }
 
-.projects-quick-links .project-quick-link:hover {
-  opacity: 1 !important;
+div.projects-quick-links a.project-quick-link:hover {
+  opacity: 1;
 }
 
 .project-quick-link {

@@ -66,13 +66,20 @@
   background: rgba(255, 255, 255, 0.02);
   opacity: 0;
   z-index: 5;
-  animation: flicker 0.15s infinite;
+  animation: flicker 0.4s infinite;
 }
 
 @keyframes flicker {
   0% { opacity: 0.01; }
   50% { opacity: 0.04; }
   100% { opacity: 0.01; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanline,
+  .crt-flicker {
+    animation: none;
+  }
 }
 
 /*

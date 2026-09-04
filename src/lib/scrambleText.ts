@@ -23,11 +23,11 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
 
   gsap.to(obj, {
     progress: 1,
-    duration: durationSeconds,
-    ease: 'power2.inOut', // Smoother easing
+    duration: durationSeconds * 0.6, // Dipercepat 40% dari durasi asli
+    ease: 'power1.out', // Curve lebih natural (cepat di awal, sedikit pelan di akhir)
     onUpdate: () => {
       frameCount++;
-      const shouldUpdateRandom = frameCount % 2 === 0; // Update random letters every 2 frames
+      const shouldUpdateRandom = true; // Update setiap frame agar perubahannya lebih rapat dan smooth
 
       textNodes.forEach((t) => {
         let result = '';

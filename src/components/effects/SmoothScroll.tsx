@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { useIsMobile } from '@/hooks/useIsMobile';
 
 /**
  * Manages Lenis smooth scroll for desktop.
@@ -12,14 +11,11 @@ import { useIsMobile } from '@/hooks/useIsMobile';
  * MOBILE STRATEGY: Lenis is completely disabled on mobile.
  * Lenis intercepts touch events and moves scroll position via JS (rAF/scrollTo).
  * iOS Safari & Android Chrome detect address bar auto-hide ONLY from native
- * touch gesture velocity � not from JS-driven scroll position.
+ * touch gesture velocity  not from JS-driven scroll position.
  * With Lenis on mobile, the address bar never auto-hides and momentum scroll is lost.
- * Native iOS scroll already has momentum & rubber-band � Lenis adds no value there.
+ * Native iOS scroll already has momentum & rubber-band  Lenis adds no value there.
  *
- * Uses useIsMobile hook (centralized, debounced) instead of local resize listener.
- * When isMobile changes (e.g. device rotation), the effect re-runs:
- *   mobile ? desktop: creates Lenis
- *   desktop ? mobile: destroys Lenis
+ * Uses window.matchMedia to detect mobile and disable Lenis.
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -33,6 +29,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     if (isMobile) return;
 
     // Enable Lenis smooth scroll for desktop only
+    // Desktop-only Lenis config — mobile sudah return lebih awal di atas.
     const lenis = new Lenis({
       duration: 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -40,8 +37,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.8,
-      syncTouch: false, // Disabled since we don't use it on mobile anymore
-      touchMultiplier: 1,
     });
 
     const rafCallback = (time: number) => lenis.raf(time * 1000);

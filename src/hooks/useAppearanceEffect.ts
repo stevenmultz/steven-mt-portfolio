@@ -25,9 +25,12 @@ export function useAppearanceEffect(
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current;
+    
+    let observer: IntersectionObserver;
+    const scrambleTimers: ReturnType<typeof setTimeout>[] = [];
 
     // Small delay to let layout finish (especially font loading)
-    const timer = setTimeout(() => {
+    const initTimer = setTimeout(() => {
       const words = Array.from(el.querySelectorAll('.split-word')) as HTMLElement[];
 
       if (typeof IntersectionObserver === 'undefined') {
@@ -45,7 +48,7 @@ export function useAppearanceEffect(
           gsap.set(word, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 20 });
         });
 
-        const observer = new IntersectionObserver((entries) => {
+        observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               observer.unobserve(el);
@@ -58,13 +61,15 @@ export function useAppearanceEffect(
                 ease: 'power3.out',
                 stagger: 0.04,
                 overwrite: 'auto',
+                clearProps: 'filter,transform',
               });
 
               if (!isMobile) {
                 words.forEach((word, i) => {
-                  setTimeout(() => {
+                  const t = setTimeout(() => {
                     scrambleTextNodes(word, 0.7);
                   }, i * 40);
+                  scrambleTimers.push(t);
                 });
               }
             }
@@ -72,12 +77,11 @@ export function useAppearanceEffect(
         }, { threshold: 0.15 });
 
         observer.observe(el);
-        return () => observer.disconnect();
 
       } else {
         gsap.set(el, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 30 });
 
-        const observer = new IntersectionObserver((entries) => {
+        observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               observer.unobserve(el);
@@ -88,6 +92,7 @@ export function useAppearanceEffect(
                 duration: 0.9,
                 ease: 'power3.out',
                 overwrite: 'auto',
+                clearProps: 'filter,transform',
               });
               
               if (!isMobile) {
@@ -98,11 +103,14 @@ export function useAppearanceEffect(
         }, { threshold: 0.15 });
 
         observer.observe(el);
-        return () => observer.disconnect();
       }
     }, 100);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(initTimer);
+      scrambleTimers.forEach(t => clearTimeout(t));
+      if (observer) observer.disconnect();
+    };
   // ref is stable (useRef never changes), spreading dependencies is intentional here
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, isMobile, ...dependencies]);

@@ -14,6 +14,8 @@ import CRTOverlay from "@/components/effects/CRTOverlay";
 import GlobalCursor from "@/components/ui/GlobalCursor";
 import Script from "next/script";
 
+import { BASE_URL } from "@/constants/site";
+
 const lora = Lora({
   subsets: ['latin'],
   variable: '--font-lora',
@@ -21,20 +23,22 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "MULATAMA STUDIO",
-  description: "A space to create something. Portfolio of Steven Mulya (mulatama).",
-  metadataBase: new URL("https://stevenmulya.com"),
+  title: "MULAWORKS STUDIO",
+  description: "A space to create something. Portfolio of Steven Mulya (mulaworks).",
+  metadataBase: new URL(BASE_URL),
   openGraph: {
-    title: 'MULATAMA STUDIO',
-    description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
-    url: 'https://stevenmulya.com',
+    title: 'MULAWORKS STUDIO',
+    description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
+    url: BASE_URL,
     siteName: 'Steven Mulya Portfolio',
     type: 'website',
+    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'Mulaworks Studio' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MULATAMA STUDIO',
-    description: 'A space to create something. Portfolio of Steven Mulya (mulatama).',
+    title: 'MULAWORKS STUDIO',
+    description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
+    images: ['/og-image.webp'],
   }
 };
 
@@ -59,7 +63,7 @@ export default function RootLayout({
       <head>
         <Script id="init-script" strategy="beforeInteractive" dangerouslySetInnerHTML={{
           __html: `
-            if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+            if ('scrollRestoration' in window.history) {
               window.history.scrollRestoration = 'manual';
             }
             window.scrollTo(0, 0);
@@ -74,7 +78,7 @@ export default function RootLayout({
           <div className="layout-wrapper">
             <Navbar />
             <WhatsAppFloat />
-            <main className="main-content">
+            <main>
               {children}
             </main>
             <Footer />

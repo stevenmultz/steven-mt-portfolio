@@ -1,21 +1,9 @@
 .brutalist-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
   text-decoration: none;
   font-family: var(--font-heading);
   color: inherit;
-}
-
-.logo-symbol {
-  font-size: var(--text-heading-3);
-  color: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  transform-origin: center center;
-  position: relative;
 }
 
 .brutalist-logo svg {
@@ -26,4 +14,10 @@
 @keyframes rotateLogo {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutalist-logo svg {
+    animation: none;
+  }
 }

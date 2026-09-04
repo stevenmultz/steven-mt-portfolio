@@ -32,41 +32,49 @@ function HorseSculptureModel() {
   }, []);
 
   useFrame((state, delta) => {
-    if (group.current) {
-      const currentScrollY = scrollY.current;
-      const scrollDelta = currentScrollY - lastScrollY.current;
+    if (!group.current) return;
 
-      let targetVelocity = 0;
-      if (Math.abs(scrollDelta) > 0) {
-        if (scrollDelta > 0) scrollDirection.current = 1;
-        if (scrollDelta < 0) scrollDirection.current = -1;
+    const currentScrollY = scrollY.current;
+    const scrollDelta = currentScrollY - lastScrollY.current;
 
-        targetVelocity = scrollDelta * 0.15;
+    let targetVelocity = 0;
+    if (Math.abs(scrollDelta) > 0) {
+      if (scrollDelta > 0) scrollDirection.current = 1;
+      if (scrollDelta < 0) scrollDirection.current = -1;
 
-        if (targetVelocity > 4) targetVelocity = 4;
-        if (targetVelocity < -4) targetVelocity = -4;
-      }
-
-      currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.04;
-
-      const baseRotationSpeed = 0.2 * scrollDirection.current;
-      const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
-
-      group.current.rotation.y += delta * totalRotationSpeed;
-
-      lastScrollY.current = currentScrollY;
+      targetVelocity = scrollDelta * 0.15;
+      if (targetVelocity > 4) targetVelocity = 4;
+      if (targetVelocity < -4) targetVelocity = -4;
     }
+
+    currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.04;
+
+    // Idle optimization: skip rotation update jika velocity mendekati nol.
+    // Ambang 0.001 cukup kecil untuk tidak terdeteksi secara visual.
+    // Ini mencegah WebGL re-render setiap frame saat model diam.
+    const baseRotationSpeed = 0.2 * scrollDirection.current;
+    const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
+    if (Math.abs(totalRotationSpeed) < 0.001 && Math.abs(scrollDelta) === 0) {
+      lastScrollY.current = currentScrollY;
+      return;
+    }
+
+    group.current.rotation.y += delta * totalRotationSpeed;
+    lastScrollY.current = currentScrollY;
   });
 
   useEffect(() => {
+    const materials: THREE.Material[] = [];
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.material = new THREE.MeshStandardMaterial({
+        const mat = new THREE.MeshStandardMaterial({
           color: 0xffffff,
           roughness: 0.2,
           metalness: 0.8,
         });
+        mesh.material = mat;
+        materials.push(mat);
       }
     });
 
@@ -77,7 +85,10 @@ function HorseSculptureModel() {
       window.dispatchEvent(new Event('3d-model-loaded'));
     }, 150);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      materials.forEach(mat => mat.dispose());
+    };
   }, [scene]);
 
   return (
@@ -91,7 +102,12 @@ function HorseSculptureModel() {
 
 export default function HorseSculptureAscii() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
-  
+
+  // MOBILE PERFORMANCE FIX: Canvas WebGL (render loop + getImageData setiap frame)
+  // terlalu berat untuk HP. Di mobile, about section tidak menampilkan horse sculpture.
+  // Ini juga menghapus GLB 740KB dari download list di mobile.
+  if (isMobile) return null;
+
   return (
     <div
       className="horse-sculpture-container"
@@ -109,14 +125,14 @@ export default function HorseSculptureAscii() {
       }}
     >
       <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={1} gl={{ alpha: true }}>
-        <ambientLight intensity={1} />
-        <directionalLight position={[10, 10, 10]} intensity={3} />
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[10, 10, 10]} intensity={5} />
         <HorseSculptureModel />
         <AsciiRenderer
           fgColor={COLORS.ASCII_BRIGHT}
           bgColor="transparent"
-          characters=" 01"
-          resolution={isMobile ? 0.15 : 0.25}
+          characters=" 01111"
+          resolution={0.25}
           invert={false}
         />
       </Canvas>

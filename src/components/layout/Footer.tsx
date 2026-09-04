@@ -12,9 +12,9 @@ export default function Footer() {
         {/* CTA & Links */}
         <div className="flex flex-col items-start md:items-center text-left md:text-center gap-6 md:gap-8">
           <div className="text-[length:var(--text-heading-2)] text-[var(--color-text)] leading-tight tracking-tight">
-            Turn your Vision<br />
-            into Something<br />
-            the World Can See
+            Turn your vision<br />
+            into something<br />
+            the world can see.
           </div>
           <div className="footer-contact-links flex flex-row items-center justify-start md:justify-center gap-6 md:gap-8 text-label font-heading uppercase tracking-widest opacity-80 mt-2">
             <a href={`mailto:${CONTACT_INFO.email}`} className="contact-link btn-link-hover text-[var(--color-text)] transition-all duration-300">
@@ -30,7 +30,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full container flex justify-start md:justify-center">
           <div className="text-label opacity-40 font-heading uppercase tracking-widest" style={{ color: 'var(--color-text-light)' }}>
-            &copy; {new Date().getFullYear()} Mulatama. All rights reserved.
+            &copy; {new Date().getFullYear()} Mulaworks. All rights reserved.
           </div>
         </div>
 

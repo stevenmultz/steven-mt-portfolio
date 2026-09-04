@@ -12,7 +12,8 @@ export default function ScrollProgress() {
 
   useGSAP(() => {
     // Hide by default at home/top
-    gsap.set(containerRef.current, { opacity: 0 });
+    gsap.set(containerRef.current, { opacity: 0, y: 10 });
+    let isVisible = false;
 
     const trigger = ScrollTrigger.create({
       start: 0,
@@ -26,10 +27,15 @@ export default function ScrollProgress() {
           numberRef.current.innerText = Math.round(self.progress * 100).toString().padStart(3, '0');
         }
 
-        if (self.progress <= 0.01 || self.progress >= 0.99) {
-          gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
-        } else {
-          gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
+        const shouldBeVisible = self.progress > 0.01 && self.progress < 0.99;
+        
+        if (shouldBeVisible !== isVisible) {
+          isVisible = shouldBeVisible;
+          if (isVisible) {
+            gsap.to(containerRef.current, { opacity: 1, y: 0, duration: 0.3, overwrite: 'auto' });
+          } else {
+            gsap.to(containerRef.current, { opacity: 0, y: 10, duration: 0.3, overwrite: 'auto' });
+          }
         }
       },
     });
@@ -52,7 +58,7 @@ export default function ScrollProgress() {
       clearTimeout(resizeTimeout);
       resizeObserver.disconnect();
     };
-  });
+  }, { scope: containerRef, dependencies: [] });
 
   const handleSeek = (clientX: number) => {
     if (!containerRef.current || !progressRef.current) return;

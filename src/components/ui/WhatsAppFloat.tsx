@@ -1,6 +1,6 @@
-﻿'use client';
+'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { CONTACT_INFO } from '@/constants/data';
@@ -11,6 +11,8 @@ export default function WhatsAppFloat() {
   useGSAP(() => {
     // Initial state (Blur & Hidden)
     gsap.set(containerRef.current, { opacity: 0, filter: 'blur(6px)' });
+    
+    let stTween: gsap.core.Tween;
 
     const handleLandingComplete = () => {
       gsap.to(containerRef.current, {
@@ -20,7 +22,7 @@ export default function WhatsAppFloat() {
         ease: 'power3.out',
         onComplete: () => {
           // Fade out scrubbed with scroll when footer appears
-          gsap.to(containerRef.current, {
+          stTween = gsap.to(containerRef.current, {
             opacity: 0,
             filter: 'blur(6px)',
             ease: 'none',
@@ -40,6 +42,7 @@ export default function WhatsAppFloat() {
 
     return () => {
       window.removeEventListener('landing-animation-complete', handleLandingComplete);
+      if (stTween) stTween.kill();
     };
   }, { scope: containerRef });
 

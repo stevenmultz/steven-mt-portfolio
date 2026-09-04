@@ -40,13 +40,21 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const bottomNavRef = useRef<HTMLDivElement>(null);
 
+  const navTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    return () => {
+      navTimersRef.current.forEach(clearTimeout);
+    };
+  }, []);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
 
     setIsNavTransitioning(true);
 
-    setTimeout(() => {
+    const timer1 = setTimeout(() => {
       if (targetId === '#home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
@@ -56,10 +64,12 @@ export default function Navbar() {
         }
       }
 
-      setTimeout(() => {
+      const timer2 = setTimeout(() => {
         setIsNavTransitioning(false);
       }, 400);
+      navTimersRef.current.push(timer2);
     }, 400);
+    navTimersRef.current.push(timer1);
   };
 
   useGSAP(() => {
@@ -251,10 +261,10 @@ export default function Navbar() {
 
               {/* Mobile: icon-only horizontal row */}
               <div className="flex md:hidden flex-row items-center gap-5">
-                {SOCIAL_LINKS.map((social) => (
+                {SOCIAL_LINKS.filter(s => !s.comingSoon).map((social) => (
                   <a
                     key={social.name}
-                    href={social.comingSoon ? '#_' : social.url}
+                    href={social.comingSoon ? '#_' : (social.url || undefined)}
                     onClick={social.comingSoon ? (e) => e.preventDefault() : undefined}
                     target={social.comingSoon ? undefined : '_blank'}
                     rel={social.comingSoon ? undefined : 'noopener noreferrer'}
@@ -287,10 +297,10 @@ export default function Navbar() {
 
               {/* Desktop: text list with arrow */}
               <div className="hidden md:flex flex-col items-start menu-item-spacing">
-                {SOCIAL_LINKS.map((social) => (
+                {SOCIAL_LINKS.filter(s => !s.comingSoon).map((social) => (
                   <a
                     key={social.name}
-                    href={social.comingSoon ? '#_' : social.url}
+                    href={social.comingSoon ? '#_' : (social.url || undefined)}
                     onClick={social.comingSoon ? (e) => e.preventDefault() : undefined}
                     target={social.comingSoon ? undefined : '_blank'}
                     rel={social.comingSoon ? undefined : 'noopener noreferrer'}
