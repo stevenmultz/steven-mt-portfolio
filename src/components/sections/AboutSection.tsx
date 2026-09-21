@@ -52,8 +52,8 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based studio building websites for everyone, with a dedicated team handling every project{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">full-cycle</span>, from research to launch.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based studio crafting digital experiences{' '}
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">full-cycle</span>, from research and design to development and launch, for brands who want to be seen, not just online.
                 </SplitWords>
               </p>
             </div>
@@ -64,13 +64,13 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-5 lg:col-start-5 flex flex-col justify-start md:justify-end">
               <p
                 ref={textRef2}
-                className="font-normal tracking-tight text-ivory text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  Our work is built on three core values:{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">immersive</span> visuals that reflect the brand, reliable{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">performance</span> under real-world use, and{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">usability</span> that feels effortless.
+                  Every project we build rests on three things:{' '}
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">visuals</span> that feel like the brand,{' '}
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">performance</span> that holds up in the real world, and{' '}
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">usability</span> that never gets in the way.
                 </SplitWords>
               </p>
             </div>

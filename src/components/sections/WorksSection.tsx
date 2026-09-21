@@ -122,7 +122,7 @@ export default function WorksSection() {
           className="hide-on-mobile pointer-events-none" 
           style={{ position: 'fixed', zIndex: 999999, top: 0, left: 0, width: '100%', height: '100%' }}
         >
-          {[...Array(4)].map((_, ghostIndex) => (
+          {[...Array(7)].map((_, ghostIndex) => (
             <div
               key={ghostIndex}
               className="cursor-ghost"
@@ -130,8 +130,7 @@ export default function WorksSection() {
                 position: 'absolute',
                 top: 0,
                 left: 0,
-                // Main cursor = 1, Echo 1 = 0.4, Echo 2 = 0.25, Echo 3 = 0.1
-                opacity: hoveredLogo ? (ghostIndex === 0 ? 1 : Math.max(0.1, 0.55 - (ghostIndex * 0.15))) : 0,
+                opacity: hoveredLogo ? (ghostIndex === 0 ? 1 : Math.max(0.05, 0.7 - (ghostIndex * 0.1))) : 0,
                 transition: 'opacity 0.3s ease',
                 display: 'flex',
                 justifyContent: 'center',
@@ -151,8 +150,8 @@ export default function WorksSection() {
                     position: 'absolute',
                     top: '50%',
                     left: '50%',
-                    width: `${hoveredLogo.size || 60}px`,
-                    height: `${hoveredLogo.size || 60}px`,
+                    width: `${(hoveredLogo.size || 60) * 1.2}px`,
+                    height: `${(hoveredLogo.size || 60) * 1.2}px`,
                     objectFit: 'contain',
                     filter: hoveredLogo.invert
                       ? 'brightness(0) drop-shadow(0px 5px 10px rgba(247,245,240,0.5))'

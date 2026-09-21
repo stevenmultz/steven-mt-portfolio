@@ -1,7 +1,7 @@
 'use client';
 
 import '@/lib/polyfills';
-import { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center } from '@react-three/drei';
 import * as THREE from 'three';
@@ -69,10 +69,16 @@ function HorseSculptureModel() {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
-          const mat = mesh.material as THREE.MeshStandardMaterial;
-          mat.color = new THREE.Color(0xF7F5F0);
-          mat.roughness = 0.8;
-          mat.metalness = 0.1;
+          const updateMat = (m: THREE.MeshStandardMaterial) => {
+            if (m.color) m.color.setHex(0xF7F5F0);
+            m.roughness = 0.8;
+            m.metalness = 0.1;
+          };
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach(updateMat);
+          } else {
+            updateMat(mesh.material as THREE.MeshStandardMaterial);
+          }
         }
       }
     });
@@ -125,7 +131,9 @@ export default function HorseSculptureAscii() {
       <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
-        <HorseSculptureModel />
+        <React.Suspense fallback={null}>
+          <HorseSculptureModel />
+        </React.Suspense>
       </Canvas>
     </div>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import '@/lib/polyfills';
-import { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
@@ -26,18 +26,23 @@ function HorseModel() {
       }
     }
 
-    // scene.traverse((child) => {
-    //   if ((child as THREE.Mesh).isMesh) {
-    //     const mesh = child as THREE.Mesh;
-    //     if (mesh.material) {
-    //       // Mutate the original material to preserve SkinnedMesh properties
-    //       const mat = mesh.material as THREE.MeshStandardMaterial;
-    //       mat.color = new THREE.Color(0xF7F5F0);
-    //       mat.roughness = 0.8;
-    //       mat.metalness = 0.1;
-    //     }
-    //   }
-    // });
+    scene.traverse((child) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+        if (mesh.material) {
+          const updateMat = (m: THREE.MeshStandardMaterial) => {
+            if (m.color) m.color.setHex(0xF7F5F0);
+            m.roughness = 0.8;
+            m.metalness = 0.1;
+          };
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach(updateMat);
+          } else {
+            updateMat(mesh.material as THREE.MeshStandardMaterial);
+          }
+        }
+      }
+    });
 
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
@@ -87,7 +92,9 @@ export default function HorseHeroAscii() {
       <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
-        <HorseModel />
+        <React.Suspense fallback={null}>
+          <HorseModel />
+        </React.Suspense>
       </Canvas>
     </div>
   );
