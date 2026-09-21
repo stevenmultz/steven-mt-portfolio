@@ -22,7 +22,7 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: "MULA - WEBSITE DEVELOPER",
-  description: "A space to create something. Portfolio of Steven Mulya (mulaworks).",
+  description: "A space to create something. Portfolio of Steven Mulya (MULA).",
   metadataBase: new URL(BASE_URL),
   icons: [
     {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'MULA - WEBSITE DEVELOPER',
-    description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
+    description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
     url: BASE_URL,
     siteName: 'MULA - WEBSITE DEVELOPER',
     type: 'website',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'MULA - WEBSITE DEVELOPER',
-    description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
+    description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
     images: ['/og-image.webp'],
   }
 };
