@@ -179,7 +179,7 @@ export default function WorksSection() {
         <div className="hidden md:block">
           <div className="grid-12 w-full">
             <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
-              <div className={`hover-dim-container flex flex-wrap items-center gap-2 text-white text-body-main font-body uppercase`}>
+              <div className={`hover-dim-container flex flex-wrap items-center gap-2 text-ivory text-body-main font-body uppercase`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">
@@ -187,7 +187,7 @@ export default function WorksSection() {
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`btn-link-hover hover:text-white`}
+                        className={`btn-link-hover hover:text-ivory`}
                       >
                         {work.title}
                       </a>
@@ -285,7 +285,7 @@ export default function WorksSection() {
                   </h2>
                   {isMobile && (
                     <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-2 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white opacity-60">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
                         <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
                       </svg>
                     </a>
@@ -324,7 +324,7 @@ export default function WorksSection() {
                 <div className="col-span-6 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element mt-8 md:mt-0">
                   {work.credits && work.credits.slice(0, 2).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
-                      <span className={`${styles['sticky-credit-key']} text-white/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
+                      <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
                       <span className={`${styles['sticky-credit-value']} text-body-main`}>{credit.value}</span>
                     </div>
                   ))}
@@ -334,7 +334,7 @@ export default function WorksSection() {
                 <div className="col-span-6 md:col-span-2 md:col-start-11 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element mt-8 md:mt-0">
                   {work.credits && work.credits.slice(2, 4).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
-                      <span className={`${styles['sticky-credit-key']} text-white/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
+                      <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
                       <span className={`${styles['sticky-credit-value']} text-body-main`}>{credit.value}</span>
                     </div>
                   ))}

@@ -16,7 +16,7 @@ export default function ClientsSection() {
 
   return (
     <section ref={containerRef} id="clients" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
-      <div className="container section-rows text-white">
+      <div className="container section-rows text-ivory">
 
         {/* ROW 2: Logos Grid */}
         <div className="grid-12 w-full">

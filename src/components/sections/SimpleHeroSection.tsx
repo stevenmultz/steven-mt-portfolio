@@ -76,7 +76,7 @@ export default function SimpleHeroSection() {
         
       {/* Bottom Left: Studio Info */}
       <div 
-        className="hero-text-up absolute bottom-8 md:bottom-12 left-[5vw] text-left text-white text-label uppercase tracking-widest font-heading"
+        className="hero-text-up absolute bottom-8 md:bottom-12 left-[5vw] text-left text-ivory text-label uppercase tracking-widest font-heading"
       >
         FULL-CYCLE DIGITAL STUDIO
       </div>
@@ -85,14 +85,14 @@ export default function SimpleHeroSection() {
       <div 
         className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
       >
-        <div className="w-[1px] h-12 bg-white/20 relative overflow-hidden">
-          <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] rounded-full" />
+        <div className="w-[1px] h-12 bg-ivory/20 relative overflow-hidden">
+          <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-ivory shadow-[0_0_8px_rgba(247,245,240,0.8)] rounded-full" />
         </div>
       </div>
 
       {/* Bottom Right: Location / Signature */}
       <div 
-        className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-white text-label uppercase tracking-widest font-heading"
+        className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-ivory text-label uppercase tracking-widest font-heading"
       >
         BY STEVEN MULYA
       </div>

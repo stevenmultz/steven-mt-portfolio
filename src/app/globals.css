@@ -114,10 +114,10 @@
   --text-body-main: var(--text-scale-16);
   --text-label: var(--text-scale-12);
   --color-bg: #000000;
-  --color-text: #ffffff;
+  --color-text: #F7F5F0;
   --color-text-light: #a0a0a0;
   --color-border: #333333;
-  --color-ghost-1: #ffffff;
+  --color-ghost-1: #F7F5F0;
   --color-ghost-2: #888888;
   --color-ghost-3: #333333;
   --layout-padding-x: clamp(1rem, 5vw, 3rem);

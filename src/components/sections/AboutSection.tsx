@@ -36,7 +36,7 @@ export default function AboutSection() {
           <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
-            <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-white text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+            <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-ivory text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
               reading time &lt; 1 min
             </div>
         </div>
@@ -49,7 +49,7 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-1 lg:col-start-1">
               <p
                 ref={textRef1}
-                className="font-normal tracking-tight text-white text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
                   <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based studio building websites for everyone, with a dedicated team handling every project{' '}
@@ -64,7 +64,7 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-5 lg:col-start-5 flex flex-col justify-start md:justify-end">
               <p
                 ref={textRef2}
-                className="font-normal tracking-tight text-white text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-ivory text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
                   Our work is built on three core values:{' '}
@@ -91,15 +91,15 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-10 lg:col-span-10 md:col-start-2 lg:col-start-2 flex flex-col justify-center items-center">
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
-              <div className="font-serif text-white uppercase lining-nums font-normal leading-none flex flex-row flex-wrap md:flex-nowrap justify-center items-center gap-x-3 md:gap-x-6 gap-y-2 text-body-main md:text-heading-2 px-4 md:px-0">
+              <div className="font-serif text-ivory uppercase lining-nums font-normal leading-none flex flex-row flex-wrap md:flex-nowrap justify-center items-center gap-x-3 md:gap-x-6 gap-y-2 text-body-main md:text-heading-2 px-4 md:px-0">
                 <span className="text-center">we Listen</span>
                 <span className="opacity-30 text-[8px] md:hidden">●</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-white/80">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-ivory/80">
                   <path d="M12 6v12" /><path d="M17.196 9 6.804 15" /><path d="m6.804 9 10.392 6" />
                 </svg>
                 <span className="text-center">we Understand</span>
                 <span className="opacity-30 text-[8px] md:hidden">●</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-white/80">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-ivory/80">
                   <path d="M12 6v12" /><path d="M17.196 9 6.804 15" /><path d="m6.804 9 10.392 6" />
                 </svg>
                 <span className="text-center">we Build</span>
@@ -107,7 +107,7 @@ export default function AboutSection() {
               <div className="mt-8 md:mt-12 w-full flex justify-center text-center">
                 <a 
                   href="#contact" 
-                  className="btn-link-hover text-label uppercase tracking-widest font-heading opacity-100 text-white cursor-pointer pointer-events-auto"
+                  className="btn-link-hover text-label uppercase tracking-widest font-heading opacity-100 text-ivory cursor-pointer pointer-events-auto"
                 >
                   Start the conversation
                 </a>

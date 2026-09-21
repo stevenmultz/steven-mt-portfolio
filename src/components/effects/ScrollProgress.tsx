@@ -110,7 +110,7 @@ export default function ScrollProgress() {
         {/* Floating Measurement Number */}
         <div
           ref={numberRef}
-          className="font-heading tracking-widest text-white opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
+          className="font-heading tracking-widest text-ivory opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
           style={{
             left: 0,
             transform: 'translateX(-50%)',
@@ -121,12 +121,12 @@ export default function ScrollProgress() {
         </div>
 
         {/* Track Background Line */}
-        <div className="absolute left-0 bottom-1 w-full h-[1px] bg-white/10" />
+        <div className="absolute left-0 bottom-1 w-full h-[1px] bg-ivory/10" />
 
         {/* Progress Fill Line */}
         <div
           ref={progressRef}
-          className="absolute left-0 bottom-1 w-full h-[1px] bg-white origin-left"
+          className="absolute left-0 bottom-1 w-full h-[1px] bg-ivory origin-left"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
