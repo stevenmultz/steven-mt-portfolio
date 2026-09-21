@@ -299,14 +299,7 @@ export default function WorksSection() {
                   </span>
                 </div>
 
-                {/* ROW 3: Description */}
-                <div className="col-span-12 md:col-span-5 card-anim-element mt-4 md:mt-6">
-                  {work.description && (
-                    <p className={`${styles['sticky-desc']} max-w-[90%] md:max-w-[400px]`}>
-                      {work.description}
-                    </p>
-                  )}
-                </div>
+
 
                 {/* ROW 4: Tags */}
                 <div className="col-span-12 md:col-span-5 flex flex-wrap gap-2 card-anim-element mt-4">
@@ -325,7 +318,7 @@ export default function WorksSection() {
                   {work.credits && work.credits.slice(0, 2).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
                       <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main`}>{credit.value}</span>
+                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === 'MULA' ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
                     </div>
                   ))}
                 </div>
@@ -335,7 +328,7 @@ export default function WorksSection() {
                   {work.credits && work.credits.slice(2, 4).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
                       <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main`}>{credit.value}</span>
+                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === 'MULA' ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
                     </div>
                   ))}
                 </div>

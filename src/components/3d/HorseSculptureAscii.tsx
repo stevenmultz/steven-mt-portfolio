@@ -3,9 +3,9 @@
 import '@/lib/polyfills';
 import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, AsciiRenderer, Center } from '@react-three/drei';
+import { useGLTF, Center } from '@react-three/drei';
 import * as THREE from 'three';
-import { COLORS } from '@/constants/colors';
+
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
@@ -65,30 +65,27 @@ function HorseSculptureModel() {
   });
 
   useEffect(() => {
-    const materials: THREE.Material[] = [];
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        const mat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.2,
-          metalness: 0.8,
-        });
-        mesh.material = mat;
-        materials.push(mat);
+        if (mesh.material) {
+          const mat = mesh.material as THREE.MeshStandardMaterial;
+          mat.color = new THREE.Color(0xF7F5F0);
+          mat.roughness = 0.8;
+          mat.metalness = 0.1;
+        }
       }
     });
 
     // Delay dispatch to ensure the canvas has actually rendered a frame.
     // Previously dispatched immediately on material setup, before the canvas had
-    // rendered � causing LandingExperience to close the loading screen too early.
+    // rendered - causing LandingExperience to close the loading screen too early.
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
     }, 150);
 
     return () => {
       clearTimeout(timer);
-      materials.forEach(mat => mat.dispose());
     };
   }, [scene]);
 
@@ -125,18 +122,10 @@ export default function HorseSculptureAscii() {
         overflow: 'hidden',
       }}
     >
-      <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={1} gl={{ alpha: true }}>
+      <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <HorseSculptureModel />
-        <AsciiRenderer
-          fgColor="#F7F5F0"
-          bgColor="transparent"
-          characters=" 01111"
-          resolution={0.25}
-          invert={false}
-          color={false}
-        />
       </Canvas>
     </div>
   );

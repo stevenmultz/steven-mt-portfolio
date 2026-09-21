@@ -3,7 +3,7 @@
 import '@/lib/polyfills';
 import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, useAnimations, AsciiRenderer, Center } from '@react-three/drei';
+import { useGLTF, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
@@ -26,19 +26,18 @@ function HorseModel() {
       }
     }
 
-    const materials: THREE.Material[] = [];
-    scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh;
-        const mat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.1,
-          metalness: 0.9,
-        });
-        mesh.material = mat;
-        materials.push(mat);
-      }
-    });
+    // scene.traverse((child) => {
+    //   if ((child as THREE.Mesh).isMesh) {
+    //     const mesh = child as THREE.Mesh;
+    //     if (mesh.material) {
+    //       // Mutate the original material to preserve SkinnedMesh properties
+    //       const mat = mesh.material as THREE.MeshStandardMaterial;
+    //       mat.color = new THREE.Color(0xF7F5F0);
+    //       mat.roughness = 0.8;
+    //       mat.metalness = 0.1;
+    //     }
+    //   }
+    // });
 
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
@@ -46,7 +45,6 @@ function HorseModel() {
 
     return () => {
       clearTimeout(timer);
-      materials.forEach(mat => mat.dispose());
     };
   }, [actions, scene]);
 
@@ -86,18 +84,10 @@ export default function HorseHeroAscii() {
         zIndex: 0
       }}
     >
-      <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={1} gl={{ alpha: true }}>
+      <Canvas camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <HorseModel />
-        <AsciiRenderer
-          fgColor="#F7F5F0"
-          bgColor="transparent"
-          characters=" 01111"
-          resolution={0.25}
-          invert={false}
-          color={false}
-        />
       </Canvas>
     </div>
   );
