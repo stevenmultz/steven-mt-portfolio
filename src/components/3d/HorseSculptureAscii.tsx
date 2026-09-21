@@ -108,11 +108,6 @@ function HorseSculptureModel() {
 export default function HorseSculptureAscii() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
-  // MOBILE PERFORMANCE FIX: Canvas WebGL (render loop + getImageData setiap frame)
-  // terlalu berat untuk HP. Di mobile, about section tidak menampilkan horse sculpture.
-  // Ini juga menghapus GLB 740KB dari download list di mobile.
-  if (isMobile) return null;
-
   return (
     <div
       className="horse-sculpture-container"

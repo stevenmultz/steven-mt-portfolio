@@ -70,8 +70,6 @@ function HorseModel() {
 export default function HorseHeroAscii() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
-  if (isMobile) return null;
-
   return (
     <div
       className="horse-hero-ascii"

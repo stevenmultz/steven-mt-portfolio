@@ -12,7 +12,7 @@ export default function Logo() {
 
   return (
     <Link href="/" onClick={handleClick} className={`${styles['brutalist-logo']} brutalist-logo inline-block`} aria-label="mula" style={{ opacity: 0 }}>
-      <span style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }} className="text-2xl leading-none font-[600] tracking-[-0.5px]">
+      <span style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)', WebkitFontSmoothing: 'none', fontSmooth: 'never' }} className="text-2xl leading-none font-[600] tracking-[-0.5px]">
         MULA
       </span>
     </Link>
