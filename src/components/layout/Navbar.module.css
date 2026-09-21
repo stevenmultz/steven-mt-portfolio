@@ -9,11 +9,20 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: var(--z-navbar);
   background-color: transparent;
-  color: white;
+  color: var(--color-white);
   mix-blend-mode: difference;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+
+.navbar.navbar-menu-open {
+  mix-blend-mode: normal;
+  color: #1C1C1E;
+}
+
+.navbar.navbar-menu-open .header-logo-image {
+  filter: brightness(0); /* Make the white PNG logo black */
 }
 
 /* Pastikan grid row di navbar selalu vertically centered */
@@ -33,22 +42,22 @@
   left: 0;
   width: 100%;
   height: 100dvh;
-  background-color: rgba(5, 5, 5, 0.6);
-  /* backdrop-filter via CSS transition — lebih smooth dari GSAP karena
-     dikerjakan di compositor thread, tidak memblokir main thread */
-  backdrop-filter: blur(0px);
-  transition: backdrop-filter 0.4s ease;
-  z-index: 90;
+  background-color: transparent;
+  z-index: var(--z-menu);
   display: block;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
+  
+  /* Reverse theme variables for inner text to Off-black */
+  --color-text: #1C1C1E;
+  --color-text-light: #555555;
+  --color-gray-300: #777777;
+  color: var(--color-text);
 }
 
 .mobile-menu-overlay.open {
   pointer-events: auto;
-  /* CSS class toggle untuk backdrop-filter — tidak perlu GSAP animate ini */
-  backdrop-filter: blur(20px);
 }
 
 /* Blur header elements when menu is open */
@@ -56,10 +65,6 @@ body.menu-is-open .header-info-container {
   filter: blur(20px);
   opacity: 0.1;
   pointer-events: none;
-}
-
-.header-info-container {
-  transition: filter 0.5s ease, opacity 0.5s ease;
 }
 
 .mobile-menu-content {
@@ -80,6 +85,7 @@ body.menu-is-open .header-info-container {
   text-transform: uppercase;
   font-weight: 500;
   line-height: 1.2;
+  transition: filter 0.5s ease, opacity 0.5s ease;
 }
 
 /* Navigation Transition Overlay */
@@ -87,10 +93,10 @@ body.menu-is-open .header-info-container {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100dvh;
-  background-color: #000;
-  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1C1C1E;
+  z-index: var(--z-landing);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,7 +111,7 @@ body.menu-is-open .header-info-container {
 }
 
 .nav-transition-logo {
-  color: #fff;
+  color: var(--color-white);
   animation: pulse-logo 0.8s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
@@ -129,21 +135,7 @@ body.menu-is-open .header-info-container {
     padding: 1rem 0;
   }
 
-  /* Override grid-12 ke flexbox di mobile untuk alignment logo & menu yang presisi */
-  .navbar .container {
-    display: flex !important;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0;
-  }
-
-  /* Reset grid column spans — tidak relevan di flex context */
-  .navbar .container > div {
-    width: auto;
-    grid-column: unset;
-    align-self: center;
-  }
+  /* Removed custom mobile flex override since grid-cols-3 handles both desktop and mobile perfectly */
 
   .mobile-menu-overlay {
     overflow-y: auto;

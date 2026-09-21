@@ -1,0 +1,7 @@
+.brutalist-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  color: inherit;
+}

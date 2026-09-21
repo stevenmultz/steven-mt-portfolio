@@ -1,39 +1,21 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { useGSAP } from '@gsap/react';
 import { FAQ_DATA } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
+import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 
 export default function FaqSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  useGSAP(() => {
-    if (!containerRef.current) return;
-
-    const items = gsap.utils.toArray('.faq-item') as HTMLElement[];
-
-    gsap.set(items, { opacity: 0, y: 20 });
-
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: 'top 80%',
-      once: true,
-      onEnter: () => {
-        gsap.to(items, {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          overwrite: 'auto',
-          clearProps: 'transform',
-        });
-      },
-    });
-  }, { scope: containerRef });
+  useAppearanceEffect(containerRef, {
+    type: 'fade',
+    targetClass: '.faq-item',
+    stagger: 0.1,
+    duration: 0.8,
+    yOffset: 20
+  });
 
   const toggleFaq = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -62,7 +44,6 @@ export default function FaqSection() {
                   <div className="flex justify-between items-center gap-4">
                     <h3 
                       className="text-body-main font-body text-white font-medium group-hover:text-white/80 transition-colors"
-                      style={{ fontFamily: 'var(--font-lora), serif' }}
                     >
                       {faq.question}
                     </h3>
@@ -71,18 +52,15 @@ export default function FaqSection() {
                     </div>
                   </div>
                   
-                  <div 
+                  <div
                     className="overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{ 
-                      maxHeight: isOpen ? '400px' : '0', // Diperbesar maxHeight untuk teks panjang
+                    style={{
+                      maxHeight: isOpen ? '800px' : '0',
                       opacity: isOpen ? 1 : 0,
                       marginTop: isOpen ? '1rem' : '0'
                     }}
                   >
-                    <p 
-                      className="text-white/60 font-body text-sm leading-relaxed whitespace-pre-line max-w-none"
-                      style={{ fontFamily: 'var(--font-lora), serif' }}
-                    >
+                    <p className="text-white/60 font-body text-sm leading-relaxed whitespace-pre-line max-w-none">
                       {faq.answer}
                     </p>
                   </div>

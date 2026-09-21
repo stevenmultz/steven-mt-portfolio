@@ -29,7 +29,7 @@ export interface SocialLink {
 export interface ServiceItem {
   id: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export interface FaqItem {
@@ -59,12 +59,28 @@ export const CONTACT_INFO: ContactInfo = {
 // ---------------------------------------------------------------------------
 // Services
 // ---------------------------------------------------------------------------
-export const SERVICES_DATA: ServiceItem[] = [
-  { id: '001', title: 'Website Design & Development', subtitle: 'Portfolio, company profile, or blog sites, built on WordPress, Wix, or custom code, so you get the platform that actually fits your project.' },
-  { id: '002', title: 'E-commerce Development', subtitle: 'Online stores built to convert, on WooCommerce, Shopify, or a custom solution shaped around how you actually sell and manage orders.' },
-  { id: '003', title: 'Maintenance & Support', subtitle: 'Ongoing updates, security patches, and technical support after launch, so your site keeps running smoothly without extra effort on your end.' },
-  { id: '004', title: 'Analytics & SEO', subtitle: 'Analytics setup, SEO basics, and site speed audits, so you know exactly how visitors find, use, and move through your site.' },
-  { id: '005', title: 'Integrations', subtitle: 'Payment gateways, contact forms, CRM, WhatsApp Business, and other third-party tools, integrated smoothly into your site.' },
+export interface ServiceCategory {
+  title: string;
+  items: string[];
+}
+
+export const SERVICES_CATEGORIES: ServiceCategory[] = [
+  {
+    title: 'Research & Analysis',
+    items: ['Tech Consultation', 'Market Research', 'SEO Research']
+  },
+  {
+    title: 'Design',
+    items: ['UI/UX Design', 'Wireframing & Prototyping', 'Responsive Design']
+  },
+  {
+    title: 'Develop',
+    items: ['Website Development', 'E-commerce Development', 'Maintenance & Support']
+  },
+  {
+    title: 'Others',
+    items: ['Copywriting', 'Photography & Videography', 'Branding']
+  }
 ];
 
 // ---------------------------------------------------------------------------
@@ -200,6 +216,6 @@ export const FAQ_DATA: FaqItem[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
   { name: 'GitHub', url: null, comingSoon: true },
-  { name: 'Instagram', url: null, comingSoon: true },
+  { name: 'Instagram', url: 'https://www.instagram.com/', comingSoon: false },
   { name: 'Facebook', url: null, comingSoon: true },
 ];

@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { ScrollTrigger } from '@/lib/gsap';
+import { APP_EVENTS } from '@/lib/events';
 
 export default function GlobalScrollManager() {
   useEffect(() => {
@@ -10,12 +11,12 @@ export default function GlobalScrollManager() {
 
     const handleLoad = () => ScrollTrigger.refresh();
     window.addEventListener('load', handleLoad);
-    window.addEventListener('landing-animation-complete', handleLoad);
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLoad);
 
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('load', handleLoad);
-      window.removeEventListener('landing-animation-complete', handleLoad);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLoad);
     };
   }, []);
 

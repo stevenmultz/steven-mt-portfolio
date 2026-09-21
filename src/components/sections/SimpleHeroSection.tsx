@@ -1,136 +1,101 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
+import dynamic from 'next/dynamic';
+import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 
-import { BREAKPOINTS } from '@/constants/breakpoints';
+const HorseHeroAscii = dynamic(() => import('../3d/HorseHeroAscii'), { ssr: false });
 
 export default function SimpleHeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const arrowRef = useRef<HTMLDivElement>(null);
-  const arrowFillRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    // Use centralized constant instead of hardcoded 768
-    const isMobile = window.innerWidth <= BREAKPOINTS.MOBILE_CSS;
-
-    // Reduced blur: 10px (down from 24px)  still visible but ~80% lighter on GPU.
-    // filter:blur() forces repaint per frame; large values are expensive.
-    gsap.set(textRef.current, { opacity: 0, filter: isMobile ? 'blur(0px)' : 'blur(10px)', scale: 1.02 });
-    gsap.set(arrowRef.current, { opacity: 0, y: -20 });
-
-    let arrowTween: gsap.core.Tween;
-
-    const playEntrance = () => {
-      gsap.to(textRef.current, {
-        opacity: 1,
-        filter: 'blur(0px)',
-        scale: 1,
-        duration: 3,
-        ease: 'power3.out',
-        overwrite: 'auto',
+    if (heroRef.current && bgRef.current) {
+      // Parallax for the 3D Horse (Moves Down)
+      gsap.to(bgRef.current, {
+        yPercent: 40,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        }
       });
-
-      gsap.to(arrowRef.current, {
-        opacity: 1, y: 0, duration: 1.5, ease: 'power3.out', delay: 1, overwrite: 'auto',
+      
+      // Parallax for Bottom Texts (Moves Up)
+      gsap.to('.hero-text-up', {
+        y: -100, // Move 100px upwards
+        opacity: 0, // Fade out as it goes up
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        }
       });
+    }
 
-      arrowTween = gsap.fromTo(
-        arrowFillRef.current,
-        { y: -15 },
-        { y: 40, duration: 1.5, ease: 'power2.inOut', repeat: -1 }
-      );
-    };
-
-    window.addEventListener('landing-animation-complete', playEntrance);
-
-    // Arrow fade out on scroll
-    ScrollTrigger.create({
-      start: '10px top',
-      onEnter: () => {
-        gsap.to(arrowRef.current, { opacity: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
-        if (arrowTween) arrowTween.pause();
-      },
-      onLeaveBack: () => {
-        gsap.to(arrowRef.current, { opacity: 1, duration: 0.5, ease: 'power2.in', overwrite: 'auto' });
-        if (arrowTween) arrowTween.play();
-      },
-    });
-
-    return () => {
-      window.removeEventListener('landing-animation-complete', playEntrance);
-      if (arrowTween) arrowTween.kill();
-    };
-  }, { scope: containerRef });
+    // Scroll Indicator Light Animation
+    gsap.fromTo('.scroll-indicator-light',
+      { y: -20, opacity: 0 },
+      { 
+        y: 48, // Travel down the 48px line
+        opacity: 1, 
+        duration: 1.5, 
+        ease: 'power1.inOut', 
+        repeat: -1,
+        keyframes: {
+          '0%': { opacity: 0, y: -10 },
+          '30%': { opacity: 1 },
+          '70%': { opacity: 1 },
+          '100%': { opacity: 0, y: 48 }
+        }
+      }
+    );
+  }, { scope: heroRef });
 
   return (
     <div
-      ref={containerRef}
-      className="flex items-center justify-center w-full h-[100svh] pointer-events-none overflow-hidden"
+      ref={heroRef}
+      className="w-full h-[100svh] pointer-events-none overflow-hidden"
       style={{
         position: 'relative',
-        zIndex: 50,
+        zIndex: 10,
       }}
     >
-      <div className="container grid grid-cols-12 gap-4 items-center w-full max-w-[1440px] mx-auto px-[var(--layout-padding-x)]">
-
-        {/* Spacer left (2 cols) */}
-        <div className="hidden md:block md:col-span-2 lg:col-span-2" />
-
-        {/* MULAWORKS text (8 cols centered) */}
-        <div
-          ref={textRef}
-          className="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col justify-center items-center w-full relative"
-          style={{ containerType: 'inline-size' }}
-        >
-          {/* Top Label */}
-          <div className="absolute bottom-full mb-6 flex flex-col text-center opacity-60 text-[10px] md:text-xs font-heading uppercase tracking-[0.3em]">
-            EST. 2025
-          </div>
-
-          <h1
-            className="transform-gpu text-center w-full whitespace-nowrap text-[12cqw] md:text-[10cqw] tracking-[-0.02em]"
-            style={{
-              fontFamily: 'var(--font-digital, "KK Topo", sans-serif)',
-              fontWeight: 'normal',
-              color: '#ffffff',
-              lineHeight: 1,
-            }}
-          >
-            <span className="leading-none block">MULAWORKS</span>
-          </h1>
-
-          {/* Subtitle */}
-          <div className="absolute top-full mt-6 flex flex-col text-center opacity-60 text-[10px] md:text-xs font-heading uppercase tracking-[0.3em]">
-            <span>INDEPENDENT</span>
-            <span>DIGITAL STUDIO</span>
-          </div>
-        </div>
-
-        {/* Spacer right (2 cols) */}
-        <div className="hidden md:block md:col-span-2 lg:col-span-2" />
-
-      </div>
-
-      <div
-        ref={arrowRef}
-        className="hero-scroll-arrow flex flex-col items-center pointer-events-none"
-        style={{
-          position: 'absolute',
-          bottom: '8vh',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          opacity: 0,
-          zIndex: 60,
-        }}
+      <div 
+        ref={bgRef} 
+        className="absolute top-0 left-0 w-full h-full will-change-transform"
       >
-        <div className="w-[2px] h-[40px] bg-white/20 relative overflow-hidden rounded-full">
-          <div ref={arrowFillRef} className="arrow-fill-line absolute top-0 left-0 w-full h-[15px] bg-white rounded-full" />
+        <HorseHeroAscii />
+      </div>
+        
+      {/* Bottom Left: Studio Info */}
+      <div 
+        className="hero-text-up absolute bottom-8 md:bottom-12 left-[5vw] text-left text-white text-label uppercase tracking-widest font-heading"
+      >
+        FULL-CYCLE DIGITAL STUDIO
+      </div>
+
+      {/* Bottom Center: Scroll Indicator */}
+      <div 
+        className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
+      >
+        <div className="w-[1px] h-12 bg-white/20 relative overflow-hidden">
+          <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] rounded-full" />
         </div>
       </div>
 
+      {/* Bottom Right: Location / Signature */}
+      <div 
+        className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-white text-label uppercase tracking-widest font-heading"
+      >
+        BY STEVEN MULYA
+      </div>
     </div>
   );
 }

@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    qualities: [60, 75],
-  },
+  // Configured default Next.js settings
 };
 
 export default nextConfig;

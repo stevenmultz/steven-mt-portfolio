@@ -3,53 +3,35 @@
 import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { scrambleTextNodes } from '@/lib/scrambleText';
-import { SERVICES_DATA } from '@/constants/data';
+import { SERVICES_CATEGORIES } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
-import { useIsMobile } from '@/hooks/useIsMobile';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   useGSAP(() => {
-    if (!containerRef.current) return;
+    // Sembunyikan semua item di awal
+    gsap.set('.service-item', { opacity: 0 });
 
-    const grids = gsap.utils.toArray('.services-grid') as Element[];
-
-    grids.forEach((grid) => {
-      const items = grid.querySelectorAll('.service-item');
-
-      // MOBILE PERFORMANCE FIX: skip blur di mobile — filter:blur() adalah operasi GPU mahal.
-      // Semua section lain sudah skip blur di mobile, Services konsisten.
-      gsap.set(items, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 20 });
-
-      ScrollTrigger.create({
-        trigger: grid,
-        start: 'top 90%',
-        once: true,
-        onEnter: () => {
-          gsap.to(items, {
-            opacity: 1,
-            filter: isMobile ? 'none' : 'blur(0px)',
-            y: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-            overwrite: 'auto',
-            clearProps: 'filter,transform',
-          });
-
-          if (!isMobile) {
-            items.forEach((item, i) => {
-              gsap.delayedCall(i * 0.15, () => scrambleTextNodes(item as HTMLElement, 0.7));
-            });
-          }
-        },
-      });
+    // ScrollTrigger.batch otomatis mengelompokkan elemen yang muncul di layar bersamaan (sebaris)
+    ScrollTrigger.batch('.service-item', {
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          keyframes: [
+            { opacity: 1, duration: 0.1 },
+            { opacity: 0.2, duration: 0.05 },
+            { opacity: 1, duration: 0.1 },
+            { opacity: 0, duration: 0.08 },
+            { opacity: 1, duration: 0.1 }
+          ],
+          stagger: 0.15, // Berkedip bergantian dari kiri ke kanan (atau atas ke bawah di HP)
+          overwrite: true
+        });
+      },
+      once: true,
+      start: 'top 90%', // Mulai ketika elemen masuk 90% dari atas layar
     });
-  }, { scope: containerRef, dependencies: [isMobile] });
+  }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
@@ -57,26 +39,38 @@ export default function ServicesSection() {
 
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
+          <div className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start">
             <SectionLabel code="MT002" label="SERVICES" />
+          </div>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-white text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+            indonesia
+          </div>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-white text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+            malaysia
+          </div>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-white text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+            singapore
           </div>
         </div>
 
         {/* ROW 2: Services Grid */}
-        <div className="services-grid grid-12 w-full">
-          {SERVICES_DATA.map((item, index) => (
+        <div className="services-grid grid-12 w-full gap-y-12">
+          {SERVICES_CATEGORIES.map((cat, index) => (
             <div
-              key={`service-${item.id}`}
-              className={`col-span-12 md:col-span-5 service-item flex flex-row items-start md:items-center gap-4 md:gap-6 ${index % 2 === 0 ? 'md:col-start-1' : 'md:col-start-7'}`}
-              style={{ paddingTop: 'var(--spacing-item-py)', paddingBottom: 'var(--spacing-item-py)' }}
+              key={`category-${index}`}
+              className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start gap-4"
+              style={{ paddingTop: 'var(--spacing-item-py)' }}
             >
-              <div className="font-body text-white/40 font-light flex-shrink-0 transition-colors duration-300 !m-0 text-body-main" style={{ width: '4rem' }}>[{item.id}]</div>
-              <div className="flex flex-col gap-1 md:gap-2">
-                <div className="font-body text-white font-light !m-0 transition-all duration-300 text-body-main leading-tight">{item.title}</div>
-                {item.subtitle && (
-                  <div className="font-body text-white/50 text-label font-normal tracking-wide leading-relaxed">{item.subtitle}</div>
-                )}
-              </div>
+              <h3 className="service-item font-heading text-label uppercase tracking-widest text-white/50 mb-2">
+                {cat.title}
+              </h3>
+              <ul className="flex flex-col gap-3 w-full">
+                {cat.items.map((item, i) => (
+                  <li key={i} className="service-item font-body text-label uppercase font-normal tracking-wide text-white leading-tight block w-full py-2 border-t border-white/10">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

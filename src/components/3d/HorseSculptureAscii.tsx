@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { COLORS } from '@/constants/colors';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
+import { APP_EVENTS } from '@/lib/events';
 
 /**
  * GLB moved to /public/source/ to consolidate all 3D assets in one directory.
@@ -82,7 +83,7 @@ function HorseSculptureModel() {
     // Previously dispatched immediately on material setup, before the canvas had
     // rendered � causing LandingExperience to close the loading screen too early.
     const timer = setTimeout(() => {
-      window.dispatchEvent(new Event('3d-model-loaded'));
+      window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
     }, 150);
 
     return () => {
@@ -129,11 +130,12 @@ export default function HorseSculptureAscii() {
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <HorseSculptureModel />
         <AsciiRenderer
-          fgColor={COLORS.ASCII_BRIGHT}
+          fgColor="#F7F5F0"
           bgColor="transparent"
           characters=" 01111"
           resolution={0.25}
           invert={false}
+          color={false}
         />
       </Canvas>
     </div>

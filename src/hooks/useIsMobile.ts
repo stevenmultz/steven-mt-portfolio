@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { BREAKPOINTS } from '@/constants/breakpoints';
@@ -26,8 +26,9 @@ export function useIsMobile(breakpoint: number = BREAKPOINTS.TABLET): boolean {
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   useEffect(() => {
-    // Initial check on client mount
-    setIsMobile(detectMobile(breakpoint));
+    // Defer initial detection to avoid calling setState synchronously in the effect body.
+    // The 0ms timer schedules it as a macrotask, just after the effect runs.
+    const initTimer = setTimeout(() => setIsMobile(detectMobile(breakpoint)), 0);
 
     let timer: ReturnType<typeof setTimeout>;
     const handleResize = () => {
@@ -39,6 +40,7 @@ export function useIsMobile(breakpoint: number = BREAKPOINTS.TABLET): boolean {
     return () => {
       window.removeEventListener('resize', handleResize);
       clearTimeout(timer);
+      clearTimeout(initTimer);
     };
   }, [breakpoint]);
 

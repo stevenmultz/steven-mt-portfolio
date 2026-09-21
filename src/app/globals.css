@@ -8,11 +8,39 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer_Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer_Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-gray-100: #e6e6e6;
   --color-gray-200: #cccccc;
   --color-gray-300: #bbbbbb;
   --color-gray-400: #999999;
+  --color-primary: #2C4A75;
+  --color-ivory: #F7F5F0;
+
+  --z-cursor:         99999;
+  --z-landing:         9999;
+  --z-cursor-works:    9998;
+  --z-navbar:         10000;
+  --z-menu:              90;
+  --z-whatsapp:          80;
+  --z-crt:               70;
+  --z-hero:              60;
+  --z-section:           20;
+  --z-sticky-card:       10;
 
   --font-heading: 'KK Topo', sans-serif;
   --font-body: var(--font-lora), serif;

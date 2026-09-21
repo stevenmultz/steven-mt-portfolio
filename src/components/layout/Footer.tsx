@@ -1,11 +1,11 @@
-import './Footer.css';
+import styles from './Footer.module.css';
 import { CONTACT_INFO } from '@/constants/data';
 
 export default function Footer() {
   return (
     <footer
       id="contact"
-      className="footer-simple relative overflow-hidden md:overflow-visible"
+      className={`${styles['footer-simple']} relative overflow-hidden md:overflow-visible`}
     >
       <div className="container section-rows">
 
@@ -16,12 +16,12 @@ export default function Footer() {
             into something<br />
             the world can see.
           </div>
-          <div className="footer-contact-links flex flex-row items-center justify-start md:justify-center gap-6 md:gap-8 text-label font-heading uppercase tracking-widest opacity-80 mt-2">
-            <a href={`mailto:${CONTACT_INFO.email}`} className="contact-link btn-link-hover text-[var(--color-text)] transition-all duration-300">
+          <div className={`${styles['footer-contact-links']} flex flex-row items-center justify-start md:justify-center gap-6 md:gap-8 text-label font-heading uppercase tracking-widest opacity-80 mt-2`}>
+            <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['contact-link']} btn-link-hover text-[var(--color-text)] transition-all duration-300`}>
               Email
             </a>
             <span className="text-[var(--color-text-light)] opacity-30 text-[10px]">/</span>
-            <a href={CONTACT_INFO.whatsapp.url} target="_blank" rel="noopener noreferrer" className="contact-link btn-link-hover text-[var(--color-text)] transition-all duration-300">
+            <a href={CONTACT_INFO.whatsapp.url} target="_blank" rel="noopener noreferrer" className={`${styles['contact-link']} btn-link-hover text-[var(--color-text)] transition-all duration-300`}>
               WhatsApp
             </a>
           </div>

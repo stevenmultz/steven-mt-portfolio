@@ -3,15 +3,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { useProgress } from '@react-three/drei';
+import { APP_EVENTS } from '@/lib/events';
+import { DURATION, EASE } from '@/lib/animation';
 
 export default function LandingExperience() {
-  const { progress, active } = useProgress();
   const [isComplete, setIsComplete] = useState(false);
   const [isModelReady, setIsModelReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const barWrapperRef = useRef<HTMLDivElement>(null);
   const elementsContainerRef = useRef<HTMLDivElement>(null);
 
   const [isCounterDone, setIsCounterDone] = useState(false);
@@ -23,15 +24,15 @@ export default function LandingExperience() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const handleReady = () => setIsModelReady(true);
-    window.addEventListener('3d-model-loaded', handleReady);
+    window.addEventListener(APP_EVENTS.MODEL_LOADED, handleReady);
 
     // Fallback in case 3D model fails or doesn't fire event
     const fallbackTimer = setTimeout(() => {
       setIsModelReady(true);
-    }, 10000);
+    }, 4000);
 
     return () => {
-      window.removeEventListener('3d-model-loaded', handleReady);
+      window.removeEventListener(APP_EVENTS.MODEL_LOADED, handleReady);
       clearTimeout(fallbackTimer);
     };
   }, []);
@@ -41,17 +42,17 @@ export default function LandingExperience() {
     gsap.fromTo(
       elementsContainerRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: 1, ease: 'power3.out' }
+      { opacity: 1, duration: DURATION.MEDIUM, ease: EASE.OUT }
     );
 
     // 2. Forced counter 0→100 (minimum 2.5 second aesthetic loading)
     gsap.to(progressObj.current, {
       val: 100,
-      duration: 2.5,
-      ease: 'power2.inOut',
+      duration: DURATION.LOADING,
+      ease: EASE.IN_OUT,
       onUpdate: () => {
         if (textRef.current && !isFadingOut.current) {
-          textRef.current.innerText = String(Math.round(progressObj.current.val)).padStart(3, '0');
+          textRef.current.style.clipPath = `inset(0% ${100 - progressObj.current.val}% 0% 0%)`;
         }
         if (barRef.current && !isFadingOut.current) {
           barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
@@ -65,29 +66,38 @@ export default function LandingExperience() {
 
   // Trigger fade-out when all conditions are met
   useEffect(() => {
-    const isProgressComplete = progress === 100 || (!active && progress === 0 && isModelReady);
-
-    if (isProgressComplete && isModelReady && isCounterDone && !isFadingOut.current && !isComplete) {
+    if (isModelReady && isCounterDone && !isFadingOut.current && !isComplete) {
       isFadingOut.current = true;
 
       const tl = gsap.timeline();
 
+      // 1. Sembunyikan angka terlebih dahulu
       tl.to(elementsContainerRef.current, {
         opacity: 0,
-        duration: 0.8,
-        ease: 'power3.inOut',
+        duration: 0.3,
+        ease: 'power2.out',
       })
-        .to(containerRef.current, {
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power2.inOut',
-          onComplete: () => {
-            setIsComplete(true);
-            window.dispatchEvent(new Event('landing-animation-complete'));
-          },
-        }, '-=0.4');
+      // 2. Garis hitam melebar ke atas & bawah memenuhi layar
+      .to(barWrapperRef.current, {
+        height: '100vh',
+        duration: 1.0,
+        ease: 'expo.inOut',
+      }, '-=0.1')
+      // 3. TEPAT SAAT GARIS FULLPAGE, tembakkan sinyal agar MULA mulai membalik!
+      .call(() => {
+        window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
+      })
+      // 4. Layar loading pudar, menyingkap teks MULA yang sedang dalam proses membalik
+      .to(containerRef.current, {
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+        onComplete: () => {
+          setIsComplete(true);
+        },
+      });
     }
-  }, [progress, active, isModelReady, isCounterDone, isComplete]);
+  }, [isModelReady, isCounterDone, isComplete]);
 
   if (isComplete) return null;
 
@@ -95,27 +105,54 @@ export default function LandingExperience() {
     <div
       id="landing-experience"
       ref={containerRef}
-      className="fixed top-0 left-0 w-full h-full bg-[#050505] z-[9999] flex items-center justify-center cursor-none"
+      className="fixed top-0 left-0 w-full h-full bg-[#F7F5F0] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
-      {/* Progress Bar */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-white/10 overflow-hidden">
+      {/* Progress Bar Container - We animate its height to fill the screen */}
+      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[#1C1C1E]/20 overflow-hidden z-10">
         <div
           ref={barRef}
-          className="h-full bg-white w-full origin-left"
+          className="h-full bg-[#1C1C1E] w-full origin-left"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
+      {/* Percentage Text -> Now MULA Fill Text */}
       <div
         ref={elementsContainerRef}
-        className="absolute bottom-8 left-0 px-[var(--layout-padding-x)] w-full"
+        className="absolute bottom-10 left-0 w-full z-20 flex justify-center items-center"
         style={{ opacity: 0 }}
       >
-        <div
-          ref={textRef}
-          className="font-digital text-white text-body-main tabular-nums lining-nums"
-        >
-          000
+        <div className="relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+          {/* Base Logo (Unfilled) */}
+          <div 
+            className="absolute inset-0 bg-[#1C1C1E] opacity-20"
+            style={{
+              WebkitMaskImage: 'url(/logo.png)',
+              WebkitMaskSize: 'contain',
+              WebkitMaskRepeat: 'no-repeat',
+              WebkitMaskPosition: 'center',
+              maskImage: 'url(/logo.png)',
+              maskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              maskPosition: 'center',
+            }}
+          />
+          {/* Filled Logo - Solid black, clipped */}
+          <div 
+            ref={textRef}
+            className="absolute inset-0 bg-[#1C1C1E]"
+            style={{ 
+              clipPath: 'inset(0% 100% 0% 0%)',
+              WebkitMaskImage: 'url(/logo.png)',
+              WebkitMaskSize: 'contain',
+              WebkitMaskRepeat: 'no-repeat',
+              WebkitMaskPosition: 'center',
+              maskImage: 'url(/logo.png)',
+              maskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              maskPosition: 'center',
+            }}
+          />
         </div>
       </div>
     </div>

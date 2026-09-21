@@ -1,4 +1,4 @@
 export const COLORS = {
-  ASCII_BRIGHT: '#ffffff',
-  ASCII_DARK: '#666666',
+  ASCII_BRIGHT: 'var(--color-primary)',
+  ASCII_DARK: 'var(--color-primary)',
 } as const;

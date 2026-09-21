@@ -1,37 +1,17 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
 import Logo from '../ui/Logo';
 import ScrollProgress from '../effects/ScrollProgress';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
-import './Navbar.css';
+import { APP_EVENTS } from '@/lib/events';
+import styles from './Navbar.module.css';
 
-const LocalTimeDisplay = () => {
-  const [currentTime, setCurrentTime] = useState<string>('');
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        setCurrentTime(
-          now.toLocaleTimeString('en-US', {
-            timeZone: 'Asia/Jakarta',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-          }) + ' GMT+7'
-        );
-      } catch {
-        setCurrentTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }));
-      }
-    };
-    updateTime();
-    const timer = setInterval(updateTime, 60000);
-    return () => clearInterval(timer);
-  }, []);
-  return <span className="text-inherit" suppressHydrationWarning>{currentTime || 'LOCAL TIME'}</span>;
-};
+
+
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,8 +23,9 @@ export default function Navbar() {
   const navTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
+    const timers = navTimersRef.current;
     return () => {
-      navTimersRef.current.forEach(clearTimeout);
+      timers.forEach(clearTimeout);
     };
   }, []);
 
@@ -75,53 +56,135 @@ export default function Navbar() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    gsap.set(navRef.current, { opacity: 0, filter: 'blur(6px)' });
-    gsap.set(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], { opacity: 0, filter: 'blur(4px)', y: -10 });
-    gsap.set(bottomNavRef.current, { opacity: 0, filter: 'blur(6px)', y: 20 });
+
+    gsap.set('.brutalist-logo', { opacity: 0, rotateX: 90, transformOrigin: 'center center', transformPerspective: 800 });
+    gsap.set(['.header-logo-image', `.${styles['menu-toggle-btn']}`], { opacity: 0, y: -10 });
+    gsap.set(bottomNavRef.current, { opacity: 0, y: 20 });
 
     const handleLandingComplete = () => {
       // Desktop
       mm.add('(min-width: 769px)', () => {
         const tl = gsap.timeline();
-        tl.to(navRef.current, { opacity: 1, filter: 'blur(0px)', duration: 3, ease: 'power3.out', clearProps: 'all' }, 0)
-          .to(['.brutalist-logo', '.header-info-container', '.menu-toggle-btn'], {
-            opacity: 1, filter: 'blur(0px)', y: 0, duration: 2, stagger: 0.1, ease: 'power3.out', clearProps: 'all',
+        tl.to('.brutalist-logo', {
+            opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
+          }, 0)
+          .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
+            opacity: 1, y: 0, duration: 2, ease: 'power3.out'
           }, 0.5)
-          .to(bottomNavRef.current, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
+          .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
       });
 
       // Mobile
       mm.add('(max-width: 768px)', () => {
         const tl = gsap.timeline();
-        tl.to(navRef.current, { opacity: 1, filter: 'blur(0px)', duration: 3, ease: 'power3.out', clearProps: 'all' }, 0)
-          .to(['.brutalist-logo', '.menu-toggle-btn'], {
-            opacity: 1, filter: 'blur(0px)', y: 0, duration: 2, stagger: 0.1, ease: 'power3.out', clearProps: 'all',
+        tl.to('.brutalist-logo', {
+            opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
+          }, 0)
+          .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
+            opacity: 1, y: 0, duration: 2, ease: 'power3.out'
           }, 0.5)
-          .to(bottomNavRef.current, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
+          .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
       });
     };
 
-    window.addEventListener('landing-animation-complete', handleLandingComplete);
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
 
     return () => {
-      window.removeEventListener('landing-animation-complete', handleLandingComplete);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
       mm.revert();
     };
   }, { scope: navRef });
 
+  const isInitialMount = useRef(true);
+  const menuTl = useRef<gsap.core.Timeline | null>(null);
+
   useGSAP(() => {
+    // Setup timeline ONCE. This is the ultimate best practice for rapid toggling.
+    menuTl.current = gsap.timeline({ 
+      paused: true,
+      onReverseComplete: () => {
+        // Ensure completely hidden after reverse finishes
+        gsap.set(['.menu-bg-solid', `.${styles['mobile-menu-overlay']}`], { opacity: 0 });
+      }
+    })
+    // 1. Initial visibility (line thin, overlay visible, items hidden to prevent flash)
+    .set('.menu-bg-solid', { opacity: 1, scaleY: 0.004 })
+    .set(`.${styles['mobile-menu-overlay']}`, { opacity: 1 })
+    .set(['.fake-menu-header', `.${styles['menu-section']}`], { opacity: 0, y: 20 })
+    
+    // 2. Hide hero logos concurrently (matikan interaksi agar tidak memblokir)
+    .to(['.hero-logo-scale-wrapper', '.header-logo-image'], { opacity: 0, pointerEvents: 'none', duration: 0.3, ease: 'power2.out', overwrite: 'auto' }, 0)
+    
+    // 3. Open curtain
+    .to('.menu-bg-solid', { scaleY: 1, duration: 0.8, ease: 'expo.inOut' }, 0.1)
+    
+    // 4. Stagger text in
+    .to(
+      ['.fake-menu-header', `.${styles['menu-section']}`],
+      { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' },
+      0.4
+    );
+
+    return () => {
+      menuTl.current?.kill();
+    };
+  }, []);
+
+  useGSAP(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    // Single source of truth for toggling
     if (isMenuOpen) {
-      gsap.to('.mobile-menu-overlay', { opacity: 1, duration: 0.3, ease: 'power2.out' });
-      gsap.fromTo(
-        '.menu-section',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out', delay: 0.08 }
-      );
+      menuTl.current?.timeScale(1).play();
     } else {
-      gsap.to('.menu-section', { opacity: 0, y: -6, duration: 0.2, stagger: 0.04, ease: 'power2.in' });
-      gsap.to('.mobile-menu-overlay', { opacity: 0, duration: 0.3, ease: 'power2.in', delay: 0.12 });
+      menuTl.current?.timeScale(1.5).reverse();
     }
   }, [isMenuOpen]);
+
+  useGSAP(() => {
+    // Only run on home page
+    if (window.location.pathname !== '/') return;
+
+    const logoWrapper = document.querySelector('.hero-logo-scale-wrapper');
+    if (!logoWrapper) return;
+
+    const mm = gsap.matchMedia();
+
+      // Desktop
+      mm.add('(min-width: 769px)', () => {
+        gsap.from(logoWrapper, {
+          y: '45vh',
+          scale: 8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: '+=800',
+            scrub: 1,
+          },
+        });
+      });
+  
+      // Mobile
+      mm.add('(max-width: 768px)', () => {
+        gsap.from(logoWrapper, {
+          y: '40vh',
+          scale: 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: '+=500',
+            scrub: 1,
+          },
+        });
+      });
+
+    return () => mm.revert();
+  }, { scope: navRef });
 
   useEffect(() => {
     let ticking = false;
@@ -157,46 +220,32 @@ export default function Navbar() {
 
   return (
     <>
-      <nav ref={navRef} className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${isMenuOpen ? 'menu-open-mode' : ''}`}>
-        <div className="container grid-12 items-center h-full">
+      <nav ref={navRef} className={`${styles['navbar']} ${isScrolled ? styles['navbar-scrolled'] : ''} ${isMenuOpen ? styles['navbar-menu-open'] : ''}`}>
+        <div className="container relative grid grid-cols-3 items-center h-full">
 
-          {/* LOGO */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center self-center">
-            <Logo />
+          {/* LEFT: Logo PNG */}
+          <div className="flex items-center justify-start z-10">
+              <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
+              <Image src="/logo.png" alt="Logo" fill className="object-contain" priority />
+            </a>
           </div>
 
-          {/* WEB DEV INFO (Desktop only) */}
-          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
-            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-              <span>WEB DEV.</span>
-              <span>&amp; DESIGN</span>
+          {/* CENTER: LOGO */}
+          <div className="flex items-center justify-center z-10">
+            <div className="hero-logo-scale-wrapper">
+              <Logo />
             </div>
           </div>
 
-          {/* INFO 2 (Desktop only) */}
-          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
-            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-              <span>Jakarta,</span>
-              <span>Indonesia</span>
-            </div>
-          </div>
-
-          {/* INFO 3 (Desktop only) */}
-          <div className="hidden md:flex md:col-span-2 lg:col-span-2 items-center">
-            <div className="flex flex-col text-left opacity-80 text-label font-heading uppercase tracking-wider leading-snug">
-              <span>OPEN TO WORK</span>
-              <LocalTimeDisplay />
-            </div>
-          </div>
-
-          {/* MENU BUTTON */}
-          <div className="col-span-6 md:col-span-3 lg:col-span-3 flex items-center self-center justify-end">
+          {/* RIGHT: MENU BUTTON */}
+          <div className="flex items-center justify-end z-10">
             <button
-              className={`menu-toggle-btn flex justify-end items-center ${isMenuOpen ? 'active' : ''}`}
+              className={`${styles['menu-toggle-btn']} flex justify-end items-center ${isMenuOpen ? styles['active'] : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
+              style={{ opacity: 0 }}
             >
-              <span className="btn-link-hover text-label uppercase tracking-widest font-heading ">
+              <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px] opacity-100`}>
                 {isMenuOpen ? 'Close' : 'Menu'}
               </span>
             </button>
@@ -208,7 +257,7 @@ export default function Navbar() {
       <div
         ref={bottomNavRef}
         className="global-bottom-nav fixed bottom-8 left-0 w-full z-[90] pointer-events-none flex justify-center"
-        style={{ mixBlendMode: 'difference' }}
+        style={{ mixBlendMode: 'difference', opacity: 0 }}
       >
         <div className="container w-full max-w-[1440px] mx-auto px-[5vw]">
           <div className="pointer-events-auto w-full">
@@ -217,50 +266,75 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''} `}>
-        <div className="mobile-menu-content container">
+      {/* Solid Background for Menu Overlay */}
+      <div 
+        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[#F7F5F0] pointer-events-none origin-center"
+        style={{ zIndex: 98, opacity: 0, transform: 'scaleY(0)' }}
+      />
+
+      <div className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''}`} style={{ zIndex: 99 }}>
+        <div className={`${styles['mobile-menu-content']} container relative`}>
+
+          {/* FAKE HEADER FOR MENU OPEN (Matches Navbar layout but dark) */}
+          <div className="fake-menu-header absolute top-0 left-0 w-full px-[var(--layout-padding-x)] pt-[1rem] md:pt-[1.5rem] pointer-events-none">
+            <div className="w-full max-w-[1440px] mx-auto grid grid-cols-3 items-center h-full">
+              {/* LEFT: Logo PNG (Hitam) */}
+              <div className="flex items-center justify-start pointer-events-auto">
+                <a href="/" className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+                  <Image src="/logo.png" alt="Logo" fill className="object-contain" style={{ filter: 'brightness(0)' }} />
+                </a>
+              </div>
+              
+              {/* CENTER: LOGO (Hitam) */}
+              <div className="flex items-center justify-center pointer-events-auto">
+                <div className="text-[#1C1C1E]">
+                  <Logo />
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Top spacer (Desktop only) */}
           <div className="w-full hidden md:block md:flex-grow" />
 
           <div className="grid-12-loose w-full py-4 md:py-0">
             {/* 1. Navigation */}
-            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Nav.</div>
+            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
-                <a href="#about" className="mobile-nav-link btn-link-hover " onClick={(e) => handleNavClick(e, '#about')}>
+                <a href="#about" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#about')}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
-                <a href="#services" className="mobile-nav-link btn-link-hover " onClick={(e) => handleNavClick(e, '#services')}>
+                <a href="#services" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#services')}>
                   <span className="text-label font-body opacity-50 mr-4">II. </span>Services
                 </a>
-                <a href="#works" className="mobile-nav-link btn-link-hover " onClick={(e) => handleNavClick(e, '#works')}>
+                <a href="#works" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#works')}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
               </nav>
             </div>
 
             {/* 2. Contact */}
-            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Contact</div>
+            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Contact</div>
               <div className="flex flex-col items-start menu-item-spacing">
-                <a href={`mailto:${CONTACT_INFO.email}`} className="menu-sub-link btn-link-hover ">
-                  <span className="menu-sub-label text-label hidden md:inline">Email</span>
-                  <span className="menu-sub-value">{CONTACT_INFO.email}</span>
+                <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['menu-sub-link']} btn-link-hover `}>
+                  <span className={`${styles['menu-sub-label']} text-label hidden md:inline`}>Email</span>
+                  <span className={`${styles['menu-sub-value']}`}>{CONTACT_INFO.email}</span>
                 </a>
-                <a href={CONTACT_INFO.whatsapp.url} target="_blank" rel="noopener noreferrer" className="menu-sub-link btn-link-hover ">
-                  <span className="menu-sub-label text-label hidden md:inline">WhatsApp</span>
-                  <span className="menu-sub-value">{CONTACT_INFO.whatsapp.display}</span>
+                <a href={CONTACT_INFO.whatsapp.url} target="_blank" rel="noopener noreferrer" className={`${styles['menu-sub-link']} btn-link-hover `}>
+                  <span className={`${styles['menu-sub-label']} text-label hidden md:inline`}>WhatsApp</span>
+                  <span className={`${styles['menu-sub-value']}`}>{CONTACT_INFO.whatsapp.display}</span>
                 </a>
               </div>
             </div>
 
             {/* 3. Connect */}
-            <div className="col-span-12 md:col-span-4 lg:col-span-4 menu-section">
-              <div className="menu-section-title menu-title-spacing text-label font-heading">Connect</div>
+            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Connect</div>
 
-              {/* Mobile: icon-only horizontal row */}
-              <div className="flex md:hidden flex-row items-center gap-5">
+              {/* Icon-only horizontal row (Mobile & Desktop) */}
+              <div className="flex flex-row items-center gap-5 hover-dim-container pb-2">
                 {SOCIAL_LINKS.filter(s => !s.comingSoon).map((social) => (
                   <a
                     key={social.name}
@@ -269,7 +343,7 @@ export default function Navbar() {
                     target={social.comingSoon ? undefined : '_blank'}
                     rel={social.comingSoon ? undefined : 'noopener noreferrer'}
                     aria-label={social.name}
-                    className={`transition-opacity duration-200 hover:opacity-100 ${social.comingSoon ? 'opacity-25 cursor-not-allowed' : 'opacity-70'}`}
+                    className={`btn-link-hover transition-opacity duration-200 ${social.comingSoon ? 'opacity-25 cursor-not-allowed' : 'opacity-70'}`}
                   >
                     {social.name === 'LinkedIn' && (
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -294,32 +368,6 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-
-              {/* Desktop: text list with arrow */}
-              <div className="hidden md:flex flex-col items-start menu-item-spacing">
-                {SOCIAL_LINKS.filter(s => !s.comingSoon).map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.comingSoon ? '#_' : (social.url || undefined)}
-                    onClick={social.comingSoon ? (e) => e.preventDefault() : undefined}
-                    target={social.comingSoon ? undefined : '_blank'}
-                    rel={social.comingSoon ? undefined : 'noopener noreferrer'}
-                    className="menu-social-link btn-link-hover group relative w-fit "
-                  >
-                    <span className="inline-flex items-center">
-                      {social.name}
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-2 opacity-30 group-hover:opacity-100 transition-opacity group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transform duration-300">
-                        <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </span>
-                    {social.comingSoon && (
-                      <span className="absolute left-[calc(100%+20px)] top-1/2 -translate-y-1/2 bg-[#1a1a1a] border border-white/10 text-white text-[10px] px-2.5 py-1 rounded opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap pointer-events-none uppercase tracking-widest font-sans shadow-lg">
-                        Coming Soon
-                      </span>
-                    )}
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -330,8 +378,8 @@ export default function Navbar() {
       </div>
 
       {/* Navigation Transition Overlay */}
-      <div className={`nav-transition-overlay ${isNavTransitioning ? 'active' : ''}`}>
-        <div className="nav-transition-logo">
+      <div className={`${styles['nav-transition-overlay']} ${isNavTransitioning ? styles['active'] : ''}`}>
+        <div className={`${styles['nav-transition-logo']}`}>
           <Logo />
         </div>
       </div>

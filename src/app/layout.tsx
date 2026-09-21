@@ -9,8 +9,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
-import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
-import CRTOverlay from "@/components/effects/CRTOverlay";
 import GlobalCursor from "@/components/ui/GlobalCursor";
 import Script from "next/script";
 
@@ -23,27 +21,39 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "MULAWORKS STUDIO",
+  title: "MULA - WEBSITE DEVELOPER",
   description: "A space to create something. Portfolio of Steven Mulya (mulaworks).",
   metadataBase: new URL(BASE_URL),
+  icons: [
+    {
+      media: '(prefers-color-scheme: light)',
+      url: '/logo-black.png',
+      href: '/logo-black.png',
+    },
+    {
+      media: '(prefers-color-scheme: dark)',
+      url: '/logo.png',
+      href: '/logo.png',
+    }
+  ],
   openGraph: {
-    title: 'MULAWORKS STUDIO',
+    title: 'MULA - WEBSITE DEVELOPER',
     description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
     url: BASE_URL,
-    siteName: 'Steven Mulya Portfolio',
+    siteName: 'MULA - WEBSITE DEVELOPER',
     type: 'website',
-    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'Mulaworks Studio' }],
+    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'MULA - WEBSITE DEVELOPER' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MULAWORKS STUDIO',
+    title: 'MULA - WEBSITE DEVELOPER',
     description: 'A space to create something. Portfolio of Steven Mulya (mulaworks).',
     images: ['/og-image.webp'],
   }
 };
 
 export const viewport = {
-  themeColor: '#000000',
+  themeColor: '#1C1C1E',
   width: 'device-width',
   initialScale: 1,
   // maximumScale dan userScalable SENGAJA dihapus:
@@ -71,13 +81,10 @@ export default function RootLayout({
         }} />
       </head>
       <body className="antialiased">
-        <GlobalCursor />
-        <CRTOverlay />
         <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper">
             <Navbar />
-            <WhatsAppFloat />
             <main>
               {children}
             </main>

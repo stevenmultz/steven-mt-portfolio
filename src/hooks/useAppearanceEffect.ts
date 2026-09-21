@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { gsap } from '@/lib/gsap';
+import { DURATION, EASE } from '@/lib/animation';
 import { scrambleTextNodes } from '@/lib/scrambleText';
 import { useIsMobile } from './useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
@@ -16,8 +17,19 @@ import { BREAKPOINTS } from '@/constants/breakpoints';
  * Blur amounts are intentionally kept low (8px) to balance aesthetics vs GPU cost.
  * CSS `filter: blur()` forces repaint on every frame — large values (20px+) are expensive.
  */
+export type AppearanceType = 'fade' | 'scramble' | 'flicker';
+
+export interface AppearanceOptions {
+  type?: AppearanceType;
+  targetClass?: string;
+  stagger?: number | any;
+  duration?: number;
+  yOffset?: number;
+}
+
 export function useAppearanceEffect(
   ref: React.RefObject<HTMLElement | null>,
+  options: AppearanceOptions = {},
   dependencies: React.DependencyList = []
 ) {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
@@ -29,81 +41,77 @@ export function useAppearanceEffect(
     let observer: IntersectionObserver;
     const scrambleTimers: ReturnType<typeof setTimeout>[] = [];
 
-    // Small delay to let layout finish (especially font loading)
+    const {
+      type = 'scramble',
+      targetClass = '.split-word',
+      stagger = 0.02,
+      duration = DURATION.MEDIUM,
+      yOffset = 20
+    } = options;
+
     const initTimer = setTimeout(() => {
-      const words = Array.from(el.querySelectorAll('.split-word')) as HTMLElement[];
+      // Find targets. If targetClass is provided and elements exist, use them. Otherwise, animate the container itself.
+      const targets = targetClass ? Array.from(el.querySelectorAll(targetClass)) as HTMLElement[] : [];
+      const hasTargets = targets.length > 0;
+      const animTargets = hasTargets ? targets : [el];
+
+      // Initial state
+      if (type === 'flicker') {
+        gsap.set(animTargets, { opacity: 0 });
+      } else {
+        gsap.set(animTargets, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: yOffset });
+      }
 
       if (typeof IntersectionObserver === 'undefined') {
-        // Fallback for very old browsers (iOS < 12.2)
-        if (words.length > 0) {
-          gsap.to(words, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 0.5 });
-        } else {
-          gsap.to(el, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: 0.5 });
-        }
+        gsap.to(animTargets, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: DURATION.FAST });
         return;
       }
 
-      if (words.length > 0) {
-        words.forEach((word) => {
-          gsap.set(word, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 20 });
-        });
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            observer.unobserve(el);
 
-        observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              observer.unobserve(el);
-
-              gsap.to(words, {
+            if (type === 'flicker') {
+              gsap.to(animTargets, {
+                keyframes: [
+                  { opacity: 1, duration: 0.05 },
+                  { opacity: 0, duration: 0.05 },
+                  { opacity: 1, duration: 0.1 },
+                  { opacity: 0, duration: 0.05 },
+                  { opacity: 0.4, duration: 0.05 },
+                  { opacity: 0, duration: 0.08 },
+                  { opacity: 1, duration: 0.1 }
+                ],
+                stagger: hasTargets ? stagger : 0,
+                ease: 'none',
+              });
+            } else {
+              gsap.to(animTargets, {
                 opacity: 1,
                 filter: isMobile ? 'none' : 'blur(0px)',
                 y: 0,
-                duration: 0.9,
-                ease: 'power3.out',
-                stagger: 0.04,
+                duration: duration,
+                ease: EASE.OUT,
+                stagger: hasTargets ? stagger : 0,
                 overwrite: 'auto',
                 clearProps: 'filter,transform',
               });
 
-              if (!isMobile) {
-                words.forEach((word, i) => {
+              if (type === 'scramble' && !isMobile) {
+                animTargets.forEach((target, i) => {
                   const t = setTimeout(() => {
-                    scrambleTextNodes(word, 0.7);
-                  }, i * 40);
+                    scrambleTextNodes(target, duration * 0.5);
+                  }, hasTargets ? i * (stagger * 1000) : 0);
                   scrambleTimers.push(t);
                 });
               }
             }
-          });
-        }, { threshold: 0.15 });
+          }
+        });
+      }, { threshold: 0.15 });
 
-        observer.observe(el);
-
-      } else {
-        gsap.set(el, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: 30 });
-
-        observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              observer.unobserve(el);
-              gsap.to(el, {
-                opacity: 1,
-                filter: isMobile ? 'none' : 'blur(0px)',
-                y: 0,
-                duration: 0.9,
-                ease: 'power3.out',
-                overwrite: 'auto',
-                clearProps: 'filter,transform',
-              });
-              
-              if (!isMobile) {
-                scrambleTextNodes(el, 0.9);
-              }
-            }
-          });
-        }, { threshold: 0.15 });
-
-        observer.observe(el);
-      }
+      observer.observe(el);
     }, 100);
 
     return () => {
@@ -111,7 +119,5 @@ export function useAppearanceEffect(
       scrambleTimers.forEach(t => clearTimeout(t));
       if (observer) observer.disconnect();
     };
-  // ref is stable (useRef never changes), spreading dependencies is intentional here
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, isMobile, ...dependencies]);
 }

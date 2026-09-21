@@ -1,43 +1,18 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { useGSAP } from '@gsap/react';
+import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { WORKS_DATA } from '@/constants/data';
 import Image from 'next/image';
-import { useIsMobile } from '@/hooks/useIsMobile';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 
 export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
-  useGSAP(() => {
-    if (!containerRef.current) return;
-
-    const items = gsap.utils.toArray('.client-logo') as HTMLElement[];
-
-    // Efek masuk dari kiri ke kanan dengan jarak lebih jauh
-    gsap.set(items, { opacity: 0, filter: isMobile ? 'none' : 'blur(12px)', x: -80, y: 0 });
-
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: 'top 80%', // Mulai animasi saat section sudah lebih masuk ke layar
-      once: true,
-      onEnter: () => {
-        gsap.to(items, {
-          opacity: 1,
-          filter: isMobile ? 'none' : 'blur(0px)',
-          x: 0,
-          duration: 2.4, // Durasi sangat panjang untuk pergerakan yang pelan
-          stagger: 0.4, // Jeda waktu yang besar agar muncul lebih satu persatu
-          ease: 'expo.out', // Curve paling smooth, bergeser pelan sekali di akhir
-          overwrite: 'auto',
-          clearProps: 'filter,transform',
-        });
-      },
-    });
-  }, { scope: containerRef, dependencies: [isMobile] });
+  useAppearanceEffect(containerRef, {
+    type: 'flicker',
+    targetClass: '.client-logo',
+    stagger: 0.2
+  });
 
   return (
     <section ref={containerRef} id="clients" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
@@ -55,7 +30,7 @@ export default function ClientsSection() {
                     width={140}
                     height={60}
                     className="object-contain max-h-[30px] md:max-h-[40px] w-auto"
-                    style={{ filter: 'brightness(0) invert(1)' }}
+                    style={{ filter: 'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg)' }}
                   />
                 </div>
               </div>
