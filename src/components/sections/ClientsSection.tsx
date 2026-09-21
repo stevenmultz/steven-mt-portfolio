@@ -3,7 +3,9 @@
 import { useRef } from 'react';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { WORKS_DATA } from '@/constants/data';
+import { FILTER_IVORY } from '@/constants/colors';
 import Image from 'next/image';
+
 
 export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,8 +32,9 @@ export default function ClientsSection() {
                     width={140}
                     height={60}
                     className="object-contain max-h-[30px] md:max-h-[40px] w-auto"
-                    style={{ filter: 'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg)' }}
+                    style={{ filter: FILTER_IVORY }}
                   />
+
                 </div>
               </div>
             ))}

@@ -95,7 +95,7 @@ body.menu-is-open .header-info-container {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #1C1C1E;
+  background-color: var(--color-off-black);
   z-index: var(--z-landing);
   display: flex;
   align-items: center;

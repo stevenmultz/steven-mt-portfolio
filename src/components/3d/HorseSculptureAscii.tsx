@@ -75,12 +75,13 @@ function HorseSculptureModel() {
             m.metalness = 0.1;
           };
           if (Array.isArray(mesh.material)) {
-            mesh.material.forEach(updateMat);
+            (mesh.material as THREE.MeshStandardMaterial[]).forEach(updateMat);
           } else {
             updateMat(mesh.material as THREE.MeshStandardMaterial);
           }
         }
       }
+
     });
 
     // Delay dispatch to ensure the canvas has actually rendered a frame.

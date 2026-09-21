@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '../ui/SplitWords';
 import SectionLabel from '@/components/ui/SectionLabel';
-import { WORKS_DATA } from '@/constants/data';
+
 
 const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
 

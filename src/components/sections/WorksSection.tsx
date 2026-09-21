@@ -7,10 +7,12 @@ import Image from 'next/image';
 import styles from './WorksSection.module.css';
 import { DURATION, EASE } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
+import { FILTER_IVORY } from '@/constants/colors';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+
 
 export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -245,7 +247,7 @@ export default function WorksSection() {
             <div className={`${styles['sticky-card-ghost']} ghost-2 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
             <div className={`${styles['sticky-card-ghost']} ghost-1 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
 
-            <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: '#111' }}>
+            <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
               <video
                 src={`${work.video}#t=0.001`}
                 muted
@@ -275,7 +277,7 @@ export default function WorksSection() {
                         height: '1.2em',
                         width: 'auto',
                         objectFit: 'contain',
-                        filter: 'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg)',
+                        filter: FILTER_IVORY,
                       }}
                     />
                   )}

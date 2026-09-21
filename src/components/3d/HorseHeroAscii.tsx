@@ -36,12 +36,13 @@ function HorseModel() {
             m.metalness = 0.1;
           };
           if (Array.isArray(mesh.material)) {
-            mesh.material.forEach(updateMat);
+            (mesh.material as THREE.MeshStandardMaterial[]).forEach(updateMat);
           } else {
             updateMat(mesh.material as THREE.MeshStandardMaterial);
           }
         }
       }
+
     });
 
     const timer = setTimeout(() => {

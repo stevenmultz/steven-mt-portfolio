@@ -8,7 +8,9 @@ import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
+import { BREAKPOINTS } from '@/constants/breakpoints';
 import styles from './Navbar.module.css';
+
 
 
 
@@ -62,8 +64,8 @@ export default function Navbar() {
     gsap.set(bottomNavRef.current, { opacity: 0, y: 20 });
 
     const handleLandingComplete = () => {
-      // Desktop
-      mm.add('(min-width: 769px)', () => {
+      // Desktop — any screen wider than the CSS breakpoint
+      mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`, () => {
         const tl = gsap.timeline();
         tl.to('.brutalist-logo', {
             opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
@@ -75,7 +77,7 @@ export default function Navbar() {
       });
 
       // Mobile
-      mm.add('(max-width: 768px)', () => {
+      mm.add(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
         const tl = gsap.timeline();
         tl.to('.brutalist-logo', {
             opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
@@ -86,6 +88,7 @@ export default function Navbar() {
           .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
       });
     };
+
 
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
 
@@ -154,7 +157,7 @@ export default function Navbar() {
     const mm = gsap.matchMedia();
 
       // Desktop
-      mm.add('(min-width: 769px)', () => {
+      mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`, () => {
         gsap.from(logoWrapper, {
           y: '45vh',
           scale: 8,
@@ -169,7 +172,7 @@ export default function Navbar() {
       });
   
       // Mobile
-      mm.add('(max-width: 768px)', () => {
+      mm.add(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
         gsap.from(logoWrapper, {
           y: '40vh',
           scale: 4,
@@ -185,6 +188,7 @@ export default function Navbar() {
 
     return () => mm.revert();
   }, { scope: navRef });
+
 
   useEffect(() => {
     let ticking = false;
@@ -268,7 +272,7 @@ export default function Navbar() {
 
       {/* Solid Background for Menu Overlay */}
       <div 
-        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[#F7F5F0] pointer-events-none origin-center"
+        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[var(--color-ivory)] pointer-events-none origin-center"
         style={{ zIndex: 98, opacity: 0, transform: 'scaleY(0)' }}
       />
 
@@ -287,7 +291,7 @@ export default function Navbar() {
               
               {/* CENTER: LOGO (Hitam) */}
               <div className="flex items-center justify-center pointer-events-auto">
-                <div className="text-[#1C1C1E]">
+                <div className="text-[var(--color-off-black)]">
                   <Logo />
                 </div>
               </div>
@@ -311,8 +315,12 @@ export default function Navbar() {
                 <a href="#works" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#works')}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
+                <a href="#faq" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#faq')}>
+                  <span className="text-label font-body opacity-50 mr-4">IV. </span>FAQ
+                </a>
               </nav>
             </div>
+
 
             {/* 2. Contact */}
             <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>

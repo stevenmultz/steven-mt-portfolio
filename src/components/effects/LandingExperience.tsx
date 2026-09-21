@@ -105,13 +105,13 @@ export default function LandingExperience() {
     <div
       id="landing-experience"
       ref={containerRef}
-      className="fixed top-0 left-0 w-full h-full bg-[#F7F5F0] z-[var(--z-landing)] flex items-center justify-center cursor-none"
+      className="fixed top-0 left-0 w-full h-full bg-[var(--color-ivory)] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
       {/* Progress Bar Container - We animate its height to fill the screen */}
-      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[#1C1C1E]/20 overflow-hidden z-10">
+      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[var(--color-off-black)]/20 overflow-hidden z-10">
         <div
           ref={barRef}
-          className="h-full bg-[#1C1C1E] w-full origin-left"
+          className="h-full bg-[var(--color-off-black)] w-full origin-left"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
@@ -125,7 +125,7 @@ export default function LandingExperience() {
         <div className="relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
           {/* Base Logo (Unfilled) */}
           <div 
-            className="absolute inset-0 bg-[#1C1C1E] opacity-20"
+            className="absolute inset-0 bg-[var(--color-off-black)] opacity-20"
             style={{
               WebkitMaskImage: 'url(/logo.png)',
               WebkitMaskSize: 'contain',
@@ -140,7 +140,7 @@ export default function LandingExperience() {
           {/* Filled Logo - Solid black, clipped */}
           <div 
             ref={textRef}
-            className="absolute inset-0 bg-[#1C1C1E]"
+            className="absolute inset-0 bg-[var(--color-off-black)]"
             style={{ 
               clipPath: 'inset(0% 100% 0% 0%)',
               WebkitMaskImage: 'url(/logo.png)',
@@ -158,3 +158,4 @@ export default function LandingExperience() {
     </div>
   );
 }
+

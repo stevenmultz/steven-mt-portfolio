@@ -20,9 +20,14 @@ const lora = Lora({
   display: 'swap',
 });
 
+const META = {
+  title: 'MULA - WEBSITE DEVELOPER',
+  description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
+} as const;
+
 export const metadata: Metadata = {
-  title: "MULA - WEBSITE DEVELOPER",
-  description: "A space to create something. Portfolio of Steven Mulya (MULA).",
+  title: META.title,
+  description: META.description,
   metadataBase: new URL(BASE_URL),
   icons: [
     {
@@ -37,20 +42,21 @@ export const metadata: Metadata = {
     }
   ],
   openGraph: {
-    title: 'MULA - WEBSITE DEVELOPER',
-    description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
+    title: META.title,
+    description: META.description,
     url: BASE_URL,
-    siteName: 'MULA - WEBSITE DEVELOPER',
+    siteName: META.title,
     type: 'website',
-    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'MULA - WEBSITE DEVELOPER' }],
+    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: META.title }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MULA - WEBSITE DEVELOPER',
-    description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
+    title: META.title,
+    description: META.description,
     images: ['/og-image.webp'],
   }
 };
+
 
 export const viewport = {
   themeColor: '#1C1C1E',
