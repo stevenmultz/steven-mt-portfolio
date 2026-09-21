@@ -9,7 +9,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
-import GlobalCursor from "@/components/ui/GlobalCursor";
+
 import Script from "next/script";
 
 import { BASE_URL } from "@/constants/site";
