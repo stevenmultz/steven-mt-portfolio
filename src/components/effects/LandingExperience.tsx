@@ -23,6 +23,8 @@ export default function LandingExperience() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
+    
     const handleReady = () => setIsModelReady(true);
     window.addEventListener(APP_EVENTS.MODEL_LOADED, handleReady);
 
@@ -32,6 +34,7 @@ export default function LandingExperience() {
     }, 4000);
 
     return () => {
+      document.body.style.overflow = '';
       window.removeEventListener(APP_EVENTS.MODEL_LOADED, handleReady);
       clearTimeout(fallbackTimer);
     };
@@ -93,6 +96,7 @@ export default function LandingExperience() {
         duration: 0.6,
         ease: 'power2.out',
         onComplete: () => {
+          document.body.style.overflow = '';
           setIsComplete(true);
         },
       });

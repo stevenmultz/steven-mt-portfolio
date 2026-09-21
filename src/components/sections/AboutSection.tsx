@@ -77,8 +77,8 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* ROW 4: Horse Sculpture (hidden on mobile — guard is inside HorseSculptureAscii) */}
-        <div className="grid-12 relative min-h-[500px]" style={{ zIndex: 10 }}>
+        {/* ROW 4: Horse Sculpture (hidden on mobile - guard is inside HorseSculptureAscii) */}
+        <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 10 }}>
           
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 50 }}>
             <div ref={horseRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 50 }}>

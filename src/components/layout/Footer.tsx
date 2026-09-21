@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full container flex justify-start md:justify-center">
+        <div className="absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-full container flex justify-start md:justify-center">
           <div className="text-label opacity-40 font-heading uppercase tracking-widest" style={{ color: 'var(--color-text-light)' }}>
             &copy; {new Date().getFullYear()} MULA. All rights reserved.
           </div>
