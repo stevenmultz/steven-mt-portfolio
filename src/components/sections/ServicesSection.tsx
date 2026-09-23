@@ -41,17 +41,14 @@ export default function ServicesSection() {
 
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start">
+          <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
             <SectionLabel code="MT002" label="SERVICES" />
           </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
-            indonesia
+          <div className="hidden md:flex md:col-span-2 lg:col-span-2">
+            {/* Empty middle column */}
           </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
-            malaysia
-          </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
-            singapore
+          <div className="hidden md:flex md:col-span-6 lg:col-span-6 items-center justify-start text-left text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
+            trusted across indonesia, malaysia & singapore
           </div>
         </div>
 

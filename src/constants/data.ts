@@ -66,19 +66,19 @@ export interface ServiceCategory {
 
 export const SERVICES_CATEGORIES: ServiceCategory[] = [
   {
-    title: 'Research & Analysis',
+    title: 'RESEARCH',
     items: ['Tech Consultation', 'Market Research', 'SEO Research']
   },
   {
-    title: 'Design',
+    title: 'DESIGN',
     items: ['UI/UX Design', 'Wireframing & Prototyping', 'Responsive Design']
   },
   {
-    title: 'Develop',
+    title: 'BUILD',
     items: ['Website Development', 'E-commerce Development', 'Maintenance & Support']
   },
   {
-    title: 'Others',
+    title: 'AND MORE',
     items: ['Copywriting', 'Photography & Videography', 'Branding']
   }
 ];

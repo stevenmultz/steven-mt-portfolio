@@ -52,8 +52,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based studio crafting digital experiences{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">full-cycle</span>, from research and design to development and launch, for brands who want to be seen, not just online.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based digital studio, founded in 2025. We manage research, design, development, and launch under one team, from the first conversation through to delivery, ensuring every stage of the process stays aligned with the brand's goals.
                 </SplitWords>
               </p>
             </div>
@@ -67,10 +66,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  Every project we build rests on three things:{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">visuals</span> that feel like the brand,{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">performance</span> that holds up in the real world, and{' '}
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">usability</span> that never gets in the way.
+                  A digital presence alone is not enough. We build brands that are noticed, used, and trusted online, through design that reflects who they are and performance that holds up under real use.
                 </SplitWords>
               </p>
             </div>
@@ -94,11 +90,11 @@ export default function AboutSection() {
               <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap">
                 <span className="text-center flex items-center gap-3">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
-                  <span className="font-switzer text-heading-2 uppercase font-bold">LISTEN</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold">RESEARCH</span>
                 </span>
                 <span className="text-center flex items-center gap-3">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
-                  <span className="font-switzer text-heading-2 uppercase font-bold">UNDERSTAND</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold">DESIGN</span>
                 </span>
                 <span className="text-center flex items-center gap-3">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
