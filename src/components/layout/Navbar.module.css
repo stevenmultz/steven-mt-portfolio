@@ -169,7 +169,7 @@ body.menu-is-open .header-info-container {
 
 .mobile-nav-link {
   font-size: var(--text-heading-2);
-  font-family: var(--font-display);
+  font-family: var(--font-switzer);
   font-weight: 500;
   color: var(--color-text);
   line-height: 1.1;
@@ -200,15 +200,7 @@ body.menu-is-open .header-info-container {
   transition: color 0.3s ease;
 }
 
-@media (hover: hover) {
-  .mobile-nav-link:hover,
-  .menu-sub-link:hover,
-  .menu-sub-link:hover .menu-sub-label,
-  .menu-sub-link:hover .menu-sub-value,
-  .menu-social-link:hover {
-    color: var(--color-gray-300);
-  }
-}
+
 
 /* Mobile menu — reduce font size for Contact and Connect sections */
 @media (max-width: 768px) {

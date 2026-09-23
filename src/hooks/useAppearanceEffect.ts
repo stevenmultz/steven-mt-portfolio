@@ -74,15 +74,17 @@ export function useAppearanceEffect(
 
             if (type === 'flicker') {
               gsap.to(animTargets, {
-                keyframes: [
-                  { opacity: 1, duration: 0.05 },
-                  { opacity: 0, duration: 0.05 },
-                  { opacity: 1, duration: 0.1 },
-                  { opacity: 0, duration: 0.05 },
-                  { opacity: 0.4, duration: 0.05 },
-                  { opacity: 0, duration: 0.08 },
-                  { opacity: 1, duration: 0.1 }
-                ],
+                keyframes: {
+                  '0%': { opacity: 0 },
+                  '10%': { opacity: 1 },
+                  '20%': { opacity: 0 },
+                  '40%': { opacity: 1 },
+                  '50%': { opacity: 0 },
+                  '60%': { opacity: 0.4 },
+                  '80%': { opacity: 0 },
+                  '100%': { opacity: 1 }
+                },
+                duration: duration || 0.8,
                 stagger: hasTargets ? stagger : 0,
                 ease: 'none',
               });

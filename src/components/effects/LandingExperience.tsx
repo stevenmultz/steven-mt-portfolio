@@ -126,7 +126,7 @@ export default function LandingExperience() {
         className="absolute bottom-10 left-0 w-full z-20 flex justify-center items-center"
         style={{ opacity: 0 }}
       >
-        <div className="relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+        <div className="relative w-[32px] h-[32px] md:w-[48px] md:h-[48px]">
           {/* Base Logo (Unfilled) */}
           <div 
             className="absolute inset-0 bg-[var(--color-off-black)] opacity-20"

@@ -16,6 +16,7 @@ export default function AboutSection() {
   const textRef1 = useRef<HTMLParagraphElement>(null);
   const textRef2 = useRef<HTMLParagraphElement>(null);
   const statsTextRef = useRef<HTMLDivElement>(null);
+  const sculptureRef = useRef<HTMLDivElement>(null);
 
   useAppearanceEffect(textRef1);
   useAppearanceEffect(textRef2);
@@ -80,7 +81,7 @@ export default function AboutSection() {
         <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 10 }}>
           
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 50 }}>
-          <div className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 50 }}>
+          <div ref={sculptureRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 50 }}>
               <HorseSculptureAscii />
             </div>
           </div>
@@ -90,21 +91,24 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-10 lg:col-span-10 md:col-start-2 lg:col-start-2 flex flex-col justify-center items-center">
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
-              <div className="font-serif text-ivory uppercase lining-nums font-normal leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 text-body-main md:text-heading-2 px-4 md:px-0 whitespace-nowrap">
-                <span className="text-center">we <em className="italic lowercase font-light tracking-wide text-[1.4em] md:text-[inherit]">Listen</em></span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-ivory/80">
-                  <path d="M12 6v12" /><path d="M17.196 9 6.804 15" /><path d="m6.804 9 10.392 6" />
-                </svg>
-                <span className="text-center">we <em className="italic lowercase font-light tracking-wide text-[1.4em] md:text-[inherit]">Understand</em></span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden md:block opacity-100 mx-2 text-ivory/80">
-                  <path d="M12 6v12" /><path d="M17.196 9 6.804 15" /><path d="m6.804 9 10.392 6" />
-                </svg>
-                <span className="text-center">we <em className="italic lowercase font-light tracking-wide text-[1.4em] md:text-[inherit]">Build</em></span>
+              <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap">
+                <span className="text-center flex items-center gap-3">
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold">LISTEN</span>
+                </span>
+                <span className="text-center flex items-center gap-3">
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold">UNDERSTAND</span>
+                </span>
+                <span className="text-center flex items-center gap-3">
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold">BUILD</span>
+                </span>
               </div>
               <div className="mt-8 md:mt-12 w-full flex justify-center text-center">
                 <a 
                   href="#contact" 
-                  className="btn-link-hover text-label uppercase tracking-widest font-heading opacity-100 text-ivory cursor-pointer pointer-events-auto"
+                  className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto"
                 >
                   Start the conversation
                 </a>

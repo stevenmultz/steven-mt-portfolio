@@ -16,7 +16,7 @@ import { APP_EVENTS } from '@/lib/events';
  */
 const GLB_PATH = '/source/horse_sculpture.glb';
 
-function HorseSculptureModel() {
+function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
   const { scene } = useGLTF(GLB_PATH);
   const group = useRef<THREE.Group>(null);
   const scrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
@@ -50,9 +50,6 @@ function HorseSculptureModel() {
 
     currentVelocity.current += (targetVelocity - currentVelocity.current) * 0.04;
 
-    // Idle optimization: skip rotation update jika velocity mendekati nol.
-    // Ambang 0.001 cukup kecil untuk tidak terdeteksi secara visual.
-    // Ini mencegah WebGL re-render setiap frame saat model diam.
     const baseRotationSpeed = 0.2 * scrollDirection.current;
     const totalRotationSpeed = baseRotationSpeed + currentVelocity.current;
     if (Math.abs(totalRotationSpeed) < 0.001 && Math.abs(scrollDelta) === 0) {
@@ -84,9 +81,6 @@ function HorseSculptureModel() {
 
     });
 
-    // Delay dispatch to ensure the canvas has actually rendered a frame.
-    // Previously dispatched immediately on material setup, before the canvas had
-    // rendered - causing LandingExperience to close the loading screen too early.
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
     }, 150);
@@ -97,7 +91,7 @@ function HorseSculptureModel() {
   }, [scene]);
 
   return (
-    <group ref={group} scale={0.036} position={[1.2, 0.4, 0]}>
+    <group ref={group} scale={0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>
       <Center>
         <primitive object={scene} />
       </Center>
@@ -128,7 +122,7 @@ export default function HorseSculptureAscii() {
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <React.Suspense fallback={null}>
-          <HorseSculptureModel />
+          <HorseSculptureModel isMobile={isMobile} />
         </React.Suspense>
       </Canvas>
     </div>

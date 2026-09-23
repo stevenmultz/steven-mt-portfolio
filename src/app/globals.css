@@ -145,9 +145,9 @@
       --text-heading-2: var(--text-scale-40);
       --text-heading-3: var(--text-scale-32);
       --text-heading-4: var(--text-scale-28);
-      --text-heading-5: var(--text-scale-28);
-      --text-heading-6: var(--text-scale-24);
-      --text-body-main: var(--text-scale-24);
+      --text-heading-5: var(--text-scale-24);
+      --text-heading-6: var(--text-scale-20);
+      --text-body-main: var(--text-scale-16);
       --text-label: var(--text-scale-12);
     }
   }
@@ -305,7 +305,7 @@ a {
 
 
 
-/* Shared Reusable Link/Button Hover Effect */
+/* Shared Reusable Link/Button Hover Effect (Cache Busted) */
 .btn-link-hover {
   position: relative;
   opacity: 0.6;
@@ -319,16 +319,25 @@ a {
   content: '';
   position: absolute;
   width: 0;
-  height: 1px;
+  height: 2px;
   bottom: -4px;
   left: 0;
   background-color: currentColor;
   transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+@keyframes hover-flicker {
+  0% { opacity: 0.6; }
+  25% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
 @media (hover: hover) {
   .btn-link-hover:hover {
     opacity: 1;
+    animation: hover-flicker 0.4s ease-in-out forwards;
   }
   .btn-link-hover:hover::after {
     width: 100%;

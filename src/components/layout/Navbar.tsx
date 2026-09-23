@@ -250,7 +250,7 @@ export default function Navbar() {
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               style={{ opacity: 0 }}
             >
-              <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px] opacity-100`}>
+              <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px]`}>
                 {isMenuOpen ? 'Close' : 'Menu'}
               </span>
             </button>
@@ -307,13 +307,13 @@ export default function Navbar() {
             <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
               <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
-                <a href={SECTION_IDS.ABOUT} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
+                <a href={SECTION_IDS.ABOUT} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
-                <a href={SECTION_IDS.SERVICES} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
+                <a href={SECTION_IDS.SERVICES} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
                   <span className="text-label font-body opacity-50 mr-4">II. </span>Services
                 </a>
-                <a href={SECTION_IDS.WORKS} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
+                <a href={SECTION_IDS.WORKS} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
               </nav>
@@ -349,7 +349,7 @@ export default function Navbar() {
                     target={social.comingSoon ? undefined : '_blank'}
                     rel={social.comingSoon ? undefined : 'noopener noreferrer'}
                     aria-label={social.name}
-                    className={`btn-link-hover transition-opacity duration-200 ${social.comingSoon ? 'opacity-25 cursor-not-allowed' : 'opacity-70'}`}
+                    className={`btn-link-hover ${social.comingSoon ? 'opacity-25 cursor-not-allowed' : ''}`}
                   >
                     {social.name === 'LinkedIn' && (
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
