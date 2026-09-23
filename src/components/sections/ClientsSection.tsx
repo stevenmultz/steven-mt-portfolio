@@ -40,40 +40,25 @@ export default function ClientsSection() {
               ))}
             </div>
 
-            {/* Mobile Marquee */}
-            <div className="md:hidden mobile-marquee-container">
-              <div className="mobile-marquee-content">
-                {/* Original set */}
+            {/* Mobile Scrollable Row */}
+            <div className="flex md:hidden w-full overflow-x-auto snap-x snap-mandatory py-4 hide-scrollbar">
+              <div className="flex flex-nowrap items-center gap-8 w-max px-4">
                 {WORKS_DATA.map((work) => (
-                  <div key={`mobile-1-${work.id}`}>
-                    <div className="client-logo-mobile flex justify-center items-center">
+                  <div key={`mobile-${work.id}`} className="snap-center shrink-0">
+                    <div className="client-logo flex justify-center items-center">
                       <Image
                         src={work.logo}
                         alt={work.title}
-                        width={140}
-                        height={60}
-                        className="object-contain max-h-[30px] w-auto px-4"
-                        style={{ filter: FILTER_IVORY }}
-                      />
-                    </div>
-                  </div>
-                ))}
-                {/* Duplicated set for infinite loop */}
-                {WORKS_DATA.map((work) => (
-                  <div key={`mobile-2-${work.id}`}>
-                    <div className="client-logo-mobile flex justify-center items-center">
-                      <Image
-                        src={work.logo}
-                        alt={work.title}
-                        width={140}
-                        height={60}
-                        className="object-contain max-h-[30px] w-auto px-4"
+                        width={120}
+                        height={50}
+                        className="object-contain max-h-[30px] w-auto opacity-100"
                         style={{ filter: FILTER_IVORY }}
                       />
                     </div>
                   </div>
                 ))}
               </div>
+            </div>
             </div>
           </div>
         </div>

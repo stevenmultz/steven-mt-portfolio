@@ -89,7 +89,7 @@ export default function SimpleHeroSection() {
         
       {/* Studio Info: Centered below MULA on mobile, bottom-left on desktop */}
       <div 
-        className="hero-text-up absolute top-[55vh] md:top-auto md:bottom-12 left-1/2 md:left-[5vw] -translate-x-1/2 md:translate-x-0 text-center md:text-left text-ivory text-[9px] md:text-label uppercase tracking-widest font-heading max-w-[150px] md:max-w-none"
+        className="hero-text-up absolute top-[48vh] md:top-auto md:bottom-12 left-1/2 md:left-[5vw] -translate-x-1/2 md:translate-x-0 text-center md:text-left text-ivory text-[9px] md:text-label uppercase tracking-widest font-heading max-w-[150px] md:max-w-none"
       >
         FULL-CYCLE DIGITAL STUDIO
       </div>
