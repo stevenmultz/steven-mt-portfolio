@@ -12,7 +12,7 @@ export default function ClientsSection() {
 
   useAppearanceEffect(containerRef, {
     type: 'flicker',
-    targetClass: '.client-logo',
+    targetClass: '.client-logo, .client-logo-mobile',
     stagger: 0.2
   });
 

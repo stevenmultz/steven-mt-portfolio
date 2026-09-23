@@ -33,7 +33,7 @@ export default function SimpleHeroSection() {
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: 'bottom top',
+          end: '50% top',
           scrub: true,
         }
       });
