@@ -216,6 +216,6 @@ export const FAQ_DATA: FaqItem[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
   { name: 'GitHub', url: null, comingSoon: true },
-  { name: 'Instagram', url: 'https://www.instagram.com/', comingSoon: false },
+  { name: 'Instagram', url: null, comingSoon: true },
   { name: 'Facebook', url: null, comingSoon: true },
 ];

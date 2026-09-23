@@ -9,6 +9,7 @@ import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
 import { BREAKPOINTS } from '@/constants/breakpoints';
+import { SECTION_IDS } from '@/constants/site';
 import styles from './Navbar.module.css';
 
 
@@ -175,7 +176,7 @@ export default function Navbar() {
       mm.add(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
         gsap.from(logoWrapper, {
           y: '40vh',
-          scale: 4,
+          scale: 2.5,
           ease: 'none',
           scrollTrigger: {
             trigger: 'body',
@@ -301,21 +302,21 @@ export default function Navbar() {
           {/* Top spacer (Desktop only) */}
           <div className="w-full hidden md:block md:flex-grow" />
 
-          <div className="grid-12-loose w-full py-4 md:py-0">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-y-12 gap-x-4 w-full py-6 md:py-0 h-full content-center md:content-start">
             {/* 1. Navigation */}
-            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Nav.</div>
+            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
-                <a href="#about" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#about')}>
+                <a href={SECTION_IDS.ABOUT} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
-                <a href="#services" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#services')}>
+                <a href={SECTION_IDS.SERVICES} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
                   <span className="text-label font-body opacity-50 mr-4">II. </span>Services
                 </a>
-                <a href="#works" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#works')}>
+                <a href={SECTION_IDS.WORKS} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
-                <a href="#faq" className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, '#faq')}>
+                <a href={SECTION_IDS.FAQ} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.FAQ)}>
                   <span className="text-label font-body opacity-50 mr-4">IV. </span>FAQ
                 </a>
               </nav>
@@ -323,8 +324,8 @@ export default function Navbar() {
 
 
             {/* 2. Contact */}
-            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Contact</div>
+            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Contact</div>
               <div className="flex flex-col items-start menu-item-spacing">
                 <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['menu-sub-link']} btn-link-hover `}>
                   <span className={`${styles['menu-sub-label']} text-label hidden md:inline`}>Email</span>
@@ -338,11 +339,11 @@ export default function Navbar() {
             </div>
 
             {/* 3. Connect */}
-            <div className={`col-span-12 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading`}>Connect</div>
+            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Connect</div>
 
               {/* Icon-only horizontal row (Mobile & Desktop) */}
-              <div className="flex flex-row items-center gap-5 hover-dim-container pb-2">
+              <div className="flex flex-row items-center gap-6 hover-dim-container pb-2">
                 {SOCIAL_LINKS.filter(s => !s.comingSoon).map((social) => (
                   <a
                     key={social.name}
@@ -354,22 +355,22 @@ export default function Navbar() {
                     className={`btn-link-hover transition-opacity duration-200 ${social.comingSoon ? 'opacity-25 cursor-not-allowed' : 'opacity-70'}`}
                   >
                     {social.name === 'LinkedIn' && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
                       </svg>
                     )}
                     {social.name === 'GitHub' && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                       </svg>
                     )}
                     {social.name === 'Instagram' && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                       </svg>
                     )}
                     {social.name === 'Facebook' && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                       </svg>
                     )}

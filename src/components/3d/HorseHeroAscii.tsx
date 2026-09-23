@@ -2,7 +2,7 @@
 
 import '@/lib/polyfills';
 import React, { useRef, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { useGLTF, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -11,7 +11,7 @@ import { APP_EVENTS } from '@/lib/events';
 
 const GLB_PATH = '/source/horse.glb';
 
-function HorseModel() {
+function HorseModel({ isMobile }: { isMobile: boolean }) {
   const { scene, animations } = useGLTF(GLB_PATH);
   const group = useRef<THREE.Group>(null);
   const { actions } = useAnimations(animations, group);
@@ -54,12 +54,9 @@ function HorseModel() {
     };
   }, [actions, scene]);
 
-  useFrame(() => {
-    // No rotation, just let the galloping animation play
-  });
 
   return (
-    <group ref={group} position={[0, -0.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={3.0}>
+    <group ref={group} position={[0, -0.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={isMobile ? 1.8 : 3.0}>
       <Center>
         <primitive object={scene} />
       </Center>
@@ -92,7 +89,7 @@ export default function HorseHeroAscii() {
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <React.Suspense fallback={null}>
-          <HorseModel />
+          <HorseModel isMobile={isMobile} />
         </React.Suspense>
       </Canvas>
     </div>

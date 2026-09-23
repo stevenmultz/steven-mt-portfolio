@@ -7,12 +7,51 @@ import Image from 'next/image';
 import styles from './WorksSection.module.css';
 import { DURATION, EASE } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
-import { FILTER_IVORY } from '@/constants/colors';
+import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/constants/colors';
+import { STUDIO_NAME } from '@/constants/site';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 
+
+/**
+ * LazyVideo: loads video metadata only when the card is near the viewport.
+ * Uses IntersectionObserver (rootMargin 200px) to assign src before the card enters view.
+ * This prevents all 5 videos from opening network connections simultaneously on page load.
+ */
+function LazyVideo({ src, className, style }: { src: string; className?: string; style?: React.CSSProperties }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !el.src) {
+          el.src = src;
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      muted
+      playsInline
+      preload="none"
+      className={className}
+      style={style}
+    />
+  );
+}
 
 export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -122,7 +161,7 @@ export default function WorksSection() {
       {!isMobile && (
         <div 
           className="hide-on-mobile pointer-events-none" 
-          style={{ position: 'fixed', zIndex: 999999, top: 0, left: 0, width: '100%', height: '100%' }}
+          style={{ position: 'fixed', zIndex: 'var(--z-cursor-works)' as unknown as number, top: 0, left: 0, width: '100%', height: '100%' }}
         >
           {[...Array(7)].map((_, ghostIndex) => (
             <div
@@ -138,7 +177,7 @@ export default function WorksSection() {
                 justifyContent: 'center',
                 alignItems: 'center',
                 pointerEvents: 'none',
-                zIndex: 999999 - ghostIndex,
+                zIndex: `calc(var(--z-cursor-works) - ${ghostIndex})` as unknown as number,
                 willChange: 'transform',
                 width: '100px',
                 height: '100px'
@@ -155,9 +194,7 @@ export default function WorksSection() {
                     width: `${(hoveredLogo.size || 60) * 1.2}px`,
                     height: `${(hoveredLogo.size || 60) * 1.2}px`,
                     objectFit: 'contain',
-                    filter: hoveredLogo.invert
-                      ? 'brightness(0) drop-shadow(0px 5px 10px rgba(247,245,240,0.5))'
-                      : 'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg) drop-shadow(0px 5px 10px rgba(0,0,0,0.5))',
+                    filter: hoveredLogo.invert ? FILTER_INVERT_CURSOR : FILTER_IVORY_CURSOR,
                     transform: `translate(-50%, -50%) scale(${1 - ghostIndex * 0.1})`,
                   }}
                 />
@@ -216,10 +253,19 @@ export default function WorksSection() {
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`View ${work.title} project`}
             className={`${styles['sticky-card']} ${hoveredLogo ? 'cursor-none' : 'cursor-pointer'}`}
             onClick={(e) => {
               if ((e.target as HTMLElement).closest('a')) return;
               window.open(work.link, '_blank');
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.open(work.link, '_blank');
+              }
             }}
             onMouseEnter={() => {
               if (work.logo && !isMobile) {
@@ -248,14 +294,11 @@ export default function WorksSection() {
             <div className={`${styles['sticky-card-ghost']} ghost-1 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
 
             <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
-              <video
-                src={`${work.video}#t=0.001`}
-                muted
-                playsInline
-                preload="metadata"
-                className={`${styles['sticky-image']}`}
-                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-              />
+              <LazyVideo
+                  src={`${work.video}#t=0.001`}
+                  className={`${styles['sticky-image']}`}
+                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+                />
               <div className={`${styles['sticky-overlay']}`} />
             </div>
 
@@ -319,7 +362,7 @@ export default function WorksSection() {
                   {work.credits && work.credits.slice(0, 2).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
                       <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === 'MULA' ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
+                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === STUDIO_NAME ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
                     </div>
                   ))}
                 </div>
@@ -329,7 +372,7 @@ export default function WorksSection() {
                   {work.credits && work.credits.slice(2, 4).map((credit, i) => (
                     <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
                       <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === 'MULA' ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
+                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === STUDIO_NAME ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
                     </div>
                   ))}
                 </div>

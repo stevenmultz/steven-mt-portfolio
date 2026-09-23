@@ -14,7 +14,7 @@ export default function ServicesSection() {
     gsap.set('.service-item', { opacity: 0 });
 
     // ScrollTrigger.batch otomatis mengelompokkan elemen yang muncul di layar bersamaan (sebaris)
-    ScrollTrigger.batch('.service-item', {
+    const triggers = ScrollTrigger.batch('.service-item', {
       onEnter: (batch) => {
         gsap.to(batch, {
           keyframes: [
@@ -31,6 +31,8 @@ export default function ServicesSection() {
       once: true,
       start: 'top 90%', // Mulai ketika elemen masuk 90% dari atas layar
     });
+
+    return () => triggers.forEach(t => t.kill());
   }, { scope: containerRef });
 
   return (
@@ -42,13 +44,13 @@ export default function ServicesSection() {
           <div className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start">
             <SectionLabel code="MT002" label="SERVICES" />
           </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
             indonesia
           </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
             malaysia
           </div>
-          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+          <div className="hidden md:flex md:col-span-3 lg:col-span-3 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
             singapore
           </div>
         </div>

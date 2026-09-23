@@ -37,6 +37,19 @@ export default function SimpleHeroSection() {
           scrub: true,
         }
       });
+
+      // Fade out for Scroll Indicator
+      gsap.to('.scroll-indicator-wrapper', {
+        opacity: 0,
+        y: 50, // Move down slightly
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: '30% top', // Fade out quickly
+          scrub: true,
+        }
+      });
     }
 
     // Scroll Indicator Light Animation
@@ -76,16 +89,16 @@ export default function SimpleHeroSection() {
         
       {/* Studio Info: Centered below MULA on mobile, bottom-left on desktop */}
       <div 
-        className="hero-text-up absolute top-[100px] md:top-auto md:bottom-12 left-1/2 md:left-[5vw] -translate-x-1/2 md:translate-x-0 text-center md:text-left text-ivory text-[9px] md:text-label uppercase tracking-widest font-heading max-w-[150px] md:max-w-none"
+        className="hero-text-up absolute top-[55vh] md:top-auto md:bottom-12 left-1/2 md:left-[5vw] -translate-x-1/2 md:translate-x-0 text-center md:text-left text-ivory text-[9px] md:text-label uppercase tracking-widest font-heading max-w-[150px] md:max-w-none"
       >
         FULL-CYCLE DIGITAL STUDIO
       </div>
 
       {/* Bottom Center: Scroll Indicator */}
       <div 
-        className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
+        className="scroll-indicator-wrapper absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
       >
-        <div className="w-[1px] h-12 bg-ivory/20 relative overflow-hidden">
+        <div className="w-[2px] h-12 bg-ivory/20 relative overflow-hidden rounded-full">
           <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-ivory shadow-[0_0_8px_rgba(247,245,240,0.8)] rounded-full" />
         </div>
       </div>

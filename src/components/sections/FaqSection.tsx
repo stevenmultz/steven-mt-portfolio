@@ -38,21 +38,29 @@ export default function FaqSection() {
               return (
                 <div 
                   key={index} 
-                  className="faq-item border-b border-ivory/10 last:border-b-0 py-6 cursor-pointer group first:pt-0"
-                  onClick={() => toggleFaq(index)}
+                  className="faq-item border-b border-ivory/10 last:border-b-0 py-6 first:pt-0"
                 >
-                  <div className="flex justify-between items-center gap-4">
+                  <button
+                    type="button"
+                    className="w-full flex justify-between items-center gap-4 text-left cursor-pointer group bg-transparent border-none p-0"
+                    onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                  >
                     <h3 
                       className="text-body-main font-body text-ivory font-medium group-hover:text-ivory/80 transition-colors"
                     >
                       {faq.question}
                     </h3>
-                    <div className="flex-shrink-0 text-ivory/50 text-xl font-light w-6 h-6 flex items-center justify-center transition-transform duration-300" style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}>
+                    <div className="flex-shrink-0 text-ivory/50 text-xl font-light w-6 h-6 flex items-center justify-center transition-transform duration-300" style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }} aria-hidden="true">
                       +
                     </div>
-                  </div>
+                  </button>
                   
                   <div
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
                     className="overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                       maxHeight: isOpen ? '800px' : '0',

@@ -32,16 +32,16 @@
   /* Off-black: background for menu overlays, loading screen, nav transition */
   --color-off-black: #1C1C1E;
 
-  --z-cursor:         99999;
-  --z-landing:         9999;
-  --z-cursor-works:    9998;
-  --z-navbar:         10000;
-  --z-menu:              90;
-  --z-whatsapp:          80;
-  --z-crt:               70;
-  --z-hero:              60;
-  --z-section:           20;
-  --z-sticky-card:       10;
+  --z-cursor:         999999;
+  --z-landing:          9999;
+  --z-cursor-works:   999990; /* WorksSection floating logo cursor — above everything except --z-cursor */
+  --z-navbar:          10000;
+  --z-menu:               90;
+  --z-whatsapp:           80;
+  --z-crt:                70;
+  --z-hero:               60;
+  --z-section:            20;
+  --z-sticky-card:        10;
 
   --font-heading: 'KK Topo', sans-serif;
   --font-body: var(--font-lora), serif;
@@ -50,6 +50,8 @@
    * can differentiate them (e.g. a different display font) without a large refactor. */
   --font-display: 'KK Topo', sans-serif;
   --font-digital: 'KK Topo', sans-serif;
+  /* Utility sans-serif — used for metadata labels in About & Services sections */
+  --font-switzer: 'Switzer', sans-serif;
 
   /* TIER 1: PRIMITIVES */
   --text-scale-12: 0.75rem;
@@ -174,6 +176,11 @@
   
   .grid-12-loose {
     @apply grid grid-cols-12 gap-x-4 gap-y-12 w-full;
+  }
+
+  /* Switzer sans-serif — for metadata labels, location tags, reading-time hints */
+  .font-switzer {
+    font-family: var(--font-switzer);
   }
 }
 
@@ -398,4 +405,27 @@ h1, h2, h3, h4, h5, h6 {
     text-shadow: 0.5px 0px 0px rgba(255,0,0,0.1), -0.5px 0px 0px rgba(0,255,255,0.1);
   }
 }
+
+/* Marquee Animation for Mobile */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .mobile-marquee-container {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .mobile-marquee-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    width: max-content;
+    animation: marquee 15s linear infinite;
+  }
+}
+
 

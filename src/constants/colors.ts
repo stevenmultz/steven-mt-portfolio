@@ -11,3 +11,16 @@ export const COLORS = {
 export const FILTER_IVORY =
   'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg)';
 
+/**
+ * Cursor ghost filter variants — used by WorksSection floating logo cursor.
+ * Extends FILTER_IVORY with a drop-shadow for depth.
+ */
+export const FILTER_IVORY_CURSOR =
+  `${FILTER_IVORY} drop-shadow(0px 5px 10px rgba(0,0,0,0.5))`;
+
+/**
+ * Filter for logos that use invertLogo=true (dark logos on dark bg).
+ * Inverts to near-white then adds a glow shadow.
+ */
+export const FILTER_INVERT_CURSOR =
+  'brightness(0) drop-shadow(0px 5px 10px rgba(247,245,240,0.5))';
