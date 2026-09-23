@@ -20,8 +20,8 @@ export default function AboutSection() {
 
   useAppearanceEffect(textRef1);
   useAppearanceEffect(textRef2);
-  // Stats row has no .split-word spans — animate the container itself with fade
-  useAppearanceEffect(statsTextRef, { type: 'fade', targetClass: undefined });
+  // Stats row animation with scramble effect on specific words
+  useAppearanceEffect(statsTextRef, { type: 'scramble', targetClass: '.stat-word', stagger: 0.1 });
 
   return (
     <section
@@ -89,22 +89,22 @@ export default function AboutSection() {
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
               <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap">
                 <span className="text-center flex items-center gap-3">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
-                  <span className="font-switzer text-heading-2 uppercase font-bold">RESEARCH</span>
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold stat-word">RESEARCH</span>
                 </span>
                 <span className="text-center flex items-center gap-3">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
-                  <span className="font-switzer text-heading-2 uppercase font-bold">DESIGN</span>
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold stat-word">DESIGN</span>
                 </span>
                 <span className="text-center flex items-center gap-3">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px]">we</span>
-                  <span className="font-switzer text-heading-2 uppercase font-bold">BUILD</span>
+                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-switzer text-heading-2 uppercase font-bold stat-word">BUILD</span>
                 </span>
               </div>
               <div className="mt-8 md:mt-12 w-full flex justify-center text-center">
                 <a 
                   href="#contact" 
-                  className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto"
+                  className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"
                 >
                   Start the conversation
                 </a>

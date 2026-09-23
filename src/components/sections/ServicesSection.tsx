@@ -32,6 +32,22 @@ export default function ServicesSection() {
       start: 'top 90%', // Mulai ketika elemen masuk 90% dari atas layar
     });
 
+    // Parallax slide effect for service text
+    const slideItems = gsap.utils.toArray('.service-text-slide') as HTMLElement[];
+    slideItems.forEach(el => {
+      gsap.to(el, {
+        x: () => (el.parentElement?.offsetWidth || 0) - el.offsetWidth,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.services-grid',
+          start: 'top 80%',
+          end: 'bottom 20%',
+          scrub: 1, // Smooth scrub
+          invalidateOnRefresh: true, // Recalculate widths if window is resized
+        }
+      });
+    });
+
     return () => triggers.forEach(t => t.kill());
   }, { scope: containerRef });
 
@@ -59,8 +75,10 @@ export default function ServicesSection() {
               </h3>
               <ul className="flex flex-col gap-3 w-full">
                 {cat.items.map((item, i) => (
-                  <li key={i} className="service-item font-body text-label uppercase font-normal tracking-wide text-ivory leading-tight block w-full py-2 border-t border-ivory/10">
-                    {item}
+                  <li key={i} className="service-item font-body text-label uppercase font-normal tracking-wide text-ivory leading-tight block w-full py-2 border-t border-ivory/10 overflow-hidden">
+                    <span className="service-text-slide inline-block whitespace-nowrap">
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
