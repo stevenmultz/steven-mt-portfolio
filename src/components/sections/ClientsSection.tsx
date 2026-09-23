@@ -45,7 +45,7 @@ export default function ClientsSection() {
               <div className="flex flex-nowrap items-center gap-8 w-max px-4">
                 {WORKS_DATA.map((work) => (
                   <div key={`mobile-${work.id}`} className="snap-center shrink-0">
-                    <div className="client-logo flex justify-center items-center">
+                    <div className="client-logo-mobile flex justify-center items-center">
                       <Image
                         src={work.logo}
                         alt={work.title}
