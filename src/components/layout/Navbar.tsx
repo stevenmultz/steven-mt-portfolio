@@ -316,9 +316,6 @@ export default function Navbar() {
                 <a href={SECTION_IDS.WORKS} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
-                <a href={SECTION_IDS.FAQ} className={`${styles['mobile-nav-link']} btn-link-hover `} onClick={(e) => handleNavClick(e, SECTION_IDS.FAQ)}>
-                  <span className="text-label font-body opacity-50 mr-4">IV. </span>FAQ
-                </a>
               </nav>
             </div>
 

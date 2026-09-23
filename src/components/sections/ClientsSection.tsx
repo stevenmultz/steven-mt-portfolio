@@ -46,7 +46,7 @@ export default function ClientsSection() {
                 {/* Original set */}
                 {WORKS_DATA.map((work) => (
                   <div key={`mobile-1-${work.id}`}>
-                    <div className="client-logo flex justify-center items-center">
+                    <div className="client-logo-mobile flex justify-center items-center">
                       <Image
                         src={work.logo}
                         alt={work.title}
@@ -61,7 +61,7 @@ export default function ClientsSection() {
                 {/* Duplicated set for infinite loop */}
                 {WORKS_DATA.map((work) => (
                   <div key={`mobile-2-${work.id}`}>
-                    <div className="client-logo flex justify-center items-center">
+                    <div className="client-logo-mobile flex justify-center items-center">
                       <Image
                         src={work.logo}
                         alt={work.title}
