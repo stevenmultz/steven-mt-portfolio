@@ -62,7 +62,6 @@ export default function ClientsSection() {
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }
