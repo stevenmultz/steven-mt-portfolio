@@ -13,6 +13,7 @@ import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+import { scrambleTextNodes } from '@/lib/scrambleText';
 
 
 /**
@@ -46,7 +47,7 @@ function LazyVideo({ src, className, style }: { src: string; className?: string;
       ref={videoRef}
       muted
       playsInline
-      preload="none"
+      preload="metadata"
       className={className}
       style={style}
     />
@@ -61,12 +62,7 @@ export default function WorksSection() {
 
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
-  useAppearanceEffect(titleContainerRef, {
-    type: 'scramble',
-    targetClass: '.quick-link-anim',
-    stagger: 0.1,
-    yOffset: 10
-  });
+  // We will handle the appearance of titleContainerRef via GSAP ScrollTrigger for better timing control
 
   useEffect(() => {
     const mountTimer = setTimeout(() => setMounted(true), 0);
@@ -75,9 +71,36 @@ export default function WorksSection() {
 
   useGSAP(() => {
     if (!containerRef.current) return;
+    
+    // Quick links and Works headers animation with precise scroll timing
+    const headerElements = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
+    gsap.set(headerElements, { opacity: 0, y: 15, filter: isMobile ? 'none' : 'blur(4px)' });
 
-    // Quick links animation now handled by useAppearanceEffect
-
+    ScrollTrigger.create({
+      trigger: titleContainerRef.current,
+      start: 'top 65%', // Start only when the container is 65% down the screen
+      once: true,
+      onEnter: () => {
+        gsap.to(headerElements, {
+          opacity: 1, 
+          y: 0, 
+          filter: isMobile ? 'none' : 'blur(0px)', 
+          duration: DURATION.MEDIUM, 
+          stagger: 0.05, 
+          ease: EASE.OUT, 
+          overwrite: 'auto',
+          clearProps: 'filter,transform'
+        });
+        
+        if (!isMobile) {
+          headerElements.forEach((el, i) => {
+            setTimeout(() => {
+              scrambleTextNodes(el, DURATION.MEDIUM * 0.5);
+            }, i * 50); // Match the stagger (0.05s)
+          });
+        }
+      },
+    });
     // Custom Cursor tracking (Desktop ONLY)
     let moveCursor: ((e: MouseEvent) => void) | null = null;
     if (!isMobile) {
@@ -118,6 +141,14 @@ export default function WorksSection() {
           gsap.to(textElements, {
             filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: DURATION.SLOW, stagger: 0.1, ease: EASE.OUT, overwrite: 'auto',
           });
+          
+          if (!isMobile) {
+            textElements.forEach((el, i) => {
+              setTimeout(() => {
+                scrambleTextNodes(el, DURATION.SLOW * 0.5);
+              }, i * 100); // match stagger 0.1s
+            });
+          }
         },
       });
 
@@ -127,7 +158,7 @@ export default function WorksSection() {
         const g1 = card.querySelector('.ghost-1');
         const g2 = card.querySelector('.ghost-2');
         const g3 = card.querySelector('.ghost-3');
-        const content = card.querySelector(`.${styles['sticky-card-content']}`);
+        const contentWrapper = card.querySelector(`.${styles['sticky-card-content-wrapper']}`);
 
         const enterTl = gsap.timeline({
           scrollTrigger: {
@@ -141,7 +172,7 @@ export default function WorksSection() {
         enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
         enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
         enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
-        enterTl.fromTo([bg, content], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
+        enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
       }
 
       // Removed video autoplay logic to keep video as a static thumbnail
@@ -208,16 +239,33 @@ export default function WorksSection() {
 
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-5 lg:col-span-5 flex flex-col items-start">
+          <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
             <SectionLabel code="MT003" label="PROJECTS" />
+          </div>
+          <div className="hidden md:block md:col-span-4 lg:col-span-4">
+            {/* Empty middle */}
+          </div>
+          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-ivory/60 text-label uppercase tracking-[0.15em] font-switzer quick-link-anim">
+            recent project
+          </div>
+        </div>
+
+        {/* ROW 1.5: Trusted Across */}
+        <div className="hidden md:block">
+          <div className="grid-12 w-full">
+            <div className="hidden md:block md:col-span-2"></div>
+            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer quick-link-anim">
+              trusted across indonesia, malaysia & singapore
+            </div>
+            <div className="hidden md:block md:col-span-2"></div>
           </div>
         </div>
 
         {/* ROW 2: Quick Links  Desktop only */}
         <div className="hidden md:block">
           <div className="grid-12 w-full">
-            <div className="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col items-start">
-              <div className={`hover-dim-container flex flex-wrap items-center gap-x-6 gap-y-4 text-ivory text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
+            <div className="col-span-12 flex flex-col items-center text-center">
+              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 text-ivory text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">
@@ -232,6 +280,13 @@ export default function WorksSection() {
                     </div>
                   </React.Fragment>
                 ))}
+                
+                {/* Incoming projects note */}
+                <div className="quick-link-anim inline-flex items-center h-full align-middle">
+                  <span className="text-body-main font-switzer normal-case opacity-50 ml-2 mt-1">
+                    and more
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -268,7 +323,7 @@ export default function WorksSection() {
                 setHoveredLogo(null);
                 
                 // Reset tilt
-                gsap.to(e.currentTarget.querySelector(`.${styles['sticky-card-content']}`), {
+                gsap.to(e.currentTarget.querySelector(`.${styles['sticky-card-content-wrapper']}`), {
                   rotateX: 0,
                   rotateY: 0,
                   duration: 0.6,
@@ -294,81 +349,67 @@ export default function WorksSection() {
             </div>
 
             {/* Content inside the card */}
-            <div className={`${styles['sticky-card-content']} section-spacing-pt container`}>
+            <div className={`${styles['sticky-card-content-wrapper']}`}>
+              <div className={`${styles['sticky-card-content']} container`}>
+                {/* Card Inner - 12 Column Grid */}
+              <div className="grid-12 items-center max-w-[1500px] mx-auto">
 
-              {/* Card Inner - 12 Column Grid */}
-              <div className="grid-12 max-w-[1500px] mx-auto">
+                {/* Column 1: Blank (1) */}
+                <div className="hidden md:block md:col-span-1"></div>
 
-                {/* ROW 1: Title & Logo */}
-                <div className="col-span-12 md:col-span-5 flex items-center gap-[0.5em] card-anim-element">
+                {/* Column 2: Logo (1) */}
+                <div className="col-span-12 md:col-span-1 flex items-center card-anim-element">
                   {work.logo && (
                     <Image
                       src={work.logo}
                       alt={`${work.title} logo`}
-                      width={100}
-                      height={20}
+                      width={120}
+                      height={40}
                       style={{
-                        height: '1.2em',
+                        height: '2em',
                         width: 'auto',
                         objectFit: 'contain',
                         filter: FILTER_IVORY,
                       }}
                     />
                   )}
-                  <h2 className={`${styles['sticky-title']}`} style={{ margin: 0 }}>
-                    {work.title}
-                  </h2>
-                  {isMobile && (
-                    <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-2 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
-                        <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </a>
-                  )}
                 </div>
 
-                {/* ROW 2: Category & Country */}
-                <div className="col-span-12 md:col-span-5 flex items-center gap-[0.4em] card-anim-element">
-                  <span className={`${styles['sticky-country']} flex items-center gap-[0.4em]`}>
-                    {work.category} <span className="opacity-50">-</span> {work.country}
+                {/* Column 3: Name, Category, Country (4) */}
+                <div className="col-span-12 md:col-span-4 flex flex-col justify-center items-start gap-1 card-anim-element mt-4 md:mt-0">
+                  <h2 className={`${styles['sticky-title']} flex items-center mb-1`}>
+                    {work.title}
+                    {isMobile && (
+                      <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-3 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
+                          <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
+                        </svg>
+                      </a>
+                    )}
+                  </h2>
+                  <span className={`${styles['sticky-country']} opacity-60`}>
+                    {work.category}
+                  </span>
+                  <span className={`${styles['sticky-country']} opacity-60`}>
+                    {work.country}
                   </span>
                 </div>
 
+                {/* Column 4: Blank (1) */}
+                <div className="hidden md:block md:col-span-1"></div>
 
-
-                {/* ROW 4: Tags */}
-                <div className="col-span-12 md:col-span-5 flex flex-wrap gap-2 card-anim-element mt-4">
-                  {work.services.map((svc, i) => (
-                    <span key={i} className={`${styles['sticky-tag']}`}>
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 6v12" /><path d="M17.196 9 6.804 15" /><path d="m6.804 9 10.392 6" />
-                      </svg>
-                      {svc}
-                    </span>
-                  ))}
+                {/* Column 5: Services Tags (4) */}
+                <div className="col-span-12 md:col-span-4 flex flex-wrap justify-end text-right items-center card-anim-element mt-6 md:mt-0">
+                  <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right`}>
+                    {work.services.join(', ')}
+                  </span>
                 </div>
 
-                {/* MIDDLE COLUMN: Credits 1-2 */}
-                <div className="col-span-6 md:col-span-2 md:col-start-8 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element mt-8 md:mt-0">
-                  {work.credits && work.credits.slice(0, 2).map((credit, i) => (
-                    <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
-                      <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === STUDIO_NAME ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* RIGHT COLUMN: Credits 3-4 */}
-                <div className="col-span-6 md:col-span-2 md:col-start-11 md:row-start-1 md:row-span-4 flex flex-col justify-center gap-4 card-anim-element mt-8 md:mt-0">
-                  {work.credits && work.credits.slice(2, 4).map((credit, i) => (
-                    <div key={i} className={`${styles['sticky-credit-item']} flex flex-col gap-1 items-start w-full`}>
-                      <span className={`${styles['sticky-credit-key']} text-ivory/50 text-label uppercase tracking-wider font-heading`}>{credit.key}</span>
-                      <span className={`${styles['sticky-credit-value']} text-body-main ${credit.value === STUDIO_NAME ? 'font-heading tracking-widest uppercase' : ''}`}>{credit.value}</span>
-                    </div>
-                  ))}
-                </div>
+                {/* Column 6: Blank (1) */}
+                <div className="hidden md:block md:col-span-1"></div>
 
               </div>
+            </div>
             </div>
           </div>
         ))}

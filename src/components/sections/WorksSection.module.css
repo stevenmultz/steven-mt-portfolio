@@ -69,9 +69,16 @@
 }
 
 /* --- Card Content --- */
+.sticky-card-content-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
 .sticky-card-content {
   position: relative;
-  z-index: 10;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -80,12 +87,13 @@
 }
 
 .sticky-title {
-  font-family: var(--font-heading);
-  font-size: var(--text-heading-3);
+  font-family: var(--font-body); /* Lora */
+  font-size: var(--text-body-main);
   font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.2;
   color: var(--color-white);
   margin: 0;
-  line-height: 1.2;
   text-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
@@ -100,8 +108,11 @@
 }
 
 .sticky-tag {
-  font-family: var(--font-body);
+  font-family: var(--font-switzer); /* Switzer */
   font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.2;
   color: var(--color-white);
   padding: 0.2rem 0;
   background-color: transparent;
@@ -113,14 +124,14 @@
 
 
 .sticky-country {
+  font-family: var(--font-switzer); /* Switzer */
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.2;
+  color: var(--color-white);
   margin: 0;
   opacity: 0.6;
-  font-size: var(--text-label);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-family: var(--font-heading);
-  color: var(--color-white);
   display: block;
 }
 
@@ -143,6 +154,26 @@
   opacity: 0.95;
   font-weight: 400;
   line-height: 1.4;
+}
+
+/* --- Desktop Adjustments (Black Strip) --- */
+@media (min-width: 768px) {
+  .sticky-card-content-wrapper {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    /* background-color: rgba(28, 28, 30, 0.7); */
+    /* backdrop-filter: blur(10px); */
+    /* -webkit-backdrop-filter: blur(10px); */
+    /* border-top: 1px solid rgba(255, 255, 255, 0.05); */
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.05); */
+    padding: 2.5rem 0;
+  }
+
+  .sticky-card-content {
+    justify-content: center;
+    padding-bottom: 0;
+  }
 }
 
 /* --- Responsive --- */

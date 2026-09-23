@@ -31,7 +31,8 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0xF7F5F0);
+            if (m.color) m.color.setHex(0x999999); // Obvious silver/monochrome
+            m.map = null; // Remove any textures
             m.roughness = 0.8;
             m.metalness = 0.1;
           };
@@ -97,3 +98,4 @@ export default function HorseHeroAscii() {
 }
 
 useGLTF.preload(GLB_PATH);
+// cache bust 3 
