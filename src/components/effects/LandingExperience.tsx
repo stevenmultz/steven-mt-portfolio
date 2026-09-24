@@ -128,7 +128,7 @@ export default function LandingExperience() {
       >
         <div 
           ref={textRef}
-          className="text-[var(--color-off-black)] font-switzer text-body-main md:text-heading-6 font-bold tracking-widest"
+          className="text-[var(--color-off-black)] font-heading text-label uppercase tracking-widest"
         >
           000
         </div>

@@ -283,8 +283,8 @@ export default function WorksSection() {
                 
                 {/* Incoming projects note */}
                 <div className="quick-link-anim inline-flex items-center justify-center">
-                  <span className="text-body-main font-switzer normal-case opacity-50">
-                    and more
+                  <span className="text-label font-switzer uppercase tracking-widest opacity-50">
+                    AND MORE
                   </span>
                 </div>
               </div>
