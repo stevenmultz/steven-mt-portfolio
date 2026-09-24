@@ -254,7 +254,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2"></div>
-            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer quick-link-anim">
+            <div className="col-span-12 md:col-span-8 flex justify-start md:justify-center text-left md:text-center items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer quick-link-anim">
               trusted across indonesia, malaysia & singapore
             </div>
             <div className="hidden md:block md:col-span-2"></div>
@@ -264,8 +264,8 @@ export default function WorksSection() {
         {/* ROW 2: Quick Links */}
         <div className="w-full">
           <div className="grid-12 w-full">
-            <div className="col-span-12 flex flex-col items-center text-center">
-              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4 text-ivory text-body-main md:text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
+            <div className="col-span-12 flex flex-col items-start md:items-center text-left md:text-center">
+              <div className={`hover-dim-container flex flex-wrap justify-start md:justify-center items-center gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4 text-ivory text-body-main md:text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">

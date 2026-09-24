@@ -86,10 +86,10 @@ export default function SimpleHeroSection() {
       >
         <HorseHeroAscii />
       </div>
-        
-      {/* Studio Info: Centered below MULA on mobile, bottom-left on desktop */}
+
+      {/* Studio Info: Bottom-left on desktop (Removed from mobile Hero) */}
       <div 
-        className="hero-text-up absolute top-[48vh] md:top-auto md:bottom-12 left-1/2 md:left-[5vw] -translate-x-1/2 md:translate-x-0 text-center md:text-left text-ivory text-[9px] md:text-label uppercase tracking-widest font-heading max-w-[150px] md:max-w-none"
+        className="hero-text-up absolute bottom-12 left-[5vw] text-left text-ivory text-label uppercase tracking-widest font-heading max-w-none hidden md:block"
       >
         FULL-CYCLE DIGITAL STUDIO
       </div>
