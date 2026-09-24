@@ -185,22 +185,6 @@ export default function Navbar() {
             scrub: 1,
           },
         });
-
-        // Fade out subtitle before MULA reaches the top
-        gsap.fromTo('.hero-subtitle-mobile', 
-          { opacity: 1, y: 0 },
-          {
-            opacity: 0,
-            y: 20, // slides down relative to the scaling wrapper while fading
-            ease: 'none',
-            scrollTrigger: {
-              trigger: 'body',
-              start: 'top top',
-              end: '+=200', // Fades out early
-              scrub: 1,
-            }
-          }
-        );
       });
 
     return () => mm.revert();
@@ -255,10 +239,6 @@ export default function Navbar() {
           <div className="flex flex-col items-center justify-center z-10 relative">
             <div className="hero-logo-scale-wrapper relative z-10 flex flex-col items-center">
               <Logo />
-              {/* Mobile subtitle: inside wrapper so it scales and moves automatically, fades away via scrollTrigger */}
-              <div className="hero-subtitle-mobile absolute top-[120%] text-center text-ivory text-[5px] uppercase tracking-widest font-heading w-max md:hidden opacity-0 pointer-events-none">
-                FULL-CYCLE DIGITAL STUDIO
-              </div>
             </div>
           </div>
 

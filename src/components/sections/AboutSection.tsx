@@ -101,7 +101,7 @@ export default function AboutSection() {
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">BUILD</span>
                 </span>
               </div>
-              <div className="mt-8 md:mt-12 w-full flex justify-start text-left">
+              <div className="mt-16 md:mt-24 w-full flex justify-center md:justify-start text-center md:text-left">
                 <a 
                   href="#contact" 
                   className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"

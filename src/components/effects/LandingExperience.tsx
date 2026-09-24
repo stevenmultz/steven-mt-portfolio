@@ -55,7 +55,7 @@ export default function LandingExperience() {
       ease: EASE.IN_OUT,
       onUpdate: () => {
         if (textRef.current && !isFadingOut.current) {
-          textRef.current.style.clipPath = `inset(0% ${100 - progressObj.current.val}% 0% 0%)`;
+          textRef.current.textContent = progressObj.current.val.toFixed(0).padStart(3, '0');
         }
         if (barRef.current && !isFadingOut.current) {
           barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
@@ -120,43 +120,17 @@ export default function LandingExperience() {
         />
       </div>
 
-      {/* Percentage Text -> Now MULA Fill Text */}
+      {/* Percentage Text (000 - 100) */}
       <div
         ref={elementsContainerRef}
         className="absolute bottom-10 left-0 w-full z-20 flex justify-center items-center"
         style={{ opacity: 0 }}
       >
-        <div className="relative w-[32px] h-[32px] md:w-[48px] md:h-[48px]">
-          {/* Base Logo (Unfilled) */}
-          <div 
-            className="absolute inset-0 bg-[var(--color-off-black)] opacity-20"
-            style={{
-              WebkitMaskImage: 'url(/logo.png)',
-              WebkitMaskSize: 'contain',
-              WebkitMaskRepeat: 'no-repeat',
-              WebkitMaskPosition: 'center',
-              maskImage: 'url(/logo.png)',
-              maskSize: 'contain',
-              maskRepeat: 'no-repeat',
-              maskPosition: 'center',
-            }}
-          />
-          {/* Filled Logo - Solid black, clipped */}
-          <div 
-            ref={textRef}
-            className="absolute inset-0 bg-[var(--color-off-black)]"
-            style={{ 
-              clipPath: 'inset(0% 100% 0% 0%)',
-              WebkitMaskImage: 'url(/logo.png)',
-              WebkitMaskSize: 'contain',
-              WebkitMaskRepeat: 'no-repeat',
-              WebkitMaskPosition: 'center',
-              maskImage: 'url(/logo.png)',
-              maskSize: 'contain',
-              maskRepeat: 'no-repeat',
-              maskPosition: 'center',
-            }}
-          />
+        <div 
+          ref={textRef}
+          className="text-[var(--color-off-black)] font-switzer text-body-main md:text-heading-6 font-bold tracking-widest"
+        >
+          000
         </div>
       </div>
     </div>
