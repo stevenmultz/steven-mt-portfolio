@@ -254,11 +254,11 @@ export default function WorksSection() {
         </div>
 
         {/* ROW 1.5: Trusted Across */}
-        <div className="hidden md:block w-full">
+        <div className="w-full mt-6 md:mt-0 mb-2 md:mb-0">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2"></div>
-            <div className="col-span-12 md:col-span-8 flex justify-start md:justify-center text-left md:text-center items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer quick-link-anim">
-              trusted across indonesia, malaysia & singapore
+            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-ivory text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50">
+              <span>Trusted Across Indonesia,<br className="block md:hidden" /> Malaysia & Singapore</span>
             </div>
             <div className="hidden md:block md:col-span-2"></div>
           </div>
@@ -392,7 +392,7 @@ export default function WorksSection() {
                   </div>
 
                   {/* R1: Thumbnail (4) */}
-                  <div className="hidden md:flex md:col-span-4 justify-center items-center card-anim-element overflow-hidden">
+                  <div className="flex col-span-12 md:col-span-4 justify-center items-center card-anim-element overflow-hidden mt-8 md:mt-0">
                     {work.thumbnail && (
                       <a 
                         href={work.link} 
