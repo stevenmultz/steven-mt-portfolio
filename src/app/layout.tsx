@@ -76,16 +76,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={lora.variable} suppressHydrationWarning>
-      <head>
-        <Script id="init-script" strategy="beforeInteractive" dangerouslySetInnerHTML={{
-          __html: `
-            if ('scrollRestoration' in window.history) {
-              window.history.scrollRestoration = 'manual';
-            }
-            window.scrollTo(0, 0);
-          `
-        }} />
-      </head>
       <body className="antialiased">
         <LandingExperience />
         <SmoothScroll>

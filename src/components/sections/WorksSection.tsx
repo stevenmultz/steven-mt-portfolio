@@ -30,12 +30,14 @@ function LazyVideo({ src, className, style }: { src: string; className?: string;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !el.src) {
-          el.src = src;
-          observer.disconnect();
+        if (entry.isIntersecting) {
+          if (!el.src) el.src = src;
+          el.play().catch(() => {}); // Play silently if possible
+        } else {
+          el.pause();
         }
       },
-      { rootMargin: '200px' }
+      { rootMargin: '0px' }
     );
 
     observer.observe(el);
@@ -46,6 +48,7 @@ function LazyVideo({ src, className, style }: { src: string; className?: string;
     <video
       ref={videoRef}
       muted
+      loop
       playsInline
       preload="metadata"
       className={className}
@@ -129,26 +132,18 @@ export default function WorksSection() {
 
     cards.forEach((card: Element) => {
 
-      // Text Entrance Animation — reduced blur from 10px to 6px
+      // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
-      gsap.set(textElements, { filter: isMobile ? 'none' : 'blur(6px)', opacity: 0, y: 10 });
+      gsap.set(textElements, { filter: isMobile ? 'none' : 'blur(6px)', opacity: 0, y: 30 });
 
       ScrollTrigger.create({
         trigger: card,
-        start: 'top 70%',
+        start: 'top 40%',
         once: true,
         onEnter: () => {
           gsap.to(textElements, {
-            filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: DURATION.SLOW, stagger: 0.1, ease: EASE.OUT, overwrite: 'auto',
+            filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: DURATION.SLOW, ease: EASE.OUT, overwrite: 'auto',
           });
-          
-          if (!isMobile) {
-            textElements.forEach((el, i) => {
-              setTimeout(() => {
-                scrambleTextNodes(el, DURATION.SLOW * 0.5);
-              }, i * 100); // match stagger 0.1s
-            });
-          }
         },
       });
 
@@ -299,20 +294,7 @@ export default function WorksSection() {
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`View ${work.title} project`}
-            className={`${styles['sticky-card']} ${hoveredLogo ? 'cursor-none' : 'cursor-pointer'}`}
-            onClick={(e) => {
-              if ((e.target as HTMLElement).closest('a')) return;
-              window.open(work.link, '_blank');
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                window.open(work.link, '_blank');
-              }
-            }}
+            className={`${styles['sticky-card']} ${hoveredLogo ? 'cursor-none' : ''}`}
             onMouseEnter={() => {
               if (work.logo && !isMobile) {
                 setHoveredLogo({ src: work.logo, size: work.logoSize || 60, invert: work.invertLogo });
@@ -350,66 +332,137 @@ export default function WorksSection() {
 
             {/* Content inside the card */}
             <div className={`${styles['sticky-card-content-wrapper']}`}>
-              <div className={`${styles['sticky-card-content']} container`}>
-                {/* Card Inner - 12 Column Grid */}
-              <div className="grid-12 items-center max-w-[1500px] mx-auto">
+              <div className={`${styles['sticky-card-content']} container flex flex-col justify-center gap-6 md:gap-8`}>
+                
+                {/* --- ROW 1 --- */}
+                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full">
+                  {/* R1: Blank (2) */}
+                  <div className="hidden md:block md:col-span-2"></div>
 
-                {/* Column 1: Blank (1) */}
-                <div className="hidden md:block md:col-span-1"></div>
+                  {/* R1: Logo (1) */}
+                  <div className="col-span-12 md:col-span-1 flex items-center card-anim-element">
+                    {work.logo && (
+                      <Image
+                        src={work.logo}
+                        alt={`${work.title} logo`}
+                        width={120}
+                        height={40}
+                        style={{
+                          height: '2em',
+                          width: 'auto',
+                          objectFit: 'contain',
+                          filter: FILTER_IVORY,
+                        }}
+                      />
+                    )}
+                  </div>
 
-                {/* Column 2: Logo (1) */}
-                <div className="col-span-12 md:col-span-1 flex items-center card-anim-element">
-                  {work.logo && (
-                    <Image
-                      src={work.logo}
-                      alt={`${work.title} logo`}
-                      width={120}
-                      height={40}
-                      style={{
-                        height: '2em',
-                        width: 'auto',
-                        objectFit: 'contain',
-                        filter: FILTER_IVORY,
-                      }}
-                    />
-                  )}
-                </div>
+                  {/* R1: Name, Category, Country (3) */}
+                  <div className="col-span-12 md:col-span-3 flex flex-col justify-center items-start gap-1 card-anim-element mt-4 md:mt-0">
+                    <h2 className={`${styles['sticky-title']} flex items-center uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
+                      {work.title}
+                      {isMobile && (
+                        <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-3 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
+                            <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
+                          </svg>
+                        </a>
+                      )}
+                    </h2>
+                    <span className={`${styles['sticky-country']} opacity-60 hidden md:block uppercase`}>
+                      {work.category}
+                    </span>
+                    <span className={`${styles['sticky-country']} opacity-60 hidden md:block uppercase`}>
+                      {work.country}
+                    </span>
+                  </div>
 
-                {/* Column 3: Name, Category, Country (4) */}
-                <div className="col-span-12 md:col-span-4 flex flex-col justify-center items-start gap-1 card-anim-element mt-4 md:mt-0">
-                  <h2 className={`${styles['sticky-title']} flex items-center mb-1`}>
-                    {work.title}
-                    {isMobile && (
-                      <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-3 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
-                          <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
-                        </svg>
+                  {/* R1: Thumbnail (4) */}
+                  <div className="hidden md:flex md:col-span-4 justify-center items-center card-anim-element overflow-hidden">
+                    {work.thumbnail && (
+                      <a 
+                        href={work.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="relative w-full h-auto brightness-50 opacity-80 transition-all duration-500 cursor-pointer block group image-flicker-hover overflow-hidden"
+                        onMouseMove={(e) => {
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          const y = e.clientY - rect.top;
+                          const banner = e.currentTarget.querySelector('.hover-banner') as HTMLElement;
+                          if (banner) {
+                            banner.style.top = `${y}px`;
+                          }
+                        }}
+                      >
+                        <Image
+                          src={work.thumbnail}
+                          alt={`${work.title} thumbnail`}
+                          width={600}
+                          height={400}
+                          className="w-full h-auto object-contain"
+                        />
+                        <div 
+                          className="hover-banner absolute left-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                          style={{ top: '50%', transform: 'translateY(-50%)', transition: 'opacity 0.3s' }}
+                        >
+                          <span className="w-full text-center text-ivory text-label uppercase tracking-widest font-switzer bg-off-black/90 py-3 backdrop-blur-md border-y border-ivory/10">
+                            show website
+                          </span>
+                        </div>
                       </a>
                     )}
-                  </h2>
-                  <span className={`${styles['sticky-country']} opacity-60 hidden md:block`}>
-                    {work.category}
-                  </span>
-                  <span className={`${styles['sticky-country']} opacity-60 hidden md:block`}>
-                    {work.country}
-                  </span>
+                  </div>
+
+                  {/* R1: Blank (2) */}
+                  <div className="hidden md:block md:col-span-2"></div>
                 </div>
 
-                {/* Column 4: Blank (1) */}
-                <div className="hidden md:block md:col-span-1"></div>
+                {/* --- ROW 2 --- */}
+                <div className="grid-12 items-start max-w-[1500px] mx-auto w-full mt-2 md:mt-4">
+                  {/* R2: Blank (2) */}
+                  <div className="hidden md:block md:col-span-2"></div>
 
-                {/* Column 5: Services Tags (4) */}
-                <div className="col-span-12 md:col-span-4 flex flex-wrap justify-end text-right items-center card-anim-element mt-6 md:mt-0">
-                  <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right`}>
-                    {work.services.join(', ')}
-                  </span>
+                  {/* R2: Tag Pertama (2) - Align Left */}
+                  <div className="col-span-6 md:col-span-2 flex justify-start items-start card-anim-element">
+                    {work.services?.[0] && (
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left uppercase`}>
+                        {work.services[0]}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* R2: Nama (Partner 1) (2) - Align Left */}
+                  <div className="col-span-6 md:col-span-2 flex justify-start items-start card-anim-element">
+                    {work.partners?.[0] && (
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
+                        <span className="normal-case">by </span>{work.partners[0]}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* R2: Tag Kedua (2) - Align Right */}
+                  <div className="col-span-6 md:col-span-2 flex justify-end items-start card-anim-element mt-2 md:mt-0">
+                    {work.services?.[1] && (
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right uppercase`}>
+                        {work.services[1]}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* R2: Nama (Partner 2) (2) - Align Right */}
+                  <div className="col-span-6 md:col-span-2 flex justify-end items-start card-anim-element mt-2 md:mt-0">
+                    {work.partners?.[1] && (
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
+                        <span className="normal-case">by </span>{work.partners[1]}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* R2: Blank (2) */}
+                  <div className="hidden md:block md:col-span-2"></div>
                 </div>
-
-                {/* Column 6: Blank (1) */}
-                <div className="hidden md:block md:col-span-1"></div>
 
               </div>
-            </div>
             </div>
           </div>
         ))}

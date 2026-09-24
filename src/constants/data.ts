@@ -14,10 +14,12 @@ export interface WorkItem {
   invertLogo: boolean;
   category: string;
   services: string[];
+  partners?: string[];
   credits: CreditItem[];
   description: string;
   link: string;
   video: string;
+  thumbnail?: string;
 }
 
 export interface SocialLink {
@@ -95,7 +97,8 @@ export const WORKS_DATA: WorkItem[] = [
     logoSize: 60,
     invertLogo: false,
     category: 'Architecture & Interior Design',
-    services: ['Website Development', 'Tech Consultation'],
+    services: ['Website Development', 'UI/UX Design'],
+    partners: ['MULA', 'Jeremy Aditya'],
     credits: [
       { key: 'Design by', value: 'Jeremy Aditya' },
       { key: 'Development by', value: 'MULA' },
@@ -105,6 +108,7 @@ export const WORKS_DATA: WorkItem[] = [
     description: 'A portfolio site with a custom admin panel, built so the client can rearrange layouts freely, not just fill in fields.',
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
+    thumbnail: '/gohte-new.png',
   },
   {
     id: 2,
@@ -114,7 +118,8 @@ export const WORKS_DATA: WorkItem[] = [
     logoSize: 60,
     invertLogo: false,
     category: 'Body & Essential Oils',
-    services: ['Website Development'],
+    services: ['E-Commerce Development', 'UI/UX Design'],
+    partners: ['MULA', 'Jeremy Aditya'],
     credits: [
       { key: 'Design by', value: 'Davinc Studio' },
       { key: 'Development by', value: 'MULA' },
@@ -124,6 +129,7 @@ export const WORKS_DATA: WorkItem[] = [
     description: 'A WordPress and WooCommerce site hand-built to match the client\'s design. Inquiries are now coming in from overseas.',
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
+    thumbnail: '/daune.png',
   },
   {
     id: 3,
@@ -133,7 +139,8 @@ export const WORKS_DATA: WorkItem[] = [
     logoSize: 40,
     invertLogo: false,
     category: 'Construction Materials Distribution',
-    services: ['Website Development', 'Tech Consultation', 'E-Commerce Development'],
+    services: ['E-Commerce Development', 'UI/UX Design'],
+    partners: ['MULA', 'Airen'],
     credits: [
       { key: 'Design by', value: 'Airyne Liu' },
       { key: 'Development by', value: 'MULA' },
@@ -143,6 +150,7 @@ export const WORKS_DATA: WorkItem[] = [
     description: 'A semi-e-commerce build shaped around the client\'s sales flow, with flexible pricing, WhatsApp checkout, and full order management.',
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
+    thumbnail: '/hutama.png',
   },
   {
     id: 4,
@@ -152,7 +160,8 @@ export const WORKS_DATA: WorkItem[] = [
     logoSize: 60,
     invertLogo: false,
     category: 'Trust & Financial Services',
-    services: ['Website Development'],
+    services: ['Website Development', 'UI/UX Design'],
+    partners: ['MULA', 'DavinC Studio'],
     credits: [
       { key: 'Design by', value: 'Davinc Studio' },
       { key: 'Development by', value: 'MULA' },
@@ -162,6 +171,7 @@ export const WORKS_DATA: WorkItem[] = [
     description: 'A Wix site built from an existing design under a tight deadline, delivered on time and ready to launch.',
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
+    thumbnail: '/assure.png',
   },
   {
     id: 5,
@@ -171,7 +181,8 @@ export const WORKS_DATA: WorkItem[] = [
     logoSize: 60,
     invertLogo: false,
     category: 'Fashion Consultant',
-    services: ['Website Development'],
+    services: ['Website Development', 'UI/UX Design'],
+    partners: ['MULA', 'Effatta Studio'],
     credits: [
       { key: 'Design by', value: 'Dama Studio' },
       { key: 'Development by', value: 'MULA' },
@@ -181,6 +192,7 @@ export const WORKS_DATA: WorkItem[] = [
     description: 'A portfolio and blog site with a custom admin panel, built for the client to manage independently, no outside help needed.',
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
+    thumbnail: '/dama.png',
   },
 ];
 

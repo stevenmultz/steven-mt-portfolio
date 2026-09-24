@@ -220,13 +220,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* overflow-x hanya perlu di html — tidak duplikat di body */
   width: 100%;
   position: relative;
-  /* Cegah pull-to-refresh dan scroll chaining di mobile
-     yang bisa menyebabkan jank saat berada di ujung atas/bawah halaman */
-  /* overscroll-behavior: none; removed to avoid stuck scroll */
 }
+
+
 
 
 h1, h2, h3, h4, h5, h6 {
@@ -346,6 +344,11 @@ a {
   /* Dim other links when hovering the container */
   .menu-item-spacing:hover > .btn-link-hover:not(:hover) {
     opacity: 0.25;
+  }
+
+  .image-flicker-hover:hover {
+    filter: brightness(1) !important;
+    animation: hover-flicker 0.4s ease-in-out forwards;
   }
 }
 
