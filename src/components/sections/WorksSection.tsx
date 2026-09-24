@@ -251,7 +251,7 @@ export default function WorksSection() {
         </div>
 
         {/* ROW 1.5: Trusted Across */}
-        <div className="hidden md:block">
+        <div className="w-full">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2"></div>
             <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer quick-link-anim">

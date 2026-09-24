@@ -25,15 +25,15 @@ export default function SimpleHeroSection() {
         }
       });
       
-      // Parallax for Bottom Texts (Moves Up) — on mobile fades very quickly
+      // Hero text: slides DOWN and fades out quickly before MULA 3D overlaps it
       gsap.to('.hero-text-up', {
-        y: -60,
+        y: 40,   // Drops down (away from MULA horse above)
         opacity: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '20% top', // Mobile: fade out very quickly (20% scroll)
+          end: '12% top', // Very fast — gone well before MULA horse reaches it
           scrub: true,
         }
       });
