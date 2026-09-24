@@ -92,7 +92,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
   }, [scene]);
 
   return (
-    <group ref={group} scale={0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>
+    <group ref={group} scale={isMobile ? 0.024 : 0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>
       <Center>
         <primitive object={scene} />
       </Center>
@@ -102,8 +102,6 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
 
 export default function HorseSculptureAscii() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
-
-  if (isMobile) return null;
 
   return (
     <div

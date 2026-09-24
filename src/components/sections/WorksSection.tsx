@@ -24,7 +24,6 @@ function LazyVideo({ src, poster, isMobile, className, style }: { src: string; p
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (isMobile) return;
     const el = videoRef.current;
     if (!el) return;
 
@@ -43,17 +42,6 @@ function LazyVideo({ src, poster, isMobile, className, style }: { src: string; p
     observer.observe(el);
     return () => observer.disconnect();
   }, [src, isMobile]);
-
-  if (isMobile) {
-    return (
-      <img
-        src={poster || src.replace('.mp4', '-poster.jpg').replace('#t=0.001', '')}
-        alt="Thumbnail"
-        className={className}
-        style={style}
-      />
-    );
-  }
 
   return (
     <video
@@ -280,7 +268,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-3 md:gap-x-6 md:gap-y-4 text-ivory text-body-main md:text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
+              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-ivory text-body-main md:text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">
@@ -467,18 +455,18 @@ export default function WorksSection() {
                   </div>
 
                   {/* R2: Tag Kedua (2) - Align Right */}
-                  <div className="col-span-6 md:col-span-2 flex justify-end items-start card-anim-element mt-2 md:mt-0">
+                  <div className="col-span-6 md:col-span-2 flex justify-start md:justify-end items-start card-anim-element mt-2 md:mt-0">
                     {work.services?.[1] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right uppercase`}>
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left md:text-right uppercase`}>
                         {work.services[1]}
                       </span>
                     )}
                   </div>
 
                   {/* R2: Nama (Partner 2) (2) - Align Right */}
-                  <div className="col-span-6 md:col-span-2 flex justify-end items-start card-anim-element mt-2 md:mt-0">
+                  <div className="col-span-6 md:col-span-2 flex justify-start md:justify-end items-start card-anim-element mt-2 md:mt-0">
                     {work.partners?.[1] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-right uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
+                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left md:text-right uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
                         <span className="normal-case">by </span>{work.partners[1]}
                       </span>
                     )}

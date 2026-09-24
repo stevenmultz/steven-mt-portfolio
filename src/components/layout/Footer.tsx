@@ -19,10 +19,10 @@ export default function Footer() {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest">
+        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing">
           <a 
             href={`mailto:${CONTACT_INFO.email}`} 
-            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+            className="btn-link-hover pb-1"
           >
             Email
           </a>
@@ -30,7 +30,7 @@ export default function Footer() {
             href={CONTACT_INFO.whatsapp.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+            className="btn-link-hover pb-1"
           >
             WhatsApp
           </a>
@@ -40,14 +40,14 @@ export default function Footer() {
               href={link.url || '#'} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+              className="btn-link-hover pb-1"
             >
               {link.name}
             </a>
           ))}
           <button 
             onClick={handleBackToTop}
-            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300 cursor-pointer"
+            className="btn-link-hover pb-1 cursor-pointer"
           >
             Back to Top &uarr;
           </button>
