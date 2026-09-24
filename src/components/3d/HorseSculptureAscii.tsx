@@ -103,6 +103,8 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
 export default function HorseSculptureAscii() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
+  if (isMobile) return null;
+
   return (
     <div
       className="horse-sculpture-container"

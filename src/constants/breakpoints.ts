@@ -11,3 +11,8 @@ export const BREAKPOINTS = {
   /** Interaction breakpoint for Lenis, WorksSection hover, etc. */
   TABLET: 991,
 } as const;
+
+export function isMobileNow(breakpoint = BREAKPOINTS.MOBILE_CSS) {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia(`(max-width: ${breakpoint}px)`).matches;
+}

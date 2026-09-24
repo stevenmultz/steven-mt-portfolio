@@ -197,37 +197,8 @@ export const WORKS_DATA: WorkItem[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// FAQ Data
-// ---------------------------------------------------------------------------
-export const FAQ_DATA: FaqItem[] = [
-  {
-    question: 'White-label Partnership: Can you develop our Figma designs as a white-label partner?',
-    answer: 'Yes, absolutely. We frequently act as the dedicated technical execution arm for creative agencies. In fact, we have successfully partnered with three different creative agencies across Indonesia and Malaysia. You handle the client and the UI/UX design, and we translate your Figma files into pixel-perfect, high-performance websites. We operate strictly under NDA, remaining completely behind the scenes.',
-  },
-  {
-    question: 'Business Integrations: Can the new website connect with our existing operations or e-commerce platforms?',
-    answer: 'Definitely. We have extensive experience developing, customizing, and integrating systems across platforms like WordPress, Shopify, Wix, and Odoo. Whether syncing customer data from your online store to an internal CRM or building custom automations for your operations dashboard, we ensure your entire digital ecosystem works efficiently.',
-  },
-  {
-    question: 'Project Governance: What is the process if we need system modifications or design changes during development?',
-    answer: 'We embrace agile adjustments while keeping the project strictly on track. To ensure smooth delivery, we include up to 2 rounds of minor revisions during development, with each round allowing a maximum of 5 distinct minor changes (defined as localized adjustments that operate independently without altering other components or the agreed foundational blueprint).\n\nAny changes exceeding this limit, or requests diverging from the initial approved scope, will incur an additional fee ranging from 10% to 50% of the initial project deal value, along with a deadline extension. If a requested modification exceeds 50% in scale or alters core architecture, it will be handled as a separate, new project. Furthermore, we never erase the auditor meta and your timeline; every revision is meticulously logged to guarantee total transparency.',
-  },
-  {
-    question: 'Premium Aesthetics vs. Performance: How do you ensure the website looks premium but still loads fast?',
-    answer: 'We do not rely on heavy, bloated templates. By building custom frontends using modern frameworks, we craft bespoke interactions while meticulously optimizing asset delivery under the hood. Your brand gets a high-end visual presence while maintaining green performance scores for fast loading and better SEO.',
-  },
-  {
-    question: 'Code Ownership: Once the website is live, do we own the code, and what happens if we need maintenance?',
-    answer: 'Yes. Upon the full settlement of all project payments, 100% of the intellectual property and full source code are legally handed over to your company. We provide a 60-day post-launch warranty covering any technical bugs or system-level issues originating strictly from our code. This warranty does not cover issues caused by incorrect data entry or unauthorized system modifications by your team. Beyond 60 days, we offer scalable maintenance retainers.',
-  },
-];
-
-// ---------------------------------------------------------------------------
 // Social Links
 // ---------------------------------------------------------------------------
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/steven-mulya-tjendratama', comingSoon: false },
-  { name: 'GitHub', url: null, comingSoon: true },
-  { name: 'Instagram', url: null, comingSoon: true },
-  { name: 'Facebook', url: null, comingSoon: true },
 ];

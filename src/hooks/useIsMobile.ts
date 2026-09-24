@@ -22,7 +22,7 @@ function detectMobile(breakpoint: number): boolean {
  *   - BREAKPOINTS.TABLET (991, default) � for feature-gating: Lenis, hover effects, 3D scroll animations
  *   - BREAKPOINTS.MOBILE_CSS (768) � to match Tailwind `md:` breakpoint
  */
-export function useIsMobile(breakpoint: number = BREAKPOINTS.TABLET): boolean {
+export function useIsMobile(breakpoint: number = BREAKPOINTS.MOBILE_CSS): boolean {
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   useEffect(() => {

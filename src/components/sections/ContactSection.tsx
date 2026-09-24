@@ -1,0 +1,175 @@
+"use client";
+
+import styles from './ContactSection.module.css';
+import { CONTACT_INFO } from '@/constants/data';
+import SectionLabel from '@/components/ui/SectionLabel';
+
+import { useRef, useState } from 'react';
+import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+
+export default function ContactSection() {
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState('SGD');
+
+  useAppearanceEffect(ctaRef);
+  useAppearanceEffect(formRef);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const brand = formData.get('brand');
+    const social = formData.get('social');
+    const clientEmail = formData.get('clientEmail');
+    const currency = formData.get('currency');
+    const budget = formData.get('budget');
+    const details = formData.get('details');
+
+    const subject = encodeURIComponent(`New Inquiry from ${brand}`);
+    const body = encodeURIComponent(
+      `Brand / Portfolio Name: ${brand}\n` +
+      `Email: ${clientEmail}\n` +
+      `Social Media: ${social}\n` +
+      `Budget: ${currency} ${budget}\n\n` +
+      `Details:\n${details}`
+    );
+
+    // Open mailto link
+    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+  };
+
+  const inputClass = "w-full bg-transparent border-b border-white/30 py-2 text-[var(--color-text)] outline-none focus:border-[var(--color-text)] transition-colors placeholder:text-white/30 text-body-main font-body";
+  const labelClass = "text-label font-heading uppercase tracking-widest text-[var(--color-text)] opacity-90 mb-1";
+
+  return (
+    <section
+      id="contact"
+      className="section-spacing w-full relative z-20 flex flex-col justify-center"
+    >
+      <div className="container section-rows">
+        
+        {/* Section Label */}
+        <div className="grid-12">
+          <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
+            <SectionLabel code="MT004" label="CONTACT" />
+          </div>
+        </div>
+
+        <div className="grid-12 gap-y-16 md:gap-y-0 items-start">
+          
+          {/* Left Column: CTA */}
+          <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8 opacity-0">
+            <div className="text-[length:var(--text-heading-2)] text-[var(--color-text)] leading-tight tracking-tight">
+              Turn your vision<br />
+              into something<br />
+              the world can see.
+            </div>
+          </div>
+
+          {/* Right Column: Form */}
+          <div ref={formRef} className="col-span-12 md:col-span-8 lg:col-span-8 w-full md:pl-8 lg:pl-16 opacity-0">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+                <div className="flex flex-col">
+                  <label className={labelClass}>Brand / Portfolio Name *</label>
+                  <input 
+                    type="text" 
+                    name="brand" 
+                    required 
+                    placeholder="e.g. Acme Corp" 
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="flex flex-col">
+                  <label className={labelClass}>Social Media</label>
+                  <input 
+                    type="text" 
+                    name="social" 
+                    placeholder="e.g. IG @username" 
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+                
+                <div className="flex flex-col">
+                  <label className={labelClass}>Client Email *</label>
+                  <input 
+                    type="email" 
+                    name="clientEmail" 
+                    required 
+                    placeholder="e.g. hello@acme.com" 
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="flex flex-col">
+                  <label className={labelClass}>Estimated Budget</label>
+                  <div className="grid grid-cols-1 md:grid-cols-[100px_1fr] gap-4 mt-1">
+                    <div className="relative">
+                      <input type="hidden" name="currency" value={selectedCurrency} />
+                      <div 
+                        className={`${inputClass} flex justify-between items-center cursor-pointer`}
+                        onClick={() => setCurrencyOpen(!currencyOpen)}
+                      >
+                        <span>{selectedCurrency}</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 opacity-50 ${currencyOpen ? 'rotate-180' : ''}`}>
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </div>
+                      
+                      {/* Dropdown Menu */}
+                      <div className={`absolute top-full left-0 mt-2 w-[120px] bg-[var(--color-bg)] border border-white/20 shadow-2xl transition-all duration-300 origin-top z-50 ${currencyOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'}`}>
+                        {['IDR', 'MYR', 'SGD', 'USD'].map((curr) => (
+                          <div 
+                            key={curr}
+                            onClick={() => { setSelectedCurrency(curr); setCurrencyOpen(false); }}
+                            className="px-4 py-3 text-body-main font-body cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
+                          >
+                            {curr}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <input 
+                      type="text" 
+                      name="budget" 
+                      placeholder="e.g. 5,000" 
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+              </div>
+
+              <div className="flex flex-col">
+                <label className={labelClass}>Project Details *</label>
+                <textarea 
+                  name="details" 
+                  required 
+                  rows={4}
+                  placeholder="Tell us about your goals..." 
+                  className={`${inputClass} resize-none mt-1`}
+                />
+              </div>
+
+              <button 
+                type="submit" 
+                className="btn-link-hover mt-4 self-start font-heading uppercase tracking-widest text-label text-[var(--color-text)] cursor-pointer"
+              >
+                Send Inquiry
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}

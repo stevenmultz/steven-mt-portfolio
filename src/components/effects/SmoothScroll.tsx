@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { BREAKPOINTS } from '@/constants/breakpoints';
+import { BREAKPOINTS, isMobileNow } from '@/constants/breakpoints';
 
 /**
  * Manages Lenis smooth scroll for desktop.
@@ -26,15 +26,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
 
     // MOBILE PERFORMANCE FIX: Disable Lenis entirely on mobile to restore native scrolling.
-    // Uses window.matchMedia here (not useIsMobile hook) because this runs imperatively
-    // inside useEffect — outside the React render cycle where hooks cannot be called.
-    const isMobile = window.matchMedia(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`).matches;
+    const isMobile = isMobileNow(BREAKPOINTS.MOBILE_CSS);
     if (isMobile) return;
 
     // Enable Lenis smooth scroll for desktop only
     // Desktop-only Lenis config — mobile sudah return lebih awal di atas.
+    const isTablet = window.innerWidth <= 991;
     const lenis = new Lenis({
-      duration: 1.8,
+      duration: isTablet ? 1.0 : 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',

@@ -8,7 +8,6 @@ import styles from './WorksSection.module.css';
 import { DURATION, EASE } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/constants/colors';
-import { STUDIO_NAME } from '@/constants/site';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -21,10 +20,11 @@ import { scrambleTextNodes } from '@/lib/scrambleText';
  * Uses IntersectionObserver (rootMargin 200px) to assign src before the card enters view.
  * This prevents all 5 videos from opening network connections simultaneously on page load.
  */
-function LazyVideo({ src, className, style }: { src: string; className?: string; style?: React.CSSProperties }) {
+function LazyVideo({ src, poster, isMobile, className, style }: { src: string; poster?: string; isMobile: boolean; className?: string; style?: React.CSSProperties }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (isMobile) return;
     const el = videoRef.current;
     if (!el) return;
 
@@ -37,12 +37,23 @@ function LazyVideo({ src, className, style }: { src: string; className?: string;
           el.pause();
         }
       },
-      { rootMargin: '0px' }
+      { rootMargin: '100px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [src]);
+  }, [src, isMobile]);
+
+  if (isMobile) {
+    return (
+      <img
+        src={poster || src.replace('.mp4', '-poster.jpg').replace('#t=0.001', '')}
+        alt="Thumbnail"
+        className={className}
+        style={style}
+      />
+    );
+  }
 
   return (
     <video
@@ -50,7 +61,8 @@ function LazyVideo({ src, className, style }: { src: string; className?: string;
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
+      poster={poster}
       className={className}
       style={style}
     />
@@ -142,7 +154,15 @@ export default function WorksSection() {
         once: true,
         onEnter: () => {
           gsap.to(textElements, {
-            filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: DURATION.SLOW, ease: EASE.OUT, overwrite: 'auto',
+            keyframes: [
+              { filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: 0.15, ease: EASE.OUT },
+              { opacity: 0.2, duration: 0.05 },
+              { opacity: 1, duration: 0.1 },
+              { opacity: 0, duration: 0.08 },
+              { opacity: 1, duration: 0.1 }
+            ],
+            stagger: 0.1,
+            overwrite: 'auto',
           });
         },
       });
@@ -317,13 +337,19 @@ export default function WorksSection() {
           >
 
             {/* Echo Ghosts */}
-            <div className={`${styles['sticky-card-ghost']} ghost-3 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-3)', zIndex: 0 }} />
-            <div className={`${styles['sticky-card-ghost']} ghost-2 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
-            <div className={`${styles['sticky-card-ghost']} ghost-1 hide-on-mobile`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
+            {!isMobile && (
+              <>
+                <div className={`${styles['sticky-card-ghost']} ghost-3`} style={{ backgroundColor: 'var(--color-ghost-3)', zIndex: 0 }} />
+                <div className={`${styles['sticky-card-ghost']} ghost-2`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
+                <div className={`${styles['sticky-card-ghost']} ghost-1`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
+              </>
+            )}
 
             <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
               <LazyVideo
                   src={`${work.video}#t=0.001`}
+                  poster={work.thumbnail}
+                  isMobile={isMobile}
                   className={`${styles['sticky-image']}`}
                   style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
                 />
@@ -384,7 +410,7 @@ export default function WorksSection() {
                         href={work.link} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="relative w-full h-auto brightness-50 opacity-80 transition-all duration-500 cursor-pointer block group image-flicker-hover overflow-hidden"
+                        className="relative w-full h-auto brightness-50 opacity-80 transition-all duration-500 cursor-pointer block group image-flicker-hover overflow-hidden grayscale hover:grayscale-0 hover:brightness-75 hover:opacity-100"
                         onMouseMove={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
                           const y = e.clientY - rect.top;

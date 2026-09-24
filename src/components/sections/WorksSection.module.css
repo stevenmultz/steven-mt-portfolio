@@ -25,7 +25,6 @@
    * GPU layers which exhausts VRAM and causes scroll jank.
    * Mobile override below sets this back to 'auto'.
    */
-  will-change: transform;
 }
 
 .sticky-card:last-child {
@@ -160,10 +159,6 @@
   opacity: 0.95;
   font-weight: 400;
   line-height: 1.4;
-}
-
-/* --- Desktop Adjustments (Black Strip) --- */
-@media (min-width: 768px) {
 }
 
 /* --- Responsive --- */

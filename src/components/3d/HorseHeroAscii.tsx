@@ -98,4 +98,3 @@ export default function HorseHeroAscii() {
 }
 
 useGLTF.preload(GLB_PATH);
-// cache bust 3 

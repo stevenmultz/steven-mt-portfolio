@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '../ui/SplitWords';
 import SectionLabel from '@/components/ui/SectionLabel';
-
+import { SECTION_IDS } from '@/constants/site';
 
 const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
 
@@ -103,7 +103,7 @@ export default function AboutSection() {
               </div>
               <div className="mt-16 md:mt-24 w-full flex justify-center text-center">
                 <a 
-                  href="#contact" 
+                  href={SECTION_IDS.CONTACT}
                   className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"
                 >
                   Start the conversation

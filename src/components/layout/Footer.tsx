@@ -1,37 +1,56 @@
-import styles from './Footer.module.css';
-import { CONTACT_INFO } from '@/constants/data';
+"use client";
+
+import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 
 export default function Footer() {
-  return (
-    <footer
-      id="contact"
-      className={`${styles['footer-simple']} relative overflow-hidden md:overflow-visible`}
-    >
-      <div className="container section-rows">
+  const currentYear = new Date().getFullYear();
 
-        {/* CTA & Links */}
-        <div className="flex flex-col items-start md:items-center text-left md:text-center gap-6 md:gap-8">
-          <div className="text-[length:var(--text-heading-2)] text-[var(--color-text)] leading-tight tracking-tight">
-            Turn your vision<br />
-            into something<br />
-            the world can see.
-          </div>
-          <div className={`${styles['footer-contact-links']} flex flex-row items-center justify-start md:justify-center gap-6 md:gap-8 text-label font-heading uppercase tracking-widest opacity-80 mt-2`}>
-            <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['contact-link']} btn-link-hover text-[var(--color-text)] transition-all duration-300`}>
-              Email
-            </a>
-            <span className="text-[var(--color-text-light)] opacity-30 text-[10px]">/</span>
-            <a href={CONTACT_INFO.whatsapp.url} target="_blank" rel="noopener noreferrer" className={`${styles['contact-link']} btn-link-hover text-[var(--color-text)] transition-all duration-300`}>
-              WhatsApp
-            </a>
-          </div>
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative z-10">
+      <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        {/* Copyright */}
+        <div className="text-label font-heading uppercase tracking-widest opacity-40" style={{ color: 'var(--color-text-light)' }}>
+          &copy; {currentYear} MULA STUDIO. All rights reserved.
         </div>
 
-        {/* Copyright */}
-        <div className="absolute bottom-[calc(2rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-full container flex justify-start md:justify-center">
-          <div className="text-label opacity-40 font-heading uppercase tracking-widest" style={{ color: 'var(--color-text-light)' }}>
-            &copy; {new Date().getFullYear()} MULA. All rights reserved.
-          </div>
+        {/* Links */}
+        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest">
+          <a 
+            href={`mailto:${CONTACT_INFO.email}`} 
+            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+          >
+            Email
+          </a>
+          <a 
+            href={CONTACT_INFO.whatsapp.url} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+          >
+            WhatsApp
+          </a>
+          {SOCIAL_LINKS.map((link) => (
+            <a 
+              key={link.name} 
+              href={link.url || '#'} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300"
+            >
+              {link.name}
+            </a>
+          ))}
+          <button 
+            onClick={handleBackToTop}
+            className="text-[var(--color-text-light)] opacity-60 hover:opacity-100 hover:text-[var(--color-text)] transition-all duration-300 cursor-pointer"
+          >
+            Back to Top &uarr;
+          </button>
         </div>
 
       </div>

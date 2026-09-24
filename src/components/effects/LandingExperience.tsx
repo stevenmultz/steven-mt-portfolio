@@ -22,10 +22,6 @@ export default function LandingExperience() {
   const isFadingOut = useRef(false);
 
   useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
     
     const handleReady = () => setIsModelReady(true);

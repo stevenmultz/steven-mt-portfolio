@@ -15,7 +15,6 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
   const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
   const obj = { progress: 0 };
-  const scrambleCache = new Map<Node, string>();
 
   gsap.to(obj, {
     progress: 1,
@@ -39,7 +38,6 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
             newRandom += char;
           }
         }
-        scrambleCache.set(t.node, newRandom);
         const currentRandom = newRandom;
 
         const revealCount = Math.floor(obj.progress * original.length);
@@ -66,7 +64,6 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
       textNodes.forEach((t) => {
         t.node.nodeValue = t.original;
       });
-      scrambleCache.clear();
     },
   });
 }
