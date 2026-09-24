@@ -87,16 +87,16 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-10 lg:col-span-10 md:col-start-2 lg:col-start-2 flex flex-col justify-center items-center">
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
-              <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap">
-                <span className="text-center flex items-center gap-3">
+              <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap w-full">
+                <span className="flex items-center gap-3 self-start md:self-auto">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">RESEARCH</span>
                 </span>
-                <span className="text-center flex items-center gap-3">
+                <span className="flex items-center gap-3 self-center md:self-auto">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">DESIGN</span>
                 </span>
-                <span className="text-center flex items-center gap-3">
+                <span className="flex items-center gap-3 self-end md:self-auto">
                   <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">BUILD</span>
                 </span>

@@ -264,7 +264,7 @@ a {
 @media (max-width: 768px) {
   :root {
     --layout-padding-x: 5vw;
-    --section-spacing-y: clamp(8rem, 20svh, 15rem); /* Mobile override */
+    --section-spacing-y: clamp(5rem, 14svh, 10rem); /* Mobile override — more compact */
     --spacing-element-lg: 4rem;
     --spacing-element-md: 2rem;
     --spacing-element-sm: 1rem;

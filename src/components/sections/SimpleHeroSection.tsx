@@ -25,15 +25,15 @@ export default function SimpleHeroSection() {
         }
       });
       
-      // Parallax for Bottom Texts (Moves Up)
+      // Parallax for Bottom Texts (Moves Up) — on mobile fades very quickly
       gsap.to('.hero-text-up', {
-        y: -100, // Move 100px upwards
-        opacity: 0, // Fade out as it goes up
+        y: -60,
+        opacity: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '50% top',
+          end: '20% top', // Mobile: fade out very quickly (20% scroll)
           scrub: true,
         }
       });
