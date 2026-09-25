@@ -9,19 +9,19 @@ export default function Footer() {
 
 
   return (
-    <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative z-10">
+    <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative z-[100] pointer-events-auto">
       <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Copyright */}
-        <div className="text-label font-heading uppercase tracking-widest opacity-40 text-text-light">
+        <div className="text-label font-heading uppercase tracking-widest opacity-60 text-ivory">
           &copy; {currentYear} {STUDIO_NAME}. All rights reserved.
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing text-ivory">
+        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing text-ivory relative z-[100] pointer-events-auto">
           <a 
             href={`mailto:${CONTACT_INFO.email}`} 
-            className="btn-link-hover pb-1"
+            className="btn-link-hover"
           >
             Email
           </a>
@@ -29,7 +29,7 @@ export default function Footer() {
             href={CONTACT_INFO.whatsapp.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="btn-link-hover pb-1"
+            className="btn-link-hover"
           >
             WhatsApp
           </a>
@@ -39,12 +39,11 @@ export default function Footer() {
               href={link.url || '#'} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="btn-link-hover pb-1"
+              className="btn-link-hover"
             >
               {link.name}
             </a>
           ))}
-
         </div>
 
       </div>

@@ -15,9 +15,8 @@ import { BREAKPOINTS } from '@/constants/breakpoints';
  * each word animates in with a stagger. Otherwise the whole element animates.
  *
  * Blur amounts are intentionally kept low (8px) to balance aesthetics vs GPU cost.
- * CSS `filter: blur()` forces repaint on every frame — large values (20px+) are expensive.
  */
-export type AppearanceType = 'fade' | 'scramble' | 'flicker';
+export type AppearanceType = 'scramble' | 'flicker';
 
 export interface AppearanceOptions {
   type?: AppearanceType;
@@ -55,15 +54,16 @@ export function useAppearanceEffect(
       const hasTargets = targets.length > 0;
       const animTargets = hasTargets ? targets : [el];
 
-      // Initial state
-      if (type === 'flicker') {
+      const effectiveType = isMobile ? 'flicker' : type;
+      
+      if (effectiveType === 'flicker') {
         gsap.set(animTargets, { opacity: 0 });
       } else {
-        gsap.set(animTargets, { opacity: 0, filter: isMobile ? 'none' : 'blur(8px)', y: yOffset });
+        gsap.set(animTargets, { opacity: 0, filter: 'blur(8px)', y: yOffset });
       }
 
       if (typeof IntersectionObserver === 'undefined') {
-        gsap.to(animTargets, { opacity: 1, filter: isMobile ? 'none' : 'blur(0px)', y: 0, duration: DURATION.FAST });
+        gsap.to(animTargets, { opacity: 1, filter: 'blur(0px)', y: 0, duration: DURATION.FAST });
         return;
       }
 
@@ -72,7 +72,7 @@ export function useAppearanceEffect(
           if (entry.isIntersecting) {
             observer.unobserve(el);
 
-            if (type === 'flicker') {
+            if (effectiveType === 'flicker') {
               gsap.to(animTargets, {
                 keyframes: FLICKER_KEYFRAMES,
                 stagger: hasTargets ? stagger : 0,
@@ -81,7 +81,7 @@ export function useAppearanceEffect(
             } else {
               gsap.to(animTargets, {
                 opacity: 1,
-                filter: isMobile ? 'none' : 'blur(0px)',
+                filter: 'blur(0px)',
                 y: 0,
                 duration: duration,
                 ease: EASE.OUT,
@@ -90,7 +90,7 @@ export function useAppearanceEffect(
                 clearProps: 'filter,transform',
               });
 
-              if (type === 'scramble' && !isMobile) {
+              if (effectiveType === 'scramble') {
                 animTargets.forEach((target, i) => {
                   const t = setTimeout(() => {
                     scrambleTextNodes(target, duration * 0.5);

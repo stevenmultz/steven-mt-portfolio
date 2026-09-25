@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 export default function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const numberRef = useRef<HTMLDivElement>(null);
+
   const isDragging = useRef(false);
 
   useGSAP(() => {
@@ -22,10 +22,7 @@ export default function ScrollProgress() {
         if (!progressRef.current || isDragging.current) return;
         gsap.set(progressRef.current, { scaleX: self.progress });
 
-        if (numberRef.current) {
-          gsap.set(numberRef.current, { left: `${self.progress * 100}%`, xPercent: -50 });
-          numberRef.current.innerText = Math.round(self.progress * 100).toString().padStart(3, '0');
-        }
+
 
         const shouldBeVisible = self.progress > 0.01 && self.progress < 0.99;
         
@@ -67,10 +64,7 @@ export default function ScrollProgress() {
     const percentage = Math.max(0, Math.min(1, clickX / rect.width));
 
     gsap.set(progressRef.current, { scaleX: percentage });
-    if (numberRef.current) {
-      gsap.set(numberRef.current, { left: `${percentage * 100}%`, xPercent: -50 });
-      numberRef.current.innerText = Math.round(percentage * 100).toString().padStart(3, '0');
-    }
+
 
     const maxScroll = ScrollTrigger.maxScroll(window);
     window.scrollTo({ top: percentage * maxScroll, behavior: 'auto' });
@@ -107,18 +101,7 @@ export default function ScrollProgress() {
           touchAction: 'pan-y',
         }}
       >
-        {/* Floating Measurement Number */}
-        <div
-          ref={numberRef}
-          className="font-heading tracking-widest text-ivory opacity-80 absolute bottom-3 pointer-events-none text-[10px]"
-          style={{
-            left: 0,
-            transform: 'translateX(-50%)',
-            fontVariantNumeric: 'tabular-nums',
-          }}
-        >
-          000
-        </div>
+
 
         {/* Track Background Line */}
         <div className="absolute left-0 bottom-1 w-full h-[1px] bg-ivory/10" />

@@ -1,7 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+import { useGSAP } from '@gsap/react';
+import { gsap } from '@/lib/gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
 import Image from 'next/image';
@@ -10,12 +13,21 @@ import Image from 'next/image';
 export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useAppearanceEffect(containerRef, {
-    type: 'fade',
-    targetClass: '.client-logo, .client-logo-mobile',
-    stagger: 0.1,
-    duration: 1.5,
-  });
+  useGSAP(() => {
+    gsap.set('.client-logo, .client-logo-mobile', { opacity: 0 });
+
+    ScrollTrigger.batch('.client-logo, .client-logo-mobile', {
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          keyframes: FLICKER_KEYFRAMES,
+          stagger: 0.15,
+          overwrite: true
+        });
+      },
+      once: true,
+      start: 'top 90%',
+    });
+  }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="clients" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">

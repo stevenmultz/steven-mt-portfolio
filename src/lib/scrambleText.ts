@@ -15,46 +15,52 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
   const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
   const obj = { progress: 0 };
+  
+  let cachedRandom = '';
+  let lastUpdate = 0;
+  const SHUFFLE_INTERVAL_MS = 60; // Throttle ke ~15fps agar mata bisa melihat huruf acaknya (tidak blur)
 
   gsap.to(obj, {
     progress: 1,
-    duration: durationSeconds * 2.0, // Diperlambat signifikan agar text acak terlihat jelas
-    ease: 'power2.out', // Curve yang sangat halus di akhir
+    duration: durationSeconds * 2.0, // Kurangi durasi total agar tidak kelamaan (sekitar 1.5s)
+    ease: 'power1.out',
     onUpdate: () => {
+      const now = Date.now();
+      
       textNodes.forEach((t) => {
         let result = '';
         const original = t.original;
 
-        // Bikin cache huruf acak agar rapi (case-matching)
-        let newRandom = '';
-        for (let i = 0; i < original.length; i++) {
-          const char = original[i];
-          if (/[A-Z]/.test(char)) {
-            newRandom += upperChars[Math.floor(Math.random() * upperChars.length)];
-          } else if (/[a-z]/.test(char)) {
-            newRandom += lowerChars[Math.floor(Math.random() * lowerChars.length)];
-          } else {
-            // Jika spasi atau tanda baca, biarkan asli agar tidak bergeser aneh
-            newRandom += char;
+        // Hanya acak huruf baru setiap 60ms (bukan setiap frame 144Hz)
+        if (now - lastUpdate > SHUFFLE_INTERVAL_MS) {
+          let newRandom = '';
+          for (let i = 0; i < original.length; i++) {
+            const char = original[i];
+            if (/[A-Z]/.test(char)) {
+              newRandom += upperChars[Math.floor(Math.random() * upperChars.length)];
+            } else if (/[a-z]/.test(char)) {
+              newRandom += lowerChars[Math.floor(Math.random() * lowerChars.length)];
+            } else {
+              newRandom += char;
+            }
           }
+          cachedRandom = newRandom;
+          lastUpdate = now;
         }
-        const currentRandom = newRandom;
 
         const revealCount = Math.floor(obj.progress * original.length);
 
         for (let i = 0; i < original.length; i++) {
-          // Jika bukan huruf, langsung tampilkan aslinya agar spasi/tanda baca tetap rapi
           if (!/[A-Za-z]/.test(original[i])) {
             result += original[i];
             continue;
           }
 
           if (i < revealCount) {
-            // Sudah terungkap (huruf asli)
             result += original[i];
           } else {
-            // Belum terungkap (huruf acak dengan case yang sama)
-            result += currentRandom[i];
+            // Gunakan huruf acak yang di-throttle kecepatannya
+            result += cachedRandom[i] || 'X';
           }
         }
         t.node.nodeValue = result;

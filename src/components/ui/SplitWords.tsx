@@ -10,6 +10,7 @@ export const SplitWords = ({ children }: { children: ReactNode }) => {
       });
     }
     if (isValidElement(child)) {
+      if (child.type === 'br') return child; // Do not wrap <br/> elements to preserve line breaks
       return <span key={index} className="split-word inline-block">{child}</span>;
     }
     return child;

@@ -265,7 +265,7 @@ export default function Navbar() {
         style={{ mixBlendMode: 'difference', opacity: 0 }}
       >
         <div className="container w-full max-w-[1440px] mx-auto px-[5vw]">
-          <div className="pointer-events-auto w-full">
+          <div className="pointer-events-auto w-[180px]">
             <ScrollProgress />
           </div>
         </div>

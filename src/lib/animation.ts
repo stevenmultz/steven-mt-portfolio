@@ -36,9 +36,9 @@ export const EASE = {
 } as const;
 
 export const FLICKER_KEYFRAMES = [
-  { opacity: 1, duration: 0.1 },
-  { opacity: 0.2, duration: 0.05 },
-  { opacity: 1, duration: 0.1 },
-  { opacity: 0, duration: 0.08 },
-  { opacity: 1, duration: 0.1 }
+  { opacity: 0.6, duration: 0.08 },
+  { opacity: 0.2, duration: 0.08 },
+  { opacity: 0.8, duration: 0.08 },
+  { opacity: 0.4, duration: 0.08 },
+  { opacity: 1.0, duration: 0.08 }
 ];

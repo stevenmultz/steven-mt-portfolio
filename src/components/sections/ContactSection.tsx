@@ -6,6 +6,7 @@ import SectionLabel from '@/components/ui/SectionLabel';
 
 import { useRef, useState } from 'react';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+import { SplitWords } from '@/components/ui/SplitWords';
 
 export default function ContactSection() {
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -13,8 +14,8 @@ export default function ContactSection() {
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('SGD');
 
-  useAppearanceEffect(ctaRef);
-  useAppearanceEffect(formRef);
+  useAppearanceEffect(ctaRef, { targetClass: '.split-word' });
+  useAppearanceEffect(formRef, { type: 'flicker', targetClass: '.form-flicker', stagger: 0.1 });
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,18 +29,18 @@ export default function ContactSection() {
 
     const subject = encodeURIComponent(`New Inquiry from ${brand}`);
     const body = encodeURIComponent(
-      `Brand / Portfolio Name: ${brand}\n` +
+      `Name: ${brand}\n` +
       `Email: ${clientEmail}\n` +
-      `Social Media: ${social}\n` +
+      `Company/Website: ${social}\n` +
       `Budget: ${currency} ${budget}\n\n` +
-      `Details:\n${details}`
+      `Message:\n${details}`
     );
 
     // Open mailto link
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
-  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-body-main font-body";
+  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-label font-body uppercase tracking-widest";
   const labelClass = "text-label font-heading uppercase tracking-widest text-ivory opacity-90 mb-1";
 
   return (
@@ -59,36 +60,38 @@ export default function ContactSection() {
         <div className="grid-12 gap-y-16 md:gap-y-0 items-start">
           
           {/* Left Column: CTA */}
-          <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8 opacity-0">
+          <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8">
             <div className="text-[length:var(--text-heading-2)] text-ivory leading-tight tracking-tight">
-              Turn your vision<br />
-              into something<br />
-              the world can see.
+              <SplitWords>
+                Turn your vision<br />
+                into something<br />
+                the world can see.
+              </SplitWords>
             </div>
           </div>
 
           {/* Right Column: Form */}
-          <div ref={formRef} className="col-span-12 md:col-span-8 lg:col-span-8 w-full md:pl-8 lg:pl-16 opacity-0">
+          <div ref={formRef} className="col-span-12 md:col-span-8 lg:col-span-8 w-full md:pl-8 lg:pl-16">
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
-                <div className="flex flex-col">
-                  <label className={labelClass}>Brand / Portfolio Name *</label>
+                <div className="flex flex-col form-flicker">
+                  <label className={labelClass}>Name *</label>
                   <input 
                     type="text" 
                     name="brand" 
                     required 
-                    placeholder="e.g. Acme Corp" 
+                    placeholder="ENTER YOUR NAME" 
                     className={inputClass}
                   />
                 </div>
 
-                <div className="flex flex-col">
-                  <label className={labelClass}>Social Media</label>
+                <div className="flex flex-col form-flicker">
+                  <label className={labelClass}>Company / Website</label>
                   <input 
                     type="text" 
                     name="social" 
-                    placeholder="e.g. IG @username" 
+                    placeholder="ENTER YOUR WEBSITE OR @HANDLE" 
                     className={inputClass}
                   />
                 </div>
@@ -96,19 +99,19 @@ export default function ContactSection() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
                 
-                <div className="flex flex-col">
-                  <label className={labelClass}>Client Email *</label>
+                <div className="flex flex-col form-flicker">
+                  <label className={labelClass}>Email *</label>
                   <input 
                     type="email" 
                     name="clientEmail" 
                     required 
-                    placeholder="e.g. hello@acme.com" 
+                    placeholder="ENTER YOUR EMAIL" 
                     className={inputClass}
                   />
                 </div>
 
-                <div className="flex flex-col">
-                  <label className={labelClass}>Estimated Budget</label>
+                <div className="flex flex-col form-flicker">
+                  <label className={labelClass}>Budget</label>
                   <div className="grid grid-cols-1 md:grid-cols-[100px_1fr] gap-4 mt-1">
                     <div className="relative">
                       <input type="hidden" name="currency" value={selectedCurrency} />
@@ -128,7 +131,7 @@ export default function ContactSection() {
                           <div 
                             key={curr}
                             onClick={() => { setSelectedCurrency(curr); setCurrencyOpen(false); }}
-                            className="px-4 py-3 text-body-main font-body cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
+                            className="px-4 py-3 text-label font-body uppercase cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
                           >
                             {curr}
                           </div>
@@ -138,7 +141,7 @@ export default function ContactSection() {
                     <input 
                       type="text" 
                       name="budget" 
-                      placeholder="e.g. 5,000" 
+                      placeholder="ENTER YOUR BUDGET" 
                       className={inputClass}
                     />
                   </div>
@@ -146,23 +149,25 @@ export default function ContactSection() {
 
               </div>
 
-              <div className="flex flex-col">
-                <label className={labelClass}>Project Details *</label>
+              <div className="flex flex-col form-flicker">
+                <label className={labelClass}>Message *</label>
                 <textarea 
                   name="details" 
                   required 
                   rows={4}
-                  placeholder="Tell us about your goals..." 
+                  placeholder="ENTER YOUR PROJECT GOALS..." 
                   className={`${inputClass} resize-none mt-1`}
                 />
               </div>
 
-              <button 
-                type="submit" 
-                className="btn-link-hover mt-4 self-start font-heading uppercase tracking-widest text-label text-ivory cursor-pointer"
-              >
-                Send Inquiry
-              </button>
+              <div className="form-flicker mt-4 self-start">
+                <button 
+                  type="submit" 
+                  className="btn-link-hover font-heading uppercase tracking-widest text-label text-ivory cursor-pointer"
+                >
+                  Send Inquiry
+                </button>
+              </div>
 
             </form>
           </div>
