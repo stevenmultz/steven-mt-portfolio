@@ -82,7 +82,7 @@ export default function Navbar() {
       window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
       mm.revert();
     };
-  }, { scope: navRef });
+  }, { scope: navRef, dependencies: [] });
 
   const isInitialMount = useRef(true);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
@@ -117,7 +117,7 @@ export default function Navbar() {
     return () => {
       menuTl.current?.kill();
     };
-  }, []);
+  }, { dependencies: [] });
 
   useGSAP(() => {
     if (isInitialMount.current) {
@@ -131,7 +131,7 @@ export default function Navbar() {
     } else {
       menuTl.current?.timeScale(1.5).reverse();
     }
-  }, [isMenuOpen]);
+  }, { dependencies: [isMenuOpen] });
 
   useGSAP(() => {
     // Only run on home page
@@ -173,7 +173,7 @@ export default function Navbar() {
       });
 
     return () => mm.revert();
-  }, { scope: navRef });
+  }, { scope: navRef, dependencies: [] });
 
 
   // Removed redundant handleScroll / isScrolled state to save CPU (class had no CSS)

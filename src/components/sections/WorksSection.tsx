@@ -329,7 +329,7 @@ export default function WorksSection() {
             <div className={`${styles['sticky-card-ghost']} ghost-2 hidden md:block`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
             <div className={`${styles['sticky-card-ghost']} ghost-1 hidden md:block`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
 
-            <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
+            <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: '#000000' }}>
               <LazyVideo
                   src={`${work.video}#t=0.001`}
                   isMobile={isMobile}

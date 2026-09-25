@@ -44,7 +44,7 @@ export default function ServicesSection() {
     });
 
     return () => triggers.forEach(t => t.kill());
-  }, { scope: containerRef });
+  }, { scope: containerRef, dependencies: [] });
 
   return (
     <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">

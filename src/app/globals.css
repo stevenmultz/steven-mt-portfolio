@@ -219,8 +219,8 @@ html {
 body {
   font-family: var(--font-body);
   font-weight: 300;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: #000000;
+  color: #F7F5F0;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

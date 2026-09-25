@@ -126,7 +126,7 @@ export default function ContactSection() {
                       </div>
                       
                       {/* Dropdown Menu */}
-                      <div className={`absolute top-full left-0 mt-2 w-[120px] bg-[var(--color-bg)] border border-white/20 shadow-2xl transition-all duration-300 origin-top z-50 ${currencyOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'}`}>
+                      <div className={`absolute top-full left-0 mt-2 w-[120px] bg-[#000000] border border-white/20 shadow-2xl transition-all duration-300 origin-top z-50 ${currencyOpen ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'}`}>
                         {['IDR', 'MYR', 'SGD', 'USD'].map((curr) => (
                           <div 
                             key={curr}
