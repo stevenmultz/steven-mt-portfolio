@@ -79,9 +79,9 @@ export default function LandingExperience() {
         duration: 0.3,
         ease: 'power2.out',
       })
-      // 2. Garis hitam melebar ke atas & bawah memenuhi layar
+      // 2. Garis hitam melebar ke atas & bawah memenuhi layar (via scaleY for hardware acceleration)
       .to(barWrapperRef.current, {
-        height: '100vh',
+        scaleY: 1,
         duration: 1.0,
         ease: 'expo.inOut',
       }, '-=0.1')
@@ -110,8 +110,11 @@ export default function LandingExperience() {
       ref={containerRef}
       className="fixed top-0 left-0 w-full h-full bg-[var(--color-ivory)] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
-      {/* Progress Bar Container - We animate its height to fill the screen */}
-      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[var(--color-off-black)]/20 overflow-hidden z-10">
+      {/* Full screen curtain for scaleY animation */}
+      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[100vh] bg-[var(--color-off-black)] z-10 origin-center" style={{ transform: 'scaleY(0)' }} />
+
+      {/* The 2px loading bar */}
+      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[var(--color-off-black)]/20 overflow-hidden z-20">
         <div
           ref={barRef}
           className="h-full bg-[var(--color-off-black)] w-full origin-left"

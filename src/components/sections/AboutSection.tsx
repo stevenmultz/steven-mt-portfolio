@@ -7,9 +7,9 @@ import dynamic from 'next/dynamic';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '../ui/SplitWords';
 import SectionLabel from '@/components/ui/SectionLabel';
-import { SECTION_IDS } from '@/constants/site';
+import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
 
-const HorseSculptureAscii = dynamic(() => import('../3d/HorseSculptureAscii'), { ssr: false });
+const HorseSculpture = dynamic(() => import('../3d/HorseSculpture'), { ssr: false });
 
 export default function AboutSection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -52,7 +52,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">MULA</span> is a Jakarta-based digital studio, founded in 2025. We manage research, design, development, and launch under one team, from the first conversation through to delivery, ensuring every stage of the process stays aligned with the brand's goals.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio, founded in 2025. We manage research, design, development, and launch under one team, from the first conversation through to delivery, ensuring every stage of the process stays aligned with the brand's goals.
                 </SplitWords>
               </p>
             </div>
@@ -74,11 +74,11 @@ export default function AboutSection() {
         </div>
 
         {/* ROW 4: Horse Sculpture (hidden on mobile - guard is inside HorseSculptureAscii) */}
-        <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 10 }}>
+        <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 'var(--z-sculpture-bg)' as unknown as number }}>
           
-          <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 50 }}>
-          <div ref={sculptureRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 50 }}>
-              <HorseSculptureAscii />
+          <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
+          <div ref={sculptureRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
+              <HorseSculpture />
             </div>
           </div>
         </div>
@@ -89,19 +89,19 @@ export default function AboutSection() {
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
               <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap w-full">
                 <span className="flex items-center gap-3 self-start md:self-auto">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-body text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">RESEARCH</span>
                 </span>
                 <span className="flex items-center gap-3 self-center md:self-auto">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-body text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">DESIGN</span>
                 </span>
                 <span className="flex items-center gap-3 self-end md:self-auto">
-                  <span className="font-serif text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
+                  <span className="font-body text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">BUILD</span>
                 </span>
               </div>
-              <div className="mt-16 md:mt-24 w-full flex justify-center text-center">
+              <div className="w-full flex justify-center text-center" style={{ marginTop: 'var(--spacing-content-gap)' }}>
                 <a 
                   href={SECTION_IDS.CONTACT}
                   className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"

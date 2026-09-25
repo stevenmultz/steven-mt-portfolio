@@ -36,11 +36,15 @@
   --z-landing:          9999;
   --z-cursor-works:   999990; /* WorksSection floating logo cursor — above everything except --z-cursor */
   --z-navbar:          10000;
+  --z-menu-overlay:       99;
+  --z-menu-bg:            98;
   --z-menu:               90;
   --z-whatsapp:           80;
   --z-crt:                70;
   --z-hero:               60;
+  --z-sculpture:          50;
   --z-section:            20;
+  --z-sculpture-bg:       10;
   --z-sticky-card:        10;
 
   --font-heading: 'KK Topo', sans-serif;
@@ -390,23 +394,6 @@ section {
 }
 
 
-/* ===================================================
- * Navbar menu classes moved to Navbar.css (their proper home).
- * Only .floating-btn hover is kept here since WhatsAppFloat also uses it.
- * =================================================== */
-
-@media (hover: hover) {
-  .floating-btn:hover {
-    color: white !important;
-    border-color: white !important;
-  }
-
-  .floating-btn:hover span {
-    color: white !important;
-  }
-}
-
-
 /* CRT Chromatic Aberration untuk Heading */
 h1, h2, h3, h4, h5, h6 {
   text-shadow: 1px 0px 1px rgba(255,0,0,0.2), -1px 0px 1px rgba(0,255,255,0.2);
@@ -417,27 +404,3 @@ h1, h2, h3, h4, h5, h6 {
     text-shadow: 0.5px 0px 0px rgba(255,0,0,0.1), -0.5px 0px 0px rgba(0,255,255,0.1);
   }
 }
-
-/* Marquee Animation for Mobile */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@media (max-width: 768px) {
-  .mobile-marquee-container {
-    display: flex;
-    overflow: hidden;
-    width: 100%;
-  }
-
-  .mobile-marquee-content {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    width: max-content;
-    animation: marquee 15s linear infinite;
-  }
-}
-
-

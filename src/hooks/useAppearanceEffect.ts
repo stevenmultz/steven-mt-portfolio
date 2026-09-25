@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { gsap } from '@/lib/gsap';
-import { DURATION, EASE } from '@/lib/animation';
+import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { scrambleTextNodes } from '@/lib/scrambleText';
 import { useIsMobile } from './useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
@@ -74,17 +74,7 @@ export function useAppearanceEffect(
 
             if (type === 'flicker') {
               gsap.to(animTargets, {
-                keyframes: {
-                  '0%': { opacity: 0 },
-                  '10%': { opacity: 1 },
-                  '20%': { opacity: 0 },
-                  '40%': { opacity: 1 },
-                  '50%': { opacity: 0 },
-                  '60%': { opacity: 0.4 },
-                  '80%': { opacity: 0 },
-                  '100%': { opacity: 1 }
-                },
-                duration: duration || 0.8,
+                keyframes: FLICKER_KEYFRAMES,
                 stagger: hasTargets ? stagger : 0,
                 ease: 'none',
               });

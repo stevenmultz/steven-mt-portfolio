@@ -1,6 +1,7 @@
 "use client";
 
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
+import { STUDIO_NAME } from '@/constants/site';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -14,8 +15,8 @@ export default function Footer() {
       <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Copyright */}
-        <div className="text-label font-heading uppercase tracking-widest opacity-40" style={{ color: 'var(--color-text-light)' }}>
-          &copy; {currentYear} MULA STUDIO. All rights reserved.
+        <div className="text-label font-heading uppercase tracking-widest opacity-40 text-text-light">
+          &copy; {currentYear} {STUDIO_NAME}. All rights reserved.
         </div>
 
         {/* Links */}

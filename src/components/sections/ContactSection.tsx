@@ -39,8 +39,8 @@ export default function ContactSection() {
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
-  const inputClass = "w-full bg-transparent border-b border-white/30 py-2 text-[var(--color-text)] outline-none focus:border-[var(--color-text)] transition-colors placeholder:text-white/30 text-body-main font-body";
-  const labelClass = "text-label font-heading uppercase tracking-widest text-[var(--color-text)] opacity-90 mb-1";
+  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-body-main font-body";
+  const labelClass = "text-label font-heading uppercase tracking-widest text-ivory opacity-90 mb-1";
 
   return (
     <section
@@ -60,7 +60,7 @@ export default function ContactSection() {
           
           {/* Left Column: CTA */}
           <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8 opacity-0">
-            <div className="text-[length:var(--text-heading-2)] text-[var(--color-text)] leading-tight tracking-tight">
+            <div className="text-[length:var(--text-heading-2)] text-ivory leading-tight tracking-tight">
               Turn your vision<br />
               into something<br />
               the world can see.
@@ -159,7 +159,7 @@ export default function ContactSection() {
 
               <button 
                 type="submit" 
-                className="btn-link-hover mt-4 self-start font-heading uppercase tracking-widest text-label text-[var(--color-text)] cursor-pointer"
+                className="btn-link-hover mt-4 self-start font-heading uppercase tracking-widest text-label text-ivory cursor-pointer"
               >
                 Send Inquiry
               </button>

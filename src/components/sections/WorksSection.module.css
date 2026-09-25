@@ -102,16 +102,6 @@
   text-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-.sticky-desc {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  font-weight: 400;
-  color: var(--color-white);
-  opacity: 0.7;
-  line-height: 1.6;
-  margin: 0;
-}
-
 .sticky-tag {
   font-family: var(--font-switzer); /* Switzer */
   font-size: var(--text-label);
@@ -127,7 +117,6 @@
   gap: 0.5rem;
 }
 
-
 .sticky-country {
   font-family: var(--font-switzer); /* Switzer */
   font-size: var(--text-label);
@@ -138,27 +127,6 @@
   margin: 0;
   opacity: 0.6;
   display: block;
-}
-
-.sticky-credit-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.sticky-credit-key {
-  font-size: var(--text-label);
-  color: var(--color-white);
-  opacity: 0.4;
-  letter-spacing: 0.05em;
-}
-
-.sticky-credit-value {
-  font-size: var(--text-label);
-  color: var(--color-white);
-  opacity: 0.95;
-  font-weight: 400;
-  line-height: 1.4;
 }
 
 /* --- Responsive --- */

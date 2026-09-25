@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 
-const HorseHeroAscii = dynamic(() => import('../3d/HorseHeroAscii'), { ssr: false });
+const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
 
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -84,7 +84,7 @@ export default function SimpleHeroSection() {
         ref={bgRef} 
         className="absolute top-0 left-0 w-full h-full will-change-transform"
       >
-        <HorseHeroAscii />
+        <HorseHero />
       </div>
 
       {/* Studio Info: Bottom-left on desktop (Removed from mobile Hero) */}

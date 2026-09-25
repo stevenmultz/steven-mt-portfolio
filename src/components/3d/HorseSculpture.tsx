@@ -1,12 +1,11 @@
 'use client';
 
-import '@/lib/polyfills';
-import React, { useRef, useEffect, Suspense } from 'react';
+import React, { useRef, useEffect, useState, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center } from '@react-three/drei';
 import * as THREE from 'three';
 
-import { useIsMobile } from '@/hooks/useIsMobile';
+import { useClientIsMobile } from '@/hooks/useClientIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
 
@@ -100,11 +99,26 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
   );
 }
 
-export default function HorseSculptureAscii() {
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+export default function HorseSculpture() {
+  const isMobile = useClientIsMobile(BREAKPOINTS.MOBILE_CSS);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '200px' }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={containerRef}
       className="horse-sculpture-container"
       style={{
         position: 'relative',
@@ -119,7 +133,7 @@ export default function HorseSculptureAscii() {
         overflow: 'hidden',
       }}
     >
-      <Canvas camera={{ position: [0, 0, 20], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
+      <Canvas frameloop={inView ? 'always' : 'never'} camera={{ position: [0, 0, 20], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <React.Suspense fallback={null}>

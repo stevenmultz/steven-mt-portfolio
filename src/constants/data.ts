@@ -1,10 +1,5 @@
 // Type definitions untuk data constants
 
-export interface CreditItem {
-  key: string;
-  value: string;
-}
-
 export interface WorkItem {
   id: number;
   title: string;
@@ -15,8 +10,6 @@ export interface WorkItem {
   category: string;
   services: string[];
   partners?: string[];
-  credits: CreditItem[];
-  description: string;
   link: string;
   video: string;
   thumbnail?: string;
@@ -99,13 +92,6 @@ export const WORKS_DATA: WorkItem[] = [
     category: 'Architecture & Interior Design',
     services: ['Website Development', 'UI/UX Design'],
     partners: ['MULA', 'Jeremy Aditya'],
-    credits: [
-      { key: 'Design by', value: 'Jeremy Aditya' },
-      { key: 'Development by', value: 'MULA' },
-      { key: 'Managed by', value: 'MULA' },
-      { key: 'Tech Stack', value: 'Next.js' },
-    ],
-    description: 'A portfolio site with a custom admin panel, built so the client can rearrange layouts freely, not just fill in fields.',
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
     thumbnail: '/gohte-new.png',
@@ -120,13 +106,6 @@ export const WORKS_DATA: WorkItem[] = [
     category: 'Body & Essential Oils',
     services: ['E-Commerce Development', 'UI/UX Design'],
     partners: ['MULA', 'Jeremy Aditya'],
-    credits: [
-      { key: 'Design by', value: 'Davinc Studio' },
-      { key: 'Development by', value: 'MULA' },
-      { key: 'Managed by', value: 'Davinc Studio' },
-      { key: 'Tech Stack', value: 'WordPress, WooCommerce' },
-    ],
-    description: 'A WordPress and WooCommerce site hand-built to match the client\'s design. Inquiries are now coming in from overseas.',
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
     thumbnail: '/daune.png',
@@ -141,13 +120,6 @@ export const WORKS_DATA: WorkItem[] = [
     category: 'Construction Materials Distribution',
     services: ['E-Commerce Development', 'UI/UX Design'],
     partners: ['MULA', 'Airen'],
-    credits: [
-      { key: 'Design by', value: 'Airyne Liu' },
-      { key: 'Development by', value: 'MULA' },
-      { key: 'Managed by', value: 'MULA' },
-      { key: 'Tech Stack', value: 'Laravel, PHP' },
-    ],
-    description: 'A semi-e-commerce build shaped around the client\'s sales flow, with flexible pricing, WhatsApp checkout, and full order management.',
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
     thumbnail: '/hutama.png',
@@ -162,13 +134,6 @@ export const WORKS_DATA: WorkItem[] = [
     category: 'Trust & Financial Services',
     services: ['Website Development', 'UI/UX Design'],
     partners: ['MULA', 'DavinC Studio'],
-    credits: [
-      { key: 'Design by', value: 'Davinc Studio' },
-      { key: 'Development by', value: 'MULA' },
-      { key: 'Managed by', value: 'Davinc Studio' },
-      { key: 'Tech Stack', value: 'Wix' },
-    ],
-    description: 'A Wix site built from an existing design under a tight deadline, delivered on time and ready to launch.',
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
     thumbnail: '/assure.png',
@@ -183,13 +148,6 @@ export const WORKS_DATA: WorkItem[] = [
     category: 'Fashion Consultant',
     services: ['Website Development', 'UI/UX Design'],
     partners: ['MULA', 'Effatta Studio'],
-    credits: [
-      { key: 'Design by', value: 'Dama Studio' },
-      { key: 'Development by', value: 'MULA' },
-      { key: 'Managed by', value: 'Efata Solutions' },
-      { key: 'Tech Stack', value: 'Astro, JavaScript' },
-    ],
-    description: 'A portfolio and blog site with a custom admin panel, built for the client to manage independently, no outside help needed.',
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
     thumbnail: '/dama.png',

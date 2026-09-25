@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
 import { SERVICES_CATEGORIES } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -17,13 +18,7 @@ export default function ServicesSection() {
     const triggers = ScrollTrigger.batch('.service-item', {
       onEnter: (batch) => {
         gsap.to(batch, {
-          keyframes: [
-            { opacity: 1, duration: 0.1 },
-            { opacity: 0.2, duration: 0.05 },
-            { opacity: 1, duration: 0.1 },
-            { opacity: 0, duration: 0.08 },
-            { opacity: 1, duration: 0.1 }
-          ],
+          keyframes: FLICKER_KEYFRAMES,
           stagger: 0.15, // Berkedip bergantian dari kiri ke kanan (atau atas ke bawah di HP)
           overwrite: true
         });

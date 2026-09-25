@@ -4,13 +4,11 @@ import { Lora } from "next/font/google";
 import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
-import "@/lib/polyfills";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import LandingExperience from "@/components/effects/LandingExperience";
 
-import Script from "next/script";
 
 import { BASE_URL } from "@/constants/site";
 

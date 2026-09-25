@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import styles from './WorksSection.module.css';
-import { DURATION, EASE } from '@/lib/animation';
+import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/constants/colors';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -74,119 +74,132 @@ export default function WorksSection() {
 
   useGSAP(() => {
     if (!containerRef.current) return;
-    
-    // Quick links and Works headers animation with precise scroll timing
+    const mm = gsap.matchMedia();
+
+    // 1. Shared Initial States (No isMobile checks here)
     const headerElements = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
-    gsap.set(headerElements, { opacity: 0, y: 15, filter: isMobile ? 'none' : 'blur(4px)' });
-
-    ScrollTrigger.create({
-      trigger: titleContainerRef.current,
-      start: 'top 65%', // Start only when the container is 65% down the screen
-      once: true,
-      onEnter: () => {
-        gsap.to(headerElements, {
-          opacity: 1, 
-          y: 0, 
-          filter: isMobile ? 'none' : 'blur(0px)', 
-          duration: DURATION.MEDIUM, 
-          stagger: 0.05, 
-          ease: EASE.OUT, 
-          overwrite: 'auto',
-          clearProps: 'filter,transform'
-        });
-        
-        if (!isMobile) {
-          headerElements.forEach((el, i) => {
-            setTimeout(() => {
-              scrambleTextNodes(el, DURATION.MEDIUM * 0.5);
-            }, i * 50); // Match the stagger (0.05s)
-          });
-        }
-      },
-    });
-    // Custom Cursor tracking (Desktop ONLY)
-    let moveCursor: ((e: MouseEvent) => void) | null = null;
-    if (!isMobile) {
-      const cursors = gsap.utils.toArray('.cursor-ghost') as Element[];
-      gsap.set(cursors, { xPercent: -50, yPercent: -50 });
-      const xTos = cursors.map((c: Element, i) => gsap.quickTo(c, 'x', { duration: 0.1 + i * 0.12, ease: EASE.OUT }));
-      const yTos = cursors.map((c: Element, i) => gsap.quickTo(c, 'y', { duration: 0.1 + i * 0.12, ease: EASE.OUT }));
-
-      let ticking = false;
-      moveCursor = (e: MouseEvent) => {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            xTos.forEach(fn => fn(e.clientX));
-            yTos.forEach(fn => fn(e.clientY));
-            ticking = false;
-          });
-          ticking = true;
-        }
-      };
-
-      window.addEventListener('mousemove', moveCursor);
-    }
-
-    // Card Animations
+    gsap.set(headerElements, { opacity: 0, y: 15 });
+    
     const cards = gsap.utils.toArray(`.${styles['sticky-card']}`) as Element[];
-
     cards.forEach((card: Element) => {
-
-      // Text Entrance Animation
       const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
-      gsap.set(textElements, { filter: isMobile ? 'none' : 'blur(6px)', opacity: 0, y: 30 });
+      gsap.set(textElements, { opacity: 0, y: 30 });
+    });
 
+    mm.add({
+      isDesktop: `(min-width: 769px)`,
+      isMobile: `(max-width: 768px)`,
+    }, (context) => {
+      const { isDesktop, isMobile } = context.conditions as { isDesktop: boolean, isMobile: boolean };
+
+      // Apply initial filters based on screen size safely inside matchMedia
+      gsap.set(headerElements, { filter: isDesktop ? 'blur(4px)' : 'none' });
+      cards.forEach((card: Element) => {
+        const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
+        gsap.set(textElements, { filter: isDesktop ? 'blur(6px)' : 'none' });
+      });
+
+      // Quick links and Works headers animation with precise scroll timing
       ScrollTrigger.create({
-        trigger: card,
-        start: 'top 40%',
+        trigger: titleContainerRef.current,
+        start: 'top 65%',
         once: true,
         onEnter: () => {
-          gsap.to(textElements, {
-            keyframes: [
-              { filter: isMobile ? 'none' : 'blur(0px)', opacity: 1, y: 0, duration: 0.15, ease: EASE.OUT },
-              { opacity: 0.2, duration: 0.05 },
-              { opacity: 1, duration: 0.1 },
-              { opacity: 0, duration: 0.08 },
-              { opacity: 1, duration: 0.1 }
-            ],
-            stagger: 0.1,
+          gsap.to(headerElements, {
+            opacity: 1, 
+            y: 0, 
+            filter: isDesktop ? 'blur(0px)' : 'none', 
+            duration: DURATION.MEDIUM, 
+            stagger: 0.05, 
+            ease: EASE.OUT, 
             overwrite: 'auto',
+            clearProps: 'filter,transform'
           });
+          
+          if (isDesktop) {
+            headerElements.forEach((el, i) => {
+              setTimeout(() => {
+                scrambleTextNodes(el, DURATION.MEDIUM * 0.5);
+              }, i * 50); // Match the stagger
+            });
+          }
         },
       });
 
-      // Card Background & Ghost Entrance Scaling (Desktop only)
-      if (!isMobile) {
-        const bg = card.querySelector(`.${styles['sticky-card-bg']}`);
-        const g1 = card.querySelector('.ghost-1');
-        const g2 = card.querySelector('.ghost-2');
-        const g3 = card.querySelector('.ghost-3');
-        const contentWrapper = card.querySelector(`.${styles['sticky-card-content-wrapper']}`);
+      // Custom Cursor tracking (Desktop ONLY)
+      let moveCursor: ((e: MouseEvent) => void) | null = null;
+      if (isDesktop) {
+        const cursors = gsap.utils.toArray('.cursor-ghost') as Element[];
+        gsap.set(cursors, { xPercent: -50, yPercent: -50 });
+        const xTos = cursors.map((c: Element, i) => gsap.quickTo(c, 'x', { duration: 0.1 + i * 0.12, ease: EASE.OUT }));
+        const yTos = cursors.map((c: Element, i) => gsap.quickTo(c, 'y', { duration: 0.1 + i * 0.12, ease: EASE.OUT }));
 
-        const enterTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: 1,
+        let ticking = false;
+        moveCursor = (e: MouseEvent) => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              xTos.forEach(fn => fn(e.clientX));
+              yTos.forEach(fn => fn(e.clientY));
+              ticking = false;
+            });
+            ticking = true;
+          }
+        };
+        window.addEventListener('mousemove', moveCursor);
+      }
+
+      // Card Animations
+      cards.forEach((card: Element) => {
+        const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
+        
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'top 40%',
+          once: true,
+          onEnter: () => {
+            gsap.to(textElements, {
+              keyframes: [
+                { filter: isDesktop ? 'blur(0px)' : 'none', y: 0, ease: EASE.OUT, opacity: 1, duration: 0.15 },
+                ...FLICKER_KEYFRAMES.slice(1)
+              ],
+              stagger: 0.1,
+              overwrite: 'auto',
+            });
           },
         });
 
-        enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
-        enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
-        enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
-        enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
-      }
+        // Card Background & Ghost Entrance Scaling (Desktop only)
+        if (isDesktop) {
+          const bg = card.querySelector(`.${styles['sticky-card-bg']}`);
+          const g1 = card.querySelector('.ghost-1');
+          const g2 = card.querySelector('.ghost-2');
+          const g3 = card.querySelector('.ghost-3');
+          const contentWrapper = card.querySelector(`.${styles['sticky-card-content-wrapper']}`);
 
-      // Removed video autoplay logic to keep video as a static thumbnail
+          const enterTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'top top',
+              scrub: 1,
+            },
+          });
+
+          enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: 'none' }, 0.0);
+          enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
+          enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
+          enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
+        }
+      });
+
+      return () => {
+        if (moveCursor) {
+          window.removeEventListener('mousemove', moveCursor);
+        }
+      };
     });
 
-    return () => {
-      if (moveCursor) {
-        window.removeEventListener('mousemove', moveCursor);
-      }
-    };
-  }, { scope: containerRef, dependencies: [isMobile] });
+  }, { scope: containerRef, dependencies: [] });
 
   return (
     <section ref={containerRef} id="works" className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
@@ -336,7 +349,6 @@ export default function WorksSection() {
             <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
               <LazyVideo
                   src={`${work.video}#t=0.001`}
-                  poster={work.thumbnail}
                   isMobile={isMobile}
                   className={`${styles['sticky-image']}`}
                   style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}

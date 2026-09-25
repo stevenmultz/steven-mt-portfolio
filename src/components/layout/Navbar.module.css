@@ -60,13 +60,6 @@
   pointer-events: auto;
 }
 
-/* Blur header elements when menu is open */
-body.menu-is-open .header-info-container {
-  filter: blur(20px);
-  opacity: 0.1;
-  pointer-events: none;
-}
-
 .mobile-menu-content {
   width: 100%;
   min-height: 100%;
@@ -76,17 +69,7 @@ body.menu-is-open .header-info-container {
   padding-bottom: 2rem;
 }
 
-/* Header Info */
-.header-info-container {
-  opacity: 0.8;
-  font-size: var(--text-label);
-  font-family: var(--font-heading);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 500;
-  line-height: 1.2;
-  transition: filter 0.5s ease, opacity 0.5s ease;
-}
+/* Header Info removed as it was unused */
 
 /* Navigation Transition Overlay */
 .nav-transition-overlay {
@@ -144,10 +127,6 @@ body.menu-is-open .header-info-container {
   .mobile-menu-content {
     padding-top: 5rem;
     padding-bottom: 6rem;
-  }
-
-  .header-info-container {
-    display: none;
   }
 }
 
