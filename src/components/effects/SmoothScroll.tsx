@@ -23,15 +23,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    window.scrollTo(0, 0);
-
     // MOBILE PERFORMANCE FIX: Disable Lenis entirely on mobile to restore native scrolling.
     const isMobile = isMobileNow(BREAKPOINTS.MOBILE_CSS);
     if (isMobile) return;
 
     // Enable Lenis smooth scroll for desktop only
     // Desktop-only Lenis config — mobile sudah return lebih awal di atas.
-    const isTablet = window.innerWidth <= 991;
+    const isTablet = isMobileNow(BREAKPOINTS.TABLET);
     const lenis = new Lenis({
       duration: isTablet ? 1.0 : 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

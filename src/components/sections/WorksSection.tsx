@@ -11,7 +11,7 @@ import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/const
 import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
+
 import { scrambleTextNodes } from '@/lib/scrambleText';
 
 
@@ -61,16 +61,9 @@ export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number, invert: boolean } | null>(null);
-  const [mounted, setMounted] = useState(false);
-
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   // We will handle the appearance of titleContainerRef via GSAP ScrollTrigger for better timing control
-
-  useEffect(() => {
-    const mountTimer = setTimeout(() => setMounted(true), 0);
-    return () => clearTimeout(mountTimer);
-  }, []);
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -87,8 +80,8 @@ export default function WorksSection() {
     });
 
     mm.add({
-      isDesktop: `(min-width: 769px)`,
-      isMobile: `(max-width: 768px)`,
+      isDesktop: `(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`,
+      isMobile: `(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`,
     }, (context) => {
       const { isDesktop, isMobile } = context.conditions as { isDesktop: boolean, isMobile: boolean };
 

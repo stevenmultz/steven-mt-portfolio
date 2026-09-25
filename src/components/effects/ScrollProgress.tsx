@@ -39,10 +39,14 @@ export default function ScrollProgress() {
 
     // ResizeObserver with debounce to prevent ScrollTrigger.refresh() spam
     let resizeTimeout: ReturnType<typeof setTimeout>;
+    let lastWidth = window.innerWidth;
     const resizeObserver = new ResizeObserver(() => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
-        ScrollTrigger.refresh();
+        if (window.innerWidth !== lastWidth) {
+          ScrollTrigger.refresh();
+          lastWidth = window.innerWidth;
+        }
       }, 250);
     });
 
