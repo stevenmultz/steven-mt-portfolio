@@ -59,60 +59,32 @@ export default function Navbar() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    // Hide elements initially to prevent flash of unstyled content
+
     gsap.set('.brutalist-logo', { opacity: 0, rotateX: 90, transformOrigin: 'center center', transformPerspective: 800 });
-    gsap.set('.header-logo-image', { opacity: 0, y: -10 });
-    if (styles['menu-toggle-btn']) {
-      gsap.set(`.${styles['menu-toggle-btn']}`, { opacity: 0, y: -10 });
-    }
+    gsap.set(['.header-logo-image', `.${styles['menu-toggle-btn']}`], { opacity: 0, y: -10 });
     gsap.set(bottomNavRef.current, { opacity: 0, y: 20 });
 
     const handleLandingComplete = () => {
-      console.log('--- NAVBAR RECEIVED LANDING_COMPLETE ---');
       const tl = gsap.timeline();
       tl.to('.brutalist-logo', {
-          opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out',
+          opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
         }, 0)
-        .to('.header-logo-image', {
-          opacity: 1, y: 0, duration: 2, ease: 'power3.out',
-        }, 0.5);
-
-      if (styles['menu-toggle-btn']) {
-        tl.to(`.${styles['menu-toggle-btn']}`, {
-          opacity: 1, y: 0, duration: 2, ease: 'power3.out',
-        }, 0.5);
-      }
-
-      tl.to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out' }, 0);
+        .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
+          opacity: 1, y: 0, duration: 2, ease: 'power3.out'
+        }, 0.5)
+        .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
     };
 
-    // Fail-safe: If the event never fires for ANY reason, force the header to appear after 7 seconds.
-    const failSafeTimer = setTimeout(() => {
-      handleLandingComplete();
-    }, 7000);
 
-    const onLandingComplete = () => {
-      clearTimeout(failSafeTimer);
-      handleLandingComplete();
-    };
-
-    // If the landing experience is already gone (e.g. during Fast Refresh or route changes),
-    // we don't need to wait for the event.
-    if (!document.getElementById('landing-experience')) {
-      clearTimeout(failSafeTimer);
-      handleLandingComplete();
-    } else {
-      window.addEventListener(APP_EVENTS.LANDING_COMPLETE, onLandingComplete);
-    }
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
 
     return () => {
-      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, onLandingComplete);
-      clearTimeout(failSafeTimer);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
       mm.revert();
     };
-  }, { scope: navRef, dependencies: [] });
+  }, { scope: navRef });
 
-  const hasOpenedMenu = useRef(false);
+  const isInitialMount = useRef(true);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(() => {
@@ -145,17 +117,21 @@ export default function Navbar() {
     return () => {
       menuTl.current?.kill();
     };
-  }, { dependencies: [] });
+  }, []);
 
   useGSAP(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
     // Single source of truth for toggling
     if (isMenuOpen) {
-      hasOpenedMenu.current = true;
       menuTl.current?.timeScale(1).play();
-    } else if (hasOpenedMenu.current) {
+    } else {
       menuTl.current?.timeScale(1.5).reverse();
     }
-  }, { dependencies: [isMenuOpen] });
+  }, [isMenuOpen]);
 
   useGSAP(() => {
     // Only run on home page
@@ -197,7 +173,7 @@ export default function Navbar() {
       });
 
     return () => mm.revert();
-  }, { scope: navRef, dependencies: [] });
+  }, { scope: navRef });
 
 
   // Removed redundant handleScroll / isScrolled state to save CPU (class had no CSS)
@@ -220,7 +196,7 @@ export default function Navbar() {
 
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
-              <a href="/" className="opacity-0 header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+              <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
               <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
             </a>
           </div>
@@ -235,9 +211,10 @@ export default function Navbar() {
           {/* RIGHT: MENU BUTTON */}
           <div className="flex items-center justify-end z-10">
             <button
-              className={`opacity-0 ${styles['menu-toggle-btn']} flex justify-end items-center ${isMenuOpen ? styles['active'] : ''}`}
+              className={`${styles['menu-toggle-btn']} flex justify-end items-center ${isMenuOpen ? styles['active'] : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
+              style={{ opacity: 0 }}
             >
               <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px]`}>
                 {isMenuOpen ? 'Close' : 'Menu'}
@@ -250,8 +227,8 @@ export default function Navbar() {
       {/* Global Fixed Bottom Navigation (Scroll Progress) — Desktop Only */}
       <div
         ref={bottomNavRef}
-        className="opacity-0 global-bottom-nav hidden md:flex fixed bottom-8 left-0 w-full z-[90] pointer-events-none justify-center"
-        style={{ mixBlendMode: 'difference' }}
+        className="global-bottom-nav hidden md:flex fixed bottom-8 left-0 w-full z-[90] pointer-events-none justify-center"
+        style={{ mixBlendMode: 'difference', opacity: 0 }}
       >
         <div className="container w-full max-w-[1440px] mx-auto px-[5vw]">
           <div className="pointer-events-auto w-[180px]">

@@ -64,7 +64,7 @@ export default function SimpleHeroSection() {
         '100%': { opacity: 0, y: 48 }
       }
     });
-  }, { scope: heroRef, dependencies: [] });
+  }, { scope: heroRef });
 
   return (
     <div

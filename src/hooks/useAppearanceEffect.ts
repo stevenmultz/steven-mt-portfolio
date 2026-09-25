@@ -39,7 +39,6 @@ export function useAppearanceEffect(
     
     let observer: IntersectionObserver;
     const scrambleTimers: ReturnType<typeof setTimeout>[] = [];
-    let tween: gsap.core.Tween | undefined;
 
     const {
       type = 'scramble',
@@ -56,6 +55,7 @@ export function useAppearanceEffect(
       const animTargets = hasTargets ? targets : [el];
 
       const effectiveType = isMobile ? 'flicker' : type;
+      let tween: gsap.core.Tween | undefined;
 
       if (effectiveType === 'flicker') {
         gsap.set(animTargets, { opacity: 0 });

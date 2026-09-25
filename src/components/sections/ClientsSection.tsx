@@ -27,7 +27,7 @@ export default function ClientsSection() {
       once: true,
       start: 'top 90%',
     });
-  }, { scope: containerRef, dependencies: [] });
+  }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="clients" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">

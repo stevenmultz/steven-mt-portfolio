@@ -219,8 +219,8 @@ html {
 body {
   font-family: var(--font-body);
   font-weight: 300;
-  background-color: #000000;
-  color: #F7F5F0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -405,5 +405,3 @@ h1, h2, h3, h4, h5, h6 {
     text-shadow: 0.5px 0px 0px rgba(255,0,0,0.1), -0.5px 0px 0px rgba(0,255,255,0.1);
   }
 }
-. o p a c i t y - 0   {   o p a c i t y :   0   ! i m p o r t a n t ;   } 
- 

@@ -38,60 +38,50 @@ export default function LandingExperience() {
     };
   }, []);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 2. Forced counter 0→100 (minimum 2.5 second aesthetic loading)
-      gsap.to(progressObj.current, {
-        val: 100,
-        duration: DURATION.LOADING,
-        ease: EASE.IN_OUT,
-        onUpdate: () => {
-          if (barRef.current && !isFadingOut.current) {
-            barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
-          }
-        },
-        onComplete: () => {
-          setIsCounterDone(true);
-        },
-      });
+  useGSAP(() => {
+    // 2. Forced counter 0→100 (minimum 2.5 second aesthetic loading)
+    gsap.to(progressObj.current, {
+      val: 100,
+      duration: DURATION.LOADING,
+      ease: EASE.IN_OUT,
+      onUpdate: () => {
+        if (barRef.current && !isFadingOut.current) {
+          barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
+        }
+      },
+      onComplete: () => {
+        setIsCounterDone(true);
+      },
     });
-    return () => ctx.revert();
-  }, []); // Must only run once
+  }, []); // Must only run once — empty array is intentional
 
   // Trigger fade-out when all conditions are met
-  useEffect(() => {
+  useGSAP(() => {
     if (isModelReady && isCounterDone && !isFadingOut.current && !isComplete) {
       isFadingOut.current = true;
 
-      const ctx = gsap.context(() => {
-        const tl = gsap.timeline();
+      const tl = gsap.timeline();
 
-        // 2. Garis hitam melebar ke atas & bawah memenuhi layar (via scaleY for hardware acceleration)
-        tl.to(barWrapperRef.current, {
-          scaleY: 1,
-          duration: 1.0,
-          ease: 'expo.inOut',
-        }, '-=0.1')
-        // 3. TEPAT SAAT GARIS FULLPAGE, tembakkan sinyal agar MULA mulai membalik!
-        .call(() => {
-          console.log('--- DISPATCHING LANDING_COMPLETE ---');
-          window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
-        })
-        // 4. Layar loading pudar, menyingkap teks MULA yang sedang dalam proses membalik
-        .to(containerRef.current, {
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          onComplete: () => {
-            document.body.style.overflow = '';
-            setIsComplete(true);
-          },
-        });
+      // 2. Garis hitam melebar ke atas & bawah memenuhi layar (via scaleY for hardware acceleration)
+      tl.to(barWrapperRef.current, {
+        scaleY: 1,
+        duration: 1.0,
+        ease: 'expo.inOut',
+      }, '-=0.1')
+      // 3. TEPAT SAAT GARIS FULLPAGE, tembakkan sinyal agar MULA mulai membalik!
+      .call(() => {
+        window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
+      })
+      // 4. Layar loading pudar, menyingkap teks MULA yang sedang dalam proses membalik
+      .to(containerRef.current, {
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+        onComplete: () => {
+          document.body.style.overflow = '';
+          setIsComplete(true);
+        },
       });
-      return () => {
-        isFadingOut.current = false;
-        ctx.revert();
-      };
     }
   }, [isModelReady, isCounterDone, isComplete]);
 
