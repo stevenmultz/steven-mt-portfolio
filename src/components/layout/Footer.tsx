@@ -6,9 +6,7 @@ import { STUDIO_NAME } from '@/constants/site';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+
 
   return (
     <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative z-10">
@@ -20,7 +18,7 @@ export default function Footer() {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing">
+        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing text-ivory">
           <a 
             href={`mailto:${CONTACT_INFO.email}`} 
             className="btn-link-hover pb-1"
@@ -46,12 +44,7 @@ export default function Footer() {
               {link.name}
             </a>
           ))}
-          <button 
-            onClick={handleBackToTop}
-            className="btn-link-hover pb-1 cursor-pointer"
-          >
-            Back to Top &uarr;
-          </button>
+
         </div>
 
       </div>

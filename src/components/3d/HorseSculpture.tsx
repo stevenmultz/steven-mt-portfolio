@@ -60,14 +60,14 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     lastScrollY.current = currentScrollY;
   });
 
-  useEffect(() => {
+  React.useMemo(() => {
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0x999999); // Obvious silver/monochrome
-            m.map = null; // Remove any textures
+            if (m.color) m.color.setHex(0x999999);
+            m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;
           };
@@ -78,9 +78,10 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
           }
         }
       }
-
     });
+  }, [scene]);
 
+  useEffect(() => {
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
     }, 150);
@@ -88,7 +89,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     return () => {
       clearTimeout(timer);
     };
-  }, [scene]);
+  }, []);
 
   return (
     <group ref={group} scale={isMobile ? 0.024 : 0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>

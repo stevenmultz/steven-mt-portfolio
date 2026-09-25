@@ -18,7 +18,7 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
 
   gsap.to(obj, {
     progress: 1,
-    duration: durationSeconds * 0.85, // Diperlambat sedikit agar lebih nyaman dibaca
+    duration: durationSeconds * 2.0, // Diperlambat signifikan agar text acak terlihat jelas
     ease: 'power2.out', // Curve yang sangat halus di akhir
     onUpdate: () => {
       textNodes.forEach((t) => {

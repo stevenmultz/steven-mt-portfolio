@@ -37,7 +37,7 @@ export default function AboutSection() {
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
             <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
-              reading time &lt; 1 min
+              website developer
             </div>
         </div>
 

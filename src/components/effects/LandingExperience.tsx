@@ -10,7 +10,6 @@ export default function LandingExperience() {
   const [isComplete, setIsComplete] = useState(false);
   const [isModelReady, setIsModelReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const barWrapperRef = useRef<HTMLDivElement>(null);
   const elementsContainerRef = useRef<HTMLDivElement>(null);
@@ -53,9 +52,6 @@ export default function LandingExperience() {
       duration: DURATION.LOADING,
       ease: EASE.IN_OUT,
       onUpdate: () => {
-        if (textRef.current && !isFadingOut.current) {
-          textRef.current.textContent = progressObj.current.val.toFixed(0).padStart(3, '0');
-        }
         if (barRef.current && !isFadingOut.current) {
           barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
         }
@@ -122,19 +118,6 @@ export default function LandingExperience() {
         />
       </div>
 
-      {/* Percentage Text (000 - 100) */}
-      <div
-        ref={elementsContainerRef}
-        className="absolute bottom-10 left-0 w-full z-20 flex justify-center items-center"
-        style={{ opacity: 0 }}
-      >
-        <div 
-          ref={textRef}
-          className="text-[var(--color-off-black)] font-heading text-label uppercase tracking-widest"
-        >
-          000
-        </div>
-      </div>
     </div>
   );
 }

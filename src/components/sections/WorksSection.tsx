@@ -493,7 +493,8 @@ export default function WorksSection() {
           </div>
         ))}
       </div>
-
+      {/* Spacer to give the last card time to be viewed before scrolling away */}
+      <div className="w-full h-[50vh] pointer-events-none" />
     </section>
   );
 }

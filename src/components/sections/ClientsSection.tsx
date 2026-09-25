@@ -11,9 +11,10 @@ export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useAppearanceEffect(containerRef, {
-    type: 'flicker',
+    type: 'fade',
     targetClass: '.client-logo, .client-logo-mobile',
-    stagger: 0.2
+    stagger: 0.1,
+    duration: 1.5,
   });
 
   return (
