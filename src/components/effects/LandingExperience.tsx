@@ -12,7 +12,7 @@ export default function LandingExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const barWrapperRef = useRef<HTMLDivElement>(null);
-  const elementsContainerRef = useRef<HTMLDivElement>(null);
+
 
   const [isCounterDone, setIsCounterDone] = useState(false);
 
@@ -39,13 +39,6 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
-    // 1. Initial Entrance: smooth fade in only
-    gsap.fromTo(
-      elementsContainerRef.current,
-      { opacity: 0 },
-      { opacity: 1, duration: DURATION.MEDIUM, ease: EASE.OUT }
-    );
-
     // 2. Forced counter 0→100 (minimum 2.5 second aesthetic loading)
     gsap.to(progressObj.current, {
       val: 100,
@@ -69,14 +62,8 @@ export default function LandingExperience() {
 
       const tl = gsap.timeline();
 
-      // 1. Sembunyikan angka terlebih dahulu
-      tl.to(elementsContainerRef.current, {
-        opacity: 0,
-        duration: 0.3,
-        ease: 'power2.out',
-      })
       // 2. Garis hitam melebar ke atas & bawah memenuhi layar (via scaleY for hardware acceleration)
-      .to(barWrapperRef.current, {
+      tl.to(barWrapperRef.current, {
         scaleY: 1,
         duration: 1.0,
         ease: 'expo.inOut',

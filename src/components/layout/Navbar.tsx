@@ -164,7 +164,7 @@ export default function Navbar() {
           scale: 8,
           ease: 'none',
           scrollTrigger: {
-            trigger: 'body',
+            trigger: document.body,
             start: 'top top',
             end: '+=800',
             scrub: 1,
@@ -179,7 +179,7 @@ export default function Navbar() {
           scale: 2.5,
           ease: 'none',
           scrollTrigger: {
-            trigger: 'body',
+            trigger: document.body,
             start: 'top top',
             end: '+=500',
             scrub: 1,
@@ -231,7 +231,7 @@ export default function Navbar() {
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
               <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
-              <Image src="/logo.png" alt="Logo" fill className="object-contain" priority />
+              <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
             </a>
           </div>
 

@@ -138,7 +138,11 @@ export default function WorksSection() {
             ticking = true;
           }
         };
-        window.addEventListener('mousemove', moveCursor);
+        if (containerRef.current) {
+          containerRef.current.addEventListener('mousemove', moveCursor as EventListener);
+        } else {
+          window.addEventListener('mousemove', moveCursor);
+        }
       }
 
       // Card Animations
@@ -187,7 +191,8 @@ export default function WorksSection() {
 
       return () => {
         if (moveCursor) {
-          window.removeEventListener('mousemove', moveCursor);
+          if (containerRef.current) containerRef.current.removeEventListener('mousemove', moveCursor as EventListener);
+          else window.removeEventListener('mousemove', moveCursor);
         }
       };
     });
@@ -198,51 +203,49 @@ export default function WorksSection() {
     <section ref={containerRef} id="works" className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
 
       {/* Custom Floating Logo Cursor with Ghost Snake Effect (Desktop only) */}
-      {!isMobile && (
-        <div 
-          className="hide-on-mobile pointer-events-none" 
-          style={{ position: 'fixed', zIndex: 'var(--z-cursor-works)' as unknown as number, top: 0, left: 0, width: '100%', height: '100%' }}
-        >
-          {[...Array(7)].map((_, ghostIndex) => (
-            <div
-              key={ghostIndex}
-              className="cursor-ghost"
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                opacity: hoveredLogo ? (ghostIndex === 0 ? 1 : Math.max(0.05, 0.7 - (ghostIndex * 0.1))) : 0,
-                transition: 'opacity 0.3s ease',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                pointerEvents: 'none',
-                zIndex: `calc(var(--z-cursor-works) - ${ghostIndex})` as unknown as number,
-                willChange: 'transform',
-                width: '100px',
-                height: '100px'
-              }}
-            >
-              {hoveredLogo && (
-                <img
-                  src={hoveredLogo.src}
-                  alt="Cursor Logo"
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    width: `${(hoveredLogo.size || 60) * 1.2}px`,
-                    height: `${(hoveredLogo.size || 60) * 1.2}px`,
-                    objectFit: 'contain',
-                    filter: hoveredLogo.invert ? FILTER_INVERT_CURSOR : FILTER_IVORY_CURSOR,
-                    transform: `translate(-50%, -50%) scale(${1 - ghostIndex * 0.1})`,
-                  }}
-                />
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+      <div 
+        className="hidden md:block pointer-events-none" 
+        style={{ position: 'fixed', zIndex: 'var(--z-cursor-works)' as unknown as number, top: 0, left: 0, width: '100%', height: '100%' }}
+      >
+        {[...Array(7)].map((_, ghostIndex) => (
+          <div
+            key={ghostIndex}
+            className="cursor-ghost"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              opacity: hoveredLogo ? (ghostIndex === 0 ? 1 : Math.max(0.05, 0.7 - (ghostIndex * 0.1))) : 0,
+              transition: 'opacity 0.3s ease',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              pointerEvents: 'none',
+              zIndex: `calc(var(--z-cursor-works) - ${ghostIndex})` as unknown as number,
+              willChange: 'transform',
+              width: '100px',
+              height: '100px'
+            }}
+          >
+            {hoveredLogo && (
+              <img
+                src={hoveredLogo.src}
+                alt="Cursor Logo"
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  width: `${(hoveredLogo.size || 60) * 1.2}px`,
+                  height: `${(hoveredLogo.size || 60) * 1.2}px`,
+                  objectFit: 'contain',
+                  filter: hoveredLogo.invert ? FILTER_INVERT_CURSOR : FILTER_IVORY_CURSOR,
+                  transform: `translate(-50%, -50%) scale(${1 - ghostIndex * 0.1})`,
+                }}
+              />
+            )}
+          </div>
+        ))}
+      </div>
 
       <div ref={titleContainerRef} className="container works-title-container section-rows">
 
@@ -317,27 +320,14 @@ export default function WorksSection() {
             onMouseLeave={(e) => {
               if (!isMobile) {
                 setHoveredLogo(null);
-                
-                // Reset tilt
-                gsap.to(e.currentTarget.querySelector(`.${styles['sticky-card-content-wrapper']}`), {
-                  rotateX: 0,
-                  rotateY: 0,
-                  duration: 0.6,
-                  ease: 'power2.out',
-                  overwrite: 'auto'
-                });
               }
             }}
           >
 
             {/* Echo Ghosts */}
-            {!isMobile && (
-              <>
-                <div className={`${styles['sticky-card-ghost']} ghost-3`} style={{ backgroundColor: 'var(--color-ghost-3)', zIndex: 0 }} />
-                <div className={`${styles['sticky-card-ghost']} ghost-2`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
-                <div className={`${styles['sticky-card-ghost']} ghost-1`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
-              </>
-            )}
+            <div className={`${styles['sticky-card-ghost']} ghost-3 hidden md:block`} style={{ backgroundColor: 'var(--color-ghost-3)', zIndex: 0 }} />
+            <div className={`${styles['sticky-card-ghost']} ghost-2 hidden md:block`} style={{ backgroundColor: 'var(--color-ghost-2)', zIndex: 1 }} />
+            <div className={`${styles['sticky-card-ghost']} ghost-1 hidden md:block`} style={{ backgroundColor: 'var(--color-ghost-1)', zIndex: 2 }} />
 
             <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
               <LazyVideo
@@ -404,12 +394,15 @@ export default function WorksSection() {
                         target="_blank" 
                         rel="noopener noreferrer" 
                         className="relative w-full h-auto brightness-50 opacity-80 transition-all duration-500 cursor-pointer block group image-flicker-hover overflow-hidden grayscale hover:grayscale-0 hover:brightness-75 hover:opacity-100"
+                        onMouseEnter={(e) => {
+                          (e.currentTarget as any)._rect = e.currentTarget.getBoundingClientRect();
+                        }}
                         onMouseMove={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
+                          const rect = (e.currentTarget as any)._rect || e.currentTarget.getBoundingClientRect();
                           const y = e.clientY - rect.top;
                           const banner = e.currentTarget.querySelector('.hover-banner') as HTMLElement;
                           if (banner) {
-                            banner.style.top = `${y}px`;
+                            banner.style.transform = `translateY(calc(${y}px - 50%))`;
                           }
                         }}
                       >
@@ -421,8 +414,8 @@ export default function WorksSection() {
                           className="w-full h-auto object-contain"
                         />
                         <div 
-                          className="hover-banner absolute left-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                          style={{ top: '50%', transform: 'translateY(-50%)', transition: 'opacity 0.3s' }}
+                          className="hover-banner absolute left-0 top-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100"
+                          style={{ transform: 'translateY(-50%)', transition: 'opacity 0.3s, transform 0.05s linear' }}
                         >
                           <span className="w-full text-center text-ivory text-label uppercase tracking-widest font-switzer bg-off-black/90 py-3 backdrop-blur-md border-y border-ivory/10">
                             show website
@@ -485,9 +478,8 @@ export default function WorksSection() {
             </div>
           </div>
         ))}
+        <div className="w-full h-[50vh] pointer-events-none" />
       </div>
-      {/* Spacer to give the last card time to be viewed before scrolling away */}
-      <div className="w-full h-[50vh] pointer-events-none" />
     </section>
   );
 }
