@@ -65,18 +65,24 @@ export default function Navbar() {
     gsap.set(bottomNavRef.current, { opacity: 0, y: 20 });
 
     const handleLandingComplete = () => {
+      console.log('--- NAVBAR RECEIVED LANDING_COMPLETE ---');
       const tl = gsap.timeline();
       tl.to('.brutalist-logo', {
           opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
         }, 0)
         .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
-          opacity: 1, y: 0, duration: 2, ease: 'power3.out'
+          opacity: 1, y: 0, duration: 2, ease: 'power3.out', clearProps: 'all'
         }, 0.5)
         .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
     };
 
-
-    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+    // If the landing experience is already gone (e.g. during Fast Refresh or route changes),
+    // we don't need to wait for the event.
+    if (!document.getElementById('landing-experience')) {
+      handleLandingComplete();
+    } else {
+      window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+    }
 
     return () => {
       window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);

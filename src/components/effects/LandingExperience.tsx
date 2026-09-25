@@ -74,6 +74,7 @@ export default function LandingExperience() {
         }, '-=0.1')
         // 3. TEPAT SAAT GARIS FULLPAGE, tembakkan sinyal agar MULA mulai membalik!
         .call(() => {
+          console.log('--- DISPATCHING LANDING_COMPLETE ---');
           window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
         })
         // 4. Layar loading pudar, menyingkap teks MULA yang sedang dalam proses membalik
