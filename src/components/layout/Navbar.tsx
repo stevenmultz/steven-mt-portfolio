@@ -102,7 +102,7 @@ export default function Navbar() {
     };
   }, { scope: navRef, dependencies: [] });
 
-  const isInitialMount = useRef(true);
+  const hasOpenedMenu = useRef(false);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(() => {
@@ -138,15 +138,11 @@ export default function Navbar() {
   }, { dependencies: [] });
 
   useGSAP(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
-
     // Single source of truth for toggling
     if (isMenuOpen) {
+      hasOpenedMenu.current = true;
       menuTl.current?.timeScale(1).play();
-    } else {
+    } else if (hasOpenedMenu.current) {
       menuTl.current?.timeScale(1.5).reverse();
     }
   }, { dependencies: [isMenuOpen] });
