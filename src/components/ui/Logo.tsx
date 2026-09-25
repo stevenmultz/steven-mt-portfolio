@@ -12,7 +12,7 @@ export default function Logo() {
   };
 
   return (
-    <Link href="/" onClick={handleClick} className={`${styles['brutalist-logo']} brutalist-logo inline-block`} aria-label={`${STUDIO_NAME} — Return to top`} style={{ opacity: 0 }}>
+    <Link href="/" onClick={handleClick} className={`${styles['brutalist-logo']} brutalist-logo inline-block`} aria-label={`${STUDIO_NAME} — Return to top`}>
       <span style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }} className="text-2xl leading-none font-[600] tracking-[-0.5px]">
         {STUDIO_NAME}
       </span>
