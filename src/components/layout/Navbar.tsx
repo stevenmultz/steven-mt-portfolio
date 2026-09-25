@@ -17,7 +17,7 @@ import styles from './Navbar.module.css';
 
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  // isScrolled removed for performance
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNavTransitioning, setIsNavTransitioning] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -65,29 +65,14 @@ export default function Navbar() {
     gsap.set(bottomNavRef.current, { opacity: 0, y: 20 });
 
     const handleLandingComplete = () => {
-      // Desktop — any screen wider than the CSS breakpoint
-      mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`, () => {
-        const tl = gsap.timeline();
-        tl.to('.brutalist-logo', {
-            opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
-          }, 0)
-          .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
-            opacity: 1, y: 0, duration: 2, ease: 'power3.out'
-          }, 0.5)
-          .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
-      });
-
-      // Mobile
-      mm.add(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
-        const tl = gsap.timeline();
-        tl.to('.brutalist-logo', {
-            opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
-          }, 0)
-          .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
-            opacity: 1, y: 0, duration: 2, ease: 'power3.out'
-          }, 0.5)
-          .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
-      });
+      const tl = gsap.timeline();
+      tl.to('.brutalist-logo', {
+          opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
+        }, 0)
+        .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
+          opacity: 1, y: 0, duration: 2, ease: 'power3.out'
+        }, 0.5)
+        .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
     };
 
 
@@ -191,26 +176,7 @@ export default function Navbar() {
   }, { scope: navRef });
 
 
-  useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  // Removed redundant handleScroll / isScrolled state to save CPU (class had no CSS)
 
   // Prevent scroll when menu is open
   useEffect(() => {
@@ -225,7 +191,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav ref={navRef} className={`${styles['navbar']} ${isScrolled ? styles['navbar-scrolled'] : ''} ${isMenuOpen ? styles['navbar-menu-open'] : ''}`}>
+      <nav ref={navRef} className={`${styles['navbar']}`}>
         <div className="container relative grid grid-cols-3 items-center h-full">
 
           {/* LEFT: Logo PNG */}
@@ -277,7 +243,7 @@ export default function Navbar() {
         style={{ zIndex: 'var(--z-menu-bg)' as unknown as number, opacity: 0, transform: 'scaleY(0)' }}
       />
 
-      <div className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''}`} style={{ zIndex: 'var(--z-menu-overlay)' as unknown as number }}>
+      <div data-lenis-prevent="true" className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''}`} style={{ zIndex: 'var(--z-menu-overlay)' as unknown as number }}>
         <div className={`${styles['mobile-menu-content']} container relative`}>
 
           {/* FAKE HEADER FOR MENU OPEN (Matches Navbar layout but dark) */}
@@ -286,7 +252,7 @@ export default function Navbar() {
               {/* LEFT: Logo PNG (Hitam) */}
               <div className="flex items-center justify-start pointer-events-auto">
                 <a href="/" className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
-                  <Image src="/logo.png" alt="Logo" fill className="object-contain" style={{ filter: 'brightness(0)' }} />
+                  <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" style={{ filter: 'brightness(0)' }} />
                 </a>
               </div>
               

@@ -34,7 +34,7 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
     };
   }, [actions]);
 
-  React.useMemo(() => {
+  React.useLayoutEffect(() => {
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;

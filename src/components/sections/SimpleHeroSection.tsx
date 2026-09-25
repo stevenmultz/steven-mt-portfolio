@@ -52,23 +52,18 @@ export default function SimpleHeroSection() {
       });
     }
 
-    // Scroll Indicator Light Animation
-    gsap.fromTo('.scroll-indicator-light',
-      { y: -20, opacity: 0 },
-      { 
-        y: 48, // Travel down the 48px line
-        opacity: 1, 
-        duration: 1.5, 
-        ease: 'power1.inOut', 
-        repeat: -1,
-        keyframes: {
-          '0%': { opacity: 0, y: -10 },
-          '30%': { opacity: 1 },
-          '70%': { opacity: 1 },
-          '100%': { opacity: 0, y: 48 }
-        }
+    // Scroll Indicator Light Animation (Cleaned up keyframes)
+    gsap.to('.scroll-indicator-light', { 
+      duration: 1.5, 
+      ease: 'power1.inOut', 
+      repeat: -1,
+      keyframes: {
+        '0%': { opacity: 0, y: -10 },
+        '30%': { opacity: 1 },
+        '70%': { opacity: 1 },
+        '100%': { opacity: 0, y: 48 }
       }
-    );
+    });
   }, { scope: heroRef });
 
   return (

@@ -417,7 +417,7 @@ export default function WorksSection() {
                           className="hover-banner absolute left-0 top-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100"
                           style={{ transform: 'translateY(-50%)', transition: 'opacity 0.3s, transform 0.05s linear' }}
                         >
-                          <span className="w-full text-center text-ivory text-label uppercase tracking-widest font-switzer bg-off-black/90 py-3 backdrop-blur-md border-y border-ivory/10">
+                          <span className="w-full text-center text-ivory text-label uppercase tracking-widest font-switzer bg-[var(--color-off-black)]/90 py-1.5 backdrop-blur-md border-y border-ivory/10">
                             show website
                           </span>
                         </div>

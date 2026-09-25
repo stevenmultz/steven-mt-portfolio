@@ -40,7 +40,7 @@ export default function ContactSection() {
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
-  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-label font-body uppercase tracking-widest";
+  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-label font-switzer tracking-widest";
   const labelClass = "text-label font-heading uppercase tracking-widest text-ivory opacity-90 mb-1";
 
   return (
@@ -81,7 +81,7 @@ export default function ContactSection() {
                     type="text" 
                     name="brand" 
                     required 
-                    placeholder="ENTER YOUR NAME" 
+                    placeholder="Name" 
                     className={inputClass}
                   />
                 </div>
@@ -91,7 +91,7 @@ export default function ContactSection() {
                   <input 
                     type="text" 
                     name="social" 
-                    placeholder="ENTER YOUR WEBSITE OR @HANDLE" 
+                    placeholder="Company / Website" 
                     className={inputClass}
                   />
                 </div>
@@ -105,7 +105,7 @@ export default function ContactSection() {
                     type="email" 
                     name="clientEmail" 
                     required 
-                    placeholder="ENTER YOUR EMAIL" 
+                    placeholder="Email" 
                     className={inputClass}
                   />
                 </div>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                           <div 
                             key={curr}
                             onClick={() => { setSelectedCurrency(curr); setCurrencyOpen(false); }}
-                            className="px-4 py-3 text-label font-body uppercase cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
+                            className="px-4 py-3 text-label font-switzer uppercase cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
                           >
                             {curr}
                           </div>
@@ -141,7 +141,7 @@ export default function ContactSection() {
                     <input 
                       type="text" 
                       name="budget" 
-                      placeholder="ENTER YOUR BUDGET" 
+                      placeholder="Budget" 
                       className={inputClass}
                     />
                   </div>
@@ -155,7 +155,7 @@ export default function ContactSection() {
                   name="details" 
                   required 
                   rows={4}
-                  placeholder="ENTER YOUR PROJECT GOALS..." 
+                  placeholder="Message" 
                   className={`${inputClass} resize-none mt-1`}
                 />
               </div>

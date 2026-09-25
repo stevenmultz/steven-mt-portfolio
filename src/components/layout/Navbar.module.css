@@ -16,15 +16,6 @@
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
 }
 
-.navbar.navbar-menu-open {
-  mix-blend-mode: normal;
-  color: #1C1C1E;
-}
-
-.navbar.navbar-menu-open .header-logo-image {
-  filter: brightness(0); /* Make the white PNG logo black */
-}
-
 /* Pastikan grid row di navbar selalu vertically centered */
 .navbar .container {
   align-items: center;

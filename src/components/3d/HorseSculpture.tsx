@@ -60,7 +60,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     lastScrollY.current = currentScrollY;
   });
 
-  React.useMemo(() => {
+  React.useLayoutEffect(() => {
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
