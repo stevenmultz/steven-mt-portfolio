@@ -55,8 +55,7 @@ export function useAppearanceEffect(
       const animTargets = hasTargets ? targets : [el];
 
       const effectiveType = isMobile ? 'flicker' : type;
-      let tween: gsap.core.Tween | undefined;
-
+      
       if (effectiveType === 'flicker') {
         gsap.set(animTargets, { opacity: 0 });
       } else {
@@ -64,7 +63,7 @@ export function useAppearanceEffect(
       }
 
       if (typeof IntersectionObserver === 'undefined') {
-        tween = gsap.to(animTargets, { opacity: 1, filter: 'blur(0px)', y: 0, duration: DURATION.FAST });
+        gsap.to(animTargets, { opacity: 1, filter: 'blur(0px)', y: 0, duration: DURATION.FAST });
         return;
       }
 
@@ -74,13 +73,13 @@ export function useAppearanceEffect(
             observer.unobserve(el);
 
             if (effectiveType === 'flicker') {
-              tween = gsap.to(animTargets, {
+              gsap.to(animTargets, {
                 keyframes: FLICKER_KEYFRAMES,
                 stagger: hasTargets ? stagger : 0,
                 ease: 'none',
               });
             } else {
-              tween = gsap.to(animTargets, {
+              gsap.to(animTargets, {
                 opacity: 1,
                 filter: 'blur(0px)',
                 y: 0,
@@ -111,7 +110,6 @@ export function useAppearanceEffect(
       clearTimeout(initTimer);
       scrambleTimers.forEach(t => clearTimeout(t));
       if (observer) observer.disconnect();
-      if (tween) tween.kill();
     };
   }, [ref, isMobile, ...dependencies]);
 }

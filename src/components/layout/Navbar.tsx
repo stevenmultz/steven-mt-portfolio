@@ -243,7 +243,7 @@ export default function Navbar() {
         style={{ zIndex: 'var(--z-menu-bg)' as unknown as number, opacity: 0, transform: 'scaleY(0)' }}
       />
 
-      <div data-lenis-prevent="true" className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''}`} style={{ zIndex: 'var(--z-menu-overlay)' as unknown as number }}>
+      <div className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''}`} style={{ zIndex: 'var(--z-menu-overlay)' as unknown as number }}>
         <div className={`${styles['mobile-menu-content']} container relative`}>
 
           {/* FAKE HEADER FOR MENU OPEN (Matches Navbar layout but dark) */}

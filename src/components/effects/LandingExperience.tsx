@@ -56,7 +56,7 @@ export default function LandingExperience() {
   }, []); // Must only run once — empty array is intentional
 
   // Trigger fade-out when all conditions are met
-  useGSAP(() => {
+  useEffect(() => {
     if (isModelReady && isCounterDone && !isFadingOut.current && !isComplete) {
       isFadingOut.current = true;
 
@@ -91,11 +91,10 @@ export default function LandingExperience() {
     <div
       id="landing-experience"
       ref={containerRef}
-      data-lenis-prevent="true"
       className="fixed top-0 left-0 w-full h-full bg-[var(--color-ivory)] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
       {/* Full screen curtain for scaleY animation */}
-      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-full bg-[var(--color-off-black)] z-10 origin-center" style={{ transform: 'scaleY(0)' }} />
+      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[100vh] bg-[var(--color-off-black)] z-10 origin-center" style={{ transform: 'scaleY(0)' }} />
 
       {/* The 2px loading bar */}
       <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[var(--color-off-black)]/20 overflow-hidden z-20">

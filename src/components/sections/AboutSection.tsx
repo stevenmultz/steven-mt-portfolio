@@ -20,7 +20,6 @@ export default function AboutSection() {
 
   useAppearanceEffect(textRef1);
   useAppearanceEffect(textRef2);
-  useAppearanceEffect(sculptureRef, { duration: 1.5, yOffset: 50 });
   // Stats row animation with scramble effect on specific words
   useAppearanceEffect(statsTextRef, { type: 'scramble', targetClass: '.stat-word', stagger: 0.1 });
 
@@ -37,6 +36,9 @@ export default function AboutSection() {
           <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
+            <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
+              website developer
+            </div>
         </div>
 
         {/* ROW 2 & 3 Wrapper */}
@@ -47,10 +49,10 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-1 lg:col-start-1">
               <p
                 ref={textRef1}
-                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-heading-5 leading-snug mb-0"
+                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-heading-2 font-heading uppercase translate-y-[2px] inline-block mr-2">{STUDIO_NAME}</span> is a Jakarta-Based Digital Studio Founded in 2025. We Oversee Research, Design, Development, and Launch Under One Team, From the First Conversation Through to Delivery, Ensuring Every Stage of the Process Stays Aligned With the Brand's Goals.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio, founded in 2025. We manage research, design, development, and launch under one team, from the first conversation through to delivery, ensuring every stage of the process stays aligned with the brand's goals.
                 </SplitWords>
               </p>
             </div>
@@ -61,10 +63,10 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-5 lg:col-start-5 flex flex-col justify-start md:justify-end">
               <p
                 ref={textRef2}
-                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-heading-5 leading-snug mb-0"
+                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  A Digital Presence Alone Is Not Enough. We Build Brands That Are Noticed, Used, and Trusted Online, Through Design That Reflects Who They Are and Performance That Holds Up Under Real Use.
+                  A digital presence alone is not enough. We build brands that are noticed, used, and trusted online, through design that reflects who they are and performance that holds up under real use.
                 </SplitWords>
               </p>
             </div>
@@ -75,7 +77,7 @@ export default function AboutSection() {
         <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 'var(--z-sculpture-bg)' as unknown as number }}>
           
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
-          <div ref={sculptureRef} className="horse-sculpture-wrapper w-full flex justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
+          <div ref={sculptureRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
               <HorseSculpture />
             </div>
           </div>
@@ -102,13 +104,6 @@ export default function AboutSection() {
               <div className="w-full flex justify-center text-center" style={{ marginTop: 'var(--spacing-content-gap)' }}>
                 <a 
                   href={SECTION_IDS.CONTACT}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const target = document.querySelector(SECTION_IDS.CONTACT);
-                    if (target) {
-                      target.scrollIntoView({ behavior: 'smooth' });
-                    }
-                  }}
                   className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"
                 >
                   Start the conversation

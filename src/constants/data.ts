@@ -70,7 +70,7 @@ export const SERVICES_CATEGORIES: ServiceCategory[] = [
   },
   {
     title: 'BUILD',
-    items: ['Website Development', 'E-Commerce Development', 'Maintenance & Support']
+    items: ['Website Development', 'E-commerce Development', 'Maintenance & Support']
   },
   {
     title: 'AND MORE',
