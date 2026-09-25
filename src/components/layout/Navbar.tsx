@@ -68,12 +68,12 @@ export default function Navbar() {
       console.log('--- NAVBAR RECEIVED LANDING_COMPLETE ---');
       const tl = gsap.timeline();
       tl.to('.brutalist-logo', {
-          opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out', clearProps: 'all',
+          opacity: 1, rotateX: 0, duration: 2.2, ease: 'power4.out',
         }, 0)
         .to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
-          opacity: 1, y: 0, duration: 2, ease: 'power3.out', clearProps: 'all'
+          opacity: 1, y: 0, duration: 2, ease: 'power3.out',
         }, 0.5)
-        .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out', clearProps: 'all' }, 0);
+        .to(bottomNavRef.current, { opacity: 1, y: 0, duration: 3, ease: 'power3.out' }, 0);
     };
 
     // Fail-safe: If the event never fires for ANY reason, force the header to appear after 7 seconds.
@@ -214,7 +214,7 @@ export default function Navbar() {
 
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
-              <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+              <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
               <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
             </a>
           </div>
@@ -232,6 +232,7 @@ export default function Navbar() {
               className={`${styles['menu-toggle-btn']} flex justify-end items-center ${isMenuOpen ? styles['active'] : ''}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
+              style={{ opacity: 0 }}
             >
               <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px]`}>
                 {isMenuOpen ? 'Close' : 'Menu'}
@@ -245,7 +246,7 @@ export default function Navbar() {
       <div
         ref={bottomNavRef}
         className="global-bottom-nav hidden md:flex fixed bottom-8 left-0 w-full z-[90] pointer-events-none justify-center"
-        style={{ mixBlendMode: 'difference' }}
+        style={{ mixBlendMode: 'difference', opacity: 0 }}
       >
         <div className="container w-full max-w-[1440px] mx-auto px-[5vw]">
           <div className="pointer-events-auto w-[180px]">
