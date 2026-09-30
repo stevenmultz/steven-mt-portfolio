@@ -9,7 +9,7 @@ export default function Footer() {
 
 
   return (
-    <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative z-[100] pointer-events-auto">
+    <footer className="w-full py-8 border-t border-white/10 mt-auto bg-transparent relative pointer-events-auto" style={{ zIndex: 'var(--z-section)' as unknown as number }}>
       <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Copyright */}

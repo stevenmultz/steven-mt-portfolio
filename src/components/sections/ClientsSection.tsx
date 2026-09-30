@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '@/lib/gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from '@/lib/gsap';
 import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';

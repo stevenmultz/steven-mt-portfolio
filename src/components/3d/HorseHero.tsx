@@ -1,36 +1,144 @@
 'use client';
 
 import React, { useRef, useEffect, useState, Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { useGLTF, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
 import { useClientIsMobile } from '@/hooks/useClientIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
+import { gsap } from '@/lib/gsap';
 
 const GLB_PATH = '/source/horse.glb';
+
+function CameraController() {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    // Initial camera position
+    camera.position.set(0, 0, 5);
+    camera.lookAt(0, 0, 0);
+
+    const lookTarget = new THREE.Vector3(0, 0, 0);
+
+    const handleLandingComplete = () => {
+      // Orbit camera to a heroic angle
+      gsap.to(camera.position, {
+        x: 0, // keep centered so the side profile is perfectly horizontal
+        y: 0.5, // raised angle (eye-level with the horse)
+        z: 4.5,  // closer up
+        duration: 7, 
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          camera.lookAt(lookTarget);
+        }
+      });
+
+      // Smoothly tilt the camera towards the horse's head/chest
+      gsap.to(lookTarget, {
+        y: 1.0,
+        duration: 7, 
+        ease: 'power2.inOut',
+      });
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+    return () => window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+  }, [camera]);
+
+  return null;
+}
+
+/*
+ * FogAnimator — lives inside Canvas, accesses scene.fog via useThree.
+ *
+ * On LANDING_COMPLETE it animates FogExp2.density from 0.12 → 0.010.
+ * Because fog is exponential-distance-based, the horse's HEAD (x≈-2 from
+ * camera at x=-4.5 → shorter distance) emerges from the mist FIRST,
+ * then shoulders, body, rear hooves — exactly the part-by-part reveal.
+ */
+function FogAnimator() {
+  const { scene } = useThree();
+
+  useEffect(() => {
+    const fog = scene.fog as THREE.Fog;
+    if (!fog || !('near' in fog)) return;
+
+    const target = { near: fog.near, far: fog.far };
+
+    const handleLandingComplete = () => {
+      // Push the wall of fog just slightly back so the whole horse can be seen at the very end
+      gsap.to(target, {
+        near: 6,
+        far: 12,
+        duration: 7,
+        ease: 'power2.inOut',
+        onUpdate() {
+          fog.near = target.near;
+          fog.far = target.far;
+        },
+      });
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+    return () => window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+  }, [scene]);
+
+  return null;
+}
+
 
 function HorseModel({ isMobile }: { isMobile: boolean }) {
   const { scene, animations } = useGLTF(GLB_PATH);
   const group = useRef<THREE.Group>(null);
   const { actions } = useAnimations(animations, group);
+  const animGroup = useRef<THREE.Group>(null);
 
   useEffect(() => {
+    let action: THREE.AnimationAction | null | undefined;
+
     // Play the first animation available in horse.glb
     if (actions && Object.keys(actions).length > 0) {
       const actionName = Object.keys(actions)[0];
-      const action = actions[actionName];
+      action = actions[actionName];
       if (action) {
         action.play();
+        action.timeScale = 1.2; // Run slightly faster initially
       }
+    }
+
+    // Set initial position just behind the fog wall so it appears almost immediately
+    if (animGroup.current) {
+      animGroup.current.position.z = -4.5;
+      animGroup.current.rotation.y = -Math.PI / 2; // Face the camera initially and stay that way
     }
 
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
     }, 150);
 
+    const handleLandingComplete = () => {
+      // Move horse forward from deep fog into view and turn it to the right
+      if (animGroup.current) {
+        gsap.to(animGroup.current.position, {
+          z: 0,
+          duration: 7,
+          ease: 'power2.inOut',
+        });
+        gsap.to(animGroup.current.rotation, {
+          y: 0, // 0 means facing +X (right side of the screen)
+          duration: 7,
+          ease: 'power2.inOut',
+        });
+      }
+      // Animation keeps running — horse walks continuously.
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+
     return () => {
       clearTimeout(timer);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
     };
   }, [actions]);
 
@@ -40,7 +148,7 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0x999999);
+            if (m.color) m.color.setHex(0x2C4A75);
             m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;
@@ -55,15 +163,27 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
     });
   }, [scene]);
 
-
   return (
-    <group ref={group} position={[0, -0.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={isMobile ? 1.8 : 3.0}>
-      <Center>
-        <primitive object={scene} />
-      </Center>
+    <group ref={animGroup}>
+      <group ref={group} position={[0, -0.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={isMobile ? 1.8 : 3.0}>
+        <Center>
+          <primitive object={scene} />
+        </Center>
+      </group>
     </group>
   );
 }
+
+function SceneContent({ isMobile }: { isMobile: boolean }) {
+  return (
+    <group>
+      <React.Suspense fallback={null}>
+        <HorseModel isMobile={isMobile} />
+      </React.Suspense>
+    </group>
+  );
+}
+
 
 export default function HorseHero() {
   const isMobile = useClientIsMobile(BREAKPOINTS.MOBILE_CSS);
@@ -76,7 +196,7 @@ export default function HorseHero() {
       ([entry]) => {
         setInView(entry.isIntersecting);
       },
-      { rootMargin: '200px' }
+      { rootMargin: '0px' }
     );
     observer.observe(containerRef.current);
     return () => observer.disconnect();
@@ -101,12 +221,24 @@ export default function HorseHero() {
         zIndex: 0
       }}
     >
-      <Canvas frameloop={inView ? 'always' : 'never'} camera={{ position: [0, 0, 5], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
+      <Canvas
+        frameloop={inView ? 'always' : 'never'}
+        camera={{ position: [0, 0, 5], fov: 50 }}
+        dpr={isMobile ? 1 : [1, 2]}
+        gl={{ alpha: false }}
+        onCreated={({ scene }) => {
+          // Ivory background — matches fog color so it blends seamlessly.
+          scene.background = new THREE.Color('#F7F5F0');
+          // Linear scene fog: creates a stark "wall" of fog (like water).
+          // Anything closer than near is visible. Anything further than far is 100% invisible.
+          scene.fog = new THREE.Fog('#F7F5F0', 2, 3.5); // Extremely tight 1.5-unit wall
+        }}
+      >
+        <CameraController />
+        <FogAnimator />
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
-        <React.Suspense fallback={null}>
-          <HorseModel isMobile={isMobile} />
-        </React.Suspense>
+        <SceneContent isMobile={isMobile} />
       </Canvas>
     </div>
   );

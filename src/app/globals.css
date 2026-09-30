@@ -28,6 +28,7 @@
   --color-gray-300: #bbbbbb;
   --color-gray-400: #999999;
   --color-primary: #2C4A75;
+  --color-accent: #D3B58A; /* Inverse of #2C4A75 */
   --color-ivory: #F7F5F0;
   /* Off-black: background for menu overlays, loading screen, nav transition */
   --color-off-black: #1C1C1E;

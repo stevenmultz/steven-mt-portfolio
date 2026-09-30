@@ -93,7 +93,7 @@
 
 .sticky-title {
   font-family: var(--font-body); /* Lora */
-  font-size: var(--text-body-main);
+  font-size: var(--text-heading-6);
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.2;

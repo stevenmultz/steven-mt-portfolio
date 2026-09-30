@@ -65,7 +65,7 @@ export default function ServicesSection() {
               className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start gap-4"
               style={{ paddingTop: 'var(--spacing-item-py)' }}
             >
-              <h3 className="service-item font-heading text-label uppercase tracking-widest text-ivory/50 mb-2">
+              <h3 className="service-item font-heading text-heading-6 uppercase tracking-widest text-ivory/50 mb-2">
                 {cat.title}
               </h3>
               <ul className="flex flex-col gap-3 w-full">

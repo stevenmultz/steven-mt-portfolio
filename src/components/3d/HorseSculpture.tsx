@@ -66,7 +66,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0x999999);
+            if (m.color) m.color.setHex(0x2C4A75);
             m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;
@@ -111,7 +111,7 @@ export default function HorseSculpture() {
       ([entry]) => {
         setInView(entry.isIntersecting);
       },
-      { rootMargin: '200px' }
+      { rootMargin: '0px' }
     );
     observer.observe(containerRef.current);
     return () => observer.disconnect();
@@ -134,7 +134,7 @@ export default function HorseSculpture() {
         overflow: 'hidden',
       }}
     >
-      <Canvas frameloop={inView ? 'always' : 'never'} camera={{ position: [0, 0, 20], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
+      <Canvas frameloop={inView ? 'always' : 'never'} camera={{ position: [0, 0, 20], fov: 50 }} dpr={isMobile ? 1 : [1, 2]} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <React.Suspense fallback={null}>

@@ -25,7 +25,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     }
     // MOBILE PERFORMANCE FIX: Disable Lenis entirely on mobile to restore native scrolling.
     const isMobile = isMobileNow(BREAKPOINTS.MOBILE_CSS);
-    if (isMobile) return;
+    if (isMobile) {
+      // Ensure page starts at top on mobile (Lenis handles this on desktop via scrollTo(0))
+      window.scrollTo(0, 0);
+      return;
+    }
 
     // Enable Lenis smooth scroll for desktop only
     // Desktop-only Lenis config — mobile sudah return lebih awal di atas.

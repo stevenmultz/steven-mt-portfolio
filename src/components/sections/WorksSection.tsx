@@ -277,7 +277,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-ivory text-body-main md:text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
+              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-ivory text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">
@@ -447,7 +447,7 @@ export default function WorksSection() {
                   <div className="col-span-6 md:col-span-2 flex justify-start items-start card-anim-element">
                     {work.partners?.[0] && (
                       <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
-                        <span className="normal-case">by </span>{work.partners[0]}
+                        {work.partners[0]}
                       </span>
                     )}
                   </div>
@@ -465,7 +465,7 @@ export default function WorksSection() {
                   <div className="col-span-6 md:col-span-2 flex justify-start md:justify-end items-start card-anim-element mt-2 md:mt-0">
                     {work.partners?.[1] && (
                       <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left md:text-right uppercase`} style={{ fontFamily: 'var(--font-switzer)' }}>
-                        <span className="normal-case">by </span>{work.partners[1]}
+                        {work.partners[1]}
                       </span>
                     )}
                   </div>

@@ -11,7 +11,7 @@
   width: 100%;
   z-index: var(--z-navbar);
   background-color: transparent;
-  color: var(--color-white);
+  color: var(--color-ivory);
   mix-blend-mode: difference;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
 }
@@ -85,7 +85,7 @@
 }
 
 .nav-transition-logo {
-  color: var(--color-white);
+  color: var(--color-ivory);
   animation: pulse-logo 0.8s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;

@@ -1,6 +1,5 @@
 "use client";
 
-import styles from './ContactSection.module.css';
 import { CONTACT_INFO } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
 

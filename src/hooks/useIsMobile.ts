@@ -7,8 +7,7 @@ import { BREAKPOINTS, isMobileNow } from '@/constants/breakpoints';
  * Centralized mobile detection hook � single implementation for the entire codebase.
  *
  * Detects mobile using BOTH pointer capability (touch) AND screen width,
- * matching the logic previously duplicated across SmoothScroll, WorksSection,
- * HorseSculptureAscii, and GlobalCursor.
+ * matching the logic in SmoothScroll, WorksSection, HorseHero, and HorseSculpture.
  *
  * Debounces resize events (300ms) to avoid spam from iOS address bar show/hide.
  *

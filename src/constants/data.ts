@@ -94,7 +94,7 @@ export const WORKS_DATA: WorkItem[] = [
     partners: ['MULA', 'Jeremy Aditya'],
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
-    thumbnail: '/gohte-new.png',
+    thumbnail: '/gohte-new.webp',
   },
   {
     id: 2,
@@ -108,7 +108,7 @@ export const WORKS_DATA: WorkItem[] = [
     partners: ['MULA', 'Jeremy Aditya'],
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
-    thumbnail: '/daune.png',
+    thumbnail: '/daune.webp',
   },
   {
     id: 3,
@@ -122,7 +122,7 @@ export const WORKS_DATA: WorkItem[] = [
     partners: ['MULA', 'Airen'],
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
-    thumbnail: '/hutama.png',
+    thumbnail: '/hutama.webp',
   },
   {
     id: 4,
@@ -136,7 +136,7 @@ export const WORKS_DATA: WorkItem[] = [
     partners: ['MULA', 'DavinC Studio'],
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
-    thumbnail: '/assure.png',
+    thumbnail: '/assure.webp',
   },
   {
     id: 5,
@@ -150,7 +150,7 @@ export const WORKS_DATA: WorkItem[] = [
     partners: ['MULA', 'Effatta Studio'],
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
-    thumbnail: '/dama.png',
+    thumbnail: '/dama.webp',
   },
 ];
 

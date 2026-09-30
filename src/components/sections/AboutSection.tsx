@@ -37,7 +37,7 @@ export default function AboutSection() {
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
             <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
-              website developer
+              since 2026
             </div>
         </div>
 
@@ -49,10 +49,10 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-1 lg:col-start-1">
               <p
                 ref={textRef1}
-                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio, founded in 2025. We manage research, design, development, and launch under one team, from the first conversation through to delivery, ensuring every stage of the process stays aligned with the brand's goals.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio that brings research, design, development, and launch together under one team. We stay with you from the first conversation to final delivery, so every stage stays true to your brand's goals.
                 </SplitWords>
               </p>
             </div>
@@ -63,10 +63,10 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-5 lg:col-start-5 flex flex-col justify-start md:justify-end">
               <p
                 ref={textRef2}
-                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-body-main leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  A digital presence alone is not enough. We build brands that are noticed, used, and trusted online, through design that reflects who they are and performance that holds up under real use.
+                  A website alone isn't enough. We build brands that get noticed, used, and trusted online, with design that reflects who you are and performance that holds up in real-world use.
                 </SplitWords>
               </p>
             </div>

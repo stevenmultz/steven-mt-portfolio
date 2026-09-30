@@ -6,18 +6,14 @@ import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
 import { DURATION, EASE } from '@/lib/animation';
 
+import Image from 'next/image';
+
 export default function LandingExperience() {
   const [isComplete, setIsComplete] = useState(false);
   const [isModelReady, setIsModelReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const barWrapperRef = useRef<HTMLDivElement>(null);
-
 
   const [isCounterDone, setIsCounterDone] = useState(false);
-
-  // Tween target for smooth 0-100 animation
-  const progressObj = useRef({ val: 0 });
   const isFadingOut = useRef(false);
 
   useEffect(() => {
@@ -29,7 +25,7 @@ export default function LandingExperience() {
     // Fallback in case 3D model fails or doesn't fire event
     const fallbackTimer = setTimeout(() => {
       setIsModelReady(true);
-    }, 4000);
+    }, 2500);
 
     return () => {
       document.body.style.overflow = '';
@@ -39,21 +35,24 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
-    // 2. Forced counter 0→100 (minimum 2.5 second aesthetic loading)
-    gsap.to(progressObj.current, {
-      val: 100,
-      duration: DURATION.LOADING,
-      ease: EASE.IN_OUT,
-      onUpdate: () => {
-        if (barRef.current && !isFadingOut.current) {
-          barRef.current.style.transform = `scaleX(${progressObj.current.val / 100})`;
-        }
-      },
-      onComplete: () => {
-        setIsCounterDone(true);
-      },
+    // Flickering animation for the logo
+    gsap.to('.loading-logo', {
+      keyframes: [
+        { opacity: 0.8, duration: 0.05 },
+        { opacity: 0.2, duration: 0.05 },
+        { opacity: 1, duration: 0.05 },
+        { opacity: 0.4, duration: 0.05 },
+        { opacity: 1, duration: 0.2 },
+      ],
+      repeat: -1,
+      repeatDelay: 0.5,
     });
-  }, []); // Must only run once — empty array is intentional
+
+    // Minimum loading duration
+    gsap.delayedCall(DURATION.LOADING, () => {
+      setIsCounterDone(true);
+    });
+  }, []);
 
   // Trigger fade-out when all conditions are met
   useEffect(() => {
@@ -62,21 +61,14 @@ export default function LandingExperience() {
 
       const tl = gsap.timeline();
 
-      // 2. Garis hitam melebar ke atas & bawah memenuhi layar (via scaleY for hardware acceleration)
-      tl.to(barWrapperRef.current, {
-        scaleY: 1,
-        duration: 1.0,
-        ease: 'expo.inOut',
-      }, '-=0.1')
-      // 3. TEPAT SAAT GARIS FULLPAGE, tembakkan sinyal agar MULA mulai membalik!
-      .call(() => {
+      tl.call(() => {
         window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
       })
-      // 4. Layar loading pudar, menyingkap teks MULA yang sedang dalam proses membalik
+      // Layar loading pudar
       .to(containerRef.current, {
         opacity: 0,
-        duration: 0.6,
-        ease: 'power2.out',
+        duration: 0.8,
+        ease: 'power2.inOut',
         onComplete: () => {
           document.body.style.overflow = '';
           setIsComplete(true);
@@ -93,18 +85,18 @@ export default function LandingExperience() {
       ref={containerRef}
       className="fixed top-0 left-0 w-full h-full bg-[var(--color-ivory)] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
-      {/* Full screen curtain for scaleY animation */}
-      <div ref={barWrapperRef} className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[100vh] bg-[var(--color-off-black)] z-10 origin-center" style={{ transform: 'scaleY(0)' }} />
-
-      {/* The 2px loading bar */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[2px] bg-[var(--color-off-black)]/20 overflow-hidden z-20">
-        <div
-          ref={barRef}
-          className="h-full bg-[var(--color-off-black)] w-full origin-left"
-          style={{ transform: 'scaleX(0)' }}
+      {/* Flickering Logo Icon */}
+      <div className="loading-logo relative w-[32px] h-[32px] md:w-[48px] md:h-[48px]">
+        <Image 
+          src="/logo.png" 
+          alt="Loading" 
+          fill 
+          sizes="48px" 
+          className="object-contain" 
+          priority 
+          style={{ filter: 'brightness(0)' }}
         />
       </div>
-
     </div>
   );
 }
