@@ -24,14 +24,15 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
     const handleLandingComplete = () => {
       const targetX = isMobile ? 0 : -5;
       const targetZ = isMobile ? 4.5 : 0.5;
+      const targetY = isMobile ? 0.2 : 0.5; // lower the camera slightly on mobile
 
       // Animate camera to orbit to the side AFTER horse starts emerging
       gsap.to(camera.position, {
         keyframes: [
           // Phase 1: Keep centered while horse emerges from fog (0 to 3 seconds)
-          { x: 0, y: 0.5, z: 4.5, duration: 3, ease: 'power1.inOut' },
+          { x: 0, y: targetY, z: 4.5, duration: 3, ease: 'power1.inOut' },
           // Phase 2: Orbit to the left side (or stay centered for mobile)
-          { x: targetX, y: 0.5, z: targetZ, duration: 4, ease: 'power2.inOut' }
+          { x: targetX, y: targetY, z: targetZ, duration: 4, ease: 'power2.inOut' }
         ],
         onUpdate: () => {
           camera.lookAt(lookTarget);
@@ -40,7 +41,7 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
 
       // Smoothly tilt the camera towards the horse's head/chest
       gsap.to(lookTarget, {
-        y: 1.0,
+        y: isMobile ? 0.6 : 1.0,
         duration: 7, 
         ease: 'power2.inOut',
       });

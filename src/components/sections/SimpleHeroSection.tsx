@@ -122,9 +122,9 @@ export default function SimpleHeroSection() {
           </div>
         </div>
 
-        {/* Bottom Right: Location / Signature (Hidden on mobile) */}
+        {/* Bottom Right: Location / Signature */}
         <div
-          className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-bold max-w-[120px] md:max-w-none hidden md:block"
+          className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-bold max-w-[120px] md:max-w-none md:block"
         >
           YOUR DIGITAL COMPANION
         </div>
