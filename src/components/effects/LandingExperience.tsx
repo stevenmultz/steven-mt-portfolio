@@ -13,6 +13,7 @@ export default function LandingExperience() {
   const [isModelReady, setIsModelReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const [progress, setProgress] = useState(0);
   const [isCounterDone, setIsCounterDone] = useState(false);
   const isFadingOut = useRef(false);
 
@@ -35,17 +36,14 @@ export default function LandingExperience() {
   }, []);
 
   useGSAP(() => {
-    // Flickering animation for the logo
-    gsap.to('.loading-logo', {
-      keyframes: [
-        { opacity: 0.8, duration: 0.05 },
-        { opacity: 0.2, duration: 0.05 },
-        { opacity: 1, duration: 0.05 },
-        { opacity: 0.4, duration: 0.05 },
-        { opacity: 1, duration: 0.2 },
-      ],
-      repeat: -1,
-      repeatDelay: 0.5,
+    // Progress counter animation (0 to 100)
+    gsap.to({ val: 0 }, {
+      val: 100,
+      duration: DURATION.LOADING,
+      ease: 'power2.inOut',
+      onUpdate: function() {
+        setProgress(Math.floor(this.targets()[0].val));
+      }
     });
 
     // Minimum loading duration
@@ -85,17 +83,8 @@ export default function LandingExperience() {
       ref={containerRef}
       className="fixed top-0 left-0 w-full h-full bg-[var(--color-ivory)] z-[var(--z-landing)] flex items-center justify-center cursor-none"
     >
-      {/* Flickering Logo Icon */}
-      <div className="loading-logo relative w-[32px] h-[32px] md:w-[48px] md:h-[48px]">
-        <Image 
-          src="/logo.png" 
-          alt="Loading" 
-          fill 
-          sizes="48px" 
-          className="object-contain" 
-          priority 
-          style={{ filter: 'brightness(0)' }}
-        />
+      <div className="text-label font-switzer font-bold tracking-widest text-[var(--color-off-black)]">
+        {progress}
       </div>
     </div>
   );

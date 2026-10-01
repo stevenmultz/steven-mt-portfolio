@@ -108,7 +108,7 @@ export default function SimpleHeroSection() {
       <div className="absolute inset-0 w-full h-full" style={{ zIndex: 6 }}>
         {/* Studio Info: Bottom-left on desktop */}
         <div
-          className="hero-text-up absolute bottom-12 left-[5vw] text-left text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-normal max-w-none hidden md:block"
+          className="hero-text-up absolute bottom-12 left-[5vw] text-left text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-bold max-w-none hidden md:block"
         >
           FULL-CYCLE DIGITAL STUDIO
         </div>
@@ -117,14 +117,14 @@ export default function SimpleHeroSection() {
         <div
           className="scroll-indicator-wrapper absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
         >
-          <div className="w-[2px] h-12 bg-[var(--color-primary)]/20 relative overflow-hidden rounded-full">
-            <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-[var(--color-primary)] shadow-[0_0_8px_rgba(44,74,117,0.8)] rounded-full" />
+          <div className="w-[2px] h-12 bg-[var(--color-off-black)]/20 relative overflow-hidden rounded-full">
+            <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-[var(--color-off-black)] shadow-[0_0_8px_rgba(17,17,17,0.8)] rounded-full" />
           </div>
         </div>
 
         {/* Bottom Right: Location / Signature (Hidden on mobile) */}
         <div
-          className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-normal max-w-[120px] md:max-w-none hidden md:block"
+          className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-[var(--color-off-black)] text-label uppercase tracking-widest font-switzer font-bold max-w-[120px] md:max-w-none hidden md:block"
         >
           YOUR DIGITAL COMPANION
         </div>

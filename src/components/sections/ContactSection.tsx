@@ -27,13 +27,21 @@ export default function ContactSection() {
     const details = formData.get('details');
 
     const subject = encodeURIComponent(`New Inquiry from ${brand}`);
-    const body = encodeURIComponent(
-      `Name: ${brand}\n` +
-      `Email: ${clientEmail}\n` +
-      `Company/Website: ${social}\n` +
-      `Budget: ${currency} ${budget}\n\n` +
-      `Message:\n${details}`
-    );
+    
+    let summary = `Hello MULA team,\n\n`;
+    summary += `My name is ${brand}`;
+    if (social) summary += ` from ${social}`;
+    summary += `.\n\n`;
+    
+    if (budget) {
+      summary += `I have a project in mind and my estimated budget is ${currency} ${budget}.\n\n`;
+    }
+    
+    summary += `Here are the details of my inquiry:\n${details}\n\n`;
+    summary += `You can reach me back at this email: ${clientEmail}\n\n`;
+    summary += `Best regards,\n${brand}`;
+
+    const body = encodeURIComponent(summary);
 
     // Open mailto link
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;

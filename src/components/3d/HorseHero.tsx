@@ -11,7 +11,7 @@ import { gsap } from '@/lib/gsap';
 
 const GLB_PATH = '/source/horse.glb';
 
-function CameraController() {
+function CameraController({ isMobile }: { isMobile: boolean }) {
   const { camera } = useThree();
 
   useEffect(() => {
@@ -22,13 +22,17 @@ function CameraController() {
     const lookTarget = new THREE.Vector3(0, 0, 0);
 
     const handleLandingComplete = () => {
-      // Orbit camera to a heroic angle
+      const targetX = isMobile ? 0 : -5;
+      const targetZ = isMobile ? 4.5 : 0.5;
+
+      // Animate camera to orbit to the side AFTER horse starts emerging
       gsap.to(camera.position, {
-        x: 0, // keep centered so the side profile is perfectly horizontal
-        y: 0.5, // raised angle (eye-level with the horse)
-        z: 4.5,  // closer up
-        duration: 7, 
-        ease: 'power2.inOut',
+        keyframes: [
+          // Phase 1: Keep centered while horse emerges from fog (0 to 3 seconds)
+          { x: 0, y: 0.5, z: 4.5, duration: 3, ease: 'power1.inOut' },
+          // Phase 2: Orbit to the left side (or stay centered for mobile)
+          { x: targetX, y: 0.5, z: targetZ, duration: 4, ease: 'power2.inOut' }
+        ],
         onUpdate: () => {
           camera.lookAt(lookTarget);
         }
@@ -44,7 +48,7 @@ function CameraController() {
 
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
     return () => window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
-  }, [camera]);
+  }, [camera, isMobile]);
 
   return null;
 }
@@ -118,15 +122,10 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
     }, 150);
 
     const handleLandingComplete = () => {
-      // Move horse forward from deep fog into view and turn it to the right
+      // Move horse forward from deep fog into view
       if (animGroup.current) {
         gsap.to(animGroup.current.position, {
           z: 0,
-          duration: 7,
-          ease: 'power2.inOut',
-        });
-        gsap.to(animGroup.current.rotation, {
-          y: 0, // 0 means facing +X (right side of the screen)
           duration: 7,
           ease: 'power2.inOut',
         });
@@ -148,7 +147,7 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0x2C4A75);
+            if (m.color) m.color.setHex(0x111111);
             m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;
@@ -234,7 +233,7 @@ export default function HorseHero() {
           scene.fog = new THREE.Fog('#F7F5F0', 2, 3.5); // Extremely tight 1.5-unit wall
         }}
       >
-        <CameraController />
+        <CameraController isMobile={isMobile} />
         <FogAnimator />
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
