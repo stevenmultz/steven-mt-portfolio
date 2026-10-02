@@ -25,7 +25,7 @@ export default function AboutSection() {
 
   return (
     <section
-      id="about"
+      id={SECTION_IDS.ABOUT}
       ref={containerRef}
       className="section-spacing w-full relative z-20 flex flex-col justify-center"
     >
@@ -36,7 +36,7 @@ export default function AboutSection() {
           <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
-            <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-ivory text-label leading-none uppercase tracking-[0.15em] font-switzer">
+            <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-[var(--color-white)] text-label leading-none uppercase tracking-[0.15em] font-switzer">
               since 2026
             </div>
         </div>
@@ -49,7 +49,7 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-1 lg:col-start-1">
               <p
                 ref={textRef1}
-                className="font-normal tracking-tight text-ivory text-left w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-[var(--color-white)] text-left w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
                   <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio that brings research, design, development, and launch together under one team. We stay with you from the first conversation to final delivery, so every stage stays true to your brand's goals.
@@ -63,7 +63,7 @@ export default function AboutSection() {
             <div className="col-span-12 md:col-span-8 lg:col-span-8 md:col-start-5 lg:col-start-5 flex flex-col justify-start md:justify-end">
               <p
                 ref={textRef2}
-                className="font-normal tracking-tight text-ivory text-left md:text-right w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
+                className="font-normal tracking-tight text-[var(--color-white)] text-left md:text-right w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
                   A website alone isn't enough. We build brands that get noticed, used, and trusted online, with design that reflects who you are and performance that holds up in real-world use.
@@ -87,7 +87,7 @@ export default function AboutSection() {
         <div className="grid-12">
           <div className="col-span-12 md:col-span-10 lg:col-span-10 md:col-start-2 lg:col-start-2 flex flex-col justify-center items-center">
             <div ref={statsTextRef} className="text-center w-full max-w-[1200px] mx-auto">
-              <div className="text-ivory leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap w-full">
+              <div className="text-[var(--color-white)] leading-none flex flex-col md:flex-row flex-nowrap justify-center items-center gap-x-6 gap-y-4 px-4 md:px-0 whitespace-nowrap w-full">
                 <span className="flex items-center gap-3 self-start md:self-auto">
                   <span className="font-body text-heading-4 lowercase translate-y-[-2px] stat-word">we</span>
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">RESEARCH</span>
@@ -101,10 +101,10 @@ export default function AboutSection() {
                   <span className="font-switzer text-heading-2 uppercase font-bold stat-word">BUILD</span>
                 </span>
               </div>
-              <div className="w-full flex justify-center text-center" style={{ marginTop: 'var(--spacing-content-gap)' }}>
+              <div className="w-full flex justify-center text-center mt-[var(--spacing-content-gap)]">
                 <a 
-                  href={SECTION_IDS.CONTACT}
-                  className="btn-link-hover text-label uppercase tracking-widest font-heading text-ivory cursor-pointer pointer-events-auto stat-word inline-block"
+                  href={`#${SECTION_IDS.CONTACT}`}
+                  className="btn-link-hover text-label uppercase tracking-widest font-heading text-[var(--color-white)] cursor-pointer pointer-events-auto stat-word inline-block"
                 >
                   Start the conversation
                 </a>

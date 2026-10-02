@@ -8,42 +8,49 @@ import { useClientIsMobile } from '@/hooks/useClientIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
 import { gsap } from '@/lib/gsap';
+import { HEX } from '@/constants/colors';
 
 const GLB_PATH = '/source/horse.glb';
 
 function CameraController({ isMobile }: { isMobile: boolean }) {
-  const { camera } = useThree();
+  const { camera, scene } = useThree();
 
   useEffect(() => {
-    // Initial camera position
-    camera.position.set(0, 0, 5);
-    camera.lookAt(0, 0, 0);
+    // Posisi kamera dinaikkan sedikit ke tengah (Y = 1.0)
+    const targetY = isMobile ? 0.5 : 1.0; 
+    
+    camera.position.set(0, targetY, 5);
+    camera.lookAt(0, targetY, 0);
 
-    const lookTarget = new THREE.Vector3(0, 0, 0);
+    const lookTarget = new THREE.Vector3(0, targetY, 0);
 
     const handleLandingComplete = () => {
+      // Radius orbit akhir (kuda profil menghadap kanan)
       const targetX = isMobile ? 0 : -5;
-      const targetZ = isMobile ? 4.5 : 0.5;
-      const targetY = isMobile ? 0.2 : 0.5; // lower the camera slightly on mobile
+      const targetZ = isMobile ? 4.5 : 0.5; 
 
-      // Animate camera to orbit to the side AFTER horse starts emerging
+      // Animasi Kabut: Membuka perlahan dari "kosongan" (putih murni) hingga mengekspos kuda
+      if (scene.fog instanceof THREE.Fog) {
+        gsap.to(scene.fog, {
+          near: 4.0,
+          far: 9.0,
+          duration: 3.0,
+          ease: 'power2.out',
+        });
+      }
+
+      // Kamera diam 1 detik pertama untuk menatap kuda keluar dari kabut pekat (kosongan), 
+      // lalu LANGSUNG berputar ke samping
       gsap.to(camera.position, {
-        keyframes: [
-          // Phase 1: Keep centered while horse emerges from fog (0 to 3 seconds)
-          { x: 0, y: targetY, z: 4.5, duration: 3, ease: 'power1.inOut' },
-          // Phase 2: Orbit to the left side (or stay centered for mobile)
-          { x: targetX, y: targetY, z: targetZ, duration: 4, ease: 'power2.inOut' }
-        ],
+        x: targetX,
+        y: targetY,
+        z: targetZ,
+        duration: 2.5,
+        delay: 1.0, 
+        ease: 'power2.inOut',
         onUpdate: () => {
           camera.lookAt(lookTarget);
         }
-      });
-
-      // Smoothly tilt the camera towards the horse's head/chest
-      gsap.to(lookTarget, {
-        y: isMobile ? 0.6 : 1.0,
-        duration: 7, 
-        ease: 'power2.inOut',
       });
     };
 
@@ -62,35 +69,6 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
  * camera at x=-4.5 → shorter distance) emerges from the mist FIRST,
  * then shoulders, body, rear hooves — exactly the part-by-part reveal.
  */
-function FogAnimator() {
-  const { scene } = useThree();
-
-  useEffect(() => {
-    const fog = scene.fog as THREE.Fog;
-    if (!fog || !('near' in fog)) return;
-
-    const target = { near: fog.near, far: fog.far };
-
-    const handleLandingComplete = () => {
-      // Push the wall of fog just slightly back so the whole horse can be seen at the very end
-      gsap.to(target, {
-        near: 6,
-        far: 12,
-        duration: 7,
-        ease: 'power2.inOut',
-        onUpdate() {
-          fog.near = target.near;
-          fog.far = target.far;
-        },
-      });
-    };
-
-    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
-    return () => window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
-  }, [scene]);
-
-  return null;
-}
 
 
 function HorseModel({ isMobile }: { isMobile: boolean }) {
@@ -102,36 +80,35 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
   useEffect(() => {
     let action: THREE.AnimationAction | null | undefined;
 
-    // Play the first animation available in horse.glb
     if (actions && Object.keys(actions).length > 0) {
       const actionName = Object.keys(actions)[0];
       action = actions[actionName];
       if (action) {
         action.play();
-        action.timeScale = 1.2; // Run slightly faster initially
+        action.timeScale = 1.2;
       }
     }
 
-    // Set initial position just behind the fog wall so it appears almost immediately
+    // Posisi kuda: Z = -3.5 (Jarak yang pas agar kecepatan langkah kaki tersinkronisasi)
+    // Kuda tidak akan terlihat karena kabut disetel sangat tebal menutupi seluruh layar (kosongan)
     if (animGroup.current) {
-      animGroup.current.position.z = -4.5;
-      animGroup.current.rotation.y = -Math.PI / 2; // Face the camera initially and stay that way
+      animGroup.current.position.z = -3.5;
+      animGroup.current.rotation.y = -Math.PI / 2;
     }
 
     const timer = setTimeout(() => {
-      window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
-    }, 150);
+      window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
+    }, 300);
 
     const handleLandingComplete = () => {
-      // Move horse forward from deep fog into view
+      // Kuda berjalan majestik menembus kabut
       if (animGroup.current) {
         gsap.to(animGroup.current.position, {
           z: 0,
-          duration: 7,
-          ease: 'power2.inOut',
+          duration: 3.0,
+          ease: 'none', 
         });
       }
-      // Animation keeps running — horse walks continuously.
     };
 
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
@@ -148,7 +125,7 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0x111111);
+            if (m.color) m.color.setHex(HEX.BLACK);
             m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;
@@ -174,6 +151,8 @@ function HorseModel({ isMobile }: { isMobile: boolean }) {
   );
 }
 
+
+
 function SceneContent({ isMobile }: { isMobile: boolean }) {
   return (
     <group>
@@ -183,7 +162,6 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
     </group>
   );
 }
-
 
 export default function HorseHero() {
   const isMobile = useClientIsMobile(BREAKPOINTS.MOBILE_CSS);
@@ -223,19 +201,16 @@ export default function HorseHero() {
     >
       <Canvas
         frameloop={inView ? 'always' : 'never'}
-        camera={{ position: [0, 0, 5], fov: 50 }}
+        camera={{ position: [0, 1.5, 5], fov: 50 }}
         dpr={isMobile ? 1 : [1, 2]}
         gl={{ alpha: false }}
         onCreated={({ scene }) => {
-          // Ivory background — matches fog color so it blends seamlessly.
-          scene.background = new THREE.Color('#F7F5F0');
-          // Linear scene fog: creates a stark "wall" of fog (like water).
-          // Anything closer than near is visible. Anything further than far is 100% invisible.
-          scene.fog = new THREE.Fog('#F7F5F0', 2, 3.5); // Extremely tight 1.5-unit wall
+          scene.background = new THREE.Color(HEX.WHITE);
+          // Fog Awal: Layar benar-benar "kosongan" putih (far: 2). Kuda di Z=-3.5 (jarak 8.5) 100% tidak terlihat.
+          scene.fog = new THREE.Fog(HEX.WHITE, 0, 2); 
         }}
       >
         <CameraController isMobile={isMobile} />
-        <FogAnimator />
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <SceneContent isMobile={isMobile} />

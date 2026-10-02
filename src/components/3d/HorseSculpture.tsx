@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { useClientIsMobile } from '@/hooks/useClientIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
+import { HEX } from '@/constants/colors';
 
 /**
  * GLB moved to /public/source/ to consolidate all 3D assets in one directory.
@@ -66,7 +67,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
-            if (m.color) m.color.setHex(0xF7F5F0);
+            if (m.color) m.color.setHex(HEX.WHITE);
             m.map = null;
             m.roughness = 0.8;
             m.metalness = 0.1;

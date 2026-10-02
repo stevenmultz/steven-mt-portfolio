@@ -10,6 +10,7 @@ import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { SECTION_IDS } from '@/constants/site';
+import { FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import styles from './Navbar.module.css';
 
 
@@ -39,10 +40,10 @@ export default function Navbar() {
     setIsNavTransitioning(true);
 
     const timer1 = setTimeout(() => {
-      if (targetId === '#home') {
+      if (targetId === 'home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
-        const targetElement = document.querySelector(targetId);
+        const targetElement = document.querySelector(`#${targetId}`);
         if (targetElement) {
           targetElement.scrollIntoView({ behavior: 'instant' });
         }
@@ -65,8 +66,8 @@ export default function Navbar() {
     gsap.set(bottomNavRef.current, { opacity: 0 });
 
     const handleLandingComplete = () => {
-      // MULA text flicker entrance (delayed until horse is clearly visible)
-      const flickerTl = gsap.timeline({ delay: 5.5 });
+      // MULA text flicker entrance 
+      const flickerTl = gsap.timeline({ delay: 2.5 });
       flickerTl
         .to('.brutalist-logo', { opacity: 0.8, duration: 0.05 })
         .to('.brutalist-logo', { opacity: 0.1, duration: 0.05 })
@@ -80,20 +81,10 @@ export default function Navbar() {
       gsap.to([
         '.header-logo-image', 
         `.${styles['menu-toggle-btn']}`, 
-        '.hero-text-up',
-        '.scroll-indicator-wrapper',
         bottomNavRef.current
       ], {
-        delay: 6.5,
-        keyframes: [
-          { opacity: 0.8, duration: 0.05 },
-          { opacity: 0.1, duration: 0.05 },
-          { opacity: 1, duration: 0.05 },
-          { opacity: 0.4, duration: 0.05 },
-          { opacity: 1, duration: 0.05 },
-          { opacity: 0.2, duration: 0.05 },
-          { opacity: 1, duration: 0.5, clearProps: 'all' }
-        ],
+        delay: 3.5,
+        keyframes: FLICKER_KEYFRAMES_ENTRANCE,
         stagger: 0.15,
       });
     };
@@ -262,7 +253,7 @@ export default function Navbar() {
 
       {/* Solid Background for Menu Overlay */}
       <div 
-        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[var(--color-ivory)] pointer-events-none origin-center"
+        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[var(--color-white)] pointer-events-none origin-center"
         style={{ zIndex: 'var(--z-menu-bg)' as unknown as number, opacity: 0, transform: 'scaleY(0)' }}
       />
 
@@ -281,7 +272,7 @@ export default function Navbar() {
               
               {/* CENTER: LOGO (Hitam) */}
               <div className="flex items-center justify-center pointer-events-auto">
-                <div className="text-[var(--color-off-black)]">
+                <div className="text-[var(--color-black)]">
                   <Logo />
                 </div>
               </div>
@@ -296,13 +287,13 @@ export default function Navbar() {
             <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
               <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
-                <a href={SECTION_IDS.ABOUT} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
+                <a href={`#${SECTION_IDS.ABOUT}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
                   <span className="text-label font-body opacity-50 mr-4">I. </span>About
                 </a>
-                <a href={SECTION_IDS.SERVICES} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
+                <a href={`#${SECTION_IDS.SERVICES}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
                   <span className="text-label font-body opacity-50 mr-4">II. </span>Services
                 </a>
-                <a href={SECTION_IDS.WORKS} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
+                <a href={`#${SECTION_IDS.WORKS}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
                   <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
                 </a>
               </nav>

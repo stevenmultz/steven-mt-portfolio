@@ -9,9 +9,10 @@ export const STUDIO_NAME = 'MULA';
  * Change once here — propagates everywhere.
  */
 export const SECTION_IDS = {
-  HOME: '#home',
-  ABOUT: '#about',
-  SERVICES: '#services',
-  WORKS: '#works',
-  CONTACT: '#contact',
+  HOME: 'home',
+  ABOUT: 'about',
+  CLIENTS: 'clients',
+  SERVICES: 'services',
+  WORKS: 'works',
+  CONTACT: 'contact',
 } as const;

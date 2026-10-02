@@ -6,6 +6,7 @@ import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
 import { SERVICES_CATEGORIES } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
+import { SECTION_IDS } from '@/constants/site';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,8 +48,8 @@ export default function ServicesSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="services" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
-      <div className="container section-rows text-ivory">
+    <section ref={containerRef} id={SECTION_IDS.SERVICES} className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
+      <div className="container section-rows text-[var(--color-white)]">
 
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
@@ -65,12 +66,12 @@ export default function ServicesSection() {
               className="col-span-12 md:col-span-3 lg:col-span-3 flex flex-col items-start gap-4"
               style={{ paddingTop: 'var(--spacing-item-py)' }}
             >
-              <h3 className="service-item font-heading text-heading-6 uppercase tracking-widest text-ivory/50 mb-2">
+              <h3 className="service-item font-heading text-heading-6 uppercase tracking-widest text-[var(--color-white)]/50 mb-2">
                 {cat.title}
               </h3>
               <ul className="flex flex-col gap-3 w-full">
                 {cat.items.map((item, i) => (
-                  <li key={i} className="service-item font-body text-label uppercase font-normal tracking-wide text-ivory leading-tight block w-full py-2 border-t border-ivory/10 overflow-hidden">
+                  <li key={i} className="service-item font-body text-label uppercase font-normal tracking-wide text-[var(--color-white)] leading-tight block w-full py-2 border-t border-[var(--color-white)]/10 overflow-hidden">
                     <span className="service-text-slide inline-block whitespace-nowrap">
                       {item}
                     </span>

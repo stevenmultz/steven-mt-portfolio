@@ -7,6 +7,7 @@ import { ScrollTrigger } from '@/lib/gsap';
 import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
+import { SECTION_IDS } from '@/constants/site';
 import Image from 'next/image';
 
 
@@ -30,8 +31,8 @@ export default function ClientsSection() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="clients" className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
-      <div className="container section-rows text-ivory">
+    <section ref={containerRef} id={SECTION_IDS.CLIENTS} className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center">
+      <div className="container section-rows text-[var(--color-white)]">
 
         {/* ROW 2: Logos Grid */}
         <div className="grid-12 w-full">
@@ -72,9 +73,9 @@ export default function ClientsSection() {
                 ))}
               </div>
             </div>
-            </div>
           </div>
         </div>
+      </div>
     </section>
   );
 }

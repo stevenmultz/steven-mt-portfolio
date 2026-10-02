@@ -13,12 +13,12 @@ export default function Footer() {
       <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
         
         {/* Copyright */}
-        <div className="text-label font-heading uppercase tracking-widest opacity-60 text-ivory">
+        <div className="text-label font-heading uppercase tracking-widest opacity-60 text-[var(--color-white)]">
           &copy; {currentYear} {STUDIO_NAME}. All rights reserved.
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing text-ivory relative z-[100] pointer-events-auto">
+        <div className="flex items-center gap-8 text-label font-heading uppercase tracking-widest menu-item-spacing text-[var(--color-white)] relative z-[100] pointer-events-auto">
           <a 
             href={`mailto:${CONTACT_INFO.email}`} 
             className="btn-link-hover"

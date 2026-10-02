@@ -11,7 +11,7 @@
   width: 100%;
   z-index: var(--z-navbar);
   background-color: transparent;
-  color: var(--color-ivory);
+  color: var(--color-white);
   mix-blend-mode: difference;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
 }
@@ -69,7 +69,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--color-off-black);
+  background-color: var(--color-black);
   z-index: var(--z-landing);
   display: flex;
   align-items: center;
@@ -85,7 +85,7 @@
 }
 
 .nav-transition-logo {
-  color: var(--color-ivory);
+  color: var(--color-white);
   animation: pulse-logo 0.8s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;

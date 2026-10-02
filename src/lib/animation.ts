@@ -14,7 +14,7 @@ export const DURATION = {
   MEDIUM: 0.5,
   SLOW: 1.0,
   VERY_SLOW: 1.5,
-  LOADING: 1.2,
+  LOADING: 0.8,
 } as const;
 
 export const EASE = {
@@ -31,4 +31,14 @@ export const FLICKER_KEYFRAMES = [
   { opacity: 0.8, duration: 0.05 },
   { opacity: 0.4, duration: 0.05 },
   { opacity: 1.0, duration: 0.05 }
+];
+
+export const FLICKER_KEYFRAMES_ENTRANCE = [
+  { opacity: 0.8, duration: 0.05 },
+  { opacity: 0.1, duration: 0.05 },
+  { opacity: 1,   duration: 0.05 },
+  { opacity: 0.4, duration: 0.05 },
+  { opacity: 1,   duration: 0.05 },
+  { opacity: 0.2, duration: 0.05 },
+  { opacity: 1,   duration: 0.5, clearProps: 'all' }
 ];

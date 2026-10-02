@@ -11,6 +11,7 @@ import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/const
 import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { SECTION_IDS } from '@/constants/site';
 
 import { scrambleTextNodes } from '@/lib/scrambleText';
 
@@ -200,7 +201,7 @@ export default function WorksSection() {
   }, { scope: containerRef, dependencies: [] });
 
   return (
-    <section ref={containerRef} id="works" className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
+    <section ref={containerRef} id={SECTION_IDS.WORKS} className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
 
       {/* Custom Floating Logo Cursor with Ghost Snake Effect (Desktop only) */}
       <div 
@@ -257,7 +258,7 @@ export default function WorksSection() {
           <div className="hidden md:block md:col-span-4 lg:col-span-4">
             {/* Empty middle */}
           </div>
-          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-ivory/60 text-label uppercase tracking-[0.15em] font-switzer quick-link-anim">
+          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-switzer quick-link-anim">
             recent project
           </div>
         </div>
@@ -266,7 +267,7 @@ export default function WorksSection() {
         <div className="w-full mt-6 md:mt-0 mb-2 md:mb-0">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2"></div>
-            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-ivory text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50">
+            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50">
               <span>Trusted Across Indonesia,<br className="block md:hidden" /> Malaysia & Singapore</span>
             </div>
             <div className="hidden md:block md:col-span-2"></div>
@@ -277,7 +278,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-ivory text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
+              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
                 {WORKS_DATA.map((work, index) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
                     <div className="quick-link-anim inline-block">
@@ -285,7 +286,7 @@ export default function WorksSection() {
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`btn-link-hover hover:text-ivory`}
+                        className={`btn-link-hover hover:text-[var(--color-white)]`}
                       >
                         {work.title}
                       </a>
@@ -372,7 +373,7 @@ export default function WorksSection() {
                       {work.title}
                       {isMobile && (
                         <a href={work.link} target="_blank" rel="noopener noreferrer" className="ml-3 hover:opacity-70 transition-opacity" onClick={(e) => e.stopPropagation()}>
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory opacity-60">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--color-white)] opacity-60">
                             <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
                           </svg>
                         </a>
@@ -417,7 +418,7 @@ export default function WorksSection() {
                           className="hover-banner absolute left-0 top-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100"
                           style={{ transform: 'translateY(-50%)', transition: 'opacity 0.3s, transform 0.05s linear' }}
                         >
-                          <span className="w-full text-center text-ivory text-label uppercase tracking-widest font-switzer bg-[var(--color-off-black)]/90 py-1.5 backdrop-blur-md border-y border-ivory/10">
+                          <span className="w-full text-center text-[var(--color-white)] text-label uppercase tracking-widest font-switzer bg-[var(--color-black)]/90 py-1.5 backdrop-blur-md border-y border-[var(--color-white)]/10">
                             show website
                           </span>
                         </div>

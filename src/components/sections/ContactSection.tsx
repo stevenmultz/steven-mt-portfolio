@@ -2,6 +2,7 @@
 
 import { CONTACT_INFO } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
+import { SECTION_IDS } from '@/constants/site';
 
 import { useRef, useState } from 'react';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
@@ -47,12 +48,12 @@ export default function ContactSection() {
     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
-  const inputClass = "w-full bg-transparent border-b border-ivory/30 py-2 text-ivory outline-none focus:border-ivory transition-colors placeholder:text-ivory/30 text-label font-switzer tracking-widest";
-  const labelClass = "text-label font-heading uppercase tracking-widest text-ivory opacity-90 mb-1";
+  const inputClass = "w-full bg-transparent border-b border-[var(--color-white)]/30 py-2 text-[var(--color-white)] outline-none focus:border-[var(--color-white)] transition-colors placeholder:text-[var(--color-white)]/30 text-label font-switzer tracking-widest";
+  const labelClass = "text-label font-heading uppercase tracking-widest text-[var(--color-white)] opacity-90 mb-1";
 
   return (
     <section
-      id="contact"
+      id={SECTION_IDS.CONTACT}
       className="section-spacing w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container section-rows">
@@ -68,7 +69,7 @@ export default function ContactSection() {
           
           {/* Left Column: CTA */}
           <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8">
-            <div className="text-[length:var(--text-heading-2)] text-ivory leading-tight tracking-tight">
+            <div className="text-[length:var(--text-heading-2)] text-[var(--color-white)] leading-tight tracking-tight">
               <SplitWords>
                 Turn your vision<br />
                 into something<br />
@@ -138,7 +139,7 @@ export default function ContactSection() {
                           <div 
                             key={curr}
                             onClick={() => { setSelectedCurrency(curr); setCurrencyOpen(false); }}
-                            className="px-4 py-3 text-label font-switzer uppercase cursor-pointer hover:bg-white/10 hover:text-[var(--color-text)] text-white/60 transition-colors border-b border-white/5 last:border-b-0"
+                            className="px-4 py-3 text-label font-switzer uppercase cursor-pointer hover:bg-[var(--color-white)]/10 hover:text-[var(--color-text)] text-[var(--color-white)]/60 transition-colors border-b border-white/5 last:border-b-0"
                           >
                             {curr}
                           </div>
@@ -170,7 +171,7 @@ export default function ContactSection() {
               <div className="form-flicker mt-4 self-start">
                 <button 
                   type="submit" 
-                  className="btn-link-hover font-heading uppercase tracking-widest text-label text-ivory cursor-pointer"
+                  className="btn-link-hover font-heading uppercase tracking-widest text-label text-[var(--color-white)] cursor-pointer"
                 >
                   Send Inquiry
                 </button>

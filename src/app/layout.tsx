@@ -7,8 +7,6 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
-import LandingExperience from "@/components/effects/LandingExperience";
-
 
 import { BASE_URL } from "@/constants/site";
 
@@ -75,7 +73,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={lora.variable} suppressHydrationWarning>
       <body className="antialiased">
-        <LandingExperience />
         <SmoothScroll>
           <div className="layout-wrapper">
             <Navbar />

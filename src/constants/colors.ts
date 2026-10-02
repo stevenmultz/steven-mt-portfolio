@@ -3,8 +3,22 @@ export const COLORS = {
   ASCII_DARK: 'var(--color-primary)',
 } as const;
 
+export const HEX = {
+  WHITE: 0xFFFFFF,
+  BLACK: 0x0A0A0A,
+  BLUE: 0x0047FF,
+  SILVER: 0xB4B8C5,
+} as const;
+
+export const RGB = {
+  WHITE: '255, 255, 255',
+  BLACK: '10, 10, 10',
+  BLUE: '0, 71, 255',
+  SILVER: '180, 184, 197',
+} as const;
+
 /**
- * CSS filter string to convert any PNG/WebP logo to ivory (#F7F5F0).
+ * CSS filter string to convert any PNG/WebP logo to white.
  * Used by ClientsSection, WorksSection (card logo), and custom cursor.
  * Single source of truth — update here to change all logo tints at once.
  */
@@ -23,4 +37,4 @@ export const FILTER_IVORY_CURSOR =
  * Inverts to near-white then adds a glow shadow.
  */
 export const FILTER_INVERT_CURSOR =
-  'brightness(0) drop-shadow(0px 5px 10px rgba(247,245,240,0.5))';
+  `brightness(0) drop-shadow(0px 5px 10px rgba(${RGB.WHITE},0.5))`;

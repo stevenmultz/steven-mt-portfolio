@@ -23,16 +23,20 @@
 }
 
 @theme {
-  --color-gray-100: #e6e6e6;
-  --color-gray-200: #cccccc;
-  --color-gray-300: #bbbbbb;
-  --color-gray-400: #999999;
-  --color-primary: #2C4A75;
-  --color-accent: #D3B58A; /* Inverse of #2C4A75 */
-  --color-ivory: #F7F5F0;
-  /* Off-black: background for menu overlays, loading screen, nav transition */
-  --color-off-black: #1C1C1E;
+  /* Core 4-Color Palette: White, Black, Blue, Silver/Chrome */
+  --color-white: #FFFFFF;
+  --color-black: #0A0A0A;
+  --color-blue: #0047FF;
+  --color-silver: #B4B8C5;
 
+  /* Legacy Aliases */
+  --color-gray-100: var(--color-white);
+  --color-gray-200: var(--color-silver);
+  --color-gray-300: var(--color-silver);
+  --color-gray-400: var(--color-silver);
+  --color-primary: var(--color-blue);
+  --color-accent: var(--color-silver);
+  
   --z-cursor:         999999;
   --z-landing:          9999;
   --z-cursor-works:   999990; /* WorksSection floating logo cursor — above everything except --z-cursor */
@@ -47,6 +51,7 @@
   --z-section:            20;
   --z-sculpture-bg:       10;
   --z-sticky-card:        10;
+  --z-glass:              4;
 
   --font-heading: 'KK Topo', sans-serif;
   --font-body: var(--font-lora), serif;
@@ -121,13 +126,13 @@
   --text-heading-6: var(--text-scale-16);
   --text-body-main: var(--text-scale-16);
   --text-label: var(--text-scale-12);
-  --color-bg: #000000;
-  --color-text: #F7F5F0;
-  --color-text-light: #a0a0a0;
-  --color-border: #333333;
-  --color-ghost-1: #F7F5F0;
-  --color-ghost-2: #888888;
-  --color-ghost-3: #333333;
+  --color-bg: var(--color-black);
+  --color-text: var(--color-white);
+  --color-text-light: var(--color-silver);
+  --color-border: var(--color-silver);
+  --color-ghost-1: var(--color-white);
+  --color-ghost-2: var(--color-silver);
+  --color-ghost-3: var(--color-blue);
   --layout-padding-x: clamp(1rem, 5vw, 3rem);
   --section-spacing-y: clamp(10rem, 25svh, 18rem);
 }

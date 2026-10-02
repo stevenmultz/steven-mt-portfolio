@@ -89,12 +89,12 @@ export default function ScrollProgress() {
 
 
         {/* Track Background Line */}
-        <div className="absolute left-0 bottom-1 w-full h-[1px] bg-ivory/10" />
+        <div className="absolute left-0 bottom-1 w-full h-[1px] bg-[var(--color-white)]/10" />
 
         {/* Progress Fill Line */}
         <div
           ref={progressRef}
-          className="absolute left-0 bottom-1 w-full h-[1px] bg-ivory origin-left"
+          className="absolute left-0 bottom-1 w-full h-[1px] bg-[var(--color-white)] origin-left"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
