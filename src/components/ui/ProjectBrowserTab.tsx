@@ -65,7 +65,7 @@ export default function ProjectBrowserTab({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: '800px' }}
-      className="w-full max-w-[240px] sm:max-w-[270px] md:max-w-[290px] ml-auto mr-0 py-1"
+      className="w-full max-w-[240px] sm:max-w-[270px] md:max-w-[290px] mr-auto ml-0 md:ml-auto md:mr-0 py-1"
     >
       <a
         href={link}
@@ -143,10 +143,10 @@ export default function ProjectBrowserTab({
             priority={false}
           />
 
-          {/* Simple Visit Site Button on Hover */}
-          <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none rounded-none">
+          {/* Simple Visit Site Button on Hover (Thin transparent glass tint) */}
+          <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none rounded-none">
             <span
-              className="px-3.5 py-1.5 bg-black/60 backdrop-blur-md text-white font-switzer text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-xl border border-white/30 flex items-center gap-1.5 rounded-none"
+              className="px-3.5 py-1.5 bg-black/25 backdrop-blur-sm text-white font-switzer text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-lg border border-white/35 flex items-center gap-1.5 rounded-none"
               style={{ fontFamily: 'var(--font-switzer)', fontWeight: 700 }}
             >
               <span>Visit Site</span>

@@ -14,7 +14,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[var(--color-white)] text-[var(--color-black)] relative z-30 py-5 sm:py-6 border-t border-black/10 select-none">
+    <footer className="w-full bg-[var(--color-black)] text-[var(--color-white)] relative z-30 py-5 sm:py-6 border-t border-white/10 select-none">
       <div className="container flex flex-col gap-4 sm:gap-5">
         {/* ROW 1: Logo MULA (Left) & WhatsApp, Email, Sosmed (Right) */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -27,26 +27,29 @@ export default function Footer() {
           >
             <span
               style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }}
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-black)] group-hover:opacity-75 transition-opacity"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-white)] group-hover:opacity-75 transition-opacity"
             >
               {STUDIO_NAME}
             </span>
           </Link>
 
           {/* Right: List WhatsApp, Email, Sosmed with Navbar menu-button hover effect & Switzer font */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs font-switzer uppercase tracking-wider" style={{ fontFamily: 'var(--font-switzer)' }}>
+          <div
+            className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs font-switzer uppercase tracking-wider text-[var(--color-white)]"
+            style={{ fontFamily: 'var(--font-switzer)' }}
+          >
             <a
               href={CONTACT_INFO.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-link-hover text-[var(--color-black)] font-switzer text-xs tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
               style={{ fontFamily: 'var(--font-switzer)' }}
             >
               {CONTACT_INFO.whatsapp.display}
             </a>
             <a
               href={`mailto:${CONTACT_INFO.email}`}
-              className="btn-link-hover text-[var(--color-black)] font-switzer text-xs tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
               style={{ fontFamily: 'var(--font-switzer)' }}
             >
               {CONTACT_INFO.email}
@@ -57,7 +60,7 @@ export default function Footer() {
                 href={link.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-link-hover text-[var(--color-black)] font-switzer text-xs tracking-wider uppercase"
+                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
                 style={{ fontFamily: 'var(--font-switzer)' }}
               >
                 {link.name}
@@ -68,7 +71,7 @@ export default function Footer() {
 
         {/* ROW 2: Copyright & Location (Clean, tight border, Switzer font) */}
         <div
-          className="pt-3 border-t border-black/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] sm:text-xs tracking-wider text-black/55 font-switzer uppercase"
+          className="pt-3 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] sm:text-xs tracking-wider text-white/50 font-switzer uppercase"
           style={{ fontFamily: 'var(--font-switzer)' }}
         >
           <div>

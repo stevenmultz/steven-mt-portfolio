@@ -152,7 +152,7 @@ export default function SimpleHeroSection() {
                 color: 'var(--color-white)',
                 textShadow: 'none',
               }}
-              className="text-[9px] xs:text-[10px] sm:text-xs md:text-sm lg:text-base uppercase font-[600] leading-tight m-0 select-none tracking-[0.3em] sm:tracking-[0.5em] pl-[0.3em] sm:pl-[0.5em] text-center"
+              className="text-xs sm:text-xs md:text-sm lg:text-base uppercase font-[700] leading-tight m-0 select-none tracking-[0.35em] sm:tracking-[0.5em] pl-[0.35em] sm:pl-[0.5em] text-center"
             >
               YOUR DIGITAL COMPANION
             </p>
@@ -160,8 +160,8 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── UI text layer (always above 3D horse) ── */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none">
+      {/* ── UI text layer (always above 3D horse, inverted like YOUR DIGITAL COMPANION) ── */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none" style={{ mixBlendMode: 'difference' }}>
 
         {/* Bottom Content Bar: Aligned to global .container and .grid-12 */}
         <div className="container absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 w-full">
@@ -174,7 +174,7 @@ export default function SimpleHeroSection() {
               >
                 <span
                   style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }}
-                  className="text-2xl leading-none font-[600] tracking-[-0.5px] text-[var(--color-black)] uppercase inline-block [text-shadow:none]"
+                  className="text-2xl leading-none font-[700] md:font-[600] tracking-[-0.5px] text-[var(--color-white)] uppercase inline-block [text-shadow:none]"
                 >
                   {STUDIO_NAME}
                 </span>
@@ -184,7 +184,7 @@ export default function SimpleHeroSection() {
             {/* Bottom Center: Scroll Indicator (Desktop only) */}
             <div className="hidden md:flex md:col-span-4 justify-center items-end">
               <div
-                className="scroll-indicator-wrapper flex flex-col items-center mix-blend-difference"
+                className="scroll-indicator-wrapper flex flex-col items-center"
                 style={{ opacity: 0 }}
               >
                 <div className="w-[2px] h-12 bg-[var(--color-white)]/30 relative overflow-hidden rounded-full">
@@ -199,7 +199,7 @@ export default function SimpleHeroSection() {
                 className="hero-right-text max-w-[280px] md:max-w-[270px] lg:max-w-[310px]"
                 style={{ opacity: 0 }}
               >
-                <p className="font-body text-label leading-[1.5] text-[var(--color-black)]/80 m-0 font-normal">
+                <p className="font-body text-label leading-[1.5] text-[var(--color-white)] m-0 font-medium md:font-normal">
                   A Full-Cycle Digital Studio for Brands Ready to Go Further Online. One Team, from Research to Launch.
                 </p>
               </div>

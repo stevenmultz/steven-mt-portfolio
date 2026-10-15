@@ -221,7 +221,7 @@ export default function Navbar() {
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               style={{ opacity: 0 }}
             >
-              <span className={`btn-link-hover text-label uppercase tracking-widest font-heading translate-y-[1px]`}>
+              <span className={`btn-link-hover text-label uppercase tracking-widest font-heading font-bold translate-y-[1px]`}>
                 {isMenuOpen ? 'Close' : 'Menu'}
               </span>
             </button>

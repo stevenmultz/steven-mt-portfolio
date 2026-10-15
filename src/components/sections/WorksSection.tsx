@@ -181,20 +181,16 @@ export default function WorksSection() {
           onLeave: () => {
             gsap.to(textElements, {
               opacity: 0,
-              y: -20,
-              filter: isDesktop ? 'blur(6px)' : 'none',
-              duration: 0.6,
-              ease: 'power2.out',
+              duration: 0.4,
+              ease: 'power1.out',
               overwrite: 'auto',
             });
           },
           onLeaveBack: () => {
             gsap.to(textElements, {
               opacity: 0,
-              y: 20,
-              filter: isDesktop ? 'blur(6px)' : 'none',
-              duration: 0.5,
-              ease: 'power2.out',
+              duration: 0.3,
+              ease: 'power1.out',
               overwrite: 'auto',
             });
           },
@@ -221,19 +217,17 @@ export default function WorksSection() {
           enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
           enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
 
-          // Smooth exit parallax when the next card scrolls in
+          // Smooth fade away when the next card scrolls in
           if (contentWrapper && index < cards.length - 1) {
             const nextCard = cards[index + 1];
             gsap.to(contentWrapper, {
-              opacity: 0.2,
-              scale: 0.94,
-              y: -50,
+              opacity: 0,
               ease: 'none',
               scrollTrigger: {
                 trigger: nextCard,
                 start: 'top bottom',
                 end: 'top top',
-                scrub: 0.6,
+                scrub: 0.5,
                 invalidateOnRefresh: true,
               },
             });
