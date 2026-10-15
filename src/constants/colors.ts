@@ -37,4 +37,4 @@ export const FILTER_IVORY_CURSOR =
  * Inverts to near-white then adds a glow shadow.
  */
 export const FILTER_INVERT_CURSOR =
-  `brightness(0) drop-shadow(0px 5px 10px rgba(${RGB.WHITE},0.5))`;
+  `brightness(0) invert(1) drop-shadow(0px 5px 10px rgba(${RGB.WHITE},0.5))`;

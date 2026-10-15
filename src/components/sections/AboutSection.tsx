@@ -1,8 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap } from '@/lib/gsap';
-import { useGSAP } from '@gsap/react';
 import dynamic from 'next/dynamic';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '../ui/SplitWords';
@@ -12,21 +10,18 @@ import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
 const HorseSculpture = dynamic(() => import('../3d/HorseSculpture'), { ssr: false });
 
 export default function AboutSection() {
-  const containerRef = useRef<HTMLElement>(null);
   const textRef1 = useRef<HTMLParagraphElement>(null);
   const textRef2 = useRef<HTMLParagraphElement>(null);
   const statsTextRef = useRef<HTMLDivElement>(null);
-  const sculptureRef = useRef<HTMLDivElement>(null);
 
   useAppearanceEffect(textRef1);
   useAppearanceEffect(textRef2);
-  // Stats row animation with scramble effect on specific words
-  useAppearanceEffect(statsTextRef, { type: 'scramble', targetClass: '.stat-word', stagger: 0.1 });
+  // Stats row animation with flicker effect on specific words
+  useAppearanceEffect(statsTextRef, { type: 'flicker', targetClass: '.stat-word', stagger: 0.1 });
 
   return (
     <section
       id={SECTION_IDS.ABOUT}
-      ref={containerRef}
       className="section-spacing w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container section-rows">
@@ -37,7 +32,7 @@ export default function AboutSection() {
             <SectionLabel code="MT001" label="ABOUT" />
           </div>
             <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center text-[var(--color-white)] text-label leading-none uppercase tracking-[0.15em] font-switzer">
-              since 2026
+              Since 2026
             </div>
         </div>
 
@@ -52,7 +47,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-[var(--color-white)] text-left w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio that brings research, design, development, and launch together under one team. We stay with you from the first conversation to final delivery, so every stage stays true to your brand's goals.
+                  <span className="text-[1.2em] font-heading uppercase translate-y-[2px] inline-block">{STUDIO_NAME}</span> is a Jakarta-based digital studio that brings research, design, development, and launch together under one team. We stay with you from the first conversation to final delivery, so every stage stays true to your brand&apos;s goals.
                 </SplitWords>
               </p>
             </div>
@@ -66,7 +61,7 @@ export default function AboutSection() {
                 className="font-normal tracking-tight text-[var(--color-white)] text-left md:text-right w-full max-w-none text-heading-6 leading-relaxed mb-0 items-baseline"
               >
                 <SplitWords>
-                  A website alone isn't enough. We build brands that get noticed, used, and trusted online, with design that reflects who you are and performance that holds up in real-world use.
+                  A website alone isn&apos;t enough. We build brands that get noticed, used, and trusted online, with design that reflects who you are and performance that holds up in real-world use.
                 </SplitWords>
               </p>
             </div>
@@ -77,7 +72,7 @@ export default function AboutSection() {
         <div className="grid-12 relative min-h-0 md:min-h-[500px]" style={{ zIndex: 'var(--z-sculpture-bg)' as unknown as number }}>
           
           <div className="col-span-12 md:col-span-6 lg:col-span-6 md:col-start-4 lg:col-start-4 flex flex-col justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
-          <div ref={sculptureRef} className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
+            <div className="horse-sculpture-wrapper opacity-100 w-full flex justify-center items-center relative" style={{ zIndex: 'var(--z-sculpture)' as unknown as number }}>
               <HorseSculpture />
             </div>
           </div>

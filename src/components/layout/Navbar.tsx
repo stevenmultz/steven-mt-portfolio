@@ -2,13 +2,13 @@
 
 import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Logo from '../ui/Logo';
 import ScrollProgress from '../effects/ScrollProgress';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 import { SECTION_IDS } from '@/constants/site';
 import { FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import styles from './Navbar.module.css';
@@ -61,13 +61,17 @@ export default function Navbar() {
     const mm = gsap.matchMedia();
 
 
-    gsap.set('.brutalist-logo', { opacity: 0 }); // removed rotateX
+    gsap.set('.brutalist-logo', { opacity: 0 });
     gsap.set(['.header-logo-image', `.${styles['menu-toggle-btn']}`], { opacity: 0 });
     gsap.set(bottomNavRef.current, { opacity: 0 });
 
-    const handleLandingComplete = () => {
-      // MULA text flicker entrance 
-      const flickerTl = gsap.timeline({ delay: 2.5 });
+    let hasRun = false;
+    const runEntrance = () => {
+      if (hasRun) return;
+      hasRun = true;
+
+      // MULA text flicker entrance
+      const flickerTl = gsap.timeline({ delay: 0.1 });
       flickerTl
         .to('.brutalist-logo', { opacity: 0.8, duration: 0.05 })
         .to('.brutalist-logo', { opacity: 0.1, duration: 0.05 })
@@ -75,7 +79,7 @@ export default function Navbar() {
         .to('.brutalist-logo', { opacity: 0.4, duration: 0.05 })
         .to('.brutalist-logo', { opacity: 1, duration: 0.05 })
         .to('.brutalist-logo', { opacity: 0.2, duration: 0.05 })
-        .to('.brutalist-logo', { opacity: 1, duration: 1.0, ease: 'power2.out', clearProps: 'all' });
+        .to('.brutalist-logo', { opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'opacity' });
 
       // Other elements flicker entrance sequentially
       gsap.to([
@@ -83,17 +87,20 @@ export default function Navbar() {
         `.${styles['menu-toggle-btn']}`, 
         bottomNavRef.current
       ], {
-        delay: 3.5,
+        delay: 0.25,
         keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-        stagger: 0.15,
+        stagger: 0.1,
+        clearProps: 'opacity',
       });
     };
 
-
-    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runEntrance);
+    // Fallback: reveal navbar within 4.2s even if 3D is slow or fails
+    const fallbackTimer = setTimeout(runEntrance, 4200);
 
     return () => {
-      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+      clearTimeout(fallbackTimer);
+      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runEntrance);
       mm.revert();
     };
   }, { scope: navRef });
@@ -154,39 +161,23 @@ export default function Navbar() {
     const logoWrapper = document.querySelector('.hero-logo-scale-wrapper');
     if (!logoWrapper) return;
 
-    const mm = gsap.matchMedia();
-
-      // Desktop
-      mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`, () => {
-        gsap.from(logoWrapper, {
-          y: '45vh',
-          scale: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: '+=800',
-            scrub: 1,
-          },
-        });
-      });
-  
-      // Mobile
-      mm.add(`(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
-        gsap.from(logoWrapper, {
-          y: '40vh',
-          scale: 2.5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: '+=500',
-            scrub: 1,
-          },
-        });
-      });
-
-    return () => mm.revert();
+    // At top of hero, navbar logo is hidden so it doesn't duplicate hero MULA.
+    // As user scrolls past the hero, fade navbar logo in smoothly.
+    gsap.fromTo(
+      logoWrapper,
+      { opacity: 0, y: -6 },
+      {
+        opacity: 1,
+        y: 0,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: '+=400',
+          scrub: 1,
+        },
+      }
+    );
   }, { scope: navRef });
 
 
@@ -210,9 +201,9 @@ export default function Navbar() {
 
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
-              <a href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
+            <Link href="/" className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]" style={{ opacity: 0 }}>
               <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
-            </a>
+            </Link>
           </div>
 
           {/* CENTER: LOGO */}
@@ -265,9 +256,9 @@ export default function Navbar() {
             <div className="w-full max-w-[1440px] mx-auto grid grid-cols-3 items-center h-full">
               {/* LEFT: Logo PNG (Hitam) */}
               <div className="flex items-center justify-start pointer-events-auto">
-                <a href="/" className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
+                <Link href="/" className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]">
                   <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" style={{ filter: 'brightness(0)' }} />
-                </a>
+                </Link>
               </div>
               
               {/* CENTER: LOGO (Hitam) */}
@@ -287,14 +278,11 @@ export default function Navbar() {
             <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
               <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>Nav.</div>
               <nav className="flex flex-col items-start menu-item-spacing">
-                <a href={`#${SECTION_IDS.ABOUT}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}>
-                  <span className="text-label font-body opacity-50 mr-4">I. </span>About
-                </a>
                 <a href={`#${SECTION_IDS.SERVICES}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}>
-                  <span className="text-label font-body opacity-50 mr-4">II. </span>Services
+                  <span className="text-label font-body opacity-50 mr-4">I. </span>Services
                 </a>
                 <a href={`#${SECTION_IDS.WORKS}`} className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`} onClick={(e) => handleNavClick(e, SECTION_IDS.WORKS)}>
-                  <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
+                  <span className="text-label font-body opacity-50 mr-4">II. </span>Projects
                 </a>
               </nav>
             </div>

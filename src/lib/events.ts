@@ -1,16 +1,14 @@
 /**
  * Centralized custom event name constants.
  *
- * Prevents magic strings from being scattered across 7+ files.
+ * Prevents magic strings from being scattered across files.
  * Use these constants everywhere instead of raw string literals.
- *
- * @example
- * window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
- * window.addEventListener(APP_EVENTS.MODEL_LOADED, handler);
  */
 export const APP_EVENTS = {
-  /** Fired by LandingExperience when the loading overlay finishes fading out. */
+  /** Fired when 3D scene finishes initial setup. */
   LANDING_COMPLETE: 'landing-animation-complete',
-  /** Fired by HorseModel / HorseSculptureModel when the GLB has rendered its first frame. */
-  MODEL_LOADED: '3d-model-loaded',
+  /** Fired when 3D horse finishes its camera orbit to side view. */
+  HORSE_SIDEVIEW_READY: 'horse-sideview-ready',
+  /** Fired when horse hooves touch the ground to emit water ripples. */
+  HOOF_STEP: 'horse-hoof-step',
 } as const;

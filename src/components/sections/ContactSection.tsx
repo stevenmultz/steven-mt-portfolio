@@ -4,15 +4,40 @@ import { CONTACT_INFO } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { SECTION_IDS } from '@/constants/site';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useAppearanceEffect } from '@/hooks/useAppearanceEffect';
 import { SplitWords } from '@/components/ui/SplitWords';
 
 export default function ContactSection() {
   const ctaRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
+  const currencyRef = useRef<HTMLDivElement>(null);
   const [currencyOpen, setCurrencyOpen] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState('SGD');
+  const [selectedCurrency, setSelectedCurrency] = useState('MYR');
+
+  useEffect(() => {
+    if (!currencyOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (currencyRef.current && !currencyRef.current.contains(e.target as Node)) {
+        setCurrencyOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCurrencyOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [currencyOpen]);
 
   useAppearanceEffect(ctaRef, { targetClass: '.split-word' });
   useAppearanceEffect(formRef, { type: 'flicker', targetClass: '.form-flicker', stagger: 0.1 });
@@ -61,7 +86,7 @@ export default function ContactSection() {
         {/* Section Label */}
         <div className="grid-12">
           <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
-            <SectionLabel code="MT004" label="CONTACT" />
+            <SectionLabel label="CONTACT" />
           </div>
         </div>
 
@@ -71,9 +96,9 @@ export default function ContactSection() {
           <div ref={ctaRef} className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start text-left gap-8">
             <div className="text-[length:var(--text-heading-2)] text-[var(--color-white)] leading-tight tracking-tight">
               <SplitWords>
-                Turn your vision<br />
-                into something<br />
-                the world can see.
+                Turn Your Vision<br />
+                Into Something<br />
+                The World Can See.
               </SplitWords>
             </div>
           </div>
@@ -84,7 +109,7 @@ export default function ContactSection() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
                 <div className="flex flex-col form-flicker">
-                  <label className={labelClass}>Name *</label>
+                  <label className={labelClass}>Name (Required)</label>
                   <input 
                     type="text" 
                     name="brand" 
@@ -95,7 +120,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex flex-col form-flicker">
-                  <label className={labelClass}>Company / Website</label>
+                  <label className={labelClass}>Company / Website (Optional)</label>
                   <input 
                     type="text" 
                     name="social" 
@@ -108,7 +133,7 @@ export default function ContactSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
                 
                 <div className="flex flex-col form-flicker">
-                  <label className={labelClass}>Email *</label>
+                  <label className={labelClass}>Email (Required)</label>
                   <input 
                     type="email" 
                     name="clientEmail" 
@@ -119,13 +144,23 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex flex-col form-flicker">
-                  <label className={labelClass}>Budget</label>
+                  <label className={labelClass}>Budget (Optional)</label>
                   <div className="grid grid-cols-1 md:grid-cols-[100px_1fr] gap-4 mt-1">
-                    <div className="relative">
+                    <div ref={currencyRef} className="relative">
                       <input type="hidden" name="currency" value={selectedCurrency} />
                       <div 
                         className={`${inputClass} flex justify-between items-center cursor-pointer`}
                         onClick={() => setCurrencyOpen(!currencyOpen)}
+                        role="button"
+                        tabIndex={0}
+                        aria-haspopup="listbox"
+                        aria-expanded={currencyOpen}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setCurrencyOpen(!currencyOpen);
+                          }
+                        }}
                       >
                         <span>{selectedCurrency}</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 opacity-50 ${currencyOpen ? 'rotate-180' : ''}`}>
@@ -158,7 +193,7 @@ export default function ContactSection() {
               </div>
 
               <div className="flex flex-col form-flicker">
-                <label className={labelClass}>Message *</label>
+                <label className={labelClass}>Message (Required)</label>
                 <textarea 
                   name="details" 
                   required 

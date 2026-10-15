@@ -13,9 +13,8 @@
  */
 
 import ffmpegStatic from 'ffmpeg-static';
-import { createRequire } from 'module';
 import { stat, rename, copyFile, mkdir } from 'fs/promises';
-import { join, basename } from 'path';
+import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 

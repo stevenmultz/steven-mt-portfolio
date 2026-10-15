@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useRef, useEffect, useState, Suspense } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center } from '@react-three/drei';
 import * as THREE from 'three';
 
 import { useClientIsMobile } from '@/hooks/useClientIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
-import { APP_EVENTS } from '@/lib/events';
 import { HEX } from '@/constants/colors';
 
 /**
@@ -82,15 +81,6 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     });
   }, [scene]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      window.dispatchEvent(new Event(APP_EVENTS.MODEL_LOADED));
-    }, 150);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, []);
 
   return (
     <group ref={group} scale={isMobile ? 0.024 : 0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>

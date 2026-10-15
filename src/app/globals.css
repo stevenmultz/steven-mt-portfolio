@@ -190,7 +190,7 @@
 
   /* Switzer sans-serif — for metadata labels, location tags, reading-time hints */
   .font-switzer {
-    font-family: var(--font-switzer);
+    font-family: var(--font-switzer) !important;
   }
 }
 
@@ -237,13 +237,15 @@ body {
 
 
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-}
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
 
-h1 {
-  font-family: var(--font-display);
-  text-transform: uppercase;
+  h1 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
 }
 
 a {
@@ -269,7 +271,7 @@ a {
 
 
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   :root {
     --layout-padding-x: 5vw;
     --section-spacing-y: clamp(5rem, 14svh, 10rem); /* Mobile override — more compact */
@@ -380,7 +382,7 @@ section {
   background-color: transparent;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .hide-on-mobile {
     display: none;
   }
@@ -406,7 +408,7 @@ h1, h2, h3, h4, h5, h6 {
   text-shadow: 1px 0px 1px rgba(255,0,0,0.2), -1px 0px 1px rgba(0,255,255,0.2);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   h1, h2, h3, h4, h5, h6 {
     text-shadow: 0.5px 0px 0px rgba(255,0,0,0.1), -0.5px 0px 0px rgba(0,255,255,0.1);
   }

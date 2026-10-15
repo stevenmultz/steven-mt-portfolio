@@ -2,8 +2,10 @@ import { gsap } from '@/lib/gsap';
 
 export function scrambleTextNodes(element: HTMLElement, durationSeconds: number) {
   const textNodes: { node: Node; original: string }[] = [];
-  const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, { acceptNode: () => NodeFilter.FILTER_ACCEPT });
-  let n;
+  const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+    acceptNode: () => NodeFilter.FILTER_ACCEPT,
+  });
+  let n: Node | null;
   while ((n = walk.nextNode())) {
     if (n.nodeValue && n.nodeValue.trim() !== '') {
       textNodes.push({ node: n, original: n.nodeValue });
@@ -15,27 +17,29 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
   const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
   const obj = { progress: 0 };
-  
-  let cachedRandom = '';
+
+  const nodeData = textNodes.map((t) => ({
+    node: t.node,
+    original: t.original,
+    cachedRandom: '',
+  }));
+
   let lastUpdate = 0;
-  const SHUFFLE_INTERVAL_MS = 60; // Throttle ke ~15fps agar mata bisa melihat huruf acaknya (tidak blur)
+  const SHUFFLE_INTERVAL_MS = 60; // Throttle to ~15fps so eyes can see scramble clearly
 
   gsap.to(obj, {
     progress: 1,
-    duration: durationSeconds * 2.0, // Kurangi durasi total agar tidak kelamaan (sekitar 1.5s)
+    duration: Math.max(0.6, durationSeconds * 1.5),
     ease: 'power1.out',
     onUpdate: () => {
       const now = Date.now();
-      
-      textNodes.forEach((t) => {
-        let result = '';
-        const original = t.original;
+      const shouldShuffle = now - lastUpdate > SHUFFLE_INTERVAL_MS || lastUpdate === 0;
 
-        // Hanya acak huruf baru setiap 60ms (bukan setiap frame 144Hz)
-        if (now - lastUpdate > SHUFFLE_INTERVAL_MS) {
+      if (shouldShuffle) {
+        nodeData.forEach((item) => {
           let newRandom = '';
-          for (let i = 0; i < original.length; i++) {
-            const char = original[i];
+          for (let i = 0; i < item.original.length; i++) {
+            const char = item.original[i];
             if (/[A-Z]/.test(char)) {
               newRandom += upperChars[Math.floor(Math.random() * upperChars.length)];
             } else if (/[a-z]/.test(char)) {
@@ -44,10 +48,14 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
               newRandom += char;
             }
           }
-          cachedRandom = newRandom;
-          lastUpdate = now;
-        }
+          item.cachedRandom = newRandom;
+        });
+        lastUpdate = now;
+      }
 
+      nodeData.forEach((item) => {
+        let result = '';
+        const original = item.original;
         const revealCount = Math.floor(obj.progress * original.length);
 
         for (let i = 0; i < original.length; i++) {
@@ -59,16 +67,15 @@ export function scrambleTextNodes(element: HTMLElement, durationSeconds: number)
           if (i < revealCount) {
             result += original[i];
           } else {
-            // Gunakan huruf acak yang di-throttle kecepatannya
-            result += cachedRandom[i] || 'X';
+            result += item.cachedRandom[i] || (/[A-Z]/.test(original[i]) ? upperChars[0] : lowerChars[0]);
           }
         }
-        t.node.nodeValue = result;
+        item.node.nodeValue = result;
       });
     },
     onComplete: () => {
-      textNodes.forEach((t) => {
-        t.node.nodeValue = t.original;
+      nodeData.forEach((item) => {
+        item.node.nodeValue = item.original;
       });
     },
   });

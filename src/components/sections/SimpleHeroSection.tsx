@@ -4,11 +4,20 @@ import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
-import { SECTION_IDS } from '@/constants/site';
+import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
+
+const FLICKER_FRAMES = [
+  { opacity: 0.8, duration: 0.05 },
+  { opacity: 0.1, duration: 0.05 },
+  { opacity: 1.0, duration: 0.05 },
+  { opacity: 0.3, duration: 0.05 },
+  { opacity: 1.0, duration: 0.05 },
+  { opacity: 0.2, duration: 0.05 },
+  { opacity: 1.0, duration: 0.4, ease: 'power2.out' }
+];
 
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -28,50 +37,68 @@ export default function SimpleHeroSection() {
         }
       });
 
-      gsap.set(['.scroll-indicator-wrapper', '.hero-text-up'], { opacity: 0, y: 20 });
+      gsap.set(['.scroll-indicator-wrapper', '.hero-center-text', '.hero-left-text', '.hero-right-text'], { opacity: 0 });
 
-      const handleLandingComplete = () => {
-        // Fade in the hero text and scroll indicator during camera orbit
-        gsap.to(['.scroll-indicator-wrapper', '.hero-text-up'], {
-          opacity: 1,
-          y: 0,
-          duration: 1.5,
-          delay: 3.5,
-          stagger: 0.2,
-          ease: 'power3.out',
+      let hasHeroRun = false;
+      const runHeroEntrance = () => {
+        if (hasHeroRun) return;
+        hasHeroRun = true;
+
+        const heroTl = gsap.timeline({
+          delay: 0.15,
           onComplete: () => {
-            // After they fade in, set up their scroll triggers to fade them out on scroll
-            gsap.to('.scroll-indicator-wrapper', {
+            // After entrance finishes, configure scroll-triggered fade out (pure fade away)
+            gsap.to(['.hero-center-text', '.hero-left-text', '.hero-right-text'], {
               opacity: 0,
-              y: 50,
               ease: 'none',
               scrollTrigger: {
                 trigger: heroRef.current,
                 start: 'top top',
-                end: '30% top',
+                end: '18% top',
                 scrub: true,
               }
             });
 
-            const mm = gsap.matchMedia();
-            mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`, () => {
-              gsap.to('.hero-text-up', {
-                y: 40,
-                opacity: 0,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: heroRef.current,
-                  start: 'top top',
-                  end: '12% top',
-                  scrub: true,
-                }
-              });
+            gsap.to('.scroll-indicator-wrapper', {
+              opacity: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroRef.current,
+                start: 'top top',
+                end: '25% top',
+                scrub: true,
+              }
             });
           }
         });
+
+        // 1. Center text: YOUR DIGITAL COMPANION flickers on first
+        heroTl.to('.hero-center-text', {
+          keyframes: FLICKER_FRAMES,
+          clearProps: 'opacity',
+        }, 0);
+
+        // 2. Left: MULA flickers on
+        heroTl.to('.hero-left-text', {
+          keyframes: FLICKER_FRAMES,
+          clearProps: 'opacity',
+        }, 0.1);
+
+        // 3. Right: Studio description flickers on
+        heroTl.to('.hero-right-text', {
+          keyframes: FLICKER_FRAMES,
+          clearProps: 'opacity',
+        }, 0.2);
+
+        // 4. Scroll indicator flickers on
+        heroTl.to('.scroll-indicator-wrapper', {
+          keyframes: FLICKER_FRAMES,
+          clearProps: 'opacity',
+        }, 0.3);
       };
 
-      window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+      window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runHeroEntrance);
+      const heroFallbackTimer = setTimeout(runHeroEntrance, 4200);
 
       const lightAnim = gsap.to('.scroll-indicator-light', {
         duration: 1.5,
@@ -86,7 +113,8 @@ export default function SimpleHeroSection() {
       });
 
       return () => {
-        window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
+        clearTimeout(heroFallbackTimer);
+        window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runHeroEntrance);
         lightAnim.kill();
       };
     }
@@ -96,7 +124,7 @@ export default function SimpleHeroSection() {
     <div
       id={SECTION_IDS.HOME}
       ref={heroRef}
-      className="w-full h-[100svh] pointer-events-none overflow-hidden bg-[var(--color-white)]"
+      className="w-full h-[100svh] pointer-events-auto overflow-hidden bg-[var(--color-white)]"
       style={{
         position: 'relative',
         zIndex: 'var(--z-hero)' as unknown as number,
@@ -105,41 +133,78 @@ export default function SimpleHeroSection() {
       {/* ── 3D Canvas layer (bottom) ── */}
       <div
         ref={bgRef}
-        className="absolute top-0 left-0 w-full h-full will-change-transform"
+        className="absolute top-0 left-0 w-full h-full"
       >
         <HorseHero />
-      </div>
 
-      {/* ── UI text layer (always above glass) ── */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 6 }}>
-        
-        {/* SEO Headline: visually hidden but readable by screen readers */}
-        <h1 className="sr-only">MULA - Full-Cycle Digital Studio & Your Digital Companion</h1>
-
-        {/* Studio Info: Bottom-left on desktop */}
+        {/* Center of page: YOUR DIGITAL COMPANION IS HERE (Inverted mix-blend-difference with 3D canvas) */}
         <div
-          className="hero-text-up absolute bottom-12 left-[5vw] text-left text-[var(--color-silver)] text-label uppercase tracking-widest font-switzer font-bold max-w-none hidden md:block"
-          style={{ opacity: 0, transform: 'translateY(20px)' }}
+          className="absolute inset-0 flex items-center justify-center pointer-events-none px-4"
+          style={{ mixBlendMode: 'difference' }}
         >
-          FULL-CYCLE DIGITAL STUDIO
-        </div>
-
-        {/* Bottom Center: Scroll Indicator */}
-        <div
-          className="scroll-indicator-wrapper absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center mix-blend-difference"
-          style={{ opacity: 0, transform: 'translateY(20px)' }}
-        >
-          <div className="w-[2px] h-12 bg-[var(--color-white)]/30 relative overflow-hidden rounded-full">
-            <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-[var(--color-white)] shadow-[0_0_8px_rgba(255,255,255,0.8)] rounded-full" />
+          <div
+            className="hero-center-text inline-block max-w-full"
+            style={{ opacity: 0 }}
+          >
+            <p
+              style={{
+                fontFamily: 'var(--font-switzer)',
+                color: 'var(--color-white)',
+                textShadow: 'none',
+              }}
+              className="text-[9px] xs:text-[10px] sm:text-xs md:text-sm lg:text-base uppercase font-[600] leading-tight m-0 select-none tracking-[0.3em] sm:tracking-[0.5em] pl-[0.3em] sm:pl-[0.5em] text-center"
+            >
+              YOUR DIGITAL COMPANION
+            </p>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Right: Location / Signature */}
-        <div
-          className="hero-text-up absolute bottom-8 md:bottom-12 right-[5vw] text-right text-[var(--color-silver)] text-label uppercase tracking-widest font-switzer font-bold max-w-[120px] md:max-w-none md:block"
-          style={{ opacity: 0, transform: 'translateY(20px)' }}
-        >
-          YOUR DIGITAL COMPANION
+      {/* ── UI text layer (always above 3D horse) ── */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none">
+
+        {/* Bottom Content Bar: Aligned to global .container and .grid-12 */}
+        <div className="container absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 w-full">
+          <div className="grid-12 items-end gap-y-3 md:gap-y-0">
+            {/* Left (Mobile: Center): MULA Studio Name */}
+            <div className="col-span-12 md:col-span-4 flex justify-center md:justify-start items-center md:items-end">
+              <div
+                className="hero-left-text text-center md:text-left"
+                style={{ opacity: 0 }}
+              >
+                <span
+                  style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }}
+                  className="text-2xl leading-none font-[600] tracking-[-0.5px] text-[var(--color-black)] uppercase inline-block [text-shadow:none]"
+                >
+                  {STUDIO_NAME}
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom Center: Scroll Indicator (Desktop only) */}
+            <div className="hidden md:flex md:col-span-4 justify-center items-end">
+              <div
+                className="scroll-indicator-wrapper flex flex-col items-center mix-blend-difference"
+                style={{ opacity: 0 }}
+              >
+                <div className="w-[2px] h-12 bg-[var(--color-white)]/30 relative overflow-hidden rounded-full">
+                  <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-[var(--color-white)] shadow-[0_0_8px_rgba(255,255,255,0.8)] rounded-full" />
+                </div>
+              </div>
+            </div>
+
+            {/* Right (Mobile: Center below MULA): Studio Description */}
+            <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-center md:items-end text-center md:text-right">
+              <div
+                className="hero-right-text max-w-[280px] md:max-w-[270px] lg:max-w-[310px]"
+                style={{ opacity: 0 }}
+              >
+                <p className="font-body text-label leading-[1.5] text-[var(--color-black)]/80 m-0 font-normal">
+                  A Full-Cycle Digital Studio for Brands Ready to Go Further Online. One Team, from Research to Launch.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

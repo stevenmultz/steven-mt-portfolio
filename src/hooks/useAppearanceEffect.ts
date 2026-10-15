@@ -2,114 +2,73 @@
 
 import { useEffect } from 'react';
 import { gsap } from '@/lib/gsap';
-import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
-import { scrambleTextNodes } from '@/lib/scrambleText';
-import { useIsMobile } from './useIsMobile';
-import { BREAKPOINTS } from '@/constants/breakpoints';
+import { DURATION, FLICKER_KEYFRAMES } from '@/lib/animation';
 
-/**
- * Animates an element into view when it enters the viewport.
- * Uses IntersectionObserver to avoid animating off-screen elements.
- *
- * If the element contains `.split-word` spans (from SplitWords component),
- * each word animates in with a stagger. Otherwise the whole element animates.
- *
- * Blur amounts are intentionally kept low (8px) to balance aesthetics vs GPU cost.
- */
-export type AppearanceType = 'scramble' | 'flicker';
+export type AppearanceType = 'flicker' | 'fade';
 
 export interface AppearanceOptions {
   type?: AppearanceType;
   targetClass?: string;
-  stagger?: number | any;
+  stagger?: number | gsap.StaggerVars;
   duration?: number;
   yOffset?: number;
+  once?: boolean;
 }
 
 export function useAppearanceEffect(
   ref: React.RefObject<HTMLElement | null>,
-  options: AppearanceOptions = {},
-  dependencies: React.DependencyList = []
+  options: AppearanceOptions = {}
 ) {
-  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+  const {
+    type = 'flicker',
+    targetClass = '.split-word',
+    stagger = 0.03,
+    once = false,
+  } = options;
 
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current;
-    
-    let observer: IntersectionObserver;
-    const scrambleTimers: ReturnType<typeof setTimeout>[] = [];
 
-    const {
-      type = 'scramble',
-      targetClass = '.split-word',
-      stagger = 0.02,
-      duration = DURATION.MEDIUM,
-      yOffset = 20
-    } = options;
+    let observer: IntersectionObserver | null = null;
 
-    const initTimer = setTimeout(() => {
-      // Find targets. If targetClass is provided and elements exist, use them. Otherwise, animate the container itself.
-      const targets = targetClass ? Array.from(el.querySelectorAll(targetClass)) as HTMLElement[] : [];
-      const hasTargets = targets.length > 0;
-      const animTargets = hasTargets ? targets : [el];
+    // Find targets immediately to avoid FOUC
+    const targets = targetClass ? (Array.from(el.querySelectorAll(targetClass)) as HTMLElement[]) : [];
+    const hasTargets = targets.length > 0;
+    const animTargets = hasTargets ? targets : [el];
 
-      const effectiveType = isMobile ? 'flicker' : type;
-      
-      if (effectiveType === 'flicker') {
-        gsap.set(animTargets, { opacity: 0 });
-      } else {
-        gsap.set(animTargets, { opacity: 0, filter: 'blur(8px)', y: yOffset });
-      }
+    gsap.set(animTargets, { opacity: 0 });
 
-      if (typeof IntersectionObserver === 'undefined') {
-        gsap.to(animTargets, { opacity: 1, filter: 'blur(0px)', y: 0, duration: DURATION.FAST });
-        return;
-      }
+    if (typeof IntersectionObserver === 'undefined') {
+      gsap.to(animTargets, { opacity: 1, duration: DURATION.FAST, clearProps: 'opacity' });
+      return;
+    }
 
-      observer = new IntersectionObserver((entries) => {
+    observer = new IntersectionObserver(
+      (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            observer.unobserve(el);
+            if (once) observer?.unobserve(el);
 
-            if (effectiveType === 'flicker') {
-              gsap.to(animTargets, {
-                keyframes: FLICKER_KEYFRAMES,
-                stagger: hasTargets ? stagger : 0,
-                ease: 'none',
-              });
-            } else {
-              gsap.to(animTargets, {
-                opacity: 1,
-                filter: 'blur(0px)',
-                y: 0,
-                duration: duration,
-                ease: EASE.OUT,
-                stagger: hasTargets ? stagger : 0,
-                overwrite: 'auto',
-                clearProps: 'filter,transform',
-              });
-
-              if (effectiveType === 'scramble') {
-                animTargets.forEach((target, i) => {
-                  const t = setTimeout(() => {
-                    scrambleTextNodes(target, duration * 0.5);
-                  }, hasTargets ? i * (stagger * 1000) : 0);
-                  scrambleTimers.push(t);
-                });
-              }
-            }
+            gsap.to(animTargets, {
+              keyframes: FLICKER_KEYFRAMES,
+              stagger: hasTargets ? stagger : 0,
+              ease: 'none',
+              overwrite: 'auto',
+            });
+          } else if (!once) {
+            // Reset opacity when element leaves viewport so it flickers again on re-entering
+            gsap.set(animTargets, { opacity: 0, overwrite: 'auto' });
           }
         });
-      }, { threshold: 0.15 });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+    );
 
-      observer.observe(el);
-    }, 100);
+    observer.observe(el);
 
     return () => {
-      clearTimeout(initTimer);
-      scrambleTimers.forEach(t => clearTimeout(t));
       if (observer) observer.disconnect();
     };
-  }, [ref, isMobile, ...dependencies]);
+  }, [ref, type, targetClass, stagger, once]);
 }

@@ -47,11 +47,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     lenis.on('scroll', ScrollTrigger.update);
     lenis.scrollTo(0, { immediate: true });
-    gsap.ticker.lagSmoothing(0);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    gsap.ticker.lagSmoothing(1000, 16);
     gsap.ticker.add(rafCallback);
 
     return () => {
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       gsap.ticker.remove(rafCallback);
+      gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
     };
   }, []);

@@ -18,7 +18,7 @@
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, prune, draco, weld, resample, sparse } from '@gltf-transform/functions';
-import { stat, copyFile } from 'fs/promises';
+import { stat } from 'fs/promises';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 

@@ -1,41 +1,41 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import { BREAKPOINTS, isMobileNow } from '@/constants/breakpoints';
 
+const listeners = new Set<() => void>();
+
+let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+function handleResize() {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    listeners.forEach((listener) => listener());
+  }, 100);
+}
+
+function subscribe(callback: () => void) {
+  if (listeners.size === 0 && typeof window !== 'undefined') {
+    window.addEventListener('resize', handleResize, { passive: true });
+  }
+  listeners.add(callback);
+
+  return () => {
+    listeners.delete(callback);
+    if (listeners.size === 0 && typeof window !== 'undefined') {
+      window.removeEventListener('resize', handleResize);
+      if (resizeTimer) clearTimeout(resizeTimer);
+    }
+  };
+}
+
 /**
- * Centralized mobile detection hook � single implementation for the entire codebase.
- *
- * Detects mobile using BOTH pointer capability (touch) AND screen width,
- * matching the logic in SmoothScroll, WorksSection, HorseHero, and HorseSculpture.
- *
- * Debounces resize events (300ms) to avoid spam from iOS address bar show/hide.
- *
- * @param breakpoint - Width threshold in px.
- *   - BREAKPOINTS.TABLET (991, default) � for feature-gating: Lenis, hover effects, 3D scroll animations
- *   - BREAKPOINTS.MOBILE_CSS (768) � to match Tailwind `md:` breakpoint
+ * Centralized, high-performance mobile detection hook.
+ * Uses useSyncExternalStore for tear-free, hydration-safe responsive state.
  */
 export function useIsMobile(breakpoint: number = BREAKPOINTS.MOBILE_CSS): boolean {
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  useEffect(() => {
-    // Defer initial detection to avoid calling setState synchronously in the effect body.
-    // The 0ms timer schedules it as a macrotask, just after the effect runs.
-    const initTimer = setTimeout(() => setIsMobile(isMobileNow(breakpoint)), 0);
-
-    let timer: ReturnType<typeof setTimeout>;
-    const handleResize = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => setIsMobile(isMobileNow(breakpoint)), 300);
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      clearTimeout(timer);
-      clearTimeout(initTimer);
-    };
-  }, [breakpoint]);
-
-  return isMobile;
+  return useSyncExternalStore(
+    subscribe,
+    () => isMobileNow(breakpoint),
+    () => false
+  );
 }

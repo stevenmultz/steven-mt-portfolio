@@ -7,8 +7,8 @@
  */
 
 import sharp from 'sharp';
-import { readdir, rename, stat } from 'fs/promises';
-import { join, extname, basename } from 'path';
+import { rename, stat } from 'fs/promises';
+import { join } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));

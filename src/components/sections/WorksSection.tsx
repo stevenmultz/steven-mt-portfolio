@@ -4,8 +4,9 @@ import React, { useRef, useState, useEffect } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import styles from './WorksSection.module.css';
-import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
+import { EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY, FILTER_IVORY_CURSOR, FILTER_INVERT_CURSOR } from '@/constants/colors';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -13,7 +14,7 @@ import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { SECTION_IDS } from '@/constants/site';
 
-import { scrambleTextNodes } from '@/lib/scrambleText';
+import ProjectBrowserTab from '@/components/ui/ProjectBrowserTab';
 
 
 /**
@@ -84,7 +85,7 @@ export default function WorksSection() {
       isDesktop: `(min-width: ${BREAKPOINTS.MOBILE_CSS + 1}px)`,
       isMobile: `(max-width: ${BREAKPOINTS.MOBILE_CSS}px)`,
     }, (context) => {
-      const { isDesktop, isMobile } = context.conditions as { isDesktop: boolean, isMobile: boolean };
+      const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean };
 
       // Apply initial filters based on screen size safely inside matchMedia
       gsap.set(headerElements, { filter: isDesktop ? 'blur(4px)' : 'none' });
@@ -93,30 +94,33 @@ export default function WorksSection() {
         gsap.set(textElements, { filter: isDesktop ? 'blur(6px)' : 'none' });
       });
 
-      // Quick links and Works headers animation with precise scroll timing
+      // Quick links and Works headers animation with precise scroll timing (Recurring Flicker appearance)
       ScrollTrigger.create({
         trigger: titleContainerRef.current,
         start: 'top 65%',
-        once: true,
         onEnter: () => {
           gsap.to(headerElements, {
-            opacity: 1, 
-            y: 0, 
-            filter: isDesktop ? 'blur(0px)' : 'none', 
-            duration: DURATION.MEDIUM, 
-            stagger: 0.05, 
-            ease: EASE.OUT, 
+            keyframes: FLICKER_KEYFRAMES,
+            y: 0,
+            filter: 'none',
+            stagger: 0.06,
             overwrite: 'auto',
-            clearProps: 'filter,transform'
           });
-          
-          if (isDesktop) {
-            headerElements.forEach((el, i) => {
-              setTimeout(() => {
-                scrambleTextNodes(el, DURATION.MEDIUM * 0.5);
-              }, i * 50); // Match the stagger
-            });
-          }
+        },
+        onEnterBack: () => {
+          gsap.to(headerElements, {
+            keyframes: FLICKER_KEYFRAMES,
+            y: 0,
+            filter: 'none',
+            stagger: 0.06,
+            overwrite: 'auto',
+          });
+        },
+        onLeave: () => {
+          gsap.set(headerElements, { opacity: 0 });
+        },
+        onLeaveBack: () => {
+          gsap.set(headerElements, { opacity: 0 });
         },
       });
 
@@ -147,20 +151,50 @@ export default function WorksSection() {
       }
 
       // Card Animations
-      cards.forEach((card: Element) => {
+      cards.forEach((card: Element, index: number) => {
         const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
+        const contentWrapper = card.querySelector(`.${styles['sticky-card-content-wrapper']}`);
         
         ScrollTrigger.create({
           trigger: card,
           start: 'top 40%',
-          once: true,
           onEnter: () => {
             gsap.to(textElements, {
               keyframes: [
                 { filter: isDesktop ? 'blur(0px)' : 'none', y: 0, ease: EASE.OUT, opacity: 1, duration: 0.15 },
                 ...FLICKER_KEYFRAMES.slice(1)
               ],
-              stagger: 0.1,
+              stagger: 0.08,
+              overwrite: 'auto',
+            });
+          },
+          onEnterBack: () => {
+            gsap.to(textElements, {
+              keyframes: [
+                { filter: isDesktop ? 'blur(0px)' : 'none', y: 0, ease: EASE.OUT, opacity: 1, duration: 0.15 },
+                ...FLICKER_KEYFRAMES.slice(1)
+              ],
+              stagger: 0.08,
+              overwrite: 'auto',
+            });
+          },
+          onLeave: () => {
+            gsap.to(textElements, {
+              opacity: 0,
+              y: -20,
+              filter: isDesktop ? 'blur(6px)' : 'none',
+              duration: 0.6,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+          },
+          onLeaveBack: () => {
+            gsap.to(textElements, {
+              opacity: 0,
+              y: 20,
+              filter: isDesktop ? 'blur(6px)' : 'none',
+              duration: 0.5,
+              ease: 'power2.out',
               overwrite: 'auto',
             });
           },
@@ -172,7 +206,6 @@ export default function WorksSection() {
           const g1 = card.querySelector('.ghost-1');
           const g2 = card.querySelector('.ghost-2');
           const g3 = card.querySelector('.ghost-3');
-          const contentWrapper = card.querySelector(`.${styles['sticky-card-content-wrapper']}`);
 
           const enterTl = gsap.timeline({
             scrollTrigger: {
@@ -187,6 +220,24 @@ export default function WorksSection() {
           enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: 'none' }, 0.1);
           enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: 'none' }, 0.2);
           enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: 'none' }, 0.3);
+
+          // Smooth exit parallax when the next card scrolls in
+          if (contentWrapper && index < cards.length - 1) {
+            const nextCard = cards[index + 1];
+            gsap.to(contentWrapper, {
+              opacity: 0.2,
+              scale: 0.94,
+              y: -50,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top bottom',
+                end: 'top top',
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            });
+          }
         }
       });
 
@@ -201,7 +252,7 @@ export default function WorksSection() {
   }, { scope: containerRef, dependencies: [] });
 
   return (
-    <section ref={containerRef} id={SECTION_IDS.WORKS} className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
+    <section ref={containerRef} id={SECTION_IDS.PROJECTS} className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}>
 
       {/* Custom Floating Logo Cursor with Ghost Snake Effect (Desktop only) */}
       <div 
@@ -229,6 +280,7 @@ export default function WorksSection() {
             }}
           >
             {hoveredLogo && (
+              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={hoveredLogo.src}
                 alt="Cursor Logo"
@@ -253,40 +305,40 @@ export default function WorksSection() {
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
           <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
-            <SectionLabel code="MT003" label="PROJECTS" />
+            <SectionLabel code="SECTION-II" label="PROJECTS" />
           </div>
           <div className="hidden md:block md:col-span-4 lg:col-span-4">
             {/* Empty middle */}
           </div>
           <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-switzer quick-link-anim">
-            recent project
+            Recent Projects
           </div>
         </div>
 
         {/* ROW 1.5: Trusted Across */}
-        <div className="w-full mt-6 md:mt-0 mb-2 md:mb-0">
+        <div className="w-full">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2"></div>
-            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50">
+            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50 py-1">
               <span>Trusted Across Indonesia,<br className="block md:hidden" /> Malaysia & Singapore</span>
             </div>
             <div className="hidden md:block md:col-span-2"></div>
           </div>
         </div>
 
-        {/* ROW 2: Quick Links */}
+        {/* ROW 2: Quick Links (Project Names above list) */}
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className={`hover-dim-container flex flex-wrap justify-center items-center gap-x-4 gap-y-6 md:gap-x-6 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-body uppercase leading-tight max-w-[1000px]`}>
-                {WORKS_DATA.map((work, index) => (
+              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-base sm:text-lg md:text-heading-4 font-body uppercase leading-normal tracking-wide max-w-[1000px]">
+                {WORKS_DATA.map((work) => (
                   <React.Fragment key={`quick-link-${work.id}`}>
-                    <div className="quick-link-anim inline-block">
+                    <div className="quick-link-anim inline-block px-1 py-0.5">
                       <a
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`btn-link-hover hover:text-[var(--color-white)]`}
+                        className="btn-link-hover hover:text-[var(--color-white)]"
                       >
                         {work.title}
                       </a>
@@ -295,7 +347,7 @@ export default function WorksSection() {
                 ))}
                 
                 {/* Incoming projects note */}
-                <div className="quick-link-anim inline-flex items-center justify-center">
+                <div className="quick-link-anim inline-flex items-center justify-center px-1 py-0.5">
                   <span className="text-label font-switzer uppercase tracking-widest opacity-50">
                     AND MORE
                   </span>
@@ -308,7 +360,7 @@ export default function WorksSection() {
       </div>
 
       {/* Spacer between title/quick-links and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']}`} style={{ marginTop: 'var(--spacing-section-gap)' }}>
+      <div className={`${styles['sticky-cards-wrapper']} mt-10 md:mt-20`}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
@@ -318,7 +370,7 @@ export default function WorksSection() {
                 setHoveredLogo({ src: work.logo, size: work.logoSize || 60, invert: work.invertLogo });
               }
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={() => {
               if (!isMobile) {
                 setHoveredLogo(null);
               }
@@ -332,11 +384,12 @@ export default function WorksSection() {
 
             <div className={`${styles['sticky-card-bg']} z-[3] absolute top-0 left-0 w-full h-full`} style={{ backgroundColor: 'var(--color-bg)' }}>
               <LazyVideo
-                  src={`${work.video}#t=0.001`}
-                  isMobile={isMobile}
-                  className={`${styles['sticky-image']}`}
-                  style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
-                />
+                src={`${work.video}#t=0.001`}
+                poster={work.thumbnail}
+                isMobile={isMobile}
+                className={`${styles['sticky-image']}`}
+                style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
+              />
               <div className={`${styles['sticky-overlay']}`} />
             </div>
 
@@ -387,42 +440,15 @@ export default function WorksSection() {
                     </span>
                   </div>
 
-                  {/* R1: Thumbnail (4) */}
-                  <div className="flex col-span-12 md:col-span-4 justify-center items-center card-anim-element overflow-hidden mt-8 md:mt-0">
+                  {/* R1: Thumbnail (4) - Modern Browser Tab Showcase */}
+                  <div className="flex col-span-12 md:col-span-4 justify-start md:justify-end items-center card-anim-element overflow-hidden mt-8 md:mt-0">
                     {work.thumbnail && (
-                      <a 
-                        href={work.link} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="relative w-full h-auto brightness-50 opacity-80 transition-all duration-500 cursor-pointer block group image-flicker-hover overflow-hidden grayscale hover:grayscale-0 hover:brightness-75 hover:opacity-100"
-                        onMouseEnter={(e) => {
-                          (e.currentTarget as any)._rect = e.currentTarget.getBoundingClientRect();
-                        }}
-                        onMouseMove={(e) => {
-                          const rect = (e.currentTarget as any)._rect || e.currentTarget.getBoundingClientRect();
-                          const y = e.clientY - rect.top;
-                          const banner = e.currentTarget.querySelector('.hover-banner') as HTMLElement;
-                          if (banner) {
-                            banner.style.transform = `translateY(calc(${y}px - 50%))`;
-                          }
-                        }}
-                      >
-                        <Image
-                          src={work.thumbnail}
-                          alt={`${work.title} thumbnail`}
-                          width={600}
-                          height={400}
-                          className="w-full h-auto object-contain"
-                        />
-                        <div 
-                          className="hover-banner absolute left-0 top-0 w-full flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100"
-                          style={{ transform: 'translateY(-50%)', transition: 'opacity 0.3s, transform 0.05s linear' }}
-                        >
-                          <span className="w-full text-center text-[var(--color-white)] text-label uppercase tracking-widest font-switzer bg-[var(--color-black)]/90 py-1.5 backdrop-blur-md border-y border-[var(--color-white)]/10">
-                            show website
-                          </span>
-                        </div>
-                      </a>
+                      <ProjectBrowserTab
+                        thumbnail={work.thumbnail}
+                        link={work.link}
+                        title={work.title}
+                        isMobile={isMobile}
+                      />
                     )}
                   </div>
 

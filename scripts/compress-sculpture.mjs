@@ -7,7 +7,7 @@
 
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, prune, draco, weld, simplify, quantize } from '@gltf-transform/functions';
+import { dedup, prune, draco, weld, simplify } from '@gltf-transform/functions';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import { stat } from 'fs/promises';
 import { join } from 'path';

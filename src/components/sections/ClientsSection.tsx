@@ -2,8 +2,7 @@
 
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap } from '@/lib/gsap';
-import { ScrollTrigger } from '@/lib/gsap';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
@@ -21,12 +20,25 @@ export default function ClientsSection() {
       onEnter: (batch) => {
         gsap.to(batch, {
           keyframes: FLICKER_KEYFRAMES,
-          stagger: 0.15,
-          overwrite: true
+          stagger: 0.12,
+          overwrite: 'auto',
         });
       },
-      once: true,
+      onEnterBack: (batch) => {
+        gsap.to(batch, {
+          keyframes: FLICKER_KEYFRAMES,
+          stagger: 0.12,
+          overwrite: 'auto',
+        });
+      },
+      onLeave: (batch) => {
+        gsap.set(batch, { opacity: 0 });
+      },
+      onLeaveBack: (batch) => {
+        gsap.set(batch, { opacity: 0 });
+      },
       start: 'top 90%',
+      end: 'bottom 10%',
     });
   }, { scope: containerRef });
 
