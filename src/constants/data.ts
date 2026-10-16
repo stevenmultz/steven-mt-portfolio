@@ -1,4 +1,4 @@
-// Type definitions untuk data constants
+import { STUDIO_NAME } from './site';
 
 export interface WorkItem {
   id: number;
@@ -6,7 +6,6 @@ export interface WorkItem {
   country: string;
   logo: string;
   logoSize: number;
-  invertLogo: boolean;
   category: string;
   services: string[];
   partners?: string[];
@@ -19,17 +18,6 @@ export interface SocialLink {
   name: string;
   url: string | null;
   comingSoon: boolean;
-}
-
-export interface ServiceItem {
-  id: string;
-  title: string;
-  subtitle?: string;
-}
-
-export interface FaqItem {
-  question: string;
-  answer: string;
 }
 
 export interface ContactInfo {
@@ -62,20 +50,20 @@ export interface ServiceCategory {
 export const SERVICES_CATEGORIES: ServiceCategory[] = [
   {
     title: 'RESEARCH',
-    items: ['UI/UX Research', 'Technical Consultation', 'SEO Research']
+    items: ['UI/UX Research', 'Technical Consultation', 'SEO Research'],
   },
   {
     title: 'DESIGN',
-    items: ['UI/UX Design', 'Wireframing & Prototyping', 'Responsive Design']
+    items: ['UI/UX Design', 'Wireframing & Prototyping', 'Responsive Design'],
   },
   {
     title: 'BUILD',
-    items: ['Website Development', 'E-commerce Development', 'Maintenance & Support']
+    items: ['Website Development', 'E-commerce Development', 'Maintenance & Support'],
   },
   {
     title: 'CONTENT',
-    items: ['Copywriting', 'Photography', 'Videography']
-  }
+    items: ['Copywriting', 'Photography', 'Videography'],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -88,10 +76,9 @@ export const WORKS_DATA: WorkItem[] = [
     country: 'Indonesia',
     logo: '/logo-gohte.svg',
     logoSize: 60,
-    invertLogo: false,
     category: 'Architecture & Interior Design',
     services: ['Website Development', 'UI/UX Design'],
-    partners: ['MULA', 'Jeremy Aditya'],
+    partners: [STUDIO_NAME, 'Jeremy Aditya'],
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
     thumbnail: '/gohte-new.webp',
@@ -102,10 +89,9 @@ export const WORKS_DATA: WorkItem[] = [
     country: 'Malaysia',
     logo: '/logo-daune.webp',
     logoSize: 60,
-    invertLogo: false,
     category: 'Body & Essential Oils',
     services: ['E-Commerce Development', 'UI/UX Design'],
-    partners: ['MULA', 'Jeremy Aditya'],
+    partners: [STUDIO_NAME, 'Jeremy Aditya'],
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
     thumbnail: '/daune.webp',
@@ -116,10 +102,9 @@ export const WORKS_DATA: WorkItem[] = [
     country: 'Indonesia',
     logo: '/logo-hms.webp',
     logoSize: 40,
-    invertLogo: false,
     category: 'Construction Materials Distribution',
     services: ['E-Commerce Development', 'UI/UX Design'],
-    partners: ['MULA', 'Airen'],
+    partners: [STUDIO_NAME, 'Airen'],
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
     thumbnail: '/hutama.webp',
@@ -130,10 +115,9 @@ export const WORKS_DATA: WorkItem[] = [
     country: 'Malaysia',
     logo: '/logo-assurenex.webp',
     logoSize: 60,
-    invertLogo: false,
     category: 'Trust & Financial Services',
     services: ['Website Development', 'UI/UX Design'],
-    partners: ['MULA', 'DavinC Studio'],
+    partners: [STUDIO_NAME, 'DavinC Studio'],
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
     thumbnail: '/assure.webp',
@@ -144,10 +128,9 @@ export const WORKS_DATA: WorkItem[] = [
     country: 'Indonesia',
     logo: '/logo-dama.webp',
     logoSize: 60,
-    invertLogo: false,
     category: 'Fashion Consultant',
     services: ['Website Development', 'UI/UX Design'],
-    partners: ['MULA', 'Effatta Studio'],
+    partners: [STUDIO_NAME, 'Effatta Studio'],
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
     thumbnail: '/dama.webp',

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useCallback, useMemo } from 'react';
+import React, { useRef, useCallback, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 
 interface ProjectBrowserTabProps {
@@ -17,8 +17,8 @@ export default function ProjectBrowserTab({
   isMobile = false,
 }: ProjectBrowserTabProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   // Extract clean domain for the address bar
   const domain = useMemo(() => {
@@ -30,61 +30,78 @@ export default function ProjectBrowserTab({
     }
   }, [link, title]);
 
-  // Subtle interactive 3D perspective tilt
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
+
+  // Zero-rerender 3D perspective tilt via direct DOM manipulation in rAF
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isMobile || !cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
+      if (isMobile || !cardRef.current || !linkRef.current) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
 
-      // Gentle tilt angle (-5 to +5 degrees)
-      const rotX = -((y - centerY) / centerY) * 5;
-      const rotY = ((x - centerX) / centerX) * 5;
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
 
-      setRotate({ x: rotX, y: rotY });
+      rafRef.current = requestAnimationFrame(() => {
+        if (!cardRef.current || !linkRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotX = -((y - centerY) / centerY) * 5;
+        const rotY = ((x - centerX) / centerX) * 5;
+
+        linkRef.current.style.transition =
+          'transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
+        linkRef.current.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        rafRef.current = null;
+      });
     },
     [isMobile]
   );
 
   const handleMouseLeave = useCallback(() => {
-    setRotate({ x: 0, y: 0 });
-    setIsHovered(false);
-  }, []);
-
-  const handleMouseEnter = useCallback(() => {
-    setIsHovered(true);
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (!linkRef.current) return;
+    linkRef.current.style.transition =
+      'transform 0.4s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
+    linkRef.current.style.transform = 'none';
   }, []);
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: '800px' }}
       className="w-full max-w-[240px] sm:max-w-[270px] md:max-w-[290px] mr-auto ml-0 md:ml-auto md:mr-0 py-1"
     >
       <a
+        ref={linkRef}
         href={link}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Open ${title} live website`}
-        className="group block relative w-full rounded-none overflow-hidden bg-[#111113] border border-white/15 transition-all duration-300 ease-out shadow-xl shadow-black/80 hover:border-white/40 hover:shadow-[0_12px_28px_-8px_rgba(255,255,255,0.12)] cursor-pointer"
+        className="group block relative w-full rounded-none overflow-hidden bg-[var(--color-bg)] border border-white/15 transition-all duration-300 ease-out shadow-xl shadow-black/80 hover:border-white/40 hover:shadow-[0_12px_28px_-8px_rgba(255,255,255,0.12)] cursor-pointer"
         style={{
-          transform: isMobile
-            ? 'none'
-            : `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
+          transform: 'none',
           transformStyle: 'preserve-3d',
-          transition: isHovered
-            ? 'transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease'
-            : 'transform 0.4s ease-out, border-color 0.3s ease, box-shadow 0.3s ease',
         }}
       >
         {/* Monochrome Browser Chrome Header (B&W Minimalist, Sharp Corners) */}
-        <div className="w-full h-6 px-2.5 bg-[#18181b] border-b border-white/10 flex items-center justify-between gap-1.5 select-none rounded-none">
+        <div className="w-full h-6 px-2.5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between gap-1.5 select-none rounded-none">
           {/* Monochrome Square Window Markers (Zero border radius) */}
           <div className="flex items-center gap-1 shrink-0">
             <span className="w-1.5 h-1.5 rounded-none bg-white/35 group-hover:bg-white/65 transition-colors" />
@@ -132,7 +149,7 @@ export default function ProjectBrowserTab({
           </div>
         </div>
 
-        {/* Browser Content / Website Preview (Exact 900:411 aspect ratio, fully visible, non-cropped, B&W, Sharp, No Zoom) */}
+        {/* Browser Content / Website Preview */}
         <div className="relative w-full aspect-[900/411] overflow-hidden bg-black rounded-none">
           <Image
             src={thumbnail}
@@ -142,29 +159,6 @@ export default function ProjectBrowserTab({
             className="object-contain w-full h-full grayscale brightness-75 opacity-85 group-hover:grayscale-0 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500 ease-out"
             priority={false}
           />
-
-          {/* Simple Visit Site Button on Hover (Thin transparent glass tint) */}
-          <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none rounded-none">
-            <span
-              className="px-3.5 py-1.5 bg-black/25 backdrop-blur-sm text-white font-switzer text-[9px] sm:text-[10px] font-bold uppercase tracking-widest shadow-lg border border-white/35 flex items-center gap-1.5 rounded-none"
-              style={{ fontFamily: 'var(--font-switzer)', fontWeight: 700 }}
-            >
-              <span>Visit Site</span>
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </span>
-          </div>
         </div>
       </a>
     </div>

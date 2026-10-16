@@ -9,6 +9,4 @@ export const APP_EVENTS = {
   LANDING_COMPLETE: 'landing-animation-complete',
   /** Fired when 3D horse finishes its camera orbit to side view. */
   HORSE_SIDEVIEW_READY: 'horse-sideview-ready',
-  /** Fired when horse hooves touch the ground to emit water ripples. */
-  HOOF_STEP: 'horse-hoof-step',
 } as const;

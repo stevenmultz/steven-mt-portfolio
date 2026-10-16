@@ -5,14 +5,10 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center } from '@react-three/drei';
 import * as THREE from 'three';
 
-import { useClientIsMobile } from '@/hooks/useClientIsMobile';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { HEX } from '@/constants/colors';
 
-/**
- * GLB moved to /public/source/ to consolidate all 3D assets in one directory.
- * Previously was at /public/horse_sculpture.glb (root).
- */
 const GLB_PATH = '/source/horse_sculpture.glb';
 
 function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
@@ -21,7 +17,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
   const scrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
   const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0);
   const currentVelocity = useRef(0);
-  const scrollDirection = useRef(1); // 1 for forward, -1 for backward
+  const scrollDirection = useRef(1);
 
   useEffect(() => {
     const onScroll = () => {
@@ -31,7 +27,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (!group.current) return;
 
     const currentScrollY = scrollY.current;
@@ -81,7 +77,6 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
     });
   }, [scene]);
 
-
   return (
     <group ref={group} scale={isMobile ? 0.024 : 0.036} position={[isMobile ? 0 : 0.8, 0.4, 0]}>
       <Center>
@@ -92,7 +87,7 @@ function HorseSculptureModel({ isMobile }: { isMobile?: boolean }) {
 }
 
 export default function HorseSculpture() {
-  const isMobile = useClientIsMobile(BREAKPOINTS.MOBILE_CSS);
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
 
@@ -111,21 +106,14 @@ export default function HorseSculpture() {
   return (
     <div
       ref={containerRef}
-      className="horse-sculpture-container"
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '60vh',
-        minHeight: '500px',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        pointerEvents: 'none',
-        userSelect: 'none',
-        overflow: 'hidden',
-      }}
+      className="relative w-full h-[60vh] min-h-[500px] flex justify-center items-center pointer-events-none select-none overflow-hidden"
     >
-      <Canvas frameloop={inView ? 'always' : 'never'} camera={{ position: [0, 0, 20], fov: 50 }} dpr={isMobile ? 1 : [1, 2]} gl={{ alpha: true }}>
+      <Canvas
+        frameloop={inView ? 'always' : 'never'}
+        camera={{ position: [0, 0, 20], fov: 50 }}
+        dpr={[1, 2]}
+        gl={{ alpha: true }}
+      >
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={5} />
         <React.Suspense fallback={null}>

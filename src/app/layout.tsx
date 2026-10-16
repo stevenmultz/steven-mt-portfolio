@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Lora } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
@@ -8,7 +9,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 
-import { BASE_URL } from "@/constants/site";
+import { BASE_URL, STUDIO_NAME } from "@/constants/site";
 
 const lora = Lora({
   subsets: ['latin'],
@@ -16,9 +17,32 @@ const lora = Lora({
   display: 'swap',
 });
 
+const kkTopo = localFont({
+  src: '../../public/fonts/KK-Topo-Regular.woff2',
+  variable: '--font-kk-topo',
+  display: 'swap',
+});
+
+const switzer = localFont({
+  src: [
+    {
+      path: '../../public/fonts/Switzer_Light.woff2',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/Switzer_Regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-switzer-local',
+  display: 'swap',
+});
+
 const META = {
-  title: 'MULA - WEBSITE DEVELOPER',
-  description: 'A space to create something. Portfolio of Steven Mulya (MULA).',
+  title: `${STUDIO_NAME} - WEBSITE DEVELOPER`,
+  description: `A space to create something. Portfolio of Steven Mulya (${STUDIO_NAME}).`,
 } as const;
 
 export const metadata: Metadata = {
@@ -35,7 +59,7 @@ export const metadata: Metadata = {
       media: '(prefers-color-scheme: dark)',
       url: '/logo.png',
       href: '/logo.png',
-    }
+    },
   ],
   openGraph: {
     title: META.title,
@@ -50,20 +74,15 @@ export const metadata: Metadata = {
     title: META.title,
     description: META.description,
     images: ['/og-image.webp'],
-  }
+  },
 };
-
 
 export const viewport = {
-  themeColor: '#1C1C1E',
+  themeColor: '#0A0A0A',
   width: 'device-width',
   initialScale: 1,
-  // maximumScale dan userScalable SENGAJA dihapus:
-  // iOS Safari menonaktifkan address bar auto-hide saat user-scalable=no.
-  // Tanpa ini, browser bebas menyembunyikan addressbar saat scroll ke bawah.
   viewportFit: 'cover',
 };
-
 
 export default function RootLayout({
   children,
@@ -71,7 +90,11 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={lora.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${lora.variable} ${kkTopo.variable} ${switzer.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
         <SmoothScroll>
           <div className="layout-wrapper">

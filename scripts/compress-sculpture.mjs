@@ -1,30 +1,37 @@
 /**
  * compress-sculpture.mjs
  * Strip textures + simplify horse_sculpture.glb (static mesh, no animations).
- * Uses meshoptimizer for aggressive polygon reduction.
+ * Uses meshoptimizer (if installed) for polygon reduction.
  * Run: node scripts/compress-sculpture.mjs
  */
 
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, prune, draco, weld, simplify } from '@gltf-transform/functions';
-import { MeshoptSimplifier } from 'meshoptimizer';
 import { stat } from 'fs/promises';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const sourceDir = join(__dirname, '..', 'public', 'source');
+const archiveSourceDir = join(__dirname, '..', 'archive', 'source');
 
 function formatKB(b) { return (b / 1024).toFixed(1) + ' KB'; }
 function formatMB(b) { return (b / 1024 / 1024).toFixed(2) + ' MB'; }
 async function getSize(fp) { try { return (await stat(fp)).size; } catch { return 0; } }
 
-// Wait for meshopt
-await MeshoptSimplifier.ready;
-console.log('✅ meshoptimizer ready');
+// Optional meshoptimizer
+let MeshoptSimplifier = null;
+try {
+  const m = await import('meshoptimizer');
+  await m.MeshoptSimplifier.ready;
+  MeshoptSimplifier = m.MeshoptSimplifier;
+  console.log('✅ meshoptimizer ready');
+} catch {
+  console.log('ℹ️  meshoptimizer unavailable — skipping polygon simplification');
+}
 
-// Load draco
+// Optional draco
 let enc = null, dec = null;
 try {
   const d = await import('draco3d');
@@ -37,25 +44,31 @@ const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ ...(enc ? { 'draco3d.encoder': enc, 'draco3d.decoder': dec } : {}) });
 
-const originalPath = join(sourceDir, 'horse_sculpture-original.glb');
-const outputPath   = join(sourceDir, 'horse_sculpture.glb');
+const archivePath = join(archiveSourceDir, 'horse_sculpture-original.glb');
+const publicOrigPath = join(sourceDir, 'horse_sculpture-original.glb');
+const outputPath = join(sourceDir, 'horse_sculpture.glb');
+
+const originalPath = (await getSize(archivePath)) > 0
+  ? archivePath
+  : (await getSize(publicOrigPath)) > 0
+    ? publicOrigPath
+    : outputPath;
 
 const beforeSize = await getSize(originalPath);
-console.log(`\n📦 horse_sculpture.glb from original: ${formatMB(beforeSize)}`);
+if (beforeSize === 0) {
+  console.log('⚠️  Skipped: horse_sculpture.glb source not found');
+  process.exit(0);
+}
+console.log(`\n📦 horse_sculpture.glb from source (${originalPath}): ${formatMB(beforeSize)}`);
 
 const document = await io.read(originalPath);
 const root = document.getRoot();
 
-// Strip unused textures (sculpture only shows flat grey in our code)
 const textures = root.listTextures();
-let textureBytes = 0;
-textures.forEach(t => {
-  const img = t.getImage();
-  textureBytes += img ? img.byteLength : 0;
-  t.setImage(null);
-});
+const textureBytes = textures.reduce((sum, t) => sum + (t.getImage()?.byteLength ?? 0), 0);
 
-root.listMaterials().forEach(mat => {
+// Disconnect textures from materials cleanly so prune() removes them without corrupting nodes
+root.listMaterials().forEach((mat) => {
   mat.setBaseColorTexture(null);
   mat.setNormalTexture(null);
   mat.setOcclusionTexture(null);
@@ -67,28 +80,42 @@ root.listMaterials().forEach(mat => {
 });
 
 if (textures.length > 0) {
-  console.log(`   🗑️  Stripped ${textures.length} textures (${formatKB(textureBytes)})`);
+  console.log(`   🗑️  Disconnected ${textures.length} textures (${formatKB(textureBytes)})`);
 }
 
 const transforms = [
   weld({ tolerance: 1e-4 }),
   dedup(),
-  simplify({
-    simplifier: MeshoptSimplifier,
-    ratio: 0.35,   // Keep 35% of polygons — static sculpture, aggressive reduction OK
-    error: 0.02,
-  }),
-  prune(),
 ];
 
-if (enc) transforms.push(draco());
+if (MeshoptSimplifier) {
+  console.log('   🔺 Simplifying to 35% polygons...');
+  transforms.push(
+    simplify({
+      simplifier: MeshoptSimplifier,
+      ratio: 0.35,
+      error: 0.02,
+    })
+  );
+}
 
-console.log('   🔺 Simplifying to 35% polygons...');
-if (enc) console.log('   🗜️  Applying Draco compression...');
+transforms.push(prune());
+
+if (enc) {
+  console.log('   🗜️  Applying Draco compression...');
+  transforms.push(draco());
+}
 
 await document.transform(...transforms);
+
+const remainingTextures = document.getRoot().listTextures();
+if (remainingTextures.length > 0) {
+  remainingTextures.forEach((t) => t.dispose());
+  await document.transform(prune());
+}
+
 await io.write(outputPath, document);
 
 const afterSize = await getSize(outputPath);
 const saved = beforeSize - afterSize;
-console.log(`   ✅ ${formatMB(beforeSize)} → ${formatMB(afterSize)} (saved ${formatKB(saved)} / ${((saved/beforeSize)*100).toFixed(1)}%)\n`);
+console.log(`   ✅ ${formatMB(beforeSize)} → ${formatMB(afterSize)} (saved ${formatKB(saved)} / ${((saved / beforeSize) * 100).toFixed(1)}%)\n`);

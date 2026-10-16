@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { gsap } from '@/lib/gsap';
-import { DURATION, FLICKER_KEYFRAMES } from '@/lib/animation';
+import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 
 export type AppearanceType = 'flicker' | 'fade';
 
@@ -23,6 +23,8 @@ export function useAppearanceEffect(
     type = 'flicker',
     targetClass = '.split-word',
     stagger = 0.03,
+    duration = DURATION.MEDIUM,
+    yOffset = 0,
     once = false,
   } = options;
 
@@ -30,35 +32,66 @@ export function useAppearanceEffect(
     if (!ref.current) return;
     const el = ref.current;
 
-    let observer: IntersectionObserver | null = null;
-
-    // Find targets immediately to avoid FOUC
     const targets = targetClass ? (Array.from(el.querySelectorAll(targetClass)) as HTMLElement[]) : [];
     const hasTargets = targets.length > 0;
     const animTargets = hasTargets ? targets : [el];
 
-    gsap.set(animTargets, { opacity: 0 });
+    gsap.set(animTargets, { opacity: 0, ...(yOffset ? { y: yOffset } : {}) });
 
     if (typeof IntersectionObserver === 'undefined') {
-      gsap.to(animTargets, { opacity: 1, duration: DURATION.FAST, clearProps: 'opacity' });
+      gsap.to(animTargets, {
+        opacity: 1,
+        y: 0,
+        duration: DURATION.FAST,
+        clearProps: 'opacity,transform',
+      });
       return;
     }
 
-    observer = new IntersectionObserver(
+    let hasEntered = false;
+
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            if (once) observer?.unobserve(el);
+            hasEntered = true;
+            if (once) observer.unobserve(el);
 
+            if (type === 'fade') {
+              gsap.to(animTargets, {
+                opacity: 1,
+                y: 0,
+                duration,
+                stagger: hasTargets ? stagger : 0,
+                ease: EASE.OUT,
+                overwrite: 'auto',
+              });
+            } else {
+              gsap.to(animTargets, {
+                keyframes: yOffset
+                  ? [
+                      { ...FLICKER_KEYFRAMES[0], y: 0, ease: EASE.OUT },
+                      ...FLICKER_KEYFRAMES.slice(1),
+                    ]
+                  : FLICKER_KEYFRAMES,
+                stagger: hasTargets ? stagger : 0,
+                ease: EASE.NONE,
+                overwrite: 'auto',
+              });
+            }
+          } else if (!once && hasEntered) {
+            // Smooth, gentle fade-away when leaving viewport
             gsap.to(animTargets, {
-              keyframes: FLICKER_KEYFRAMES,
-              stagger: hasTargets ? stagger : 0,
-              ease: 'none',
+              opacity: 0,
+              duration: DURATION.MEDIUM,
+              ease: EASE.POWER2_OUT,
               overwrite: 'auto',
+              onComplete: () => {
+                if (yOffset) {
+                  gsap.set(animTargets, { y: yOffset });
+                }
+              },
             });
-          } else if (!once) {
-            // Reset opacity when element leaves viewport so it flickers again on re-entering
-            gsap.set(animTargets, { opacity: 0, overwrite: 'auto' });
           }
         });
       },
@@ -68,7 +101,7 @@ export function useAppearanceEffect(
     observer.observe(el);
 
     return () => {
-      if (observer) observer.disconnect();
+      observer.disconnect();
     };
-  }, [ref, type, targetClass, stagger, once]);
+  }, [ref, type, targetClass, stagger, duration, yOffset, once]);
 }

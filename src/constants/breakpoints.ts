@@ -15,6 +15,6 @@ export const BREAKPOINTS = {
 export function isMobileNow(breakpoint: number = BREAKPOINTS.MOBILE_CSS) {
   if (typeof window === 'undefined') return false;
   const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  const isSmallScreen = window.innerWidth <= breakpoint;
+  const isSmallScreen = window.innerWidth < breakpoint;
   return isTouch || isSmallScreen;
 }

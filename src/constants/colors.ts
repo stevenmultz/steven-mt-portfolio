@@ -1,20 +1,10 @@
-export const COLORS = {
-  /** ASCII renderer foreground — both modes use primary blue */
-  ASCII_DARK: 'var(--color-primary)',
-} as const;
-
 export const HEX = {
   WHITE: 0xFFFFFF,
   BLACK: 0x0A0A0A,
+  CHARCOAL: 0x222222,
+  PEARL_EYE: 0xF0F3F6,
   BLUE: 0x0047FF,
   SILVER: 0xB4B8C5,
-} as const;
-
-export const RGB = {
-  WHITE: '255, 255, 255',
-  BLACK: '10, 10, 10',
-  BLUE: '0, 71, 255',
-  SILVER: '180, 184, 197',
 } as const;
 
 /**
@@ -31,10 +21,3 @@ export const FILTER_IVORY =
  */
 export const FILTER_IVORY_CURSOR =
   `${FILTER_IVORY} drop-shadow(0px 5px 10px rgba(0,0,0,0.5))`;
-
-/**
- * Filter for logos that use invertLogo=true (dark logos on dark bg).
- * Inverts to near-white then adds a glow shadow.
- */
-export const FILTER_INVERT_CURSOR =
-  `brightness(0) invert(1) drop-shadow(0px 5px 10px rgba(${RGB.WHITE},0.5))`;

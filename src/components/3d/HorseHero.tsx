@@ -4,9 +4,10 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations, Center } from '@react-three/drei';
 import * as THREE from 'three';
-import { useClientIsMobile } from '@/hooks/useClientIsMobile';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { APP_EVENTS } from '@/lib/events';
+import { EASE } from '@/lib/animation';
 import { gsap } from '@/lib/gsap';
 import { HEX } from '@/constants/colors';
 
@@ -15,46 +16,50 @@ const GLB_PATH = '/source/horse.glb';
 function CameraController({ isMobile }: { isMobile: boolean }) {
   const { camera, scene } = useThree();
   const [sideViewReady, setSideViewReady] = useState(false);
+  const hasLandingStartedRef = useRef(false);
 
   useEffect(() => {
-    // Posisi kamera dinaikkan sedikit ke tengah (Y = 1.0)
-    const targetY = isMobile ? 0.7 : 1.0; 
-    
-    camera.position.set(0, targetY, isMobile ? 5.5 : 5);
-    camera.lookAt(0, targetY, 0);
-
+    const targetY = isMobile ? 0.7 : 1.0;
+    const targetX = isMobile ? -5.2 : -5;
+    const targetZ = isMobile ? 0.8 : 0.5;
     const lookTarget = new THREE.Vector3(0, targetY, 0);
 
-    const handleLandingComplete = () => {
-      // Radius orbit akhir (kuda profil menghadap kanan) — mobile & desktop sama-sama berputar ke samping
-      const targetX = isMobile ? -5.2 : -5;
-      const targetZ = isMobile ? 0.8 : 0.5; 
+    // If landing already completed before a responsive resize, keep camera in side view
+    if (hasLandingStartedRef.current) {
+      camera.position.set(targetX, targetY, targetZ);
+      camera.lookAt(lookTarget);
+      return;
+    }
 
-      // Animasi Kabut: Membuka perlahan dari "kosongan" (putih murni) hingga mengekspos kuda
+    camera.position.set(0, targetY, isMobile ? 5.5 : 5);
+    camera.lookAt(lookTarget);
+
+    const handleLandingComplete = () => {
+      hasLandingStartedRef.current = true;
+
       if (scene.fog instanceof THREE.Fog) {
         gsap.to(scene.fog, {
           near: 4.0,
           far: 9.0,
           duration: 3.0,
-          ease: 'power2.out',
+          ease: EASE.POWER2_OUT,
         });
       }
 
-      // Kamera berputar ke samping (sama persis di mobile & desktop)
       gsap.to(camera.position, {
         x: targetX,
         y: targetY,
         z: targetZ,
         duration: 2.5,
-        delay: 1.0, 
-        ease: 'power2.inOut',
+        delay: 1.0,
+        ease: EASE.POWER2_IN_OUT,
         onUpdate: () => {
           camera.lookAt(lookTarget);
         },
         onComplete: () => {
           setSideViewReady(true);
           window.dispatchEvent(new Event(APP_EVENTS.HORSE_SIDEVIEW_READY));
-        }
+        },
       });
     };
 
@@ -80,16 +85,6 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
   return null;
 }
 
-/*
- * FogAnimator — lives inside Canvas, accesses scene.fog via useThree.
- *
- * On LANDING_COMPLETE it animates FogExp2.density from 0.12 → 0.010.
- * Because fog is exponential-distance-based, the horse's HEAD (x≈-2 from
- * camera at x=-4.5 → shorter distance) emerges from the mist FIRST,
- * then shoulders, body, rear hooves — exactly the part-by-part reveal.
- */
-
-
 interface HorseModelProps {
   isMobile: boolean;
 }
@@ -101,7 +96,6 @@ function HorseModel({ isMobile }: HorseModelProps) {
   const animGroup = useRef<THREE.Group>(null);
   const [sideViewReady, setSideViewReady] = useState(false);
   const actionRef = useRef<THREE.AnimationAction | null>(null);
-  const lastStepTimeRef = useRef(0);
 
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
@@ -128,7 +122,7 @@ function HorseModel({ isMobile }: HorseModelProps) {
         gsap.to(animGroup.current.position, {
           z: 0,
           duration: 3.0,
-          ease: 'none', 
+          ease: EASE.NONE,
         });
       }
     };
@@ -148,91 +142,51 @@ function HorseModel({ isMobile }: HorseModelProps) {
   }, [actions]);
 
   useFrame((state, delta) => {
-    if (!animGroup.current) return;
+    if (!animGroup.current || !sideViewReady) return;
 
-    if (sideViewReady) {
-      // 1. Dynamic posture & gaze: Horse subtly turns & tilts to follow cursor
-      const targetRotY = -Math.PI / 2 + state.pointer.x * 0.18;
-      const targetRotX = -state.pointer.y * 0.08;
-      const targetRotZ = state.pointer.x * 0.04;
+    // 1. Dynamic posture & gaze: Horse subtly turns & tilts to follow cursor
+    const targetRotY = -Math.PI / 2 + state.pointer.x * 0.18;
+    const targetRotX = -state.pointer.y * 0.08;
+    const targetRotZ = state.pointer.x * 0.04;
 
-      animGroup.current.rotation.y = THREE.MathUtils.damp(
-        animGroup.current.rotation.y,
-        targetRotY,
-        3.0,
-        delta
-      );
-      animGroup.current.rotation.x = THREE.MathUtils.damp(
-        animGroup.current.rotation.x,
-        targetRotX,
-        3.0,
-        delta
-      );
-      animGroup.current.rotation.z = THREE.MathUtils.damp(
-        animGroup.current.rotation.z,
-        targetRotZ,
-        3.0,
-        delta
-      );
+    animGroup.current.rotation.y = THREE.MathUtils.damp(animGroup.current.rotation.y, targetRotY, 3.0, delta);
+    animGroup.current.rotation.x = THREE.MathUtils.damp(animGroup.current.rotation.x, targetRotX, 3.0, delta);
+    animGroup.current.rotation.z = THREE.MathUtils.damp(animGroup.current.rotation.z, targetRotZ, 3.0, delta);
 
-      // 2. Proximity reaction: when user "strokes" or hovers near horse, gait accelerates
-      const distFromCenter = Math.hypot(state.pointer.x, state.pointer.y);
-      const isNearHorse = distFromCenter < 0.45;
+    // 2. Proximity reaction: when user hovers near horse, gait accelerates
+    const distFromCenter = Math.hypot(state.pointer.x, state.pointer.y);
+    const isNearHorse = distFromCenter < 0.45;
 
-      if (actionRef.current) {
-        const targetSpeed = isNearHorse ? 1.42 : 1.2;
-        actionRef.current.timeScale = THREE.MathUtils.damp(
-          actionRef.current.timeScale,
-          targetSpeed,
-          2.5,
-          delta
-        );
-      }
-
-      // 3. Periodic Hoofstep Water Ripple:
-      const now = performance.now();
-      const strideInterval = actionRef.current ? 820 / actionRef.current.timeScale : 700;
-      if (now - lastStepTimeRef.current > strideInterval) {
-        lastStepTimeRef.current = now;
-        window.dispatchEvent(
-          new CustomEvent(APP_EVENTS.HOOF_STEP, {
-            detail: {
-              xRatio: isMobile ? 0.5 : 0.52,
-              yRatio: isMobile ? 0.56 : 0.58,
-            },
-          })
-        );
-      }
+    if (actionRef.current) {
+      const targetSpeed = isNearHorse ? 1.42 : 1.2;
+      actionRef.current.timeScale = THREE.MathUtils.damp(actionRef.current.timeScale, targetSpeed, 2.5, delta);
     }
   });
 
   React.useLayoutEffect(() => {
+    const createdMaterials: THREE.Material[] = [];
+
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         const nameLower = mesh.name.toLowerCase();
         const userDataName = mesh.userData?.name ? String(mesh.userData.name).toLowerCase() : '';
-        // Matches BOTH left eye ('Sphere') and right eye ('Sphere001' / 'Sphere.001')
         const isEye = nameLower.includes('sphere') || userDataName.includes('sphere');
 
         if (isEye) {
-          // Remove any previously attached flame sprites or point lights
           while (mesh.children.length > 0) {
             mesh.remove(mesh.children[0]);
           }
 
-          // Sleek, neat, detailed pearl-white eye with glossy clearcoat specular highlights
-          mesh.material = new THREE.MeshPhysicalMaterial({
-            color: new THREE.Color('#f0f3f6'),
-            emissive: new THREE.Color('#ffffff'),
+          const eyeMaterial = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(HEX.PEARL_EYE),
+            emissive: new THREE.Color(HEX.WHITE),
             emissiveIntensity: 0.32,
             roughness: 0.12,
-            metalness: 0.05,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            ior: 1.5,
-            reflectivity: 0.9,
+            metalness: 0.1,
           });
+          createdMaterials.push(eyeMaterial);
+          mesh.material = eyeMaterial;
         } else if (mesh.material) {
           const updateMat = (m: THREE.MeshStandardMaterial) => {
             if (m.color) m.color.setHex(HEX.BLACK);
@@ -248,11 +202,20 @@ function HorseModel({ isMobile }: HorseModelProps) {
         }
       }
     });
+
+    return () => {
+      createdMaterials.forEach((mat) => mat.dispose());
+    };
   }, [scene]);
 
   return (
     <group ref={animGroup}>
-      <group ref={group} position={[0, isMobile ? -0.3 : -0.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={isMobile ? 1.25 : 3.0}>
+      <group
+        ref={group}
+        position={[0, isMobile ? -0.3 : -0.5, 0]}
+        rotation={[0, Math.PI / 2, 0]}
+        scale={isMobile ? 1.25 : 3.0}
+      >
         <Center>
           <primitive object={scene} />
         </Center>
@@ -266,123 +229,225 @@ function pseudoRandom(seed: number) {
   return x - Math.floor(x);
 }
 
-interface AuraBlockData {
+interface BirdData {
+  active: boolean;
   x: number;
   y: number;
   z: number;
+  dir: number; // 1 for flying left-to-right (+Z), -1 for flying right-to-left (-Z)
   targetX: number;
   targetY: number;
   speed: number;
-  scaleX: number;
-  scaleY: number;
-  scaleZ: number;
+  scale: number;
+  seed: number;
+  bank: number;
 }
 
-function createAuraBlocks(count: number): AuraBlockData[] {
-  const list: AuraBlockData[] = [];
-  for (let i = 0; i < count; i++) {
-    const r1 = pseudoRandom(i * 5 + 1);
-    const r2 = pseudoRandom(i * 5 + 2);
-    const r3 = pseudoRandom(i * 5 + 3);
-    const r4 = pseudoRandom(i * 5 + 4);
-    const r5 = pseudoRandom(i * 5 + 5);
+function createBirdGeometry(): THREE.BufferGeometry {
+  const geom = new THREE.BufferGeometry();
+  // Crisp low-poly origami bird with defined wings, head, and tail
+  // Beak (0, 0.04, 0.55), Crown (0, 0.12, 0.35), Chest (0, -0.08, 0.15), Tail (0, 0.08, -0.45)
+  // Left Wing tip (-0.95, 0.28, -0.05), Right Wing tip (0.95, 0.28, -0.05)
+  // prettier-ignore
+  const vertices = new Float32Array([
+    // Left Wing (Top face)
+    0, 0.12, 0.35,     -0.95, 0.28, -0.05,   -0.35, 0.1, 0.15,
+    -0.35, 0.1, 0.15,  -0.95, 0.28, -0.05,    0, 0.08, -0.45,
 
-    const targetX = (r1 - 0.5) * 1.5; // Streamline around horse body
-    const targetY = r2 * 1.3 - 0.15;  // Near horse vertical height
-    const z = (r3 - 0.5) * 7.0;       // Distributed along path [-3.5, 3.5]
-    const speed = r4 * 0.3 + 0.5;     // Slow, graceful forward drift (0.5 - 0.8 units/s)
+    // Right Wing (Top face)
+    0, 0.12, 0.35,      0.35, 0.1, 0.15,      0.95, 0.28, -0.05,
+    0.35, 0.1, 0.15,    0, 0.08, -0.45,       0.95, 0.28, -0.05,
 
-    list.push({
-      x: targetX,
-      y: targetY,
-      z,
-      targetX,
-      targetY,
-      speed,
-      scaleX: 0.02 + r5 * 0.012,      // Small micro-cube
-      scaleY: 0.02 + r1 * 0.012,
-      scaleZ: 0.028 + r2 * 0.015,
-    });
-  }
-  return list;
+    // Left Body / Keel
+    0, 0.04, 0.55,      0, -0.08, 0.15,      -0.35, 0.1, 0.15,
+    0, -0.08, 0.15,     0, 0.08, -0.45,      -0.35, 0.1, 0.15,
+
+    // Right Body / Keel
+    0, 0.04, 0.55,      0.35, 0.1, 0.15,      0, -0.08, 0.15,
+    0, -0.08, 0.15,     0.35, 0.1, 0.15,      0, 0.08, -0.45,
+
+    // Head / Beak
+    0, 0.04, 0.55,      -0.35, 0.1, 0.15,     0, 0.12, 0.35,
+    0, 0.04, 0.55,      0, 0.12, 0.35,        0.35, 0.1, 0.15,
+  ]);
+  geom.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+  geom.computeVertexNormals();
+  return geom;
 }
 
 /**
- * AuraBlocksField: Small monochrome cubes floating along horse path (+Z)
- * Pure monochrome palette: deep black and dark charcoal. Zero red.
+ * AuraBirdsField: Pure jet-black origami birds flying across hero in random quantities and timing
  */
-function AuraBlocksField({ isMobile }: { isMobile: boolean }) {
+function AuraBirdsField({ isMobile }: { isMobile: boolean }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
-  const count = isMobile ? 10 : 16;
-  const blocksRef = useRef<AuraBlockData[]>([]);
+  const poolSize = isMobile ? 12 : 18;
+  const birdsRef = useRef<BirdData[]>([]);
+  const nextSpawnRef = useRef<number>(0.8);
+  const birdGeometry = React.useMemo(() => createBirdGeometry(), []);
 
   useEffect(() => {
-    blocksRef.current = createAuraBlocks(count);
-  }, [count]);
+    const list: BirdData[] = [];
+    for (let i = 0; i < poolSize; i++) {
+      list.push({
+        active: false,
+        x: 0,
+        y: 0,
+        z: -100,
+        dir: 1,
+        targetX: 0,
+        targetY: 0,
+        speed: 2.2,
+        scale: 0,
+        seed: Math.random() * 20,
+        bank: (Math.random() - 0.5) * 0.3,
+      });
+    }
+
+    // Spawn 2 initial birds immediately so hero is not empty on mount (flying along +Z matching horse)
+    list[0] = {
+      active: true,
+      x: -0.4,
+      y: 1.5,
+      z: -2.8,
+      dir: 1,
+      targetX: -0.4,
+      targetY: 1.7,
+      speed: 2.5,
+      scale: isMobile ? 0.16 : 0.22,
+      seed: 1.2,
+      bank: 0.08,
+    };
+    list[1] = {
+      active: true,
+      x: 0.6,
+      y: 1.85,
+      z: -0.6,
+      dir: 1,
+      targetX: 0.6,
+      targetY: 1.75,
+      speed: 2.2,
+      scale: isMobile ? 0.14 : 0.20,
+      seed: 3.7,
+      bank: -0.06,
+    };
+
+    birdsRef.current = list;
+  }, [poolSize, isMobile]);
 
   const cameraRight = React.useMemo(() => new THREE.Vector3(), []);
   const cameraUp = React.useMemo(() => new THREE.Vector3(), []);
   const tempVec = React.useMemo(() => new THREE.Vector3(), []);
   const dummy = React.useMemo(() => new THREE.Object3D(), []);
 
-  // 100% Monochrome: deep black and dark charcoal (NO red)
+  // 100% Pure Black (#000000) for all birds
   useEffect(() => {
     if (!meshRef.current) return;
-    const colBlack = new THREE.Color('#0a0a0a');
-    const colCharcoal = new THREE.Color('#222222');
+    const colBlack = new THREE.Color(0x000000);
 
-    for (let i = 0; i < count; i++) {
-      meshRef.current.setColorAt(i, i % 2 === 0 ? colBlack : colCharcoal);
+    for (let i = 0; i < poolSize; i++) {
+      meshRef.current.setColorAt(i, colBlack);
     }
     if (meshRef.current.instanceColor) {
       meshRef.current.instanceColor.needsUpdate = true;
     }
-  }, [count]);
+  }, [poolSize]);
 
   useFrame((state, delta) => {
     if (!meshRef.current) return;
-    const blocks = blocksRef.current;
-    if (blocks.length === 0) return;
+    const birds = birdsRef.current;
+    if (birds.length === 0) return;
+
+    const now = state.clock.elapsedTime;
+
+    // Random Flock Spawner: random count (1-4 birds), random timing (1.8s - 4.5s)
+    // All birds fly strictly forward (+Z) matching the horse's walking direction
+    if (now >= nextSpawnRef.current) {
+      const flockSize = Math.floor(Math.random() * (isMobile ? 3 : 4)) + 1;
+      const startZ = -5.8;
+      const originX = (Math.random() - 0.5) * 2.2;
+      const originY = 0.8 + Math.random() * 1.5;
+      const baseSpeed = 2.0 + Math.random() * 1.2;
+
+      let activated = 0;
+      for (let i = 0; i < poolSize && activated < flockSize; i++) {
+        const b = birds[i];
+        if (!b.active) {
+          b.active = true;
+          b.dir = 1; // Strictly along horse walking direction (+Z)
+          b.x = originX + (Math.random() - 0.5) * 0.8;
+          b.y = originY + (Math.random() - 0.5) * 0.5;
+          b.z = startZ - activated * 0.7;
+          b.targetX = b.x + (Math.random() - 0.5) * 0.6;
+          b.targetY = b.y + (Math.random() - 0.5) * 0.4;
+          b.speed = baseSpeed + (Math.random() - 0.5) * 0.3;
+          b.scale = (isMobile ? 0.15 : 0.21) + (Math.random() - 0.5) * 0.04;
+          b.seed = Math.random() * 20;
+          b.bank = (Math.random() - 0.5) * 0.25;
+          activated++;
+        }
+      }
+
+      nextSpawnRef.current = now + 1.8 + Math.random() * 3.2;
+    }
 
     cameraRight.set(1, 0, 0).applyQuaternion(state.camera.quaternion);
     cameraUp.set(0, 1, 0).applyQuaternion(state.camera.quaternion);
 
-    for (let i = 0; i < count; i++) {
-      const b = blocks[i];
+    for (let i = 0; i < poolSize; i++) {
+      const b = birds[i];
 
-      // Move forward strictly along horse walking direction (+Z)
-      b.z += b.speed * delta;
-      if (b.z > 3.5) {
-        b.z = -3.5;
-        b.targetX = (pseudoRandom(i * 9 + 1) - 0.5) * 1.5;
-        b.targetY = (pseudoRandom(i * 9 + 2) * 1.3) - 0.15;
-        b.x = b.targetX;
-        b.y = b.targetY;
+      if (!b.active) {
+        dummy.position.set(0, 0, -100);
+        dummy.scale.set(0, 0, 0);
+        dummy.updateMatrix();
+        meshRef.current.setMatrixAt(i, dummy.matrix);
+        continue;
       }
 
-      // Check cursor collision in screen space
+      // Fly forward strictly matching horse walking direction (+Z)
+      b.z += b.speed * delta;
+
+      // Despawn once well outside camera viewport forward
+      if (b.z > 6.2) {
+        b.active = false;
+        dummy.position.set(0, 0, -100);
+        dummy.scale.set(0, 0, 0);
+        dummy.updateMatrix();
+        meshRef.current.setMatrixAt(i, dummy.matrix);
+        continue;
+      }
+
+      // Cursor avoidance in screen space
       tempVec.set(b.x, b.y, b.z).project(state.camera);
       const dx = tempVec.x - state.pointer.x;
       const dy = tempVec.y - state.pointer.y;
       const screenDist = Math.hypot(dx, dy);
 
-      // Gentle evasion on cursor proximity
-      if (screenDist < 0.16 && screenDist > 0.001) {
-        const push = (0.16 - screenDist) * 0.25;
-        const pushX = (dx / screenDist) * push * delta * 4.0;
-        const pushY = (dy / screenDist) * push * delta * 4.0;
+      if (screenDist < 0.22 && screenDist > 0.001) {
+        const push = (0.22 - screenDist) * 0.35;
+        const pushX = (dx / screenDist) * push * delta * 4.5;
+        const pushY = (dy / screenDist) * push * delta * 4.5;
 
         b.x += cameraRight.x * pushX + cameraUp.x * pushY;
         b.y += cameraRight.y * pushX + cameraUp.y * pushY;
-        b.z += cameraRight.z * pushX + cameraUp.z * pushY;
       }
 
-      // Smoothly float back to streamline
-      b.x = THREE.MathUtils.damp(b.x, b.targetX, 3.0, delta);
-      b.y = THREE.MathUtils.damp(b.y, b.targetY, 3.0, delta);
+      b.x = THREE.MathUtils.damp(b.x, b.targetX, 2.0, delta);
+      b.y = THREE.MathUtils.damp(b.y, b.targetY, 2.0, delta);
 
-      dummy.position.set(b.x, b.y, b.z);
-      dummy.scale.set(b.scaleX, b.scaleY, b.scaleZ);
+      // Procedural wing flap oscillation
+      const flightTime = now * 11 + b.seed;
+      const wingFlap = Math.sin(flightTime);
+      const flapScaleY = 1 + wingFlap * 0.38;
+      const flapScaleX = 1 - Math.abs(wingFlap) * 0.16;
+
+      const pitch = Math.sin(now * 3 + b.seed) * 0.06;
+      const yaw = Math.sin(now * 1.5 + b.seed) * 0.05; // Points forward (+Z) along flight
+      const roll = b.bank + Math.cos(now * 2.5 + b.seed) * 0.12;
+
+      dummy.position.set(b.x, b.y + wingFlap * 0.03, b.z);
+      dummy.rotation.set(pitch, yaw, roll);
+      dummy.scale.set(b.scale * flapScaleX, b.scale * flapScaleY, b.scale);
       dummy.updateMatrix();
 
       meshRef.current.setMatrixAt(i, dummy.matrix);
@@ -392,16 +457,11 @@ function AuraBlocksField({ isMobile }: { isMobile: boolean }) {
   });
 
   return (
-    <instancedMesh
-      ref={meshRef}
-      args={[undefined, undefined, count]}
-    >
-      <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial
-        roughness={0.8}
-        metalness={0.1}
-        transparent
-        opacity={0.85}
+    <instancedMesh ref={meshRef} args={[birdGeometry, undefined, poolSize]}>
+      <meshBasicMaterial
+        color="#000000"
+        side={THREE.DoubleSide}
+        fog={false}
       />
     </instancedMesh>
   );
@@ -412,14 +472,14 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
     <group>
       <React.Suspense fallback={null}>
         <HorseModel isMobile={isMobile} />
-        <AuraBlocksField isMobile={isMobile} />
+        <AuraBirdsField isMobile={isMobile} />
       </React.Suspense>
     </group>
   );
 }
 
 export default function HorseHero() {
-  const isMobile = useClientIsMobile(BREAKPOINTS.MOBILE_CSS);
+  const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
 
@@ -438,30 +498,16 @@ export default function HorseHero() {
   return (
     <div
       ref={containerRef}
-      className="horse-hero-ascii"
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        pointerEvents: 'auto',
-        userSelect: 'none',
-        overflow: 'hidden'
-      }}
+      className="absolute inset-0 w-full h-full flex justify-center items-center pointer-events-auto select-none overflow-hidden"
     >
       <Canvas
         frameloop={inView ? 'always' : 'never'}
         camera={{ position: [0, 1.5, 5], fov: 50 }}
-        dpr={isMobile ? 1 : [1, 2]}
-        gl={{ alpha: false }}
+        dpr={[1, 2]}
+        gl={{ alpha: false, antialias: true }}
         onCreated={({ scene }) => {
           scene.background = new THREE.Color(HEX.WHITE);
-          // Fog Awal: Layar benar-benar "kosongan" putih (far: 2). Kuda di Z=-3.5 (jarak 8.5) 100% tidak terlihat.
-          scene.fog = new THREE.Fog(HEX.WHITE, 0, 2); 
+          scene.fog = new THREE.Fog(HEX.WHITE, 0, 2);
         }}
       >
         <CameraController isMobile={isMobile} />

@@ -12,8 +12,8 @@ export const SECTION_IDS = {
   HOME: 'home',
   ABOUT: 'about',
   CLIENTS: 'clients',
+  OVERVIEW: 'overview',
   SERVICES: 'services',
-  WORKS: 'projects',
   PROJECTS: 'projects',
   CONTACT: 'contact',
 } as const;

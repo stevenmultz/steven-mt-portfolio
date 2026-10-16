@@ -1,4 +1,4 @@
-/* Navbar.css */
+/* Navbar.module.css */
 
 .navbar {
   display: flex;
@@ -16,14 +16,19 @@
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
 }
 
-/* Pastikan grid row di navbar selalu vertically centered */
 .navbar .container {
   align-items: center;
 }
 
-/* Semua kolom di navbar grid segaris secara vertikal */
 .navbar .container > div {
   align-self: center;
+}
+
+.menu-toggle-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 /* Menu overlay */
@@ -34,14 +39,14 @@
   width: 100%;
   height: 100dvh;
   background-color: transparent;
-  z-index: var(--z-menu);
+  z-index: var(--z-menu-overlay);
   display: block;
   opacity: 0;
   pointer-events: none;
   overflow-y: auto;
-  
-  /* Reverse theme variables for inner text to Off-black */
-  --color-text: #1C1C1E;
+
+  /* Reverse theme variables for inner text on white menu background */
+  --color-text: var(--color-black);
   --color-text-light: #555555;
   --color-gray-300: #777777;
   color: var(--color-text);
@@ -59,8 +64,6 @@
   padding-top: 80px;
   padding-bottom: 2rem;
 }
-
-/* Header Info removed as it was unused */
 
 /* Navigation Transition Overlay */
 .nav-transition-overlay {
@@ -103,27 +106,8 @@
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 1rem 0;
-  }
-
-  /* Removed custom mobile flex override since grid-cols-3 handles both desktop and mobile perfectly */
-
-  .mobile-menu-overlay {
-    overflow-y: auto;
-  }
-
-  .mobile-menu-content {
-    padding-top: 5rem;
-    padding-bottom: 6rem;
-  }
-}
-
 /* ===================================================
  * Menu Overlay Classes
- * Previously in globals.css — moved here where they belong.
  * =================================================== */
 
 .menu-section {
@@ -132,7 +116,7 @@
 }
 
 .menu-section-title {
-  color: var(--color-text-light); /* Distinct from white nav links */
+  color: var(--color-text-light);
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
@@ -164,16 +148,21 @@
   transition: color 0.3s ease;
 }
 
-.menu-social-link {
-  font-size: var(--text-body-main);
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
+/* Responsive — synchronized with Tailwind md: (768px) */
+@media (max-width: 767.98px) {
+  .navbar {
+    padding: 1rem 0;
+  }
 
+  .mobile-menu-overlay {
+    overflow-y: auto;
+  }
 
+  .mobile-menu-content {
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+  }
 
-/* Mobile menu — reduce font size for Contact and Connect sections */
-@media (max-width: 768px) {
   .mobile-nav-link {
     font-size: 2.25rem;
     line-height: 1.2;
@@ -181,7 +170,7 @@
   }
 
   .menu-sub-value {
-    font-size: 0.875rem; /* text-sm */
+    font-size: 0.875rem;
     line-height: 1.4;
   }
 }
