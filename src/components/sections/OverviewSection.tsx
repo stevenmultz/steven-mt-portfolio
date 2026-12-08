@@ -6,9 +6,6 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { SECTION_IDS } from '@/constants/site';
 import SectionLabel from '@/components/ui/SectionLabel';
-import BitmapForestCanvas from '@/components/ui/BitmapForestCanvas';
-import BitmapHorseCanvas from '@/components/ui/BitmapHorseCanvas';
-import BitmapCarriageCanvas from '@/components/ui/BitmapCarriageCanvas';
 import { scrollToTarget } from '@/lib/scroll';
 
 export default function OverviewSection() {
@@ -48,54 +45,6 @@ export default function OverviewSection() {
         end: 'bottom 10%',
       });
 
-      // Parallax effect for forest canvas
-      gsap.fromTo(
-        '.forest-parallax-layer',
-        { yPercent: -8 },
-        {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.forest-parallax-trigger',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        }
-      );
-
-      // Parallax effect for horse canvas
-      gsap.fromTo(
-        '.horse-parallax-layer',
-        { yPercent: -10 },
-        {
-          yPercent: 10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.horse-parallax-trigger',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        }
-      );
-
-      // Parallax effect for carriage canvas
-      gsap.fromTo(
-        '.carriage-parallax-layer',
-        { yPercent: -8 },
-        {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.carriage-parallax-trigger',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        }
-      );
-
       return () => {
         triggers.forEach((t) => t.kill());
       };
@@ -110,37 +59,27 @@ export default function OverviewSection() {
       className="py-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container section-rows">
-        {/* ROW 1: 4 Columns Text, 1 Column Empty, 7 Columns Image */}
-        <div className="grid-12 w-full items-stretch gap-y-8 md:gap-y-0">
-          {/* 4 COLUMNS: SECTION-I-ABOUT */}
-          <div className="overview-block col-span-12 md:col-span-4 lg:col-span-4 flex flex-col justify-between items-start gap-8 md:gap-0 pr-0 md:pr-2 h-full">
-            {/* Top: Section Label & Headline */}
-            <div className="flex flex-col gap-3">
-              <SectionLabel code="SECTION-I" label="ABOUT" />
-              <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-                READY TO GO FURTHER?
-              </h2>
-            </div>
-
-            {/* Bottom: Body Paragraphs */}
-            <div className="flex flex-col gap-3">
-              <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
-                Every brand starts somewhere. Mula means &ldquo;the beginning&rdquo; in Indonesian, and it is where we start with you: understanding your business, your audience, and your goals before designing anything. Research, design, development, and content are shaped together by one team that stays with you long after launch.
-              </p>
-              <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
-                MULA builds websites and online stores for brands in Indonesia, Malaysia, and Singapore. We also welcome collaboration with agencies, designers, and creatives.
-              </p>
-            </div>
+        {/* ROW 1: 5 Columns Headline, 1 Column Empty, 6 Columns Body */}
+        <div className="grid-12 w-full items-start gap-y-8 md:gap-y-0">
+          {/* 5 COLUMNS: SECTION-I-ABOUT & HEADLINE */}
+          <div className="overview-block col-span-12 md:col-span-5 flex flex-col gap-3">
+            <SectionLabel code="SECTION-I" label="ABOUT" />
+            <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+              READY TO GO FURTHER?
+            </h2>
           </div>
 
           {/* 1 COLUMN: EMPTY SPACER */}
-          <div className="hidden md:block md:col-span-1 lg:col-span-1" aria-hidden="true" />
+          <div className="hidden md:block md:col-span-1" aria-hidden="true" />
 
-          {/* 7 COLUMNS: BITMAP FOREST CANVAS (WITH PARALLAX) */}
-          <div className="forest-parallax-trigger overview-block col-span-12 md:col-span-7 lg:col-span-7 w-full overflow-hidden">
-            <div className="forest-parallax-layer w-full h-full will-change-transform scale-[1.12]">
-              <BitmapForestCanvas />
-            </div>
+          {/* 6 COLUMNS: BODY PARAGRAPHS */}
+          <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
+            <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
+              Every brand starts somewhere. Mula means &ldquo;the beginning&rdquo; in Indonesian, and it is where we start with you: understanding your business, your audience, and your goals before designing anything. Research, design, development, and content are shaped together by one team that stays with you long after launch.
+            </p>
+            <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
+              MULA builds websites and online stores for brands in Indonesia, Malaysia, and Singapore. We also welcome collaboration with agencies, designers, and creatives.
+            </p>
           </div>
         </div>
 
@@ -175,16 +114,8 @@ export default function OverviewSection() {
               </div>
             </div>
 
-            {/* Bottom: Carriage Canvas directly above Remote First (widened distance from LinkedIn/Instagram) */}
+            {/* Bottom: Remote First */}
             <div className="flex flex-col gap-3 w-full">
-              {/* Carriage Canvas: 1-bit B&W printer like kuda & forest, compact height (16:10), width follows column */}
-              <div className="carriage-parallax-trigger w-full overflow-hidden border border-white/10">
-                <div className="carriage-parallax-layer w-full h-full will-change-transform scale-[1.12]">
-                  <BitmapCarriageCanvas />
-                </div>
-              </div>
-
-              {/* Remote First (tetap dibawah) */}
               <p className="font-mono text-label uppercase tracking-widest text-[var(--color-silver)] m-0 leading-relaxed">
                 Remote-first from Jakarta, open to projects worldwide
               </p>
@@ -194,16 +125,11 @@ export default function OverviewSection() {
           {/* 1 COLUMN: BLANK */}
           <div className="hidden md:block md:col-span-1 lg:col-span-1" aria-hidden="true" />
 
-          {/* 4 COLUMNS: BORN 2026 & HORSE IMAGE (B&W PRINTER WITH PARALLAX) */}
+          {/* 4 COLUMNS: BORN 2026 */}
           <div className="overview-block col-span-12 md:col-span-4 lg:col-span-4 flex flex-col justify-between h-full w-full">
             <p className="font-mono text-label uppercase tracking-widest text-[var(--color-silver)] m-0">
               BORN 2026, YEAR OF THE FIRE HORSE
             </p>
-            <div className="horse-parallax-trigger w-full mt-4 overflow-hidden border border-white/10">
-              <div className="horse-parallax-layer w-full h-full will-change-transform scale-[1.14]">
-                <BitmapHorseCanvas />
-              </div>
-            </div>
           </div>
 
           {/* 1 COLUMN: BLANK */}
