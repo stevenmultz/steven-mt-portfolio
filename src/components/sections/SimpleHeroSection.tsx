@@ -152,7 +152,7 @@ export default function SimpleHeroSection() {
             className="hero-center-text inline-block max-w-full"
             style={{ opacity: 0 }}
           >
-            <p className="font-switzer text-[var(--color-white)] [text-shadow:none] text-xs sm:text-xs md:text-sm lg:text-base uppercase font-[700] leading-tight m-0 select-none tracking-[0.35em] sm:tracking-[0.5em] pl-[0.35em] sm:pl-[0.5em] text-center">
+            <p className="hero-tagline text-[var(--color-white)] m-0 select-none text-center max-w-none">
               YOUR DIGITAL COMPANION
             </p>
           </div>
@@ -162,18 +162,15 @@ export default function SimpleHeroSection() {
       {/* ── UI text layer (always above 3D horse, inverted like YOUR DIGITAL COMPANION) ── */}
       <div className="absolute inset-0 w-full h-full pointer-events-none" style={{ mixBlendMode: 'difference' }}>
         {/* Bottom Content Bar: Aligned to global .container and .grid-12 */}
-        <div className="container absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 w-full">
-          <div className="grid-12 items-end gap-y-3 md:gap-y-0">
+        <div className="container absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 w-full">
+          <div className="grid-12 items-end gap-y-4 md:gap-y-0">
             {/* Left (Mobile: Center): MULA Studio Name */}
             <div className="col-span-12 md:col-span-4 flex justify-center md:justify-start items-center md:items-end">
               <div
                 className="hero-left-text text-center md:text-left"
                 style={{ opacity: 0 }}
               >
-                <span
-                  style={{ fontFamily: 'var(--font-digital, "KK Topo", sans-serif)' }}
-                  className="text-2xl leading-none font-[700] md:font-[600] tracking-[-0.5px] text-[var(--color-white)] uppercase inline-block [text-shadow:none]"
-                >
+                <span className="hero-display text-[var(--color-white)] inline-block">
                   {STUDIO_NAME}
                 </span>
               </div>
@@ -194,10 +191,10 @@ export default function SimpleHeroSection() {
             {/* Right (Mobile: Center below MULA): Studio Description */}
             <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-center md:items-end text-center md:text-right">
               <div
-                className="hero-right-text max-w-[300px] md:max-w-[290px] lg:max-w-[340px]"
+                className="hero-right-text max-w-[310px] md:max-w-[300px] lg:max-w-[340px]"
                 style={{ opacity: 0 }}
               >
-                <p className="font-body text-label leading-[1.5] text-[var(--color-white)] m-0 font-medium md:font-normal">
+                <p className="hero-body text-[var(--color-white)] m-0">
                   A full-cycle studio building websites for brands ready to go further online, with you from research and design to development and content.
                 </p>
               </div>
