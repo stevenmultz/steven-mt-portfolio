@@ -12,7 +12,6 @@ import SectionLabel from '@/components/ui/SectionLabel';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { SECTION_IDS } from '@/constants/site';
-import ProjectBrowserTab from '@/components/ui/ProjectBrowserTab';
 
 /**
  * LazyVideo: loads video metadata only when the card is near the viewport.
@@ -423,14 +422,13 @@ export default function WorksSection() {
 
             {/* Content inside the card */}
             <div className={styles['sticky-card-content-wrapper']}>
-              <div className={`${styles['sticky-card-content']} container flex flex-col justify-center gap-6 md:gap-8`}>
-                {/* --- ROW 1 --- */}
-                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full">
-                  {/* R1: Blank (2) */}
+              <div className={`${styles['sticky-card-content']} container flex flex-col justify-center`}>
+                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full gap-y-6 md:gap-y-0">
+                  {/* Blank (2) */}
                   <div className="hidden md:block md:col-span-2" />
 
-                  {/* R1: Logo (1) */}
-                  <div className="col-span-12 md:col-span-1 flex items-center card-anim-element">
+                  {/* Left Side: Logo, Brand Name, Brand Category (4) */}
+                  <div className="col-span-12 md:col-span-4 flex flex-col items-start gap-3 card-anim-element">
                     {work.logo && (
                       <Image
                         src={work.logo}
@@ -445,103 +443,53 @@ export default function WorksSection() {
                         }}
                       />
                     )}
-                  </div>
-
-                  {/* R1: Name, Category, Country (3) */}
-                  <div className="col-span-12 md:col-span-3 flex flex-col justify-center items-start gap-1 card-anim-element mt-4 md:mt-0">
-                    <h2 className={`${styles['sticky-title']} flex items-center uppercase`}>
-                      {work.title}
-                      {isMobile && (
-                        <a
-                          href={work.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ml-3 hover:opacity-70 transition-opacity"
-                          onClick={(e) => e.stopPropagation()}
+                    <div className="flex flex-col items-start gap-1">
+                      <a
+                        href={work.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <h2 className={`${styles['sticky-title']} flex items-center uppercase m-0`}>
+                          {work.title}
+                        </h2>
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-[var(--color-white)] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         >
-                          <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-[var(--color-white)] opacity-60"
-                          >
-                            <line x1="7" y1="17" x2="17" y2="7" />
-                            <polyline points="7 7 17 7 17 17" />
-                          </svg>
-                        </a>
-                      )}
-                    </h2>
-                    <span className={`${styles['sticky-country']} opacity-60 hidden md:block uppercase`}>
-                      {work.category}
-                    </span>
-                    <span className={`${styles['sticky-country']} opacity-60 hidden md:block uppercase`}>
-                      {work.country}
-                    </span>
-                  </div>
-
-                  {/* R1: Thumbnail (4) - Modern Browser Tab Showcase */}
-                  <div className="flex col-span-12 md:col-span-4 justify-start md:justify-end items-center card-anim-element overflow-hidden mt-8 md:mt-0">
-                    {work.thumbnail && (
-                      <ProjectBrowserTab
-                        thumbnail={work.thumbnail}
-                        link={work.link}
-                        title={work.title}
-                        isMobile={isMobile}
-                      />
-                    )}
-                  </div>
-
-                  {/* R1: Blank (2) */}
-                  <div className="hidden md:block md:col-span-2" />
-                </div>
-
-                {/* --- ROW 2 --- */}
-                <div className="grid-12 items-start max-w-[1500px] mx-auto w-full mt-2 md:mt-4">
-                  {/* R2: Blank (2) */}
-                  <div className="hidden md:block md:col-span-2" />
-
-                  {/* R2: Tag Pertama (2) - Align Left */}
-                  <div className="col-span-6 md:col-span-2 flex justify-start items-start card-anim-element">
-                    {work.services?.[0] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left uppercase`}>
-                        {work.services[0]}
+                          <line x1="7" y1="17" x2="17" y2="7" />
+                          <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                      </a>
+                      <span className={`${styles['sticky-country']} opacity-60 uppercase`}>
+                        {work.category}
                       </span>
-                    )}
+                    </div>
                   </div>
 
-                  {/* R2: Nama (Partner 1) (2) - Align Left */}
-                  <div className="col-span-6 md:col-span-2 flex justify-start items-start card-anim-element">
-                    {work.partners?.[0] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left uppercase`}>
-                        {work.partners[0]}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* R2: Tag Kedua (2) - Align Right */}
-                  <div className="col-span-6 md:col-span-2 flex justify-start md:justify-end items-start card-anim-element mt-2 md:mt-0">
-                    {work.services?.[1] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left md:text-right uppercase`}>
-                        {work.services[1]}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* R2: Nama (Partner 2) (2) - Align Right */}
-                  <div className="col-span-6 md:col-span-2 flex justify-start md:justify-end items-start card-anim-element mt-2 md:mt-0">
+                  {/* Right Side: Designed By & Developed By (4) */}
+                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-1.5 card-anim-element text-left md:text-right">
                     {work.partners?.[1] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-60 text-left md:text-right uppercase`}>
-                        {work.partners[1]}
+                      <span className={`${styles['sticky-tag']} m-0 opacity-75 uppercase`}>
+                        DESIGNED BY {work.partners[1]}
+                      </span>
+                    )}
+                    {work.partners?.[0] && (
+                      <span className={`${styles['sticky-tag']} m-0 opacity-75 uppercase`}>
+                        DEVELOPED BY {work.partners[0]}
                       </span>
                     )}
                   </div>
 
-                  {/* R2: Blank (2) */}
+                  {/* Blank (2) */}
                   <div className="hidden md:block md:col-span-2" />
                 </div>
               </div>

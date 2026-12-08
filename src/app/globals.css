@@ -276,24 +276,28 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(5.5rem, 15vh, 10.5rem);
+  height: clamp(8.5rem, 24vh, 16rem);
   z-index: var(--z-bottom-mask);
   pointer-events: none;
   background: transparent;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   -webkit-mask-image: linear-gradient(
     to top,
     #000000 0%,
-    rgba(0, 0, 0, 0.75) 40%,
-    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.88) 18%,
+    rgba(0, 0, 0, 0.62) 40%,
+    rgba(0, 0, 0, 0.32) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to top,
     #000000 0%,
-    rgba(0, 0, 0, 0.75) 40%,
-    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.88) 18%,
+    rgba(0, 0, 0, 0.62) 40%,
+    rgba(0, 0, 0, 0.32) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
     transparent 100%
   );
 }
