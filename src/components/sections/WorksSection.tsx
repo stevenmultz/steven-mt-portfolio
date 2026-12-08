@@ -427,34 +427,34 @@ export default function WorksSection() {
                   {/* Blank (1) */}
                   <div className="hidden md:block md:col-span-1" />
 
-                  {/* Left Side: Logo, Brand Name, Category (6) */}
-                  <div className="col-span-12 md:col-span-6 flex flex-col items-start gap-5 card-anim-element">
+                  {/* Left Side: Logo + (Brand Name & Category) Side-by-Side (6) */}
+                  <div className="col-span-12 md:col-span-6 flex flex-row items-center gap-5 md:gap-7 card-anim-element">
                     {work.logo && (
-                      <div className="h-7 md:h-9 flex items-center">
+                      <div className="h-8 md:h-11 shrink-0 flex items-center">
                         <Image
                           src={work.logo}
                           alt={`${work.title} logo`}
                           width={140}
-                          height={40}
+                          height={44}
                           className="h-full w-auto object-contain"
                           style={{ filter: FILTER_IVORY }}
                         />
                       </div>
                     )}
-                    <div className="flex flex-col items-start gap-2">
+                    <div className="flex flex-col items-start gap-1 min-w-0">
                       <a
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-3 hover:opacity-85 transition-opacity"
+                        className="group inline-flex items-center gap-2.5 hover:opacity-85 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                         <svg
-                          width="22"
-                          height="22"
+                          width="20"
+                          height="20"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"

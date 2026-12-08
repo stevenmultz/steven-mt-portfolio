@@ -64,7 +64,9 @@ export default function OverviewSection() {
           <div className="overview-block col-span-12 md:col-span-5 flex flex-col gap-3">
             <SectionLabel code="SECTION-I" label="ABOUT" />
             <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-              A PORTFOLIO BY STEVEN MULYA
+              A PORTFOLIO BY
+              <br />
+              STEVEN MULYA
             </h2>
           </div>
 

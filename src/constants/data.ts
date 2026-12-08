@@ -42,28 +42,23 @@ export const CONTACT_INFO: ContactInfo = {
 // ---------------------------------------------------------------------------
 // Services
 // ---------------------------------------------------------------------------
-export interface ServiceCategory {
-  title: string;
-  items: string[];
-}
+export const SERVICES_CAPABILITIES: string[] = [
+  'Research Stack',
+  'UI / UX Design',
+  'Web Development',
+  'Testing',
+  'Deploy',
+  'Maintenance',
+];
 
-export const SERVICES_CATEGORIES: ServiceCategory[] = [
-  {
-    title: 'RESEARCH',
-    items: ['UI/UX Research', 'Technical Consultation', 'SEO Research'],
-  },
-  {
-    title: 'DESIGN',
-    items: ['UI/UX Design', 'Wireframing & Prototyping', 'Responsive Design'],
-  },
-  {
-    title: 'BUILD',
-    items: ['Website Development', 'E-commerce Development', 'Maintenance & Support'],
-  },
-  {
-    title: 'CONTENT',
-    items: ['Copywriting', 'Photography', 'Videography'],
-  },
+export const SERVICES_AUDIENCES: string[] = [
+  'Personal Portfolio',
+  'Company Profile',
+  'E-Commerce',
+  'Booking',
+  'Moka POS',
+  'Invitation Card',
+  'And More',
 ];
 
 // ---------------------------------------------------------------------------

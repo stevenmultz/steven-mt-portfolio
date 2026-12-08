@@ -6,7 +6,6 @@ import OverviewSection from '@/components/sections/OverviewSection';
 // import AboutSection from '@/components/sections/AboutSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import WorksSection from '@/components/sections/WorksSection';
-import ContactSection from '@/components/sections/ContactSection';
 
 export default function Home() {
   return (
@@ -18,7 +17,6 @@ export default function Home() {
       {/* <AboutSection /> — hidden as requested */}
       <ServicesSection />
       <WorksSection />
-      <ContactSection />
     </div>
   );
 }
