@@ -423,74 +423,82 @@ export default function WorksSection() {
             {/* Content inside the card */}
             <div className={styles['sticky-card-content-wrapper']}>
               <div className={`${styles['sticky-card-content']} container flex flex-col justify-center`}>
-                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full gap-y-6 md:gap-y-0">
-                  {/* Blank (2) */}
-                  <div className="hidden md:block md:col-span-2" />
+                <div className="grid-12 items-end max-w-[1500px] mx-auto w-full gap-y-8 md:gap-y-0">
+                  {/* Blank (1) */}
+                  <div className="hidden md:block md:col-span-1" />
 
-                  {/* Left Side: Logo, Brand Name, Brand Category (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-col items-start gap-3 card-anim-element">
+                  {/* Left Side: Logo, Brand Name, Category (6) */}
+                  <div className="col-span-12 md:col-span-6 flex flex-col items-start gap-5 card-anim-element">
                     {work.logo && (
-                      <Image
-                        src={work.logo}
-                        alt={`${work.title} logo`}
-                        width={120}
-                        height={40}
-                        style={{
-                          height: '2em',
-                          width: 'auto',
-                          objectFit: 'contain',
-                          filter: FILTER_IVORY,
-                        }}
-                      />
+                      <div className="h-7 md:h-9 flex items-center">
+                        <Image
+                          src={work.logo}
+                          alt={`${work.title} logo`}
+                          width={140}
+                          height={40}
+                          className="h-full w-auto object-contain"
+                          style={{ filter: FILTER_IVORY }}
+                        />
+                      </div>
                     )}
-                    <div className="flex flex-col items-start gap-1">
+                    <div className="flex flex-col items-start gap-2">
                       <a
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+                        className="group inline-flex items-center gap-3 hover:opacity-85 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className={`${styles['sticky-title']} flex items-center uppercase m-0`}>
+                        <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                         <svg
-                          width="20"
-                          height="20"
+                          width="22"
+                          height="22"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="1.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="text-[var(--color-white)] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          className="text-[var(--color-white)]/60 group-hover:text-[var(--color-white)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                         >
                           <line x1="7" y1="17" x2="17" y2="7" />
                           <polyline points="7 7 17 7 17 17" />
                         </svg>
                       </a>
-                      <span className={`${styles['sticky-country']} opacity-60 uppercase`}>
+                      <span className="font-switzer text-label uppercase tracking-[0.18em] text-[var(--color-silver)]/80">
                         {work.category}
                       </span>
                     </div>
                   </div>
 
                   {/* Right Side: Designed By & Developed By (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-1.5 card-anim-element text-left md:text-right">
+                  <div className="col-span-12 md:col-span-4 flex flex-row md:flex-col items-start md:items-end justify-between md:justify-end gap-6 md:gap-4 pt-5 border-t border-white/15 md:border-t-0 md:pt-0 card-anim-element text-left md:text-right">
                     {work.partners?.[1] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-75 uppercase`}>
-                        DESIGNED BY {work.partners[1]}
-                      </span>
+                      <div className="flex flex-col items-start md:items-end gap-1">
+                        <span className="font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45">
+                          Designed By
+                        </span>
+                        <span className="font-switzer text-label md:text-sm uppercase tracking-[0.12em] text-[var(--color-white)]/90">
+                          {work.partners[1]}
+                        </span>
+                      </div>
                     )}
                     {work.partners?.[0] && (
-                      <span className={`${styles['sticky-tag']} m-0 opacity-75 uppercase`}>
-                        DEVELOPED BY {work.partners[0]}
-                      </span>
+                      <div className="flex flex-col items-start md:items-end gap-1">
+                        <span className="font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45">
+                          Developed By
+                        </span>
+                        <span className="font-switzer text-label md:text-sm uppercase tracking-[0.12em] text-[var(--color-white)]/90">
+                          {work.partners[0]}
+                        </span>
+                      </div>
                     )}
                   </div>
 
-                  {/* Blank (2) */}
-                  <div className="hidden md:block md:col-span-2" />
+                  {/* Blank (1) */}
+                  <div className="hidden md:block md:col-span-1" />
                 </div>
               </div>
             </div>
