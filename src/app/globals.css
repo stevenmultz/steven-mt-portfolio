@@ -270,7 +270,7 @@
   position: relative;
 }
 
-/* Blurry, dreamy dark fade mask fixed at the bottom of the viewport */
+/* Blurry, dreamy colorless fade mask fixed at the bottom of the viewport */
 .bottom-screen-mask {
   position: fixed;
   left: 0;
@@ -279,13 +279,7 @@
   height: clamp(5.5rem, 15vh, 10.5rem);
   z-index: var(--z-bottom-mask);
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(10, 10, 10, 0.96) 0%,
-    rgba(10, 10, 10, 0.72) 32%,
-    rgba(10, 10, 10, 0.28) 65%,
-    rgba(10, 10, 10, 0) 100%
-  );
+  background: transparent;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(
