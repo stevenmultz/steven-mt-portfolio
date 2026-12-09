@@ -51,14 +51,18 @@ export const SERVICES_CAPABILITIES: string[] = [
   'Maintenance',
 ];
 
-export const SERVICES_AUDIENCES: string[] = [
-  'Personal Portfolio',
-  'Company Profile',
-  'E-Commerce',
-  'Booking Schedule',
-  'Subscription Web',
-  'Moka POS',
-  'And More',
+export interface ServiceOffering {
+  title: string;
+  tag: string;
+}
+
+export const SERVICES_AUDIENCES: ServiceOffering[] = [
+  { title: 'Personal Portfolio', tag: 'Showcase & Identity' },
+  { title: 'Company Profile', tag: 'Brand & Corporate' },
+  { title: 'E-Commerce', tag: 'Storefront & Checkout' },
+  { title: 'Booking Schedule', tag: 'Reservation Flow' },
+  { title: 'Subscription Web', tag: 'Recurring Platform' },
+  { title: 'Moka POS', tag: 'POS Integration' },
 ];
 
 // ---------------------------------------------------------------------------

@@ -20,18 +20,18 @@ export default function Footer() {
           />
 
           {/* Right: List WhatsApp, Email, Social with Navbar hover effect & Switzer font */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-xs font-switzer uppercase tracking-wider text-[var(--color-white)] hover-dim-container">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-label font-switzer uppercase tracking-wider text-[var(--color-white)] hover-dim-container">
             <a
               href={CONTACT_INFO.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
             >
               {CONTACT_INFO.whatsapp.display}
             </a>
             <a
               href={`mailto:${CONTACT_INFO.email}`}
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
             >
               {CONTACT_INFO.email}
             </a>
@@ -41,7 +41,7 @@ export default function Footer() {
                 href={link.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-xs tracking-wider uppercase"
+                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
               >
                 {link.name}
               </a>
@@ -50,7 +50,7 @@ export default function Footer() {
         </div>
 
         {/* ROW 2: Copyright & Location */}
-        <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] sm:text-xs tracking-wider text-white/50 font-switzer uppercase">
+        <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-micro tracking-wider text-white/50 font-switzer uppercase">
           <div>
             &copy; {currentYear} {STUDIO_NAME}. ALL RIGHTS RESERVED.
           </div>

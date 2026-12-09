@@ -352,7 +352,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-base sm:text-lg md:text-heading-4 font-body uppercase leading-normal tracking-wide max-w-[1000px]">
+              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-body uppercase leading-normal tracking-wide max-w-[1000px]">
                 {WORKS_DATA.map((work) => (
                   <div key={`quick-link-${work.id}`} className="quick-link-anim inline-block px-1 py-0.5">
                     <a
@@ -423,7 +423,7 @@ export default function WorksSection() {
             {/* Content inside the card */}
             <div className={styles['sticky-card-content-wrapper']}>
               <div className={`${styles['sticky-card-content']} container flex flex-col justify-center`}>
-                <div className="grid-12 items-end max-w-[1500px] mx-auto w-full gap-y-8 md:gap-y-0">
+                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full gap-y-6 md:gap-y-0">
                   {/* Blank (1) */}
                   <div className="hidden md:block md:col-span-1" />
 
@@ -449,7 +449,7 @@ export default function WorksSection() {
                         className="group inline-flex items-center gap-2.5 hover:opacity-85 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+                        <h2 className="font-heading text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                         <svg
@@ -473,17 +473,13 @@ export default function WorksSection() {
                     </div>
                   </div>
 
-                  {/* Right Side: Designed By (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-end pt-5 border-t border-white/15 md:border-t-0 md:pt-0 card-anim-element text-left md:text-right">
+                  {/* Right Side: Single-line Designed By (4) */}
+                  <div className="col-span-12 md:col-span-4 flex items-center justify-start md:justify-end pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
                     {work.partners?.[1] && (
-                      <div className="flex flex-col items-start md:items-end gap-1">
-                        <span className="font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45">
-                          Designed By
-                        </span>
-                        <span className="font-switzer text-label md:text-sm uppercase tracking-[0.12em] text-[var(--color-white)]/90">
-                          {work.partners[1]}
-                        </span>
-                      </div>
+                      <p className="font-switzer text-label uppercase tracking-[0.16em] m-0 whitespace-nowrap">
+                        <span className="text-[var(--color-white)]/45 mr-2">Designed By</span>
+                        <span className="text-[var(--color-white)]/90">{work.partners[1]}</span>
+                      </p>
                     )}
                   </div>
 
