@@ -69,7 +69,7 @@
   --text-micro: 0.625rem;
 
   --layout-padding-x: 5vw;
-  --section-spacing-y: clamp(5rem, 14svh, 10rem);
+  --section-spacing-y: clamp(3.5rem, 10svh, 6rem);
   --spacing-content-gap: clamp(2rem, 5vw, 3rem);
   --spacing-item-py: clamp(0.625rem, 2vw, 0.875rem);
 }
@@ -101,7 +101,7 @@
       --text-micro: 0.6875rem;
 
       --layout-padding-x: clamp(1rem, 5vw, 3rem);
-      --section-spacing-y: clamp(10rem, 25svh, 18rem);
+      --section-spacing-y: clamp(5rem, 12svh, 8.5rem);
       --spacing-content-gap: clamp(2.5rem, 5vw, 4.5rem);
       --spacing-item-py: clamp(0.75rem, 1.25vw, 1.1rem);
     }

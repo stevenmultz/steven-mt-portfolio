@@ -1,71 +1,37 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
+import { CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
-import { SECTION_IDS } from '@/constants/site';
 import { DURATION, EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { scrollToTarget } from '@/lib/scroll';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isNavTransitioning, setIsNavTransitioning] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-
-  const navTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  useEffect(() => {
-    const timers = navTimersRef.current;
-    return () => {
-      timers.forEach(clearTimeout);
-    };
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    setIsMenuOpen(false);
-    setIsNavTransitioning(true);
-
-    const timer1 = setTimeout(() => {
-      if (targetId === SECTION_IDS.HOME) {
-        scrollToTarget(0, { immediate: true });
-      } else {
-        scrollToTarget(`#${targetId}`, { immediate: true });
-      }
-
-      const timer2 = setTimeout(() => {
-        setIsNavTransitioning(false);
-      }, 400);
-      navTimersRef.current.push(timer2);
-    }, 400);
-    navTimersRef.current.push(timer1);
-  };
 
   useGSAP(() => {
     gsap.set('.navbar-main-logo', { opacity: 0 });
-    gsap.set(['.header-logo-image', `.${styles['menu-toggle-btn']}`], { opacity: 0 });
+    gsap.set(['.header-logo-image', '.navbar-contact-btn'], { opacity: 0 });
 
     let hasRun = false;
     const runEntrance = () => {
       if (hasRun) return;
       hasRun = true;
 
-      // MULA text flicker entrance
       gsap.to('.navbar-main-logo', {
         delay: 0.1,
         keyframes: FLICKER_KEYFRAMES_ENTRANCE,
         clearProps: 'opacity',
       });
 
-      // Other elements flicker entrance sequentially
       gsap.to(
-        ['.header-logo-image', `.${styles['menu-toggle-btn']}`],
+        ['.header-logo-image', '.navbar-contact-btn'],
         {
           delay: 0.25,
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
@@ -76,7 +42,6 @@ export default function Navbar() {
     };
 
     window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runEntrance);
-    // Fallback: reveal navbar within 4.2s even if 3D is slow or fails
     const fallbackTimer = setTimeout(runEntrance, 4200);
 
     return () => {
@@ -85,65 +50,12 @@ export default function Navbar() {
     };
   }, { scope: navRef });
 
-  const isInitialMount = useRef(true);
-  const menuTl = useRef<gsap.core.Timeline | null>(null);
-
-  useGSAP(() => {
-    menuTl.current = gsap
-      .timeline({
-        paused: true,
-        onReverseComplete: () => {
-          gsap.set(['.menu-bg-solid', `.${styles['mobile-menu-overlay']}`], { opacity: 0 });
-        },
-      })
-      // 1. Initial visibility (line thin, overlay visible, items hidden to prevent flash)
-      .set('.menu-bg-solid', { opacity: 1, scaleY: 0.004 })
-      .set(`.${styles['mobile-menu-overlay']}`, { opacity: 1 })
-      .set(['.fake-menu-header', `.${styles['menu-section']}`], { opacity: 0, y: 20 })
-
-      // 2. Hide hero logos concurrently via dedicated .hero-logo-menu-wrapper so ScrollTrigger on .hero-logo-scroll-wrapper is never overwritten
-      .to(
-        ['.hero-logo-menu-wrapper', '.header-logo-image'],
-        { opacity: 0, pointerEvents: 'none', duration: 0.3, ease: EASE.POWER2_OUT, overwrite: 'auto' },
-        0
-      )
-
-      // 3. Open curtain
-      .to('.menu-bg-solid', { scaleY: 1, duration: 0.8, ease: EASE.EXPO_IN_OUT }, 0.1)
-
-      // 4. Stagger text in
-      .to(
-        ['.fake-menu-header', `.${styles['menu-section']}`],
-        { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: EASE.OUT },
-        0.4
-      );
-
-    return () => {
-      menuTl.current?.kill();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
-
-    if (isMenuOpen) {
-      menuTl.current?.timeScale(1).play();
-    } else {
-      menuTl.current?.timeScale(1.5).reverse();
-    }
-  }, [isMenuOpen]);
-
   useGSAP(() => {
     if (window.location.pathname !== '/') return;
 
     const logoScrollWrapper = navRef.current?.querySelector('.hero-logo-scroll-wrapper');
     if (!logoScrollWrapper) return;
 
-    // At top of hero, navbar logo is hidden so it doesn't duplicate hero MULA.
-    // As user scrolls past the hero, fade navbar logo in smoothly.
     gsap.fromTo(
       logoScrollWrapper,
       { opacity: 0, y: -6 },
@@ -162,200 +74,46 @@ export default function Navbar() {
     );
   }, { scope: navRef });
 
-  // Prevent scroll when menu is open
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMenuOpen]);
-
   return (
-    <>
-      <nav ref={navRef} className={styles['navbar']}>
-        <div className="container relative grid grid-cols-3 items-center h-full">
-          {/* LEFT: Logo PNG */}
-          <div className="flex items-center justify-start z-10">
-            <Link
-              href="/"
-              onClick={(e) => handleNavClick(e, SECTION_IDS.HOME)}
-              className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
-              style={{ opacity: 0 }}
-            >
-              <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
-            </Link>
-          </div>
+    <nav ref={navRef} className={styles['navbar']}>
+      <div className="container relative grid grid-cols-3 items-center h-full">
+        {/* LEFT: Logo PNG */}
+        <div className="flex items-center justify-start z-10">
+          <Link
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget(0, { immediate: true });
+            }}
+            className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
+            style={{ opacity: 0 }}
+          >
+            <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
+          </Link>
+        </div>
 
-          {/* CENTER: LOGO — Separated scroll wrapper & menu wrapper to avoid GSAP tween conflicts */}
-          <div className="flex flex-col items-center justify-center z-10 relative">
-            <div className="hero-logo-scroll-wrapper relative z-10 flex flex-col items-center">
-              <div className="hero-logo-menu-wrapper flex flex-col items-center">
-                <Logo className="navbar-main-logo" style={{ opacity: 0 }} />
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: MENU BUTTON */}
-          <div className="flex items-center justify-end z-10">
-            <button
-              className={`${styles['menu-toggle-btn']} flex justify-end items-center`}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
-              aria-expanded={isMenuOpen}
-              style={{ opacity: 0 }}
-            >
-              <span className="btn-link-hover text-label uppercase tracking-widest font-heading font-bold translate-y-[1px]">
-                {isMenuOpen ? 'Close' : 'Menu'}
-              </span>
-            </button>
+        {/* CENTER: LOGO */}
+        <div className="flex flex-col items-center justify-center z-10 relative">
+          <div className="hero-logo-scroll-wrapper relative z-10 flex flex-col items-center">
+            <Logo className="navbar-main-logo" style={{ opacity: 0 }} />
           </div>
         </div>
-      </nav>
 
-      {/* Solid Background for Menu Overlay */}
-      <div
-        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[var(--color-white)] pointer-events-none origin-center z-[var(--z-menu-bg)]"
-        style={{ zIndex: 98, opacity: 0, transform: 'scaleY(0)' }}
-      />
-
-      <div
-        className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''} z-[var(--z-menu-overlay)]`}
-        style={{ zIndex: 99 }}
-      >
-        <div className={`${styles['mobile-menu-content']} container relative`}>
-          {/* FAKE HEADER FOR MENU OPEN (Matches Navbar layout but dark) */}
-          <div className="fake-menu-header absolute top-0 left-0 w-full px-[var(--layout-padding-x)] pt-[1rem] md:pt-[1.5rem] pointer-events-none">
-            <div className="w-full max-w-[1440px] mx-auto grid grid-cols-3 items-center h-full">
-              {/* LEFT: Logo PNG (Black) */}
-              <div className="flex items-center justify-start pointer-events-auto">
-                <Link
-                  href="/"
-                  onClick={(e) => handleNavClick(e, SECTION_IDS.HOME)}
-                  className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
-                >
-                  <Image
-                    src="/logo.png"
-                    alt="Logo"
-                    fill
-                    sizes="32px"
-                    className="object-contain"
-                    style={{ filter: 'brightness(0)' }}
-                  />
-                </Link>
-              </div>
-
-              {/* CENTER: LOGO (Black) */}
-              <div className="flex items-center justify-center pointer-events-auto">
-                <div className="text-[var(--color-black)]" onClick={() => setIsMenuOpen(false)}>
-                  <Logo />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Top spacer (Desktop only) */}
-          <div className="w-full hidden md:block md:flex-grow" />
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-y-12 gap-x-4 w-full py-6 md:py-0 h-full content-center md:content-start">
-            {/* 1. Navigation */}
-            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
-                Nav.
-              </div>
-              <nav className="flex flex-col items-start menu-item-spacing">
-                <a
-                  href={`#${SECTION_IDS.ABOUT}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`}
-                  onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}
-                >
-                  <span className="text-label font-body opacity-50 mr-4">I. </span>About
-                </a>
-                <a
-                  href={`#${SECTION_IDS.SERVICES}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`}
-                  onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}
-                >
-                  <span className="text-label font-body opacity-50 mr-4">II. </span>Services
-                </a>
-                <a
-                  href={`#${SECTION_IDS.PROJECTS}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-switzer uppercase`}
-                  onClick={(e) => handleNavClick(e, SECTION_IDS.PROJECTS)}
-                >
-                  <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
-                </a>
-              </nav>
-            </div>
-
-            {/* 2. Contact */}
-            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
-                Contact
-              </div>
-              <div className="flex flex-col items-start menu-item-spacing">
-                <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['menu-sub-link']} btn-link-hover`}>
-                  <span className={`${styles['menu-sub-label']} text-label hidden md:inline`}>Email</span>
-                  <span className={styles['menu-sub-value']}>{CONTACT_INFO.email}</span>
-                </a>
-                <a
-                  href={CONTACT_INFO.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles['menu-sub-link']} btn-link-hover`}
-                >
-                  <span className={`${styles['menu-sub-label']} text-label hidden md:inline`}>WhatsApp</span>
-                  <span className={styles['menu-sub-value']}>{CONTACT_INFO.whatsapp.display}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* 3. Connect */}
-            <div className={`col-span-1 md:col-span-4 lg:col-span-4 ${styles['menu-section']}`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
-                Connect
-              </div>
-
-              {/* Icon-only horizontal row (Mobile & Desktop) */}
-              <div className="flex flex-row items-center gap-6 hover-dim-container pb-2">
-                {SOCIAL_LINKS.filter((s) => !s.comingSoon).map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="btn-link-hover"
-                  >
-                    {social.name === 'LinkedIn' && (
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect x="2" y="9" width="4" height="12" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    )}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom spacer */}
-          <div className="w-full flex-grow min-h-[48px] md:min-h-0" />
+        {/* RIGHT: CONTACT BUTTON */}
+        <div className="flex items-center justify-end z-10">
+          <a
+            href={CONTACT_INFO.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar-contact-btn flex justify-end items-center"
+            style={{ opacity: 0 }}
+          >
+            <span className="btn-link-hover text-label uppercase tracking-widest font-heading font-bold translate-y-[1px]">
+              Contact
+            </span>
+          </a>
         </div>
       </div>
-
-      {/* Navigation Transition Overlay */}
-      <div className={`${styles['nav-transition-overlay']} ${isNavTransitioning ? styles['active'] : ''}`}>
-        <div className={styles['nav-transition-logo']}>
-          <Logo />
-        </div>
-      </div>
-    </>
+    </nav>
   );
 }

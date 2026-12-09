@@ -9,11 +9,10 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-[var(--color-black)] text-[var(--color-white)] relative z-30 py-5 sm:py-6 border-t border-white/10 select-none">
-      <div className="container flex flex-col gap-4 sm:gap-5">
+    <footer className="w-full bg-[var(--color-black)] text-[var(--color-white)] relative z-[75] py-6 sm:py-8 border-t border-white/10 select-none">
+      <div className="container flex flex-col gap-5">
         {/* ROW 1: Logo MULA (Left) & WhatsApp, Email, Social (Right) */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          {/* Left: Reusable Logo MULA */}
           <Logo
             className="group cursor-pointer"
             textClassName="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-white)] group-hover:opacity-75 transition-opacity"

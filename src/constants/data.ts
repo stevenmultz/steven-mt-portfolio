@@ -11,7 +11,6 @@ export interface WorkItem {
   partners?: string[];
   link: string;
   video: string;
-  thumbnail?: string;
 }
 
 export interface SocialLink {
@@ -57,12 +56,10 @@ export interface ServiceOffering {
 }
 
 export const SERVICES_AUDIENCES: ServiceOffering[] = [
-  { title: 'Personal Portfolio', tag: 'Showcase & Identity' },
+  { title: 'Professional Portfolio', tag: 'Showcase & Identity' },
   { title: 'Company Profile', tag: 'Brand & Corporate' },
   { title: 'E-Commerce', tag: 'Storefront & Checkout' },
-  { title: 'Booking Schedule', tag: 'Reservation Flow' },
-  { title: 'Subscription Web', tag: 'Recurring Platform' },
-  { title: 'Moka POS', tag: 'POS Integration' },
+  { title: 'And Many More', tag: 'Custom Build' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -80,7 +77,6 @@ export const WORKS_DATA: WorkItem[] = [
     partners: [STUDIO_NAME, 'Jeremy Aditya'],
     link: 'https://www.andrewgohte.com/',
     video: '/video-gohte-crt.mp4',
-    thumbnail: '/gohte-new.webp',
   },
   {
     id: 2,
@@ -93,7 +89,6 @@ export const WORKS_DATA: WorkItem[] = [
     partners: [STUDIO_NAME, 'Jeremy Aditya'],
     link: 'https://daune.my/',
     video: '/video-daune-crt.mp4',
-    thumbnail: '/daune.webp',
   },
   {
     id: 3,
@@ -106,7 +101,6 @@ export const WORKS_DATA: WorkItem[] = [
     partners: [STUDIO_NAME, 'Airen'],
     link: 'https://hutamamajusukses.com/',
     video: '/video-hms-crt.mp4',
-    thumbnail: '/hutama.webp',
   },
   {
     id: 4,
@@ -119,7 +113,6 @@ export const WORKS_DATA: WorkItem[] = [
     partners: [STUDIO_NAME, 'DavinC Studio'],
     link: 'https://www.assurenextrustee.com/',
     video: '/video-assurenex-crt.mp4',
-    thumbnail: '/assure.webp',
   },
   {
     id: 5,
@@ -132,7 +125,6 @@ export const WORKS_DATA: WorkItem[] = [
     partners: [STUDIO_NAME, 'Effatta Studio'],
     link: 'https://www.damastudio.id/',
     video: '/video-dama-crt.mp4',
-    thumbnail: '/dama.webp',
   },
 ];
 

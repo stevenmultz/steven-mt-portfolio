@@ -19,10 +19,10 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
   const hasLandingStartedRef = useRef(false);
 
   useEffect(() => {
-    const targetY = isMobile ? 1.35 : 1.0;
-    const targetX = isMobile ? -3.4 : -5;
-    const targetZ = isMobile ? 1.6 : 0.5;
-    const lookZ = isMobile ? 0.95 : 0;
+    const targetY = isMobile ? 1.65 : 1.0;
+    const targetX = isMobile ? -4.6 : -5;
+    const targetZ = isMobile ? 2.2 : 0.5;
+    const lookZ = isMobile ? 1.15 : 0;
     const lookTarget = new THREE.Vector3(0, targetY, lookZ);
 
     // If landing already completed before a responsive resize, keep camera in side view
@@ -32,7 +32,7 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
       return;
     }
 
-    camera.position.set(0, targetY, isMobile ? 4.2 : 5);
+    camera.position.set(0, targetY, isMobile ? 4.8 : 5);
     camera.lookAt(lookTarget);
 
     const handleLandingComplete = () => {
@@ -71,10 +71,10 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
   // Subtle dynamic camera parallax with mouse
   useFrame((state, delta) => {
     if (!sideViewReady) return;
-    const targetX = isMobile ? -3.4 : -5;
-    const targetY = isMobile ? 1.35 : 1.0;
-    const targetZ = isMobile ? 1.6 : 0.5;
-    const lookZ = isMobile ? 0.95 : 0;
+    const targetX = isMobile ? -4.6 : -5;
+    const targetY = isMobile ? 1.65 : 1.0;
+    const targetZ = isMobile ? 2.2 : 0.5;
+    const lookZ = isMobile ? 1.15 : 0;
 
     const px = THREE.MathUtils.damp(state.camera.position.x, targetX - state.pointer.x * 0.35, 2.5, delta);
     const py = THREE.MathUtils.damp(state.camera.position.y, targetY + state.pointer.y * 0.22, 2.5, delta);
@@ -214,9 +214,9 @@ function HorseModel({ isMobile }: HorseModelProps) {
     <group ref={animGroup}>
       <group
         ref={group}
-        position={[0, isMobile ? -0.45 : -0.5, 0]}
+        position={[0, isMobile ? -0.65 : -0.5, 0]}
         rotation={[0, Math.PI / 2, 0]}
-        scale={isMobile ? 2.6 : 3.0}
+        scale={isMobile ? 2.2 : 3.0}
       >
         <Center>
           <primitive object={scene} />

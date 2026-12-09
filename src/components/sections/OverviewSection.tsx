@@ -55,7 +55,7 @@ export default function OverviewSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.ABOUT}
-      className="py-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
+      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container section-rows">
         {/* ROW 1: 5 Columns Headline, 1 Column Empty, 6 Columns Body */}

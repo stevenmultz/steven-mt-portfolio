@@ -20,12 +20,10 @@ import { SECTION_IDS } from '@/constants/site';
  */
 function LazyVideo({
   src,
-  poster,
   className,
   style,
 }: {
   src: string;
-  poster?: string;
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -62,7 +60,6 @@ function LazyVideo({
       loop
       playsInline
       preload="none"
-      poster={poster}
       className={className}
       style={style}
     />
@@ -413,7 +410,6 @@ export default function WorksSection() {
             >
               <LazyVideo
                 src={`${work.video}#t=0.001`}
-                poster={work.thumbnail}
                 className={styles['sticky-image']}
                 style={{ display: 'block', objectFit: 'cover', width: '100%', height: '100%' }}
               />
@@ -490,7 +486,11 @@ export default function WorksSection() {
             </div>
           </div>
         ))}
-        <div className="w-full h-[50vh] pointer-events-none" />
+        <div className="w-full h-[45vh] flex items-center justify-center px-4">
+          <p className="font-heading text-[clamp(2.5rem,9vw,7rem)] uppercase tracking-tight leading-none text-[var(--color-white)]/90 text-center m-0 max-w-none select-none">
+            OPEN TO WORK
+          </p>
+        </div>
       </div>
     </section>
   );
