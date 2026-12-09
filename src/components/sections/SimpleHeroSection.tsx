@@ -30,7 +30,7 @@ export default function SimpleHeroSection() {
     });
 
     gsap.set(
-      ['.scroll-indicator-wrapper', '.hero-center-text', '.hero-left-text', '.hero-right-text'],
+      ['.scroll-indicator-wrapper', '.hero-left-text', '.hero-right-text'],
       { opacity: 0 }
     );
 
@@ -43,7 +43,7 @@ export default function SimpleHeroSection() {
         delay: 0.15,
         onComplete: () => {
           // After entrance finishes, configure scroll-triggered fade out
-          gsap.to(['.hero-center-text', '.hero-left-text', '.hero-right-text'], {
+          gsap.to(['.hero-left-text', '.hero-right-text'], {
             opacity: 0,
             ease: EASE.NONE,
             scrollTrigger: {
@@ -67,9 +67,9 @@ export default function SimpleHeroSection() {
         },
       });
 
-      // 1. Center text: YOUR DIGITAL COMPANION flickers on first
+      // 1. Left: MULA flickers on
       heroTl.to(
-        '.hero-center-text',
+        '.hero-left-text',
         {
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
           clearProps: 'opacity',
@@ -77,34 +77,24 @@ export default function SimpleHeroSection() {
         0
       );
 
-      // 2. Left: MULA flickers on
-      heroTl.to(
-        '.hero-left-text',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0.1
-      );
-
-      // 3. Right: Studio description flickers on
+      // 2. Right: Tagline flickers on
       heroTl.to(
         '.hero-right-text',
         {
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
           clearProps: 'opacity',
         },
-        0.2
+        0.15
       );
 
-      // 4. Scroll indicator flickers on
+      // 3. Scroll indicator flickers on
       heroTl.to(
         '.scroll-indicator-wrapper',
         {
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
           clearProps: 'opacity',
         },
-        0.3
+        0.25
       );
     };
 
@@ -142,24 +132,9 @@ export default function SimpleHeroSection() {
         className="absolute top-0 left-0 w-full h-full"
       >
         <HorseHero />
-
-        {/* Center of page: YOUR DIGITAL COMPANION (Inverted mix-blend-difference with 3D canvas) */}
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none px-4"
-          style={{ mixBlendMode: 'difference' }}
-        >
-          <div
-            className="hero-center-text inline-block max-w-full"
-            style={{ opacity: 0 }}
-          >
-            <p className="hero-tagline text-[var(--color-white)] m-0 select-none text-center max-w-none">
-              A PORTFOLIO BY STEVEN MULYA
-            </p>
-          </div>
-        </div>
       </div>
 
-      {/* ── UI text layer (always above 3D horse, inverted like YOUR DIGITAL COMPANION) ── */}
+      {/* ── UI text layer (always above 3D horse, inverted with mix-blend-difference) ── */}
       <div className="absolute inset-0 w-full h-full pointer-events-none" style={{ mixBlendMode: 'difference' }}>
         {/* Bottom Content Bar: Aligned to global .container and .grid-12 */}
         <div className="container absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 w-full">
@@ -188,14 +163,14 @@ export default function SimpleHeroSection() {
               </div>
             </div>
 
-            {/* Right (Mobile: Center below MULA): Studio Description */}
+            {/* Right (Mobile: Center below MULA): Portfolio Tagline */}
             <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-center md:items-end text-center md:text-right">
               <div
-                className="hero-right-text max-w-[310px] md:max-w-[300px] lg:max-w-[340px]"
+                className="hero-right-text"
                 style={{ opacity: 0 }}
               >
-                <p className="hero-body text-[var(--color-white)] m-0">
-                  A full-cycle studio building websites for brands ready to go further online, with you from research and design to development and content.
+                <p className="hero-tagline text-[var(--color-white)] m-0 max-w-none">
+                  A PORTFOLIO BY STEVEN MULYA
                 </p>
               </div>
             </div>
