@@ -153,7 +153,7 @@ export default function SimpleHeroSection() {
             style={{ opacity: 0 }}
           >
             <p className="hero-tagline text-[var(--color-white)] m-0 select-none text-center max-w-none">
-              YOUR DIGITAL COMPANION
+              A PORTFOLIO BY STEVEN MULYA
             </p>
           </div>
         </div>

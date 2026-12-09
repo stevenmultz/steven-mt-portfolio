@@ -270,27 +270,27 @@
   position: relative;
 }
 
-/* Soft low-contrast eased scrim fade fixed at the bottom of the viewport */
+/* Smooth eased scrim fade fixed at the bottom of the viewport */
 .bottom-screen-mask {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(8.5rem, 24vh, 16rem);
+  height: clamp(7rem, 20vh, 13.5rem);
   z-index: var(--z-bottom-mask);
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(17, 17, 17, 0.50) 0%,
-    rgba(17, 17, 17, 0.44) 10%,
-    rgba(17, 17, 17, 0.37) 20%,
-    rgba(17, 17, 17, 0.30) 30%,
-    rgba(17, 17, 17, 0.23) 40%,
-    rgba(17, 17, 17, 0.16) 50%,
-    rgba(17, 17, 17, 0.11) 60%,
-    rgba(17, 17, 17, 0.065) 70%,
-    rgba(17, 17, 17, 0.03) 80%,
-    rgba(17, 17, 17, 0.01) 90%,
+    rgba(17, 17, 17, 0.96) 0%,
+    rgba(17, 17, 17, 0.88) 10%,
+    rgba(17, 17, 17, 0.76) 20%,
+    rgba(17, 17, 17, 0.62) 30%,
+    rgba(17, 17, 17, 0.48) 40%,
+    rgba(17, 17, 17, 0.34) 50%,
+    rgba(17, 17, 17, 0.22) 60%,
+    rgba(17, 17, 17, 0.12) 70%,
+    rgba(17, 17, 17, 0.055) 80%,
+    rgba(17, 17, 17, 0.015) 90%,
     rgba(17, 17, 17, 0) 100%
   );
 }
