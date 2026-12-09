@@ -499,9 +499,8 @@ export default function HorseHero() {
         frameloop={inView ? 'always' : 'never'}
         camera={{ position: [0, 1.5, 5], fov: 50 }}
         dpr={[1, 2]}
-        gl={{ alpha: false, antialias: true }}
+        gl={{ alpha: true, antialias: true }}
         onCreated={({ scene }) => {
-          scene.background = new THREE.Color(HEX.WHITE);
           scene.fog = new THREE.Fog(HEX.WHITE, 0, 2);
         }}
       >

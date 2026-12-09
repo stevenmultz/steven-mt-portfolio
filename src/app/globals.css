@@ -210,6 +210,34 @@
   }
 }
 
+/* Looping right-to-left marquee behind the 3D horse in Home Hero */
+@keyframes hero-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-marquee-scroll 34s linear infinite;
+}
+
+.hero-marquee-text {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.12);
+  white-space: nowrap;
+  user-select: none;
+}
+
 /* Custom Spacing Classes */
 .section-spacing {
   padding-top: var(--section-spacing-y);

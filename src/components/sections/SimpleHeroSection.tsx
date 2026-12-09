@@ -10,6 +10,14 @@ import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
 
+const HERO_MARQUEE_ITEMS = [
+  'WEBSITE DEVELOPER',
+  'UI/UX DESIGNER',
+  'DIGITAL STUDIO',
+  'BASED IN JAKARTA, INDONESIA',
+  'FULL-CYCLE WEB',
+] as const;
+
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -131,7 +139,29 @@ export default function SimpleHeroSection() {
         ref={bgRef}
         className="absolute top-0 left-0 w-full h-full"
       >
-        <HorseHero />
+        {/* Looping right-to-left marquee behind the 3D horse */}
+        <div
+          className="absolute inset-0 z-0 flex items-center overflow-hidden pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div className="hero-marquee-track">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center shrink-0">
+                {HERO_MARQUEE_ITEMS.map((item) => (
+                  <span key={`${dup}-${item}`} className="hero-marquee-text inline-flex items-center">
+                    <span>{item}</span>
+                    <span className="mx-8 md:mx-12 opacity-50">&mdash;</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3D Horse & Birds rendered on transparent canvas above the marquee */}
+        <div className="relative z-10 w-full h-full">
+          <HorseHero />
+        </div>
       </div>
 
       {/* ── UI text layer (always above 3D horse, inverted with mix-blend-difference) ── */}
