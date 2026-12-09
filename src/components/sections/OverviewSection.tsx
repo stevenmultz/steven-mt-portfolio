@@ -64,9 +64,7 @@ export default function OverviewSection() {
           <div className="overview-block col-span-12 md:col-span-5 flex flex-col gap-3">
             <SectionLabel code="SECTION-I" label="ABOUT" />
             <h2 className="font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-              A PORTFOLIO BY
-              <br />
-              STEVEN MULYA
+              HI, I&apos;M STEVEN
             </h2>
           </div>
 
@@ -76,10 +74,10 @@ export default function OverviewSection() {
           {/* 6 COLUMNS: BODY PARAGRAPHS */}
           <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
             <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
-              Every brand starts somewhere. Mula means &ldquo;the beginning&rdquo; in Indonesian, and it is where we start with you: understanding your business, your audience, and your goals before designing anything. Research, design, development, and content are shaped together by one team that stays with you long after launch.
+              Software engineer with 2 years of experience and a freelance website developer building fast, thoughtful digital products.
             </p>
             <p className="font-body text-label text-[var(--color-silver)] leading-relaxed m-0">
-              MULA builds websites and online stores for brands in Indonesia, Malaysia, and Singapore. We also welcome collaboration with agencies, designers, and creatives.
+              Based in Jakarta and open to remote work or project collaborations with brands, agencies, and designers.
             </p>
           </div>
         </div>

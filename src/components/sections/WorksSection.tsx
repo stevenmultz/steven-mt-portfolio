@@ -473,8 +473,8 @@ export default function WorksSection() {
                     </div>
                   </div>
 
-                  {/* Right Side: Designed By & Developed By (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-row md:flex-col items-start md:items-end justify-between md:justify-end gap-6 md:gap-4 pt-5 border-t border-white/15 md:border-t-0 md:pt-0 card-anim-element text-left md:text-right">
+                  {/* Right Side: Designed By (4) */}
+                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-end pt-5 border-t border-white/15 md:border-t-0 md:pt-0 card-anim-element text-left md:text-right">
                     {work.partners?.[1] && (
                       <div className="flex flex-col items-start md:items-end gap-1">
                         <span className="font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45">
@@ -482,16 +482,6 @@ export default function WorksSection() {
                         </span>
                         <span className="font-switzer text-label md:text-sm uppercase tracking-[0.12em] text-[var(--color-white)]/90">
                           {work.partners[1]}
-                        </span>
-                      </div>
-                    )}
-                    {work.partners?.[0] && (
-                      <div className="flex flex-col items-start md:items-end gap-1">
-                        <span className="font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45">
-                          Developed By
-                        </span>
-                        <span className="font-switzer text-label md:text-sm uppercase tracking-[0.12em] text-[var(--color-white)]/90">
-                          {work.partners[0]}
                         </span>
                       </div>
                     )}
