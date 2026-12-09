@@ -85,34 +85,34 @@ export default function SimpleHeroSection() {
         0
       );
 
-      // 2. Right: Tagline flickers on
-      heroTl.to(
-        '.hero-right-text',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0.15
-      );
-
-      // 3. Scroll indicator flickers on
-      heroTl.to(
-        '.scroll-indicator-wrapper',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0.25
-      );
-
-      // 4. Background marquee flickers on last, after all foreground hero elements
+      // 2. Background marquee flickers on together with MULA & tagline
       heroTl.to(
         '.hero-marquee-wrapper',
         {
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
           clearProps: 'opacity',
         },
-        '>'
+        0
+      );
+
+      // 3. Right: Tagline flickers on
+      heroTl.to(
+        '.hero-right-text',
+        {
+          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+          clearProps: 'opacity',
+        },
+        0.1
+      );
+
+      // 4. Scroll indicator flickers on
+      heroTl.to(
+        '.scroll-indicator-wrapper',
+        {
+          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+          clearProps: 'opacity',
+        },
+        0.2
       );
     };
 
