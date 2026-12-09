@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core 4-Color Palette: White, Black, Blue, Silver/Chrome */
-  --color-white: #FFFFFF;
-  --color-black: #0A0A0A;
+  /* Core 4-Color Palette: Soft Eye-Friendly White, Matte Black, Blue, Silver */
+  --color-white: #EAEAE6;
+  --color-black: #111111;
   --color-blue: #0047FF;
-  --color-silver: #B4B8C5;
+  --color-silver: #A8ACB8;
 
   /* Semantic Color Aliases */
   --color-gray-300: var(--color-silver);
@@ -270,7 +270,7 @@
   position: relative;
 }
 
-/* Smooth eased scrim fade fixed at the bottom of the viewport */
+/* Soft low-contrast eased scrim fade fixed at the bottom of the viewport */
 .bottom-screen-mask {
   position: fixed;
   left: 0;
@@ -281,17 +281,17 @@
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(10, 10, 10, 0.90) 0%,
-    rgba(10, 10, 10, 0.81) 10%,
-    rgba(10, 10, 10, 0.70) 20%,
-    rgba(10, 10, 10, 0.58) 30%,
-    rgba(10, 10, 10, 0.45) 40%,
-    rgba(10, 10, 10, 0.33) 50%,
-    rgba(10, 10, 10, 0.22) 60%,
-    rgba(10, 10, 10, 0.13) 70%,
-    rgba(10, 10, 10, 0.07) 80%,
-    rgba(10, 10, 10, 0.025) 90%,
-    rgba(10, 10, 10, 0) 100%
+    rgba(17, 17, 17, 0.50) 0%,
+    rgba(17, 17, 17, 0.44) 10%,
+    rgba(17, 17, 17, 0.37) 20%,
+    rgba(17, 17, 17, 0.30) 30%,
+    rgba(17, 17, 17, 0.23) 40%,
+    rgba(17, 17, 17, 0.16) 50%,
+    rgba(17, 17, 17, 0.11) 60%,
+    rgba(17, 17, 17, 0.065) 70%,
+    rgba(17, 17, 17, 0.03) 80%,
+    rgba(17, 17, 17, 0.01) 90%,
+    rgba(17, 17, 17, 0) 100%
   );
 }
 

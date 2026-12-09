@@ -55,9 +55,9 @@ export const SERVICES_AUDIENCES: string[] = [
   'Personal Portfolio',
   'Company Profile',
   'E-Commerce',
-  'Booking',
+  'Booking Schedule',
+  'Subscription Web',
   'Moka POS',
-  'Invitation Card',
   'And More',
 ];
 

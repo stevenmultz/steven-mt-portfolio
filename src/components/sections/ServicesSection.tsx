@@ -66,15 +66,17 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* ROW 2: Capabilities (Left) & Built For (Right) */}
+        {/* ROW 2: What Can We Build For You (Left) & End-to-End Workflow (Right) */}
         <div className="grid-12 w-full gap-y-14 md:gap-y-0 items-start">
-          {/* Left Column: End-to-End Capabilities */}
+          {/* Left Column: Primary List — What Can We Build For You */}
           <div className="col-span-12 md:col-span-6 flex flex-col">
-            <span className="service-item font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45 mb-5">
-              Capabilities
-            </span>
+            <h2 className="service-item font-heading text-heading-3 md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.1] mb-8 m-0">
+              WHAT CAN WE BUILD
+              <br />
+              FOR YOU?
+            </h2>
             <ul className="flex flex-col w-full list-none p-0 m-0 border-b border-white/10">
-              {SERVICES_CAPABILITIES.map((item, idx) => (
+              {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
                   key={item}
                   className="service-item group flex items-center justify-between py-4 border-t border-white/10 transition-colors hover:border-white/30"
@@ -95,21 +97,24 @@ export default function ServicesSection() {
           {/* Spacer */}
           <div className="hidden md:block md:col-span-1" aria-hidden="true" />
 
-          {/* Right Column: Who It's For */}
+          {/* Right Column: End-to-End Workflow */}
           <div className="col-span-12 md:col-span-5 flex flex-col">
             <span className="service-item font-switzer text-[10px] uppercase tracking-[0.22em] text-[var(--color-white)]/45 mb-5">
-              Built For
+              How We Work
             </span>
             <p className="service-item font-body text-label text-[var(--color-silver)]/80 leading-relaxed mb-6 m-0">
-              From personal showcases to full-scale commerce and operational tools, crafted end-to-end.
+              Every project is handled end-to-end — from choosing the right tech stack and designing the interface, to development, testing, deployment, and ongoing maintenance.
             </p>
             <div className="flex flex-wrap gap-2.5">
-              {SERVICES_AUDIENCES.map((audience) => (
+              {SERVICES_CAPABILITIES.map((step, idx) => (
                 <span
-                  key={audience}
-                  className="service-item inline-flex items-center px-3.5 py-2 border border-white/15 font-switzer text-label uppercase tracking-[0.14em] text-[var(--color-white)]/85 hover:border-white/45 hover:text-[var(--color-white)] transition-colors"
+                  key={step}
+                  className="service-item inline-flex items-center gap-2 px-3.5 py-2 border border-white/15 font-switzer text-label uppercase tracking-[0.14em] text-[var(--color-white)]/85 hover:border-white/45 hover:text-[var(--color-white)] transition-colors"
                 >
-                  {audience}
+                  <span className="text-[10px] text-[var(--color-white)]/40">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{step}</span>
                 </span>
               ))}
             </div>
