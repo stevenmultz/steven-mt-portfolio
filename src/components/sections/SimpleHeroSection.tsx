@@ -13,9 +13,9 @@ const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
 const HERO_MARQUEE_ITEMS = [
   'WEBSITE DEVELOPER',
   'UI/UX DESIGNER',
-  'DIGITAL STUDIO',
-  'BASED IN JAKARTA, INDONESIA',
-  'FULL-CYCLE WEB',
+  'FULLSTACK ENGINEER',
+  'SOFTWARE ENGINEER',
+  'BASED IN JAKARTA',
 ] as const;
 
 export default function SimpleHeroSection() {
@@ -150,7 +150,7 @@ export default function SimpleHeroSection() {
                 {HERO_MARQUEE_ITEMS.map((item) => (
                   <span key={`${dup}-${item}`} className="hero-marquee-text inline-flex items-center">
                     <span>{item}</span>
-                    <span className="mx-8 md:mx-12 opacity-50">&mdash;</span>
+                    <span className="w-1.5 h-1.5 bg-current inline-block mx-6 md:mx-10 -translate-y-[1px]" />
                   </span>
                 ))}
               </div>
