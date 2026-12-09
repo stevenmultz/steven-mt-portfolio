@@ -38,7 +38,7 @@ export default function SimpleHeroSection() {
     });
 
     gsap.set(
-      ['.scroll-indicator-wrapper', '.hero-left-text', '.hero-right-text'],
+      ['.scroll-indicator-wrapper', '.hero-left-text', '.hero-right-text', '.hero-marquee-wrapper'],
       { opacity: 0 }
     );
 
@@ -51,7 +51,7 @@ export default function SimpleHeroSection() {
         delay: 0.15,
         onComplete: () => {
           // After entrance finishes, configure scroll-triggered fade out
-          gsap.to(['.hero-left-text', '.hero-right-text'], {
+          gsap.to(['.hero-left-text', '.hero-right-text', '.hero-marquee-wrapper'], {
             opacity: 0,
             ease: EASE.NONE,
             scrollTrigger: {
@@ -104,6 +104,18 @@ export default function SimpleHeroSection() {
         },
         0.25
       );
+
+      // 4. Background marquee appears last, after all foreground hero elements
+      heroTl.to(
+        '.hero-marquee-wrapper',
+        {
+          opacity: 1,
+          duration: 0.9,
+          ease: EASE.POWER2_OUT,
+          clearProps: 'opacity',
+        },
+        '>'
+      );
     };
 
     window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runHeroEntrance);
@@ -141,7 +153,8 @@ export default function SimpleHeroSection() {
       >
         {/* Looping right-to-left marquee behind the 3D horse */}
         <div
-          className="absolute inset-0 z-0 flex items-center overflow-hidden pointer-events-none select-none"
+          className="hero-marquee-wrapper absolute inset-0 z-0 flex items-center overflow-hidden pointer-events-none select-none"
+          style={{ opacity: 0 }}
           aria-hidden="true"
         >
           <div className="hero-marquee-track">
