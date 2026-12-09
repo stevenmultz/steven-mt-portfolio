@@ -105,13 +105,11 @@ export default function SimpleHeroSection() {
         0.25
       );
 
-      // 4. Background marquee appears last, after all foreground hero elements
+      // 4. Background marquee flickers on last, after all foreground hero elements
       heroTl.to(
         '.hero-marquee-wrapper',
         {
-          opacity: 1,
-          duration: 0.9,
-          ease: EASE.POWER2_OUT,
+          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
           clearProps: 'opacity',
         },
         '>'

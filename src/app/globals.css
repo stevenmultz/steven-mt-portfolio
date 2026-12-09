@@ -303,10 +303,11 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: clamp(7rem, 20vh, 13.5rem);
+  bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+  height: calc(clamp(7rem, 20vh, 13.5rem) + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-bottom-mask);
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
   background: linear-gradient(
     to top,
     rgba(17, 17, 17, 0.96) 0%,

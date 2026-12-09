@@ -103,9 +103,9 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
-            <div className="bottom-screen-mask" aria-hidden="true" />
           </div>
         </SmoothScroll>
+        <div className="bottom-screen-mask" aria-hidden="true" />
         <Analytics />
       </body>
     </html>
