@@ -40,9 +40,9 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
 
       if (scene.fog instanceof THREE.Fog) {
         gsap.to(scene.fog, {
-          near: 4.0,
-          far: 9.0,
-          duration: 3.0,
+          near: 4.5,
+          far: 10.5,
+          duration: 3.2,
           ease: EASE.POWER2_OUT,
         });
       }
@@ -464,12 +464,137 @@ function AuraBirdsField({ isMobile }: { isMobile: boolean }) {
   );
 }
 
+/**
+ * Volumetric 3D intro mist layers that are visible before the horse emerges,
+ * part/drift as the horse walks through them, and hide completely once sideview is ready.
+ */
+function IntroMist() {
+  const groupRef = useRef<THREE.Group>(null);
+  const materialsRef = useRef<THREE.MeshBasicMaterial[]>([]);
+  const [done, setDone] = useState(false);
+
+  const mistTexture = React.useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const grad = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size * 0.5
+    );
+    grad.addColorStop(0, 'rgba(240, 242, 246, 0.72)');
+    grad.addColorStop(0.22, 'rgba(226, 229, 236, 0.54)');
+    grad.addColorStop(0.45, 'rgba(206, 211, 222, 0.32)');
+    grad.addColorStop(0.7, 'rgba(188, 194, 208, 0.12)');
+    grad.addColorStop(0.88, 'rgba(188, 194, 208, 0.03)');
+    grad.addColorStop(1, 'rgba(188, 194, 208, 0)');
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      mistTexture?.dispose();
+    };
+  }, [mistTexture]);
+
+  useEffect(() => {
+    const handleLanding = () => {
+      // Gently dissolve and drift the mist veils as the horse walks through
+      materialsRef.current.forEach((mat, idx) => {
+        if (!mat) return;
+        gsap.to(mat, {
+          opacity: 0,
+          duration: 3.4 + (idx % 2) * 0.5,
+          delay: 0.9,
+          ease: EASE.OUT,
+        });
+      });
+      if (groupRef.current) {
+        groupRef.current.children.forEach((child, idx) => {
+          const dir = idx % 2 === 0 ? -1 : 1;
+          gsap.to(child.position, {
+            x: child.position.x + dir * (1.8 + (idx % 2) * 0.5),
+            duration: 3.8,
+            delay: 0.6,
+            ease: EASE.OUT,
+          });
+        });
+      }
+    };
+
+    const handleSideview = () => {
+      setTimeout(() => setDone(true), 1000);
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLanding);
+    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, handleSideview);
+    return () => {
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLanding);
+      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, handleSideview);
+    };
+  }, []);
+
+  useFrame((_, delta) => {
+    if (!groupRef.current || done) return;
+    groupRef.current.children.forEach((child, idx) => {
+      const drift = (idx % 2 === 0 ? 1 : -1) * 0.12;
+      child.position.x += drift * delta;
+    });
+  });
+
+  if (done || !mistTexture) return null;
+
+  const clouds = [
+    { pos: [-1.5, 0.8, 2.5] as [number, number, number], scale: [14, 8.5, 1] as [number, number, number], op: 0.78 },
+    { pos: [1.6, 1.1, 2.0] as [number, number, number], scale: [15, 8.5, 1] as [number, number, number], op: 0.75 },
+    { pos: [0.0, 0.9, 1.2] as [number, number, number], scale: [16, 9.0, 1] as [number, number, number], op: 0.82 },
+    { pos: [-1.8, 1.2, 0.3] as [number, number, number], scale: [14, 8.5, 1] as [number, number, number], op: 0.72 },
+    { pos: [1.8, 0.7, -0.5] as [number, number, number], scale: [15, 8.5, 1] as [number, number, number], op: 0.72 },
+    { pos: [0.0, 1.1, -1.4] as [number, number, number], scale: [16, 9.5, 1] as [number, number, number], op: 0.76 },
+  ];
+
+  return (
+    <group ref={groupRef}>
+      {clouds.map((c, idx) => (
+        <mesh key={idx} position={c.pos} scale={c.scale} renderOrder={2}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial
+            ref={(el) => {
+              if (el) materialsRef.current[idx] = el;
+            }}
+            map={mistTexture}
+            transparent
+            opacity={c.op}
+            depthWrite={false}
+            fog={false}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function SceneContent({ isMobile }: { isMobile: boolean }) {
   return (
     <group>
       <React.Suspense fallback={null}>
         <HorseModel isMobile={isMobile} />
         <AuraBirdsField isMobile={isMobile} />
+        <IntroMist />
       </React.Suspense>
     </group>
   );
@@ -503,7 +628,7 @@ export default function HorseHero() {
         dpr={[1, 2]}
         gl={{ alpha: true, antialias: true }}
         onCreated={({ scene }) => {
-          scene.fog = new THREE.Fog(HEX.WHITE, 0, 2);
+          scene.fog = new THREE.Fog(0xdcdfe6, 0.8, 5.2);
         }}
       >
         <CameraController isMobile={isMobile} />

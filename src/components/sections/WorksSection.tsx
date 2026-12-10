@@ -274,7 +274,7 @@ export default function WorksSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.PROJECTS}
-      className={`${styles['sticky-works-section']} section-spacing ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}
+      className={`${styles['sticky-works-section']} section-spacing border-t border-white/20 ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}
     >
       {/* Custom Floating Logo Cursor with Ghost Snake Effect (Desktop only) */}
       <div className="hidden md:block pointer-events-none fixed top-0 left-0 w-full h-full z-[var(--z-cursor-works)]">
@@ -326,7 +326,7 @@ export default function WorksSection() {
             <SectionLabel code="SECTION-III" label="PROJECTS" />
           </div>
           <div className="hidden md:block md:col-span-4 lg:col-span-4">{/* Empty middle */}</div>
-          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-switzer quick-link-anim">
+          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-tech quick-link-anim">
             Recent Projects
           </div>
         </div>
@@ -335,9 +335,9 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="hidden md:block md:col-span-2" />
-            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-switzer quick-link-anim opacity-50 py-1">
+            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-tech quick-link-anim opacity-50 py-1">
               <span>
-                Trusted Across Indonesia,
+                Trusted by clients in Indonesia,
                 <br className="block md:hidden" /> Malaysia &amp; Singapore
               </span>
             </div>
@@ -349,7 +349,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-body uppercase leading-normal tracking-wide max-w-[1000px]">
+              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
                 {WORKS_DATA.map((work) => (
                   <div key={`quick-link-${work.id}`} className="quick-link-anim inline-block px-1 py-0.5">
                     <a
@@ -365,7 +365,7 @@ export default function WorksSection() {
 
                 {/* Incoming projects note */}
                 <div className="quick-link-anim inline-flex items-center justify-center px-1 py-0.5">
-                  <span className="text-label font-switzer uppercase tracking-widest opacity-50">AND MORE</span>
+                  <span className="text-label font-tech uppercase tracking-widest opacity-50">AND MORE</span>
                 </div>
               </div>
             </div>
@@ -442,28 +442,14 @@ export default function WorksSection() {
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2.5 hover:opacity-85 transition-opacity"
+                        className="inline-block hover:opacity-80 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h2 className="font-heading text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="text-[var(--color-white)]/60 group-hover:text-[var(--color-white)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                        >
-                          <line x1="7" y1="17" x2="17" y2="7" />
-                          <polyline points="7 7 17 7 17 17" />
-                        </svg>
                       </a>
-                      <span className="font-switzer text-label uppercase tracking-[0.18em] text-[var(--color-silver)]/80">
+                      <span className="font-tech text-label uppercase tracking-[0.18em] text-[var(--color-silver)]/80">
                         {work.category}
                       </span>
                     </div>
@@ -472,8 +458,8 @@ export default function WorksSection() {
                   {/* Right Side: Single-line Designed By (4) */}
                   <div className="col-span-12 md:col-span-4 flex items-center justify-start md:justify-end pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
                     {work.partners?.[1] && (
-                      <p className="font-switzer text-label uppercase tracking-[0.16em] m-0 whitespace-nowrap">
-                        <span className="text-[var(--color-white)]/45 mr-2">Designed By</span>
+                      <p className="font-tech text-label uppercase tracking-[0.16em] m-0 whitespace-nowrap">
+                        <span className="text-[var(--color-white)]/45 mr-2">UI/UX by</span>
                         <span className="text-[var(--color-white)]/90">{work.partners[1]}</span>
                       </p>
                     )}
@@ -486,9 +472,16 @@ export default function WorksSection() {
             </div>
           </div>
         ))}
-        <div className="w-full h-[45vh] flex items-center justify-center px-4">
-          <p className="font-heading text-[clamp(2.5rem,9vw,7rem)] uppercase tracking-tight leading-none text-[var(--color-white)]/90 text-center m-0 max-w-none select-none">
-            OPEN TO WORK
+        {/* Closing CTA between Projects and Footer */}
+        <div
+          id={SECTION_IDS.CONTACT}
+          className="container min-h-[45vh] flex flex-col items-start justify-center text-left py-16 md:py-24 gap-5"
+        >
+          <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+            Let&apos;s build something together.
+          </h2>
+          <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-[540px]">
+            Whether it&apos;s a portfolio, a company profile, or something else entirely, I&apos;d love to hear about it.
           </p>
         </div>
       </div>

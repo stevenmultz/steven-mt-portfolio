@@ -59,7 +59,8 @@ export const SERVICES_AUDIENCES: ServiceOffering[] = [
   { title: 'Professional Portfolio', tag: 'Showcase & Identity' },
   { title: 'Company Profile', tag: 'Brand & Corporate' },
   { title: 'E-Commerce', tag: 'Storefront & Checkout' },
-  { title: 'And Many More', tag: 'Custom Build' },
+  { title: 'Booking / Reservation System', tag: 'Reservation Flow' },
+  { title: 'Landing Page', tag: 'Campaign & Launch' },
 ];
 
 // ---------------------------------------------------------------------------

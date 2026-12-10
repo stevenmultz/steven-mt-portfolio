@@ -55,26 +55,28 @@ export default function OverviewSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.ABOUT}
-      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
+      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center border-t border-white/20"
     >
       <div className="container section-rows">
-        {/* ROW 1: 5 Columns Headline, 1 Column Empty, 6 Columns Body */}
-        <div className="grid-12 w-full items-start gap-y-8 md:gap-y-0">
+        {/* ROW 1: 5 Columns Headline, 1 Column Divider, 6 Columns Body */}
+        <div className="grid-12 w-full items-stretch gap-y-8 md:gap-y-0">
           {/* 5 COLUMNS: SECTION-I-ABOUT & HEADLINE */}
           <div className="overview-block col-span-12 md:col-span-5 flex flex-col gap-3">
             <SectionLabel code="SECTION-I" label="ABOUT" />
             <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-              HI, I&apos;M STEVEN
+              Hi, I&apos;m Steven.
             </h2>
           </div>
 
-          {/* 1 COLUMN: EMPTY SPACER */}
-          <div className="hidden md:block md:col-span-1" aria-hidden="true" />
+          {/* 1 COLUMN: CENTERED VERTICAL GRID DIVIDER */}
+          <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
+            <div className="w-px h-full bg-white/20" />
+          </div>
 
           {/* 6 COLUMNS: BODY PARAGRAPHS */}
           <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
             <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-              Web designer &amp; developer for businesses and brands. I design and build responsive websites, then handle everything through deployment, so you can focus on running your business while I take care of the design, build, and launch. Based in Jakarta, working remotely.
+              I&apos;m a web designer and developer based in Jakarta, working remotely with businesses and brands. I design and build responsive websites, and I take care of everything through launch, so you can focus on running your business.
             </p>
           </div>
         </div>

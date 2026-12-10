@@ -1,7 +1,7 @@
 export const BASE_URL = 'https://stevenmulya.com';
 
-/** Canonical studio name — single source of truth to avoid scattered 'MULA' strings */
-export const STUDIO_NAME = 'MULA';
+/** Canonical studio name — single source of truth to avoid scattered 'MULAWORKS' strings */
+export const STUDIO_NAME = 'MULAWORKS';
 
 /**
  * Centralized section anchor IDs.
@@ -15,4 +15,5 @@ export const SECTION_IDS = {
   OVERVIEW: 'overview',
   SERVICES: 'services',
   PROJECTS: 'projects',
+  CONTACT: 'contact',
 } as const;

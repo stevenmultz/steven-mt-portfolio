@@ -15,22 +15,22 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <Logo
             className="group cursor-pointer"
-            textClassName="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-white)] group-hover:opacity-75 transition-opacity"
+            textClassName="h-[22px] sm:h-[26px] group-hover:opacity-75 transition-opacity"
           />
 
-          {/* Right: List WhatsApp, Email, Social with Navbar hover effect & Switzer font */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-label font-switzer uppercase tracking-wider text-[var(--color-white)] hover-dim-container">
+          {/* Right: List WhatsApp, Email, Social with Navbar hover effect & tech mono font */}
+          <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-label font-tech uppercase tracking-wider text-[var(--color-white)] hover-dim-container">
             <a
               href={CONTACT_INFO.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
             >
               {CONTACT_INFO.whatsapp.display}
             </a>
             <a
               href={`mailto:${CONTACT_INFO.email}`}
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
+              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
             >
               {CONTACT_INFO.email}
             </a>
@@ -40,7 +40,7 @@ export default function Footer() {
                 href={link.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-switzer text-label tracking-wider uppercase"
+                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
               >
                 {link.name}
               </a>
@@ -49,7 +49,7 @@ export default function Footer() {
         </div>
 
         {/* ROW 2: Copyright & Location */}
-        <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-micro tracking-wider text-white/50 font-switzer uppercase">
+        <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-micro tracking-wider text-white/50 font-tech uppercase">
           <div>
             &copy; {currentYear} {STUDIO_NAME}. ALL RIGHTS RESERVED.
           </div>

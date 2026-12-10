@@ -32,10 +32,10 @@
 
   /* Typography Families (preloaded via next/font in layout.tsx) */
   --font-heading: var(--font-kk-topo), 'KK Topo', sans-serif;
-  --font-body: var(--font-lora), serif;
-  --font-display: var(--font-kk-topo), 'KK Topo', sans-serif;
-  --font-digital: var(--font-kk-topo), 'KK Topo', sans-serif;
-  --font-switzer: var(--font-switzer-local), 'Switzer', sans-serif;
+  --font-body: var(--font-tech), ui-monospace, monospace;
+  --font-display: var(--font-heading);
+  --font-digital: var(--font-heading);
+  --font-mono: var(--font-tech), ui-monospace, monospace;
 
   /* TIER 1: PRIMITIVES */
   --text-scale-12: 0.75rem;
@@ -166,14 +166,14 @@
     @apply grid grid-cols-12 gap-4 w-full;
   }
 
-  /* Switzer sans-serif — for metadata labels, location tags, reading-time hints */
-  .font-switzer {
-    font-family: var(--font-switzer) !important;
+  /* Tech monospace — for metadata labels, tags, credits, and navigation */
+  .font-tech {
+    font-family: var(--font-mono) !important;
   }
 
   /* Global Home Hero Text Hierarchy (Mobile & Desktop) */
   .hero-display {
-    font-family: var(--font-digital, 'KK Topo', sans-serif);
+    font-family: var(--font-heading);
     font-size: var(--text-hero-display);
     line-height: 0.95;
     font-weight: 700;
@@ -183,14 +183,14 @@
   }
 
   .hero-tagline {
-    font-family: var(--font-switzer);
-    font-size: var(--text-hero-tagline);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     line-height: 1.4;
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-shadow: none;
-    opacity: 0.85;
+    opacity: 0.88;
   }
 
   .hero-body {
@@ -207,38 +207,22 @@
     }
 
     .hero-tagline {
+      font-size: 0.8125rem;
       letter-spacing: 0.16em;
     }
   }
 }
 
-/* Looping right-to-left marquee behind the 3D horse in Home Hero */
-@keyframes hero-marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.hero-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: hero-marquee-scroll 48s linear infinite;
-}
-
-.hero-marquee-text {
-  font-family: var(--font-heading);
-  font-size: clamp(0.875rem, 1.8vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(17, 17, 17, 0.28);
-  white-space: nowrap;
-  user-select: none;
+/* Silver solar radial gradient background for Home Hero */
+.hero-solar-silver {
+  background: radial-gradient(
+    circle at 50% 42%,
+    #f2f2ee 0%,
+    #dcdfe6 28%,
+    #b4b8c5 58%,
+    #8e94a3 85%,
+    #7e8596 100%
+  );
 }
 
 /* Custom Spacing Classes */
@@ -306,7 +290,7 @@
   left: 0;
   right: 0;
   bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
-  height: calc(clamp(7rem, 20vh, 13.5rem) + env(safe-area-inset-bottom, 0px));
+  height: calc(clamp(10rem, 30vh, 20rem) + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-bottom-mask);
   pointer-events: none;
   transform: translate3d(0, 0, 0);

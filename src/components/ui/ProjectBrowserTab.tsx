@@ -109,7 +109,7 @@ export default function ProjectBrowserTab({
             <span className="w-1.5 h-1.5 rounded-none bg-white/15 group-hover:bg-white/35 transition-colors" />
           </div>
 
-          {/* Minimalist Monochrome URL Bar (Sharp, Switzer font) */}
+          {/* Minimalist Monochrome URL Bar (Sharp, Tech Mono font) */}
           <div className="flex-1 max-w-[130px] sm:max-w-[160px] h-3.5 px-2 rounded-none bg-black/60 border border-white/10 flex items-center justify-center gap-1 text-white/50 group-hover:text-white/80 transition-colors">
             <svg
               width="8"
@@ -125,7 +125,7 @@ export default function ProjectBrowserTab({
               <rect x="3" y="11" width="18" height="11" rx="0" ry="0" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            <span className="text-[8px] sm:text-[9px] font-switzer uppercase tracking-wider truncate leading-none">
+            <span className="text-[8px] sm:text-[9px] font-tech uppercase tracking-wider truncate leading-none">
               {domain}
             </span>
           </div>

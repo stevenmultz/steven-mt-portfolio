@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Lora } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from '@vercel/analytics/next';
 
@@ -11,32 +11,16 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 
 import { BASE_URL, STUDIO_NAME } from "@/constants/site";
 
-const lora = Lora({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-lora',
+  weight: ['400', '500'],
+  variable: '--font-tech',
   display: 'swap',
 });
 
 const kkTopo = localFont({
   src: '../../public/fonts/KK-Topo-Regular.woff2',
   variable: '--font-kk-topo',
-  display: 'swap',
-});
-
-const switzer = localFont({
-  src: [
-    {
-      path: '../../public/fonts/Switzer_Light.woff2',
-      weight: '300',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/Switzer_Regular.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-  ],
-  variable: '--font-switzer-local',
   display: 'swap',
 });
 
@@ -52,13 +36,13 @@ export const metadata: Metadata = {
   icons: [
     {
       media: '(prefers-color-scheme: light)',
-      url: '/logo-black.png',
-      href: '/logo-black.png',
+      url: '/logo-distressed-black.png',
+      href: '/logo-distressed-black.png',
     },
     {
       media: '(prefers-color-scheme: dark)',
-      url: '/logo.png',
-      href: '/logo.png',
+      url: '/logo-distressed.png',
+      href: '/logo-distressed.png',
     },
   ],
   openGraph: {
@@ -92,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${lora.variable} ${kkTopo.variable} ${switzer.variable}`}
+      className={`${jetbrainsMono.variable} ${kkTopo.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

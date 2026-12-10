@@ -6,18 +6,25 @@ import Link from 'next/link';
 import Logo from '../ui/Logo';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
+import { SECTION_IDS } from '@/constants/site';
 import { DURATION, EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { scrollToTarget } from '@/lib/scroll';
 import styles from './Navbar.module.css';
+
+const NAV_LINKS = [
+  { label: 'About', targetId: SECTION_IDS.ABOUT },
+  { label: 'Services', targetId: SECTION_IDS.SERVICES },
+  { label: 'Projects', targetId: SECTION_IDS.PROJECTS },
+  { label: 'Contact', targetId: SECTION_IDS.CONTACT },
+] as const;
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
     gsap.set('.navbar-main-logo', { opacity: 0 });
-    gsap.set(['.header-logo-image', '.navbar-contact-btn'], { opacity: 0 });
+    gsap.set(['.header-logo-image', '.navbar-nav-links'], { opacity: 0 });
 
     let hasRun = false;
     const runEntrance = () => {
@@ -31,7 +38,7 @@ export default function Navbar() {
       });
 
       gsap.to(
-        ['.header-logo-image', '.navbar-contact-btn'],
+        ['.header-logo-image', '.navbar-nav-links'],
         {
           delay: 0.25,
           keyframes: FLICKER_KEYFRAMES_ENTRANCE,
@@ -76,9 +83,9 @@ export default function Navbar() {
 
   return (
     <nav ref={navRef} className={styles['navbar']}>
-      <div className="container relative grid grid-cols-3 items-center h-full">
+      <div className="container relative flex items-center justify-between md:grid md:grid-cols-3 h-full gap-3">
         {/* LEFT: Logo PNG */}
-        <div className="flex items-center justify-start z-10">
+        <div className="flex items-center justify-start z-10 shrink-0">
           <Link
             href="/"
             onClick={(e) => {
@@ -88,30 +95,35 @@ export default function Navbar() {
             className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
             style={{ opacity: 0 }}
           >
-            <Image src="/logo.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
+            <Image src="/logo-distressed.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
           </Link>
         </div>
 
-        {/* CENTER: LOGO */}
-        <div className="flex flex-col items-center justify-center z-10 relative">
+        {/* CENTER: LOGO (Desktop) */}
+        <div className="hidden md:flex flex-col items-center justify-center z-10 relative">
           <div className="hero-logo-scroll-wrapper relative z-10 flex flex-col items-center">
             <Logo className="navbar-main-logo" style={{ opacity: 0 }} />
           </div>
         </div>
 
-        {/* RIGHT: CONTACT BUTTON */}
-        <div className="flex items-center justify-end z-10">
-          <a
-            href={CONTACT_INFO.whatsapp.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="navbar-contact-btn flex justify-end items-center"
-            style={{ opacity: 0 }}
-          >
-            <span className="btn-link-hover text-label uppercase tracking-widest font-heading font-bold translate-y-[1px]">
-              Contact
-            </span>
-          </a>
+        {/* RIGHT: DIRECT NAV LINKS (About, Services, Projects, Contact) */}
+        <div
+          className="navbar-nav-links flex items-center justify-end gap-3.5 sm:gap-5 md:gap-6 z-10 hover-dim-container"
+          style={{ opacity: 0 }}
+        >
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.targetId}
+              href={`#${item.targetId}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget(`#${item.targetId}`);
+              }}
+              className="btn-link-hover text-[10px] sm:text-label uppercase tracking-widest font-heading font-bold whitespace-nowrap"
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
       </div>
     </nav>

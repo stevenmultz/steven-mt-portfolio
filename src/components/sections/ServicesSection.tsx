@@ -56,10 +56,10 @@ export default function ServicesSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.SERVICES}
-      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
+      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center border-t border-white/20"
     >
       <div className="container text-[var(--color-white)]">
-        <div className="grid-12 w-full items-start gap-y-10 md:gap-y-0">
+        <div className="grid-12 w-full items-stretch gap-y-10 md:gap-y-0">
           {/* Left Column (5): Section Label & Headline */}
           <div className="col-span-12 md:col-span-5 service-item flex flex-col gap-3">
             <SectionLabel code="SECTION-II" label="SERVICES" />
@@ -68,18 +68,20 @@ export default function ServicesSection() {
             </h2>
           </div>
 
-          {/* Spacer (1) */}
-          <div className="hidden md:block md:col-span-1" aria-hidden="true" />
+          {/* 1 COLUMN: CENTERED VERTICAL GRID DIVIDER */}
+          <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
+            <div className="w-px h-full bg-white/20" />
+          </div>
 
           {/* Right Column (6): Bold Minimal Vertical Stack + Scope + Discussion */}
           <div className="col-span-12 md:col-span-6 flex flex-col gap-8">
-            <ul className="service-item flex flex-col list-none p-0 m-0 border-t border-white/10">
+            <ul className="service-item flex flex-col list-none p-0 m-0 border-t border-white/20">
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
                   key={item.title}
-                  className="group flex items-baseline gap-4 py-3.5 md:py-4 border-b border-white/10 transition-colors duration-300 hover:border-white/30 cursor-default"
+                  className="group flex items-baseline gap-4 py-3.5 md:py-4 border-b border-white/20 transition-colors duration-300 hover:border-white/45 cursor-default"
                 >
-                  <span className="font-switzer text-micro tracking-[0.2em] text-[var(--color-white)]/35 group-hover:text-[var(--color-white)]/75 transition-colors">
+                  <span className="font-tech text-micro tracking-[0.2em] text-[var(--color-white)]/35 group-hover:text-[var(--color-white)]/75 transition-colors">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span className="font-heading text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] group-hover:translate-x-2 transition-all duration-300 ease-out">
@@ -91,16 +93,24 @@ export default function ServicesSection() {
 
             <div className="service-item flex flex-col gap-4">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-                Handled end-to-end from stack research and UI/UX design to development, testing, deployment, and maintenance. Have something else in mind?
+                Every project is handled end to end: stack research, UI/UX design, development, testing, deployment, and ongoing maintenance. Have something else in mind?
               </p>
-              <a
-                href={CONTACT_INFO.whatsapp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-link-hover self-start font-switzer text-label uppercase tracking-[0.16em] text-[var(--color-white)]"
-              >
-                Let&apos;s Discuss &rarr;
-              </a>
+              <div className="flex flex-wrap items-center gap-6 hover-dim-container">
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="btn-link-hover font-tech text-label uppercase tracking-[0.16em] text-[var(--color-white)]"
+                >
+                  Email
+                </a>
+                <a
+                  href={CONTACT_INFO.whatsapp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-link-hover font-tech text-label uppercase tracking-[0.16em] text-[var(--color-white)]"
+                >
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>

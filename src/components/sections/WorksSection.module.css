@@ -86,7 +86,7 @@
 }
 
 .sticky-title {
-  font-family: var(--font-switzer);
+  font-family: var(--font-mono);
   font-size: var(--text-heading-6);
   font-weight: 400;
   letter-spacing: normal;
@@ -97,7 +97,7 @@
 }
 
 .sticky-tag {
-  font-family: var(--font-switzer);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 400;
   letter-spacing: normal;
@@ -111,7 +111,7 @@
 }
 
 .sticky-country {
-  font-family: var(--font-switzer);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 400;
   letter-spacing: normal;

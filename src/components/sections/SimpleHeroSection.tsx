@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
@@ -9,14 +10,6 @@ import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
-
-const HERO_MARQUEE_ITEMS = [
-  'WEBSITE DEVELOPER',
-  'UI/UX DESIGNER',
-  'FULLSTACK ENGINEER',
-  'SOFTWARE ENGINEER',
-  'BASED IN JAKARTA',
-] as const;
 
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -38,7 +31,7 @@ export default function SimpleHeroSection() {
     });
 
     gsap.set(
-      ['.scroll-indicator-wrapper', '.hero-left-text', '.hero-right-text', '.hero-marquee-wrapper'],
+      ['.scroll-indicator-wrapper', '.hero-left-text', '.hero-right-text'],
       { opacity: 0 }
     );
 
@@ -51,7 +44,7 @@ export default function SimpleHeroSection() {
         delay: 0.15,
         onComplete: () => {
           // After entrance finishes, configure scroll-triggered fade out
-          gsap.to(['.hero-left-text', '.hero-right-text', '.hero-marquee-wrapper'], {
+          gsap.to(['.hero-left-text', '.hero-right-text'], {
             opacity: 0,
             ease: EASE.NONE,
             scrollTrigger: {
@@ -75,7 +68,7 @@ export default function SimpleHeroSection() {
         },
       });
 
-      // 1. Left: MULA flickers on
+      // 1. Left: MULAWORKS flickers on
       heroTl.to(
         '.hero-left-text',
         {
@@ -85,17 +78,7 @@ export default function SimpleHeroSection() {
         0
       );
 
-      // 2. Background marquee flickers on together with MULA & tagline
-      heroTl.to(
-        '.hero-marquee-wrapper',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0
-      );
-
-      // 3. Right: Tagline flickers on
+      // 2. Right: Tagline flickers on
       heroTl.to(
         '.hero-right-text',
         {
@@ -105,7 +88,7 @@ export default function SimpleHeroSection() {
         0.1
       );
 
-      // 4. Scroll indicator flickers on
+      // 3. Scroll indicator flickers on
       heroTl.to(
         '.scroll-indicator-wrapper',
         {
@@ -142,37 +125,14 @@ export default function SimpleHeroSection() {
     <div
       id={SECTION_IDS.HOME}
       ref={heroRef}
-      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden bg-[var(--color-white)]"
+      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden hero-solar-silver"
     >
       {/* ── 3D Canvas layer (bottom) ── */}
       <div
         ref={bgRef}
         className="absolute top-0 left-0 w-full h-full"
       >
-        {/* Looping right-to-left marquee behind the 3D horse */}
-        <div
-          className="hero-marquee-wrapper absolute inset-0 z-0 flex items-center overflow-hidden pointer-events-none select-none"
-          style={{ opacity: 0 }}
-          aria-hidden="true"
-        >
-          <div className="hero-marquee-track">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center shrink-0">
-                {HERO_MARQUEE_ITEMS.map((item) => (
-                  <span key={`${dup}-${item}`} className="hero-marquee-text inline-flex items-center">
-                    <span>{item}</span>
-                    <span className="w-1.5 h-1.5 bg-current inline-block mx-6 md:mx-10 -translate-y-[1px]" />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 3D Horse & Birds rendered on transparent canvas above the marquee */}
-        <div className="relative z-10 w-full h-full">
-          <HorseHero />
-        </div>
+        <HorseHero />
       </div>
 
       {/* ── UI text layer (always above 3D horse, inverted with mix-blend-difference) ── */}
@@ -186,9 +146,14 @@ export default function SimpleHeroSection() {
                 className="hero-left-text text-center md:text-left"
                 style={{ opacity: 0 }}
               >
-                <span className="hero-display text-[var(--color-white)] inline-block">
-                  {STUDIO_NAME}
-                </span>
+                <Image
+                  src="/logo-mulaworks-distressed.png"
+                  alt={STUDIO_NAME}
+                  width={918}
+                  height={129}
+                  className="h-7 sm:h-8 md:h-10 w-auto object-contain inline-block"
+                  priority
+                />
               </div>
             </div>
 
@@ -211,7 +176,7 @@ export default function SimpleHeroSection() {
                 style={{ opacity: 0 }}
               >
                 <p className="hero-tagline text-[var(--color-white)] m-0 max-w-none">
-                  A PORTFOLIO BY STEVEN MULYA
+                  A Portfolio by Steven Mulya
                 </p>
               </div>
             </div>
