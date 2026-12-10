@@ -9,7 +9,7 @@ import { useGSAP } from '@gsap/react';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
 import { SECTION_IDS } from '@/constants/site';
-import { DURATION, EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
+import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { scrollToTarget } from '@/lib/scroll';
 import styles from './Navbar.module.css';
 
@@ -135,22 +135,37 @@ export default function Navbar() {
   useGSAP(() => {
     if (window.location.pathname !== '/') return;
 
-    const logoScrollWrapper = navRef.current?.querySelector('.hero-logo-scroll-wrapper');
+    const logoScrollWrapper = navRef.current?.querySelector('.hero-logo-scroll-wrapper') as HTMLElement | null;
     if (!logoScrollWrapper) return;
 
+    const heroEl = document.getElementById(SECTION_IDS.HOME);
+
+    // Measure against fixed navRef (never transformed) so invalidateOnRefresh is always exact
+    const getStartY = () => {
+      const navRect = navRef.current?.getBoundingClientRect();
+      const navCenterY = navRect ? navRect.top + navRect.height / 2 : 36;
+      return window.innerHeight / 2 - navCenterY - 24;
+    };
+
+    const getStartScale = () => (window.innerWidth < 768 ? 1.4 : 1.65);
+
+    // Single continuous element: glides smoothly from Hero center straight into Navbar header
     gsap.fromTo(
       logoScrollWrapper,
-      { opacity: 0, y: -6 },
       {
-        opacity: 1,
+        y: getStartY,
+        scale: getStartScale,
+      },
+      {
         y: 0,
-        duration: DURATION.MEDIUM,
-        ease: EASE.POWER2_OUT,
+        scale: 1,
+        ease: EASE.NONE,
         scrollTrigger: {
-          trigger: document.body,
+          trigger: heroEl || document.body,
           start: 'top top',
-          end: '+=400',
-          scrub: 1,
+          end: heroEl ? '65% top' : '500px top',
+          scrub: true,
+          invalidateOnRefresh: true,
         },
       }
     );
