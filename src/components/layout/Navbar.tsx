@@ -144,7 +144,7 @@ export default function Navbar() {
     const getStartY = () => {
       const navRect = navRef.current?.getBoundingClientRect();
       const navCenterY = navRect ? navRect.top + navRect.height / 2 : 36;
-      return window.innerHeight / 2 - navCenterY - 24;
+      return window.innerHeight / 2 - navCenterY - 14;
     };
 
     const getStartScale = () => (window.innerWidth < 768 ? 1.4 : 1.65);
