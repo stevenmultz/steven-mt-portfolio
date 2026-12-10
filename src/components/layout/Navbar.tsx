@@ -262,7 +262,7 @@ export default function Navbar() {
         style={{ zIndex: 99 }}
       >
         <div className={`${styles['mobile-menu-content']} container relative`}>
-          <div className="fake-menu-header absolute top-0 left-0 w-full px-[var(--layout-padding-x)] pt-[1rem] md:pt-[1.5rem] pointer-events-none">
+          <div className="fake-menu-header absolute top-0 left-0 w-full px-[var(--layout-padding-x)] pt-[1rem] pointer-events-none">
             <div className="w-full max-w-[1440px] mx-auto grid grid-cols-3 items-center h-full">
               <div className="flex items-center justify-start pointer-events-auto">
                 <Link
@@ -282,7 +282,7 @@ export default function Navbar() {
               </div>
               <div className="flex items-center justify-center pointer-events-auto">
                 <div className="text-[var(--color-black)]" onClick={() => setIsMenuOpen(false)}>
-                  <Logo />
+                  <Logo textClassName="h-[18px]" />
                 </div>
               </div>
             </div>
@@ -290,62 +290,62 @@ export default function Navbar() {
 
           <div className="grid grid-cols-1 gap-y-8 w-full py-6 h-full content-center">
             <div className={styles['menu-section']}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
-                Nav.
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
+                Navigation
               </div>
-              <nav className="flex flex-col items-start menu-item-spacing">
+              <nav className="flex flex-col items-start gap-4">
                 <a
                   href={`#${SECTION_IDS.ABOUT}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-tech uppercase`}
+                  className={`${styles['mobile-nav-link']} btn-link-hover font-heading uppercase`}
                   onClick={(e) => handleNavClick(e, SECTION_IDS.ABOUT)}
                 >
-                  <span className="text-label font-body opacity-50 mr-4">I. </span>About
+                  <span className="text-micro font-tech opacity-45 mr-3">01</span>About
                 </a>
                 <a
                   href={`#${SECTION_IDS.SERVICES}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-tech uppercase`}
+                  className={`${styles['mobile-nav-link']} btn-link-hover font-heading uppercase`}
                   onClick={(e) => handleNavClick(e, SECTION_IDS.SERVICES)}
                 >
-                  <span className="text-label font-body opacity-50 mr-4">II. </span>Services
+                  <span className="text-micro font-tech opacity-45 mr-3">02</span>Services
                 </a>
                 <a
                   href={`#${SECTION_IDS.PROJECTS}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-tech uppercase`}
+                  className={`${styles['mobile-nav-link']} btn-link-hover font-heading uppercase`}
                   onClick={(e) => handleNavClick(e, SECTION_IDS.PROJECTS)}
                 >
-                  <span className="text-label font-body opacity-50 mr-4">III. </span>Projects
+                  <span className="text-micro font-tech opacity-45 mr-3">03</span>Projects
                 </a>
                 <a
                   href={`#${SECTION_IDS.CONTACT}`}
-                  className={`${styles['mobile-nav-link']} btn-link-hover font-tech uppercase`}
+                  className={`${styles['mobile-nav-link']} btn-link-hover font-heading uppercase`}
                   onClick={(e) => handleNavClick(e, SECTION_IDS.CONTACT)}
                 >
-                  <span className="text-label font-body opacity-50 mr-4">IV. </span>Contact
+                  <span className="text-micro font-tech opacity-45 mr-3">04</span>Contact
                 </a>
               </nav>
             </div>
 
-            <div className={styles['menu-section']}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
+            <div className={`${styles['menu-section']} pt-4 border-t border-black/10`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
                 Contact
               </div>
-              <div className="flex flex-col items-start menu-item-spacing">
-                <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['menu-sub-link']} btn-link-hover`}>
+              <div className="flex flex-col items-start gap-2.5">
+                <a href={`mailto:${CONTACT_INFO.email}`} className={`${styles['menu-sub-link']} btn-link-hover font-tech`}>
                   <span className={styles['menu-sub-value']}>{CONTACT_INFO.email}</span>
                 </a>
                 <a
                   href={CONTACT_INFO.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${styles['menu-sub-link']} btn-link-hover`}
+                  className={`${styles['menu-sub-link']} btn-link-hover font-tech`}
                 >
                   <span className={styles['menu-sub-value']}>{CONTACT_INFO.whatsapp.display}</span>
                 </a>
               </div>
             </div>
 
-            <div className={styles['menu-section']}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-heading opacity-50`}>
+            <div className={`${styles['menu-section']} pt-4 border-t border-black/10`}>
+              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
                 Connect
               </div>
               <div className="flex flex-row items-center gap-6 hover-dim-container pb-2">

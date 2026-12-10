@@ -473,14 +473,28 @@ export default function WorksSection() {
         {/* Closing CTA between Projects and Footer */}
         <div
           id={SECTION_IDS.CONTACT}
-          className="container min-h-[45vh] flex flex-col items-start justify-center text-left py-16 md:py-24 gap-5"
+          className="border-t border-white/20 section-spacing"
         >
-          <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-            Let&apos;s build something together.
-          </h2>
-          <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-[540px]">
-            Whether it&apos;s a portfolio, a company profile, or something else entirely, I&apos;d love to hear about it.
-          </p>
+          <div className="container">
+            <div className="grid-12 w-full items-stretch gap-y-6 md:gap-y-0">
+              <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+                <SectionLabel label="CONTACT" />
+                <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+                  Let&apos;s build something together.
+                </h2>
+              </div>
+
+              <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
+                <div className="w-px h-full bg-white/20" />
+              </div>
+
+              <div className="col-span-12 md:col-span-6 flex items-center">
+                <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
+                  Whether it&apos;s a portfolio, a company profile, or something else entirely, I&apos;d love to hear about it.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

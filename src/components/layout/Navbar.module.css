@@ -123,11 +123,13 @@
 
 .mobile-nav-link {
   font-size: var(--text-heading-2);
-  font-family: var(--font-mono);
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-weight: 400;
   color: var(--color-text);
-  line-height: 1.1;
-  display: inline-block;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .menu-sub-link {
