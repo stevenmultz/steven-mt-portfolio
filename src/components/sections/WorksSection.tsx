@@ -349,7 +349,7 @@ export default function WorksSection() {
         <div className="w-full">
           <div className="grid-12 w-full">
             <div className="col-span-12 flex flex-col items-center text-center">
-              <div className="hover-dim-container flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-5 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
+              <div className="hover-dim-container flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-y-3 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
                 {WORKS_DATA.map((work) => (
                   <div key={`quick-link-${work.id}`} className="quick-link-anim inline-block px-1 py-0.5">
                     <a

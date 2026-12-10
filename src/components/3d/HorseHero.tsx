@@ -19,7 +19,7 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
   const hasLandingStartedRef = useRef(false);
 
   useEffect(() => {
-    const targetY = isMobile ? 1.65 : 1.0;
+    const targetY = isMobile ? 1.55 : 1.0;
     const targetX = isMobile ? -4.6 : -5;
     const targetZ = isMobile ? 2.2 : 0.5;
     const lookZ = isMobile ? 1.15 : 0;
@@ -72,7 +72,7 @@ function CameraController({ isMobile }: { isMobile: boolean }) {
   useFrame((state, delta) => {
     if (!sideViewReady) return;
     const targetX = isMobile ? -4.6 : -5;
-    const targetY = isMobile ? 1.65 : 1.0;
+    const targetY = isMobile ? 1.55 : 1.0;
     const targetZ = isMobile ? 2.2 : 0.5;
     const lookZ = isMobile ? 1.15 : 0;
 
@@ -214,7 +214,7 @@ function HorseModel({ isMobile }: HorseModelProps) {
     <group ref={animGroup}>
       <group
         ref={group}
-        position={[0, isMobile ? -0.65 : -0.5, 0]}
+        position={[0, isMobile ? -0.15 : -0.5, 0]}
         rotation={[0, Math.PI / 2, 0]}
         scale={isMobile ? 2.2 : 3.0}
       >
