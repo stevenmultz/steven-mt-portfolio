@@ -214,7 +214,7 @@ function HorseModel({ isMobile }: HorseModelProps) {
     <group ref={animGroup}>
       <group
         ref={group}
-        position={[0, isMobile ? -0.15 : -0.5, 0]}
+        position={[0, isMobile ? 0.25 : -0.5, 0]}
         rotation={[0, Math.PI / 2, 0]}
         scale={isMobile ? 2.2 : 3.0}
       >

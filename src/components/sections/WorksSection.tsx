@@ -334,22 +334,20 @@ export default function WorksSection() {
         {/* ROW 1.5: Trusted Across */}
         <div className="w-full">
           <div className="grid-12 w-full">
-            <div className="hidden md:block md:col-span-2" />
-            <div className="col-span-12 md:col-span-8 flex justify-center text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-tech quick-link-anim opacity-50 py-1">
+            <div className="col-span-12 flex justify-start text-left items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-tech quick-link-anim opacity-50 py-1">
               <span>
                 Trusted by clients in Indonesia,
                 <br className="block md:hidden" /> Malaysia &amp; Singapore
               </span>
             </div>
-            <div className="hidden md:block md:col-span-2" />
           </div>
         </div>
 
         {/* ROW 2: Quick Links (Project Names above list) */}
         <div className="w-full">
           <div className="grid-12 w-full">
-            <div className="col-span-12 flex flex-col items-center text-center">
-              <div className="hover-dim-container flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-y-3 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
+            <div className="col-span-12 flex flex-col items-start text-left">
+              <div className="hover-dim-container flex flex-col md:flex-row md:flex-wrap justify-start items-start gap-y-3 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
                 {WORKS_DATA.map((work) => (
                   <div key={`quick-link-${work.id}`} className="quick-link-anim inline-block px-1 py-0.5">
                     <a
@@ -374,7 +372,7 @@ export default function WorksSection() {
       </div>
 
       {/* Spacer between title/quick-links and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']} mt-10 md:mt-20`}>
+      <div className={`${styles['sticky-cards-wrapper']} mt-20 md:mt-32`}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
