@@ -129,7 +129,7 @@ export default function SimpleHeroSection() {
       {/* ── UI text layer (always above 3D horse, inverted with mix-blend-difference) ── */}
       <div className="absolute inset-0 w-full h-full pointer-events-none flex items-center justify-center" style={{ mixBlendMode: 'difference' }}>
         {/* Centered Tagline (sits cleanly below Navbar's traveling MULAWORKS logo at scroll=0) */}
-        <div className="container flex flex-col items-center justify-center text-center translate-y-[16px] md:translate-y-[22px]">
+        <div className="container flex flex-col items-center justify-center text-center translate-y-[20px] md:translate-y-[22px]">
           <div
             className="hero-right-text"
             style={{ opacity: 0 }}

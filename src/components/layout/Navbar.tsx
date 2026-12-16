@@ -4,7 +4,6 @@ import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import BracketButton from '../ui/BracketButton';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
@@ -87,7 +86,7 @@ export default function Navbar() {
       return window.innerHeight / 2 - navCenterY - 14;
     };
 
-    const getStartScale = () => (window.innerWidth < 768 ? 1.4 : 1.65);
+    const getStartScale = () => (window.innerWidth < 768 ? 1.85 : 1.65);
 
     // Single continuous element: glides smoothly from Hero center straight into Navbar header
     gsap.fromTo(
@@ -136,18 +135,35 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* RIGHT: Contact Button */}
+          {/* RIGHT: Contact Icon Button */}
           <div className="flex items-center justify-end z-10">
-            <BracketButton
-              label="Contact"
+            <a
               href={`#${SECTION_IDS.CONTACT}`}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToTarget(`#${SECTION_IDS.CONTACT}`);
               }}
-              className="navbar-contact-btn"
+              aria-label="Contact"
+              title="Contact"
+              className="navbar-contact-btn inline-flex items-center justify-center p-1 text-[var(--color-white)]/85 hover:text-[var(--color-white)] transition-opacity hover:opacity-75"
               style={{ opacity: 0 }}
-            />
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                className="w-[18px] h-[18px] md:w-[20px] md:h-[20px]"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" />
+                <path d="M2 5l10 8 10-8" />
+              </svg>
+            </a>
           </div>
         </div>
       </nav>
