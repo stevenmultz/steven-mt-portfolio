@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Logo from '@/components/ui/Logo';
+import BracketButton from '@/components/ui/BracketButton';
 import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { STUDIO_NAME } from '@/constants/site';
 
@@ -19,31 +20,28 @@ export default function Footer() {
           />
 
           {/* Right: List WhatsApp, Email, Social — clean vertical stack on mobile, row on desktop */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-7 text-label font-tech uppercase tracking-wider text-[var(--color-white)] hover-dim-container">
-            <a
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-7 text-[var(--color-white)] hover-dim-container">
+            <BracketButton
+              label={CONTACT_INFO.whatsapp.display}
               href={CONTACT_INFO.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
-            >
-              {CONTACT_INFO.whatsapp.display}
-            </a>
-            <a
+              className="text-[var(--color-white)]/80 hover:text-[var(--color-white)]"
+            />
+            <BracketButton
+              label={CONTACT_INFO.email}
               href={`mailto:${CONTACT_INFO.email}`}
-              className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
-            >
-              {CONTACT_INFO.email}
-            </a>
+              className="text-[var(--color-white)]/80 hover:text-[var(--color-white)]"
+            />
             {SOCIAL_LINKS.filter((s) => !s.comingSoon).map((link) => (
-              <a
+              <BracketButton
                 key={link.name}
+                label={link.name}
                 href={link.url || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-link-hover text-[var(--color-white)]/80 hover:text-[var(--color-white)] font-tech text-label tracking-wider uppercase"
-              >
-                {link.name}
-              </a>
+                className="text-[var(--color-white)]/80 hover:text-[var(--color-white)]"
+              />
             ))}
           </div>
         </div>

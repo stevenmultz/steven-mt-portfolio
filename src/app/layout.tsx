@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
@@ -11,16 +10,24 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 
 import { BASE_URL, STUDIO_NAME } from "@/constants/site";
 
-const jetbrainsMono = JetBrains_Mono({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-tech',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-const kkTopo = localFont({
-  src: '../../public/fonts/KK-Topo-Regular.woff2',
-  variable: '--font-kk-topo',
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-tech',
   display: 'swap',
 });
 
@@ -76,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${kkTopo.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

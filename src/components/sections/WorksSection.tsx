@@ -490,7 +490,7 @@ export default function WorksSection() {
 
               <div className="col-span-12 md:col-span-6 flex items-center">
                 <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
-                  Whether it&apos;s a portfolio, a company profile, or something else entirely, I&apos;d love to hear about it.
+                  Available for select freelance projects, collaborations, and remote roles. Drop a message below to get started.
                 </p>
               </div>
             </div>

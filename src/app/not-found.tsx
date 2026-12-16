@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BracketButton from "@/components/ui/BracketButton";
 
 export default function NotFound() {
   return (
@@ -6,9 +6,7 @@ export default function NotFound() {
       <h1 className="text-hero leading-none tracking-widest font-heading mb-4 opacity-80">404</h1>
       <h2 className="text-heading-4 uppercase tracking-[0.15em] mb-4">Page Not Found</h2>
       <p className="text-[var(--color-text-light)] mb-12 max-w-md mx-auto">The page you are looking for doesn&apos;t exist or has been moved.</p>
-      <Link href="/" className="btn-link-hover text-body-main uppercase tracking-widest">
-        Return Home
-      </Link>
+      <BracketButton label="Return Home" href="/" />
     </div>
   );
 }

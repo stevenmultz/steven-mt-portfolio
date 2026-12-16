@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
-import { SERVICES_AUDIENCES, CONTACT_INFO } from '@/constants/data';
+import { SERVICES_AUDIENCES } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { SECTION_IDS } from '@/constants/site';
 
@@ -91,26 +91,10 @@ export default function ServicesSection() {
               ))}
             </ul>
 
-            <div className="service-item flex flex-col gap-4">
+            <div className="service-item">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-                Every project is handled end to end: stack research, UI/UX design, development, testing, deployment, and ongoing maintenance. Have something else in mind?
+                Every project is handled end to end: stack research, UI/UX design, development, testing, deployment, and ongoing maintenance.
               </p>
-              <div className="flex flex-wrap items-center gap-6 hover-dim-container">
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="btn-link-hover font-tech text-label uppercase tracking-[0.16em] text-[var(--color-white)]"
-                >
-                  Email
-                </a>
-                <a
-                  href={CONTACT_INFO.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-link-hover font-tech text-label uppercase tracking-[0.16em] text-[var(--color-white)]"
-                >
-                  WhatsApp
-                </a>
-              </div>
             </div>
           </div>
         </div>
