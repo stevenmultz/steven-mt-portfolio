@@ -4,10 +4,8 @@ import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import BracketButton from '../ui/BracketButton';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { SOCIAL_LINKS, CONTACT_INFO } from '@/constants/data';
 import { APP_EVENTS } from '@/lib/events';
 import { SECTION_IDS } from '@/constants/site';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
@@ -178,7 +176,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav ref={navRef} className={styles['navbar']}>
+      <nav ref={navRef} className={`${styles['navbar']} ${isMenuOpen ? 'pointer-events-none' : ''}`}>
         <div className="container relative grid grid-cols-3 items-center h-full">
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
@@ -204,7 +202,7 @@ export default function Navbar() {
           {/* RIGHT: Three-Dots Menu Button */}
           <div className="flex items-center justify-end z-10">
             <button
-              className={`${styles['menu-toggle-btn']} flex justify-end items-center p-1 cursor-pointer`}
+              className={`${styles['menu-toggle-btn']} flex justify-end items-center h-[24px] md:h-[32px] p-1 cursor-pointer pointer-events-auto`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={isMenuOpen}
@@ -253,9 +251,9 @@ export default function Navbar() {
         className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''} z-[var(--z-menu-overlay)]`}
         style={{ zIndex: 99 }}
       >
-        <div className={`${styles['mobile-menu-content']} container relative`}>
-          <div className="fake-menu-header absolute top-0 left-0 w-full px-[var(--layout-padding-x)] pt-[1rem] md:pt-[1.5rem] pointer-events-none">
-            <div className="w-full max-w-[1440px] mx-auto grid grid-cols-3 items-center h-full">
+        <div className="container relative min-h-[100dvh] flex flex-col justify-center py-20">
+          <div className="fake-menu-header absolute top-0 left-0 w-full py-4 md:py-6 pointer-events-none">
+            <div className="container grid grid-cols-3 items-center">
               <div className="flex items-center justify-start pointer-events-auto">
                 <Link
                   href="/"
@@ -278,69 +276,34 @@ export default function Navbar() {
                   style={{ filter: 'brightness(0)' }}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <Logo textClassName="h-[18px] md:h-[22px]" />
+                  <Logo textClassName="h-[20px] md:h-[24px]" />
                 </div>
               </div>
+              <div />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-y-8 w-full py-6 h-full content-center">
-            <div className={styles['menu-section']}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
-                Navigation
-              </div>
-              <nav className="flex flex-col items-start gap-4">
-                {NAV_LINKS.map((item) => (
-                  <a
-                    key={item.targetId}
-                    href={`#${item.targetId}`}
-                    className={`${styles['mobile-nav-link']} btn-link-hover font-heading uppercase`}
-                    onClick={(e) => handleNavClick(e, item.targetId)}
-                  >
-                    <span className="text-micro font-tech opacity-45 mr-3">{item.num}</span>
+          <div className={`${styles['menu-section']} w-full max-w-[720px]`}>
+            <div className="text-label font-tech uppercase tracking-[0.18em] text-[var(--color-black)]/45 mb-6 md:mb-8">
+              Navigation
+            </div>
+            <nav className="flex flex-col items-start gap-5 md:gap-7 hover-dim-container">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.targetId}
+                  href={`#${item.targetId}`}
+                  className="btn-link-hover group inline-flex items-baseline text-[var(--color-black)]"
+                  onClick={(e) => handleNavClick(e, item.targetId)}
+                >
+                  <span className="w-9 md:w-12 shrink-0 text-micro md:text-label font-tech opacity-45">
+                    {item.num}
+                  </span>
+                  <span className="font-heading text-[2rem] md:text-[3rem] font-medium uppercase tracking-tight leading-[1.08] group-hover:translate-x-2 transition-transform duration-300 ease-out">
                     {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className={`${styles['menu-section']} pt-4 border-t border-black/10`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
-                Contact
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                <BracketButton
-                  label={CONTACT_INFO.email}
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="text-[var(--color-black)]"
-                />
-                <BracketButton
-                  label={CONTACT_INFO.whatsapp.display}
-                  href={CONTACT_INFO.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--color-black)]"
-                />
-              </div>
-            </div>
-
-            <div className={`${styles['menu-section']} pt-4 border-t border-black/10`}>
-              <div className={`${styles['menu-section-title']} menu-title-spacing text-label font-tech opacity-50`}>
-                Connect
-              </div>
-              <div className="flex flex-row items-center gap-6 hover-dim-container pb-2">
-                {SOCIAL_LINKS.filter((s) => !s.comingSoon).map((social) => (
-                  <BracketButton
-                    key={social.name}
-                    label={social.name}
-                    href={social.url || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--color-black)]"
-                  />
-                ))}
-              </div>
-            </div>
+                  </span>
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
       </div>

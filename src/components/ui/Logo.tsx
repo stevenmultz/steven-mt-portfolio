@@ -88,7 +88,7 @@ export default function Logo({
         let lastTick = 0;
 
         const step = (now: number) => {
-          const elapsed = now - startTime;
+          const elapsed = Math.max(0, now - startTime);
           const progress = Math.min(elapsed / SCRAMBLE_DURATION_MS, 1);
 
           if (now - lastTick >= SCRAMBLE_INTERVAL_MS || progress >= 1) {
@@ -161,12 +161,12 @@ export default function Logo({
     scrollToTarget(0);
   };
 
+  const activeSlot =
+    lockedCount > 0 && lockedCount < TARGET_TEXT.length
+      ? LETTER_SLOTS[lockedCount - 1]
+      : undefined;
   const revealRightPct =
-    lockedCount <= 0
-      ? 100
-      : lockedCount >= TARGET_TEXT.length
-        ? 0
-        : 100 - LETTER_SLOTS[lockedCount - 1].end;
+    lockedCount >= TARGET_TEXT.length ? 0 : activeSlot ? 100 - activeSlot.end : 100;
 
   return (
     <Link
