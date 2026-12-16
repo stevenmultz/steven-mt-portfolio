@@ -152,16 +152,11 @@ export default function Navbar() {
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
+                fill="currentColor"
                 className="w-[18px] h-[18px] md:w-[20px] md:h-[20px]"
                 aria-hidden="true"
               >
-                <rect x="2" y="4" width="20" height="16" />
-                <path d="M2 5l10 8 10-8" />
+                <path d="M2 4h20v2.4l-10 6.6L2 6.4V4Zm0 4.5 10 6.6 10-6.6V20H2V8.5Z" />
               </svg>
             </a>
           </div>
