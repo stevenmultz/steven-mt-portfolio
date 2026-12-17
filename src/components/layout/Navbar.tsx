@@ -4,11 +4,9 @@ import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import BracketButton from '../ui/BracketButton';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
-import { CONTACT_INFO } from '@/constants/data';
 import { SECTION_IDS } from '@/constants/site';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { scrollToTarget } from '@/lib/scroll';
@@ -23,15 +21,24 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isNavTransitioning, setIsNavTransitioning] = useState(false);
+  const [isOverLightHero, setIsOverLightHero] = useState(true);
   const navRef = useRef<HTMLElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const navTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
-    const timers = navTimersRef.current;
+    const updateTheme = () => {
+      const heroEl = document.getElementById(SECTION_IDS.HOME);
+      const threshold = heroEl ? heroEl.offsetHeight * 0.72 : window.innerHeight * 0.72;
+      setIsOverLightHero(window.scrollY < threshold);
+    };
+
+    const rafId = requestAnimationFrame(updateTheme);
+    window.addEventListener('scroll', updateTheme, { passive: true });
+    window.addEventListener('resize', updateTheme, { passive: true });
     return () => {
-      timers.forEach(clearTimeout);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', updateTheme);
+      window.removeEventListener('resize', updateTheme);
     };
   }, []);
 
@@ -47,21 +54,11 @@ export default function Navbar() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
-    setIsNavTransitioning(true);
-
-    const timer1 = setTimeout(() => {
-      if (targetId === SECTION_IDS.HOME) {
-        scrollToTarget(0, { immediate: true });
-      } else {
-        scrollToTarget(`#${targetId}`, { immediate: true });
-      }
-
-      const timer2 = setTimeout(() => {
-        setIsNavTransitioning(false);
-      }, 400);
-      navTimersRef.current.push(timer2);
-    }, 400);
-    navTimersRef.current.push(timer1);
+    if (targetId === SECTION_IDS.HOME) {
+      scrollToTarget(0);
+    } else {
+      scrollToTarget(`#${targetId}`);
+    }
   };
 
   useGSAP(() => {
@@ -267,53 +264,42 @@ export default function Navbar() {
         />
       )}
 
-      {/* Compact Floating Dropdown Menu */}
+      {/* Compact Floating Dropdown Menu (solid opaque card so background text never bleeds through) */}
       <div className="fixed top-[60px] md:top-[76px] left-0 w-full z-[9999] pointer-events-none">
         <div className="container flex justify-end">
           <div
             ref={dropdownRef}
-            className="w-[240px] sm:w-[270px] bg-[#111113] text-[var(--color-white)] border border-white/15 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+            className={`w-[240px] sm:w-[270px] border p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition-colors duration-200 ${
+              isOverLightHero
+                ? 'bg-[#111113] text-[var(--color-white)] border-white/15'
+                : 'bg-[var(--color-white)] text-[var(--color-black)] border-black/15'
+            }`}
             style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
           >
-            <nav className="flex flex-col items-start gap-3 hover-dim-container">
+            <nav className="group/nav flex flex-col items-start gap-2.5">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.targetId}
                   href={`#${item.targetId}`}
-                  className="nav-dropdown-item btn-link-hover group w-full inline-flex items-baseline py-1 text-[var(--color-white)]"
+                  className="nav-dropdown-item group w-full flex flex-col py-1 opacity-80 group-hover/nav:opacity-35 hover:!opacity-100 transition-opacity duration-200"
                   onClick={(e) => handleNavClick(e, item.targetId)}
                 >
-                  <span className="w-7 shrink-0 text-micro font-tech text-[var(--color-white)]/45">
-                    {item.num}
+                  <span className="flex items-baseline gap-4">
+                    <span className="w-6 shrink-0 text-micro font-tech opacity-50">
+                      {item.num}
+                    </span>
+                    <span className="font-heading text-heading-5 uppercase tracking-tight leading-none group-hover:translate-x-1.5 transition-transform duration-200 ease-out">
+                      {item.label}
+                    </span>
                   </span>
-                  <span className="font-heading text-heading-5 uppercase tracking-tight leading-none group-hover:translate-x-1.5 transition-transform duration-200 ease-out">
-                    {item.label}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="block h-[1.5px] w-full bg-current origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out mt-1.5"
+                  />
                 </a>
               ))}
             </nav>
-            <div className="nav-dropdown-item pt-3 mt-3 border-t border-white/10 flex flex-col items-start gap-2 hover-dim-container">
-              <BracketButton
-                label={CONTACT_INFO.whatsapp.display}
-                href={CONTACT_INFO.whatsapp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-micro text-[var(--color-white)]/70 hover:text-[var(--color-white)]"
-              />
-              <BracketButton
-                label={CONTACT_INFO.email}
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="text-micro text-[var(--color-white)]/70 hover:text-[var(--color-white)]"
-              />
-            </div>
           </div>
-        </div>
-      </div>
-
-      {/* Navigation Transition Overlay */}
-      <div className={`${styles['nav-transition-overlay']} ${isNavTransitioning ? styles['active'] : ''}`}>
-        <div className={styles['nav-transition-logo']}>
-          <Logo />
         </div>
       </div>
     </>

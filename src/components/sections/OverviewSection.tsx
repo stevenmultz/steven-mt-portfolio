@@ -78,7 +78,7 @@ export default function OverviewSection() {
           {/* 6 COLUMNS: BODY PARAGRAPHS */}
           <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
             <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-              I&apos;m a web designer and developer based in Jakarta, working remotely with businesses and brands. I design and build responsive websites, and I take care of everything through launch, so you can focus on running your business.
+              I&apos;m a full-stack engineer based in Jakarta, working remotely with teams and clients around the world. I design, build, and ship websites and web apps end to end, from UI and front-end to back-end and deployment. Open to project-based work and full-time remote roles.
             </p>
           </div>
         </div>

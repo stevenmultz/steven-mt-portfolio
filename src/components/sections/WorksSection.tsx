@@ -322,57 +322,26 @@ export default function WorksSection() {
       <div ref={titleContainerRef} className="container works-title-container section-rows">
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-4 lg:col-span-4 flex flex-col items-start">
+          <div className="col-span-12 md:col-span-6 flex flex-col items-start">
             <SectionLabel code="SECTION-III" label="PROJECTS" />
           </div>
-          <div className="hidden md:block md:col-span-4 lg:col-span-4">{/* Empty middle */}</div>
-          <div className="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-tech quick-link-anim">
+          <div className="hidden md:flex md:col-span-6 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-tech quick-link-anim">
             Recent Projects
           </div>
         </div>
 
-        {/* ROW 1.5: Trusted Across */}
-        <div className="w-full">
-          <div className="grid-12 w-full">
-            <div className="col-span-12 flex justify-start md:justify-center text-left md:text-center items-center text-[var(--color-white)] text-label leading-[1.8] uppercase tracking-[0.15em] font-tech quick-link-anim opacity-50 py-1">
-              <span>
-                Trusted by clients in Indonesia,
-                <br className="block md:hidden" /> Malaysia &amp; Singapore
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* ROW 2: Quick Links (Project Names above list) */}
-        <div className="w-full">
-          <div className="grid-12 w-full">
-            <div className="col-span-12 flex flex-col items-start md:items-center text-left md:text-center">
-              <div className="hover-dim-container flex flex-col md:flex-row md:flex-wrap justify-start md:justify-center items-start md:items-center gap-y-3 md:gap-x-8 md:gap-y-4 text-[var(--color-white)] text-heading-4 font-heading uppercase leading-normal tracking-wide max-w-[1000px]">
-                {WORKS_DATA.map((work) => (
-                  <div key={`quick-link-${work.id}`} className="quick-link-anim inline-block px-1 py-0.5">
-                    <a
-                      href={work.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-link-hover hover:text-[var(--color-white)]"
-                    >
-                      {work.title}
-                    </a>
-                  </div>
-                ))}
-
-                {/* Incoming projects note */}
-                <div className="quick-link-anim inline-flex items-center justify-center px-1 py-0.5">
-                  <span className="text-label font-tech uppercase tracking-widest opacity-50">AND MORE</span>
-                </div>
-              </div>
-            </div>
+        {/* ROW 2: Centered Headline (matching Section I & II style) */}
+        <div className="grid-12 w-full">
+          <div className="col-span-12 flex justify-center text-center quick-link-anim">
+            <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none md:max-w-[44ch]">
+              Building websites for businesses across Indonesia, Malaysia, and Singapore
+            </h2>
           </div>
         </div>
       </div>
 
-      {/* Spacer between title/quick-links and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']} mt-20 md:mt-32`}>
+      {/* Spacer between section header and sticky cards */}
+      <div className={`${styles['sticky-cards-wrapper']} mt-12 md:mt-20`}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
@@ -435,22 +404,22 @@ export default function WorksSection() {
                         />
                       </div>
                     )}
-                    <div className="flex flex-col items-start gap-1 min-w-0">
+                    <div className="flex flex-col items-start gap-1.5 min-w-0 flex-1 max-w-[260px] sm:max-w-[360px] md:max-w-none">
                       <a
                         href={work.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block hover:opacity-80 transition-opacity"
+                        className="inline-block max-w-full hover:opacity-80 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className="font-heading text-heading-2 uppercase tracking-tight leading-[1.05] text-[var(--color-white)] m-0 [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+                        <h2 className="font-heading text-[clamp(1.05rem,4.4vw,1.875rem)] uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 break-words [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                       </a>
-                      <span className="font-tech text-label uppercase tracking-[0.18em] text-[var(--color-silver)]/80">
+                      <span className="font-tech text-micro md:text-label uppercase tracking-[0.14em] md:tracking-[0.18em] leading-[1.45] text-[var(--color-silver)]/85 max-w-[28ch] md:max-w-none">
                         {work.category}
-                        <span className="mx-2 text-[var(--color-white)]/35">/</span>
-                        <span className="text-[var(--color-white)]/65">{work.country}</span>
+                        <span className="mx-1.5 md:mx-2 text-[var(--color-white)]/35">/</span>
+                        <span className="text-[var(--color-white)]/65 whitespace-nowrap">{work.country}</span>
                       </span>
                     </div>
                   </div>
