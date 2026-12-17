@@ -56,12 +56,17 @@ export default function SimpleHeroSection() {
       </div>
 
       {/* ── Bottom 25%: Black Editorial Bar (5 / 1 / 6 grid matching Section I & II) ── */}
-      <div className="w-full h-[25%] bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
+      <div className="w-full min-h-[25%] md:h-[25%] py-5 md:py-0 bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
         <div className="container">
           <div
-            className="hero-bottom-content grid-12 w-full items-stretch gap-y-2 md:gap-y-0"
+            className="hero-bottom-content grid-12 w-full items-stretch gap-y-2.5 md:gap-y-0"
             style={{ opacity: 0 }}
           >
+            {/* Mobile-only top label above headline */}
+            <div className="col-span-12 md:hidden">
+              <SectionLabel label="DIGITAL-STUDIO" />
+            </div>
+
             <div className="col-span-12 md:col-span-5 flex items-center">
               <h1 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.08]">
                 Your
@@ -77,7 +82,9 @@ export default function SimpleHeroSection() {
             </div>
 
             <div className="col-span-12 md:col-span-6 flex flex-col items-start justify-center gap-3">
-              <SectionLabel label="DIGITAL-STUDIO" />
+              <div className="hidden md:block">
+                <SectionLabel label="DIGITAL-STUDIO" />
+              </div>
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
               </p>
