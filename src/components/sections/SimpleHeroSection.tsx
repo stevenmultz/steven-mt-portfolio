@@ -64,7 +64,7 @@ export default function SimpleHeroSection() {
           >
             {/* Mobile-only top label above headline */}
             <div className="col-span-12 md:hidden">
-              <SectionLabel label="DIGITAL-STUDIO" />
+              <SectionLabel label="WEBSITE-DEVELOPER" />
             </div>
 
             <div className="col-span-12 md:col-span-5 flex items-center">
@@ -83,7 +83,7 @@ export default function SimpleHeroSection() {
 
             <div className="col-span-12 md:col-span-6 flex flex-col items-start justify-center gap-3">
               <div className="hidden md:block">
-                <SectionLabel label="DIGITAL-STUDIO" />
+                <SectionLabel label="WEBSITE-DEVELOPER" />
               </div>
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
