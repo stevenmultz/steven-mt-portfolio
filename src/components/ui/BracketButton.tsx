@@ -9,7 +9,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 
-const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789/_-+*#%@&=?';
+const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const SCRAMBLE_INTERVAL_MS = 28;
 const SCRAMBLE_DURATION_MS = 380;
 

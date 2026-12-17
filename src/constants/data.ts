@@ -69,7 +69,7 @@ export const SERVICES_AUDIENCES: ServiceOffering[] = [
 export const WORKS_DATA: WorkItem[] = [
   {
     id: 1,
-    title: 'Gohte Architects',
+    title: 'andrewgohte.com',
     country: 'Indonesia',
     logo: '/logo-gohte.svg',
     logoSize: 60,
@@ -81,7 +81,7 @@ export const WORKS_DATA: WorkItem[] = [
   },
   {
     id: 2,
-    title: 'Daune',
+    title: 'daune.my',
     country: 'Malaysia',
     logo: '/logo-daune.webp',
     logoSize: 60,
@@ -93,7 +93,7 @@ export const WORKS_DATA: WorkItem[] = [
   },
   {
     id: 3,
-    title: 'Hutama Maju Sukses',
+    title: 'hutamamajusukses.com',
     country: 'Indonesia',
     logo: '/logo-hms.webp',
     logoSize: 40,
@@ -105,7 +105,7 @@ export const WORKS_DATA: WorkItem[] = [
   },
   {
     id: 4,
-    title: 'Assurenex Trustee',
+    title: 'assurenextrustee.com',
     country: 'Malaysia',
     logo: '/logo-assurenex.webp',
     logoSize: 60,
@@ -117,7 +117,7 @@ export const WORKS_DATA: WorkItem[] = [
   },
   {
     id: 5,
-    title: 'Dama Studio',
+    title: 'damastudio.id',
     country: 'Indonesia',
     logo: '/logo-dama.webp',
     logoSize: 60,

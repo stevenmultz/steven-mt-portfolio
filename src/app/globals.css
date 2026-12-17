@@ -5,7 +5,7 @@
   --color-white: #EAEAE6;
   --color-black: #111111;
   --color-blue: #0047FF;
-  --color-silver: #A8ACB8;
+  --color-silver: #B4B4B0;
 
   /* Semantic Color Aliases */
   --color-gray-300: var(--color-silver);
@@ -32,7 +32,7 @@
 
   /* Typography Families (preloaded via next/font in layout.tsx) */
   --font-heading: var(--font-archivo), 'Archivo', sans-serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --font-body: var(--font-satoshi), 'Satoshi', sans-serif;
   --font-display: var(--font-heading);
   --font-digital: var(--font-heading);
   --font-mono: var(--font-tech), ui-monospace, monospace;
@@ -59,12 +59,12 @@
   --text-hero-tagline: 0.6875rem;
   --text-hero-body: 0.8125rem;
   --text-heading-1: 2rem;
-  --text-heading-2: 1.375rem;
-  --text-heading-3: 1.125rem;
+  --text-heading-2: 1.25rem;
+  --text-heading-3: 1.0625rem;
   --text-heading-4: 1rem;
   --text-heading-5: 1rem;
   --text-heading-6: 0.875rem;
-  --text-body-main: 0.8125rem;
+  --text-body-main: 0.9375rem;
   --text-label: 0.6875rem;
   --text-micro: 0.625rem;
 
@@ -91,12 +91,12 @@
       --text-hero-tagline: 0.875rem;
       --text-hero-body: 0.9375rem;
       --text-heading-1: var(--text-scale-64);
-      --text-heading-2: var(--text-scale-40);
-      --text-heading-3: 1.875rem;
+      --text-heading-2: 1.875rem;
+      --text-heading-3: 1.5rem;
       --text-heading-4: var(--text-scale-28);
       --text-heading-5: var(--text-scale-24);
       --text-heading-6: var(--text-scale-20);
-      --text-body-main: var(--text-scale-16);
+      --text-body-main: 1.125rem;
       --text-label: var(--text-scale-12);
       --text-micro: 0.6875rem;
 
@@ -120,24 +120,24 @@
   }
 
   h1 {
-    @apply text-heading-1 font-normal leading-[1.1] tracking-[-0.02em];
+    @apply text-heading-1 font-medium leading-[1.1] tracking-[-0.02em];
     font-family: var(--font-display);
     text-transform: uppercase;
   }
   h2 {
-    @apply text-heading-2 font-normal leading-[1.15] tracking-[-0.01em];
+    @apply text-heading-2 font-medium leading-[1.15] tracking-[-0.01em];
   }
   h3 {
-    @apply text-heading-3 font-normal leading-[1.2];
+    @apply text-heading-3 font-medium leading-[1.2];
   }
   h4 {
-    @apply text-heading-4 font-normal leading-[1.3];
+    @apply text-heading-4 font-medium leading-[1.3];
   }
   h5 {
-    @apply text-heading-5 font-normal leading-[1.4];
+    @apply text-heading-5 font-medium leading-[1.4];
   }
   h6 {
-    @apply text-heading-6 font-normal leading-[1.5];
+    @apply text-heading-6 font-medium leading-[1.5];
   }
   p {
     @apply text-body-main font-normal;
@@ -213,16 +213,9 @@
   }
 }
 
-/* Silver solar radial gradient background for Home Hero */
+/* Clean white background for Home Hero */
 .hero-solar-silver {
-  background: radial-gradient(
-    circle at 50% 42%,
-    #f2f2ee 0%,
-    #dcdfe6 28%,
-    #b4b8c5 58%,
-    #8e94a3 85%,
-    #7e8596 100%
-  );
+  background: #ffffff;
 }
 
 /* Custom Spacing Classes */
@@ -245,7 +238,7 @@
 
   body {
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;

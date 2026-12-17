@@ -9,10 +9,10 @@ import { APP_EVENTS } from '@/lib/events';
 import { scrollToTarget } from '@/lib/scroll';
 
 const TARGET_TEXT = 'mulaworks';
-const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789/_-+*#%@&=?';
-const NARROW_SCRAMBLE_CHARS = 'l1|/:!ij';
-const SCRAMBLE_INTERVAL_MS = 28;
-const SCRAMBLE_DURATION_MS = 640;
+const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const NARROW_SCRAMBLE_CHARS = 'iljt1';
+const SCRAMBLE_INTERVAL_MS = 24;
+const SCRAMBLE_DURATION_MS = 950;
 
 // Exact horizontal slot bounds (percentage of 1200x148 logo-mulaworks.png)
 const LETTER_SLOTS = [
@@ -93,8 +93,8 @@ export default function Logo({
 
           if (now - lastTick >= SCRAMBLE_INTERVAL_MS || progress >= 1) {
             lastTick = now;
-            // Ease-in lock curve so letters scramble more before locking rapidly left-to-right
-            const lockProgress = Math.pow(progress, 1.35);
+            // Hold full-word scramble longer (~38%) before cascading smoothly left-to-right
+            const lockProgress = Math.pow(progress, 1.85);
             const nextLocked = Math.floor(lockProgress * TARGET_TEXT.length);
             setLockedCount(nextLocked);
 
@@ -106,18 +106,18 @@ export default function Logo({
               })
             );
 
-            // Brief glitch bursts during scramble & right before final lock
+            // Subtle, crisp horizontal-slice glitch bursts (no harsh heavy skew)
             const inGlitchBurst =
-              (progress > 0.15 && progress < 0.3) ||
-              (progress > 0.52 && progress < 0.65) ||
-              (progress > 0.84 && progress < 0.98);
+              (progress > 0.22 && progress < 0.32) ||
+              (progress > 0.62 && progress < 0.72) ||
+              (progress > 0.88 && progress < 0.96);
 
             if (inGlitchBurst) {
               setGlitch({
                 active: true,
-                topShift: (Math.random() > 0.5 ? 1 : -1) * (2 + Math.random() * 4),
-                bottomShift: (Math.random() > 0.5 ? -1 : 1) * (2 + Math.random() * 4),
-                skew: (Math.random() - 0.5) * 10,
+                topShift: (Math.random() > 0.5 ? 1 : -1) * (1.5 + Math.random() * 2.5),
+                bottomShift: (Math.random() > 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5),
+                skew: (Math.random() - 0.5) * 4,
               });
             } else {
               setGlitch({ active: false, topShift: 0, bottomShift: 0, skew: 0 });
@@ -128,14 +128,13 @@ export default function Logo({
             rafId = requestAnimationFrame(step);
           } else {
             setLockedCount(TARGET_TEXT.length);
-            // One final micro glitch snap on full logo before settling
-            setGlitch({ active: true, topShift: 3, bottomShift: -3, skew: -3 });
+            setGlitch({ active: true, topShift: 2, bottomShift: -2, skew: -1.5 });
             settleTimer = setTimeout(() => {
               setGlitch({ active: false, topShift: 0, bottomShift: 0, skew: 0 });
               cleanupTimer = setTimeout(() => {
                 setShowEffects(false);
-              }, 80);
-            }, 75);
+              }, 90);
+            }, 65);
           }
         };
 

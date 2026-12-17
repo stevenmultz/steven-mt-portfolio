@@ -4,9 +4,11 @@ import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
+import BracketButton from '../ui/BracketButton';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
+import { CONTACT_INFO } from '@/constants/data';
 import { SECTION_IDS } from '@/constants/site';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { scrollToTarget } from '@/lib/scroll';
@@ -23,6 +25,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNavTransitioning, setIsNavTransitioning] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const navTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
@@ -31,6 +34,15 @@ export default function Navbar() {
       timers.forEach(clearTimeout);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -63,7 +75,9 @@ export default function Navbar() {
 
       gsap.to('.navbar-main-logo', {
         delay: 0.1,
-        keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+        opacity: 1,
+        duration: 0.2,
+        ease: EASE.OUT,
         clearProps: 'opacity',
       });
 
@@ -84,49 +98,60 @@ export default function Navbar() {
     };
   }, { scope: navRef });
 
-  const isInitialMount = useRef(true);
-  const menuTl = useRef<gsap.core.Timeline | null>(null);
-
+  // Compact floating dropdown entrance (clip-path reveal + staggered items)
   useGSAP(() => {
-    menuTl.current = gsap
-      .timeline({
-        paused: true,
-        onReverseComplete: () => {
-          gsap.set(['.menu-bg-solid', `.${styles['mobile-menu-overlay']}`], { opacity: 0 });
-        },
-      })
-      .set('.menu-bg-solid', { opacity: 1, scaleY: 0.004 })
-      .set(`.${styles['mobile-menu-overlay']}`, { opacity: 1 })
-      .set(['.fake-menu-header', `.${styles['menu-section']}`], { opacity: 0, y: 20 })
-      .to(
-        ['.hero-logo-menu-wrapper', '.header-logo-image'],
-        { opacity: 0, pointerEvents: 'none', duration: 0.3, ease: EASE.POWER2_OUT, overwrite: 'auto' },
-        0
-      )
-      .to('.menu-bg-solid', { scaleY: 1, duration: 0.8, ease: EASE.EXPO_IN_OUT }, 0.1)
-      .to(
-        ['.fake-menu-header', `.${styles['menu-section']}`],
-        { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: EASE.OUT },
-        0.4
-      );
+    const panel = dropdownRef.current;
+    if (!panel) return;
 
-    return () => {
-      menuTl.current?.kill();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
+    const items = panel.querySelectorAll('.nav-dropdown-item');
 
     if (isMenuOpen) {
-      menuTl.current?.timeScale(1).play();
+      gsap.killTweensOf([panel, items]);
+      gsap.set(panel, {
+        pointerEvents: 'auto',
+        visibility: 'visible',
+      });
+      gsap.fromTo(
+        panel,
+        {
+          opacity: 0,
+          y: -10,
+          clipPath: 'inset(0% 0% 100% 0%)',
+        },
+        {
+          opacity: 1,
+          y: 0,
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.36,
+          ease: EASE.OUT,
+        }
+      );
+      gsap.fromTo(
+        items,
+        { opacity: 0, x: -8 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.28,
+          stagger: 0.045,
+          delay: 0.08,
+          ease: EASE.OUT,
+        }
+      );
     } else {
-      menuTl.current?.timeScale(1.5).reverse();
+      gsap.killTweensOf([panel, items]);
+      gsap.to(panel, {
+        opacity: 0,
+        y: -6,
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.22,
+        ease: EASE.POWER2_OUT,
+        onComplete: () => {
+          gsap.set(panel, { pointerEvents: 'none', visibility: 'hidden' });
+        },
+      });
     }
-  }, [isMenuOpen]);
+  }, { dependencies: [isMenuOpen] });
 
   useGSAP(() => {
     if (window.location.pathname !== '/') return;
@@ -140,7 +165,7 @@ export default function Navbar() {
     const getStartY = () => {
       const navRect = navRef.current?.getBoundingClientRect();
       const navCenterY = navRect ? navRect.top + navRect.height / 2 : 36;
-      return window.innerHeight / 2 - navCenterY - 14;
+      return window.innerHeight * 0.4 - navCenterY;
     };
 
     const getStartScale = () => (window.innerWidth < 768 ? 1.85 : 1.65);
@@ -167,16 +192,9 @@ export default function Navbar() {
     );
   }, { scope: navRef });
 
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMenuOpen]);
-
   return (
     <>
-      <nav ref={navRef} className={`${styles['navbar']} ${isMenuOpen ? 'pointer-events-none' : ''}`}>
+      <nav ref={navRef} className={styles['navbar']}>
         <div className="container relative grid grid-cols-3 items-center h-full">
           {/* LEFT: Logo PNG */}
           <div className="flex items-center justify-start z-10">
@@ -202,7 +220,7 @@ export default function Navbar() {
           {/* RIGHT: Three-Dots Menu Button */}
           <div className="flex items-center justify-end z-10">
             <button
-              className={`${styles['menu-toggle-btn']} flex justify-end items-center h-[24px] md:h-[32px] p-1 cursor-pointer pointer-events-auto`}
+              className={`${styles['menu-toggle-btn']} flex justify-end items-center h-[24px] md:h-[32px] p-1 cursor-pointer`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={isMenuOpen}
@@ -240,70 +258,54 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Menu Solid Background */}
-      <div
-        className="menu-bg-solid fixed top-0 left-0 w-full h-[100dvh] bg-[var(--color-white)] pointer-events-none origin-center z-[var(--z-menu-bg)]"
-        style={{ zIndex: 98, opacity: 0, transform: 'scaleY(0)' }}
-      />
+      {/* Click-outside backdrop when dropdown is open */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 z-[9998] bg-transparent"
+          onClick={() => setIsMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
-      {/* Menu Overlay */}
-      <div
-        className={`${styles['mobile-menu-overlay']} ${isMenuOpen ? styles['open'] : ''} z-[var(--z-menu-overlay)]`}
-        style={{ zIndex: 99 }}
-      >
-        <div className="container relative min-h-[100dvh] flex flex-col justify-center py-20">
-          <div className="fake-menu-header absolute top-0 left-0 w-full py-4 md:py-6 pointer-events-none">
-            <div className="container grid grid-cols-3 items-center">
-              <div className="flex items-center justify-start pointer-events-auto">
-                <Link
-                  href="/"
-                  onClick={(e) => handleNavClick(e, SECTION_IDS.HOME)}
-                  className="block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
-                >
-                  <Image
-                    src="/logo-distressed.png"
-                    alt="Logo"
-                    fill
-                    sizes="32px"
-                    className="object-contain"
-                    style={{ filter: 'brightness(0)' }}
-                  />
-                </Link>
-              </div>
-              <div className="flex items-center justify-center pointer-events-auto">
-                <div
-                  className="text-[var(--color-black)]"
-                  style={{ filter: 'brightness(0)' }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Logo textClassName="h-[20px] md:h-[24px]" />
-                </div>
-              </div>
-              <div />
-            </div>
-          </div>
-
-          <div className={`${styles['menu-section']} w-full max-w-[720px]`}>
-            <div className="text-label font-tech uppercase tracking-[0.18em] text-[var(--color-black)]/45 mb-6 md:mb-8">
-              Navigation
-            </div>
-            <nav className="flex flex-col items-start gap-5 md:gap-7 hover-dim-container">
+      {/* Compact Floating Dropdown Menu */}
+      <div className="fixed top-[60px] md:top-[76px] left-0 w-full z-[9999] pointer-events-none">
+        <div className="container flex justify-end">
+          <div
+            ref={dropdownRef}
+            className="w-[240px] sm:w-[270px] bg-[#111113] text-[var(--color-white)] border border-white/15 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+            style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
+          >
+            <nav className="flex flex-col items-start gap-3 hover-dim-container">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.targetId}
                   href={`#${item.targetId}`}
-                  className="btn-link-hover group inline-flex items-baseline text-[var(--color-black)]"
+                  className="nav-dropdown-item btn-link-hover group w-full inline-flex items-baseline py-1 text-[var(--color-white)]"
                   onClick={(e) => handleNavClick(e, item.targetId)}
                 >
-                  <span className="w-9 md:w-12 shrink-0 text-micro md:text-label font-tech opacity-45">
+                  <span className="w-7 shrink-0 text-micro font-tech text-[var(--color-white)]/45">
                     {item.num}
                   </span>
-                  <span className="font-heading text-[2rem] md:text-[3rem] font-medium uppercase tracking-tight leading-[1.08] group-hover:translate-x-2 transition-transform duration-300 ease-out">
+                  <span className="font-heading text-heading-5 uppercase tracking-tight leading-none group-hover:translate-x-1.5 transition-transform duration-200 ease-out">
                     {item.label}
                   </span>
                 </a>
               ))}
             </nav>
+            <div className="nav-dropdown-item pt-3 mt-3 border-t border-white/10 flex flex-col items-start gap-2 hover-dim-container">
+              <BracketButton
+                label={CONTACT_INFO.whatsapp.display}
+                href={CONTACT_INFO.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-micro text-[var(--color-white)]/70 hover:text-[var(--color-white)]"
+              />
+              <BracketButton
+                label={CONTACT_INFO.email}
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="text-micro text-[var(--color-white)]/70 hover:text-[var(--color-white)]"
+              />
+            </div>
           </div>
         </div>
       </div>

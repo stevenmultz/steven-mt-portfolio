@@ -4,9 +4,9 @@ import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
-import { APP_EVENTS } from '@/lib/events';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { SECTION_IDS } from '@/constants/site';
+import MatrixParticlesCanvas from '../effects/MatrixParticlesCanvas';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
 
@@ -29,125 +29,52 @@ export default function SimpleHeroSection() {
       },
     });
 
-    gsap.set(
-      ['.scroll-indicator-wrapper', '.hero-right-text'],
-      { opacity: 0 }
-    );
-
-    let hasHeroRun = false;
-    const runHeroEntrance = () => {
-      if (hasHeroRun) return;
-      hasHeroRun = true;
-
-      const heroTl = gsap.timeline({
-        delay: 0.15,
-        onComplete: () => {
-          // Tagline drifts slightly downward and fades out immediately as scroll begins,
-          // separating cleanly from MULAWORKS (which glides upward into the header).
-          gsap.to('.hero-right-text', {
-            y: 28,
-            opacity: 0,
-            ease: EASE.NONE,
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: '18% top',
-              scrub: true,
-            },
-          });
-
-          gsap.to('.scroll-indicator-wrapper', {
-            opacity: 0,
-            ease: EASE.NONE,
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: '25% top',
-              scrub: true,
-            },
-          });
-        },
-      });
-
-      // 1. Tagline flickers on (MULAWORKS in Navbar flickers on in sync via HORSE_SIDEVIEW_READY)
-      heroTl.to(
-        '.hero-right-text',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0.1
-      );
-
-      // 2. Scroll indicator flickers on
-      heroTl.to(
-        '.scroll-indicator-wrapper',
-        {
-          keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-          clearProps: 'opacity',
-        },
-        0.2
-      );
-    };
-
-    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runHeroEntrance);
-    const heroFallbackTimer = setTimeout(runHeroEntrance, 4200);
-
-    const lightAnim = gsap.to('.scroll-indicator-light', {
-      duration: 1.5,
-      ease: 'power1.inOut',
-      repeat: -1,
-      keyframes: {
-        '0%': { opacity: 0, y: -10 },
-        '30%': { opacity: 1 },
-        '70%': { opacity: 1 },
-        '100%': { opacity: 0, y: 48 },
-      },
+    gsap.set('.hero-bottom-content', { opacity: 0 });
+    gsap.to('.hero-bottom-content', {
+      delay: 0.15,
+      keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+      clearProps: 'opacity',
     });
-
-    return () => {
-      clearTimeout(heroFallbackTimer);
-      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runHeroEntrance);
-      lightAnim.kill();
-    };
   }, { scope: heroRef });
 
   return (
     <div
       id={SECTION_IDS.HOME}
       ref={heroRef}
-      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden hero-solar-silver"
+      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden flex flex-col"
     >
-      {/* ── 3D Canvas layer (bottom) ── */}
-      <div
-        ref={bgRef}
-        className="absolute top-0 left-0 w-full h-full"
-      >
-        <HorseHero />
+      {/* ── Top 80%: Clean White 3D Hero Stage ── */}
+      <div className="relative w-full h-[80%] overflow-hidden hero-solar-silver">
+        <MatrixParticlesCanvas />
+        <div
+          ref={bgRef}
+          className="absolute top-0 left-0 w-full h-full"
+        >
+          <HorseHero />
+        </div>
       </div>
 
-      {/* ── UI text layer (always above 3D horse, inverted with mix-blend-difference) ── */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none flex items-center justify-center" style={{ mixBlendMode: 'difference' }}>
-        {/* Centered Tagline (sits cleanly below Navbar's traveling MULAWORKS logo at scroll=0) */}
-        <div className="container flex flex-col items-center justify-center text-center translate-y-[20px] md:translate-y-[22px]">
+      {/* ── Bottom 20%: Black Editorial Bar (5 / 1 / 6 grid matching Section I & II) ── */}
+      <div className="w-full h-[20%] bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
+        <div className="container">
           <div
-            className="hero-right-text"
+            className="hero-bottom-content grid-12 w-full items-stretch gap-y-2 md:gap-y-0"
             style={{ opacity: 0 }}
           >
-            <p className="hero-tagline text-[var(--color-white)] m-0 max-w-none">
-              A Portfolio by Steven Mulya
-            </p>
-          </div>
-        </div>
+            <div className="col-span-12 md:col-span-5 flex items-center">
+              <h1 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.08]">
+                Your Digital Companion
+              </h1>
+            </div>
 
-        {/* Bottom Center: Scroll Indicator (Desktop only) */}
-        <div className="hidden md:flex absolute bottom-10 left-1/2 -translate-x-1/2 justify-center items-end">
-          <div
-            className="scroll-indicator-wrapper flex flex-col items-center"
-            style={{ opacity: 0 }}
-          >
-            <div className="w-[2px] h-12 bg-[var(--color-white)]/30 relative overflow-hidden rounded-full">
-              <div className="scroll-indicator-light absolute top-0 left-0 w-full h-[12px] bg-[var(--color-white)] shadow-[0_0_8px_rgba(255,255,255,0.8)] rounded-full" />
+            <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
+              <div className="w-px h-full bg-white/20" />
+            </div>
+
+            <div className="col-span-12 md:col-span-6 flex items-center">
+              <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
+                Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
+              </p>
             </div>
           </div>
         </div>

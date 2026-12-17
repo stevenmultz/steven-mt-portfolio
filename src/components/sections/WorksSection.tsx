@@ -449,6 +449,8 @@ export default function WorksSection() {
                       </a>
                       <span className="font-tech text-label uppercase tracking-[0.18em] text-[var(--color-silver)]/80">
                         {work.category}
+                        <span className="mx-2 text-[var(--color-white)]/35">/</span>
+                        <span className="text-[var(--color-white)]/65">{work.country}</span>
                       </span>
                     </div>
                   </div>

@@ -17,16 +17,18 @@ const archivo = localFont({
   display: 'swap',
 });
 
-const inter = localFont({
-  src: '../../public/fonts/Inter-Variable.woff2',
-  weight: '300 600',
-  variable: '--font-inter',
+const satoshi = localFont({
+  src: [
+    { path: '../../public/fonts/Satoshi-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../../public/fonts/Satoshi-Medium.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-satoshi',
   display: 'swap',
 });
 
-const jetbrainsMono = localFont({
-  src: '../../public/fonts/JetBrainsMono-Variable.woff2',
-  weight: '400 700',
+const fragmentMono = localFont({
+  src: '../../public/fonts/FragmentMono-Regular.woff2',
+  weight: '400',
   variable: '--font-tech',
   display: 'swap',
 });
@@ -83,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${satoshi.variable} ${fragmentMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">
