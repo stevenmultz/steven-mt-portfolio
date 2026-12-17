@@ -461,7 +461,7 @@ export default function WorksSection() {
 
               <div className="col-span-12 md:col-span-6 flex items-center">
                 <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
-                  Available for select freelance projects, collaborations, and remote roles. Drop a message below to get started.
+                  Available for freelance projects, collaborations, and remote roles. Send me a message and let&apos;s get started.
                 </p>
               </div>
             </div>
