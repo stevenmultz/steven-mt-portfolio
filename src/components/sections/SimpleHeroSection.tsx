@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { SECTION_IDS } from '@/constants/site';
 import MatrixParticlesCanvas from '../effects/MatrixParticlesCanvas';
+import SectionLabel from '@/components/ui/SectionLabel';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
 
@@ -43,8 +44,8 @@ export default function SimpleHeroSection() {
       ref={heroRef}
       className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden flex flex-col"
     >
-      {/* ── Top 80%: Clean White 3D Hero Stage ── */}
-      <div className="relative w-full h-[80%] overflow-hidden hero-solar-silver">
+      {/* ── Top 75%: Clean White 3D Hero Stage ── */}
+      <div className="relative w-full h-[75%] overflow-hidden hero-solar-silver">
         <MatrixParticlesCanvas />
         <div
           ref={bgRef}
@@ -54,8 +55,8 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Bottom 20%: Black Editorial Bar (5 / 1 / 6 grid matching Section I & II) ── */}
-      <div className="w-full h-[20%] bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
+      {/* ── Bottom 25%: Black Editorial Bar (5 / 1 / 6 grid matching Section I & II) ── */}
+      <div className="w-full h-[25%] bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
         <div className="container">
           <div
             className="hero-bottom-content grid-12 w-full items-stretch gap-y-2 md:gap-y-0"
@@ -63,7 +64,11 @@ export default function SimpleHeroSection() {
           >
             <div className="col-span-12 md:col-span-5 flex items-center">
               <h1 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.08]">
-                Your Digital Companion
+                Your
+                <br />
+                Digital
+                <br />
+                Companion
               </h1>
             </div>
 
@@ -71,7 +76,8 @@ export default function SimpleHeroSection() {
               <div className="w-px h-full bg-white/20" />
             </div>
 
-            <div className="col-span-12 md:col-span-6 flex items-center">
+            <div className="col-span-12 md:col-span-6 flex flex-col items-start justify-center gap-3">
+              <SectionLabel label="DIGITAL-STUDIO" />
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
               </p>

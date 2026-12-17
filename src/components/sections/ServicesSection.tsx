@@ -93,7 +93,7 @@ export default function ServicesSection() {
 
             <div className="service-item">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-                Every project is handled end to end: stack research, UI/UX design, development, testing, deployment, and ongoing maintenance.
+                Something else in mind? Let&apos;s discuss it.
               </p>
             </div>
           </div>
