@@ -81,6 +81,19 @@ export default function WorksSection() {
       const headerElements = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
       gsap.set(headerElements, { opacity: 0, y: 15 });
 
+      gsap.set('.contact-flicker', { opacity: 0 });
+      ScrollTrigger.batch('.contact-flicker', {
+        once: true,
+        start: 'top 90%',
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            keyframes: FLICKER_KEYFRAMES,
+            stagger: 0.1,
+            overwrite: 'auto',
+          });
+        },
+      });
+
       const cards = gsap.utils.toArray(`.${styles['sticky-card']}`) as Element[];
       cards.forEach((card: Element) => {
         const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
@@ -291,7 +304,7 @@ export default function WorksSection() {
       <div ref={titleContainerRef} className="container works-title-container section-rows">
         {/* ROW 1: Section Header */}
         <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-6 flex flex-col items-start">
+          <div className="col-span-12 md:col-span-6 flex flex-col items-start quick-link-anim">
             <SectionLabel code="SECTION-III" label="PROJECTS" />
           </div>
           <div className="hidden md:flex md:col-span-6 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-tech quick-link-anim">
@@ -420,8 +433,10 @@ export default function WorksSection() {
         <div className="container">
           <div className="grid-12 w-full items-stretch gap-y-6 md:gap-y-0">
             <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
-              <SectionLabel label="CONTACT" />
-              <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+              <div className="contact-flicker">
+                <SectionLabel label="CONTACT" />
+              </div>
+              <h2 className="contact-flicker font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
                 Let&apos;s build something together.
               </h2>
             </div>
@@ -431,7 +446,7 @@ export default function WorksSection() {
             </div>
 
             <div className="col-span-12 md:col-span-6 flex items-center">
-              <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
+              <p className="contact-flicker font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
                 Available for new projects and collaborations. Send us a message and let&apos;s get started.
               </p>
             </div>

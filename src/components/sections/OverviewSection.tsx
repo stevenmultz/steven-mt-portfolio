@@ -12,14 +12,14 @@ export default function OverviewSection() {
 
   useGSAP(
     () => {
-      gsap.set('.overview-block', { opacity: 0 });
+      gsap.set('.overview-flicker', { opacity: 0 });
 
-      const triggers = ScrollTrigger.batch('.overview-block', {
+      const triggers = ScrollTrigger.batch('.overview-flicker', {
         once: true,
         onEnter: (batch) => {
           gsap.to(batch, {
             keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.12,
+            stagger: 0.1,
             overwrite: 'auto',
           });
         },
@@ -43,9 +43,11 @@ export default function OverviewSection() {
         {/* ROW 1: 5 Columns Headline, 1 Column Divider, 6 Columns Body */}
         <div className="grid-12 w-full items-stretch gap-y-8 md:gap-y-0">
           {/* 5 COLUMNS: SECTION-I-ABOUT & HEADLINE */}
-          <div className="overview-block col-span-12 md:col-span-5 flex flex-col gap-3">
-            <SectionLabel code="SECTION-I" label="ABOUT" />
-            <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+          <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+            <div className="overview-flicker">
+              <SectionLabel code="SECTION-I" label="ABOUT" />
+            </div>
+            <h2 className="overview-flicker font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
               A Portfolio by
               <br />
               Steven Mulya
@@ -58,8 +60,8 @@ export default function OverviewSection() {
           </div>
 
           {/* 6 COLUMNS: BODY PARAGRAPHS */}
-          <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
-            <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
+          <div className="col-span-12 md:col-span-6 flex flex-col gap-4">
+            <p className="overview-flicker font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
               Founded and led by Steven Mulya, a full-stack engineer in Jakarta. Mulaworks covers design, development, and deployment, with a team of designers and developers matched to each project.
             </p>
           </div>

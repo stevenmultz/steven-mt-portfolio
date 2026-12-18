@@ -20,19 +20,25 @@ export const EASE = {
 } as const;
 
 export const FLICKER_KEYFRAMES = [
-  { opacity: 0.6, duration: 0.05 },
-  { opacity: 0.2, duration: 0.05 },
-  { opacity: 0.8, duration: 0.05 },
-  { opacity: 0.4, duration: 0.05 },
-  { opacity: 1.0, duration: 0.05 },
+  { opacity: 1.0, duration: 0.045 },
+  { opacity: 0.05, duration: 0.045 },
+  { opacity: 0.95, duration: 0.045 },
+  { opacity: 0.15, duration: 0.05 },
+  { opacity: 1.0, duration: 0.045 },
+  { opacity: 0.1, duration: 0.05 },
+  { opacity: 0.85, duration: 0.045 },
+  { opacity: 0.25, duration: 0.05 },
+  { opacity: 1.0, duration: 0.22, ease: EASE.POWER2_OUT },
 ];
 
 export const FLICKER_KEYFRAMES_ENTRANCE = [
-  { opacity: 0.8, duration: 0.05 },
+  { opacity: 1.0, duration: 0.045 },
+  { opacity: 0.05, duration: 0.045 },
+  { opacity: 1.0, duration: 0.05 },
   { opacity: 0.1, duration: 0.05 },
-  { opacity: 1.0, duration: 0.05 },
-  { opacity: 0.4, duration: 0.05 },
-  { opacity: 1.0, duration: 0.05 },
+  { opacity: 0.95, duration: 0.045 },
+  { opacity: 0.15, duration: 0.05 },
+  { opacity: 1.0, duration: 0.045 },
   { opacity: 0.2, duration: 0.05 },
-  { opacity: 1.0, duration: 0.5, ease: EASE.POWER2_OUT },
+  { opacity: 1.0, duration: 0.35, ease: EASE.POWER2_OUT },
 ];

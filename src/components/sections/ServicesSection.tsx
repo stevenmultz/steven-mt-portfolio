@@ -43,9 +43,11 @@ export default function ServicesSection() {
       <div className="container text-[var(--color-white)]">
         <div className="grid-12 w-full items-stretch gap-y-10 md:gap-y-0">
           {/* Left Column (5): Section Label & Headline */}
-          <div className="col-span-12 md:col-span-5 service-item flex flex-col gap-3">
-            <SectionLabel code="SECTION-II" label="SERVICES" />
-            <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
+          <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+            <div className="service-item">
+              <SectionLabel code="SECTION-II" label="SERVICES" />
+            </div>
+            <h2 className="service-item font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
               WHAT WE BUILD
             </h2>
           </div>

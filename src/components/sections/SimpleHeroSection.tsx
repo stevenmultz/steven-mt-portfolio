@@ -56,7 +56,7 @@ export default function SimpleHeroSection() {
     });
 
     gsap.set('.hero-horse-shift', { yPercent: 0 });
-    gsap.set('.hero-bottom-content', { opacity: 0 });
+    gsap.set('.hero-bottom-text', { opacity: 0 });
 
     let hasSplitStarted = false;
     const runSplitTransition = () => {
@@ -76,9 +76,10 @@ export default function SimpleHeroSection() {
       if (hasTextRun) return;
       hasTextRun = true;
 
-      gsap.to('.hero-bottom-content', {
+      gsap.to('.hero-bottom-text', {
         delay: 0.15,
         keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+        stagger: 0.14,
         clearProps: 'opacity',
       });
     };
@@ -240,12 +241,9 @@ export default function SimpleHeroSection() {
         )}
 
         <div className="container relative z-10 py-5 md:py-0">
-          <div
-            className="hero-bottom-content grid-12 w-full items-stretch gap-y-3 md:gap-y-0"
-            style={{ opacity: 0 }}
-          >
+          <div className="hero-bottom-content grid-12 w-full items-stretch gap-y-3 md:gap-y-0">
             <div className="col-span-12 md:col-span-5 flex items-center">
-              <h1 className="font-heading text-[1.125rem] md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
+              <h1 className="hero-bottom-text font-heading text-[1.125rem] md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 Your
                 <span className="md:hidden"> </span>
                 <br className="hidden md:block" />
@@ -260,7 +258,7 @@ export default function SimpleHeroSection() {
             </div>
 
             <div className="col-span-12 md:col-span-6 flex items-center">
-              <p className="font-body text-[0.8125rem] md:text-body-main text-[var(--color-silver)] leading-[1.5] md:leading-relaxed m-0 max-w-none">
+              <p className="hero-bottom-text font-body text-[0.8125rem] md:text-body-main text-[var(--color-silver)] leading-[1.5] md:leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio based in Jakarta, working remotely with clients worldwide. We handle design, development, and deployment for websites, e-commerce, and custom web apps.
               </p>
             </div>

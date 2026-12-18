@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from '@/lib/gsap';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
 import { SECTION_IDS } from '@/constants/site';
@@ -192,12 +193,19 @@ export default function ClientsSection() {
   useGSAP(
     () => {
       if (!containerRef.current) return;
+      gsap.set('.clients-label', { opacity: 0 });
 
       const trigger = ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top 90%',
         once: true,
-        onEnter: () => setIsVisible(true),
+        onEnter: () => {
+          setIsVisible(true);
+          gsap.to('.clients-label', {
+            keyframes: FLICKER_KEYFRAMES,
+            overwrite: 'auto',
+          });
+        },
       });
 
       return () => {
@@ -217,7 +225,7 @@ export default function ClientsSection() {
         {/* ROW 1: Small Label */}
         <div className="grid-12 w-full">
           <div className="col-span-12 flex justify-center">
-            <span className="section-header-label inline-flex items-center font-tech text-label uppercase tracking-[0.15em] text-[var(--color-text)]">
+            <span className="clients-label section-header-label inline-flex items-center font-tech text-label uppercase tracking-[0.15em] text-[var(--color-text)]">
               &lt; our clients &gt;
             </span>
           </div>
