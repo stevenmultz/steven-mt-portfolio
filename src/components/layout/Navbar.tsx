@@ -154,11 +154,13 @@ export default function Navbar() {
     if (window.location.pathname !== '/') return;
 
     const logoScrollWrapper = navRef.current?.querySelector('.hero-logo-scroll-wrapper') as HTMLElement | null;
+    const horseIcon = navRef.current?.querySelector('.header-logo-image') as HTMLElement | null;
+    const centerWrapper = logoScrollWrapper?.parentElement ?? null;
     if (!logoScrollWrapper) return;
 
     const heroEl = document.getElementById(SECTION_IDS.HOME);
 
-    // Measure against fixed navRef (never transformed) so invalidateOnRefresh is always exact
+    // Measure against untransformed elements so invalidateOnRefresh is always exact
     const getStartY = () => {
       const navRect = navRef.current?.getBoundingClientRect();
       const navCenterY = navRect ? navRect.top + navRect.height / 2 : 36;
@@ -167,14 +169,26 @@ export default function Navbar() {
 
     const getStartScale = () => (window.innerWidth < 768 ? 2.1 : 2.35);
 
-    // Single continuous element: glides smoothly from Hero center straight into Navbar header
+    const getEndX = () => {
+      if (!horseIcon || !centerWrapper) return 0;
+      const horseRect = horseIcon.getBoundingClientRect();
+      const centerRect = centerWrapper.getBoundingClientRect();
+      const centerX = centerRect.left + centerRect.width / 2;
+      const logoWidth = logoScrollWrapper.offsetWidth;
+      const gap = window.innerWidth < 768 ? 8 : 12;
+      return horseRect.right + gap - (centerX - logoWidth / 2);
+    };
+
+    // Single continuous element: glides smoothly from Hero center to right beside the horse icon in Navbar
     gsap.fromTo(
       logoScrollWrapper,
       {
+        x: 0,
         y: getStartY,
         scale: getStartScale,
       },
       {
+        x: getEndX,
         y: 0,
         scale: 1,
         ease: EASE.NONE,
