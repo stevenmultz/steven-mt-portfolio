@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import styles from './WorksSection.module.css';
-import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
+import { EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY, FILTER_IVORY_CURSOR } from '@/constants/colors';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -118,29 +118,12 @@ export default function WorksSection() {
             });
           };
 
-          const fadeOutHeaders = () => {
-            gsap.to(headerElements, {
-              opacity: 0,
-              duration: DURATION.MEDIUM,
-              ease: EASE.POWER2_OUT,
-              overwrite: 'auto',
-              onComplete: () => {
-                gsap.set(headerElements, {
-                  y: 15,
-                  filter: isDesktop ? 'blur(4px)' : 'none',
-                });
-              },
-            });
-          };
-
-          // Quick links and Works headers animation with precise scroll timing
+          // Quick links and Works headers animation (once-only entrance)
           ScrollTrigger.create({
             trigger: titleContainerRef.current,
-            start: 'top 65%',
+            start: 'top 80%',
+            once: true,
             onEnter: animateHeadersIn,
-            onEnterBack: animateHeadersIn,
-            onLeave: fadeOutHeaders,
-            onLeaveBack: fadeOutHeaders,
           });
 
           // Custom Cursor tracking (Desktop ONLY)
@@ -195,25 +178,11 @@ export default function WorksSection() {
               });
             };
 
-            const fadeOutCardText = () => {
-              gsap.to(textElements, {
-                opacity: 0,
-                duration: DURATION.MEDIUM,
-                ease: EASE.POWER2_OUT,
-                overwrite: 'auto',
-                onComplete: () => {
-                  gsap.set(textElements, { y: 30, filter: isDesktop ? 'blur(6px)' : 'none' });
-                },
-              });
-            };
-
             ScrollTrigger.create({
               trigger: card,
-              start: 'top 40%',
+              start: 'top 65%',
+              once: true,
               onEnter: animateCardTextIn,
-              onEnterBack: animateCardTextIn,
-              onLeave: fadeOutCardText,
-              onLeaveBack: fadeOutCardText,
             });
 
             // Card Background & Ghost Entrance Scaling (Desktop only)

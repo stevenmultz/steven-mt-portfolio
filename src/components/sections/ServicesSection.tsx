@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
 import { SERVICES_AUDIENCES } from '@/constants/data';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -15,16 +15,8 @@ export default function ServicesSection() {
     () => {
       gsap.set('.service-item', { opacity: 0 });
 
-      const fadeOutBatch = (batch: gsap.TweenTarget) => {
-        gsap.to(batch, {
-          opacity: 0,
-          duration: DURATION.MEDIUM,
-          ease: EASE.POWER2_OUT,
-          overwrite: 'auto',
-        });
-      };
-
       const triggers = ScrollTrigger.batch('.service-item', {
+        once: true,
         onEnter: (batch) => {
           gsap.to(batch, {
             keyframes: FLICKER_KEYFRAMES,
@@ -32,17 +24,7 @@ export default function ServicesSection() {
             overwrite: 'auto',
           });
         },
-        onEnterBack: (batch) => {
-          gsap.to(batch, {
-            keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.08,
-            overwrite: 'auto',
-          });
-        },
-        onLeave: fadeOutBatch,
-        onLeaveBack: fadeOutBatch,
         start: 'top 90%',
-        end: 'bottom 10%',
       });
 
       return () => {

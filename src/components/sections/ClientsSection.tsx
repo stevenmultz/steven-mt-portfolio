@@ -196,11 +196,8 @@ export default function ClientsSection() {
       const trigger = ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top 90%',
-        end: 'bottom 10%',
+        once: true,
         onEnter: () => setIsVisible(true),
-        onEnterBack: () => setIsVisible(true),
-        onLeave: () => setIsVisible(false),
-        onLeaveBack: () => setIsVisible(false),
       });
 
       return () => {

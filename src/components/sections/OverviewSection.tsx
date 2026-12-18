@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { DURATION, EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { SECTION_IDS } from '@/constants/site';
 import SectionLabel from '@/components/ui/SectionLabel';
 
@@ -14,16 +14,8 @@ export default function OverviewSection() {
     () => {
       gsap.set('.overview-block', { opacity: 0 });
 
-      const fadeOutBatch = (batch: gsap.TweenTarget) => {
-        gsap.to(batch, {
-          opacity: 0,
-          duration: DURATION.MEDIUM,
-          ease: EASE.POWER2_OUT,
-          overwrite: 'auto',
-        });
-      };
-
       const triggers = ScrollTrigger.batch('.overview-block', {
+        once: true,
         onEnter: (batch) => {
           gsap.to(batch, {
             keyframes: FLICKER_KEYFRAMES,
@@ -31,17 +23,7 @@ export default function OverviewSection() {
             overwrite: 'auto',
           });
         },
-        onEnterBack: (batch) => {
-          gsap.to(batch, {
-            keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.12,
-            overwrite: 'auto',
-          });
-        },
-        onLeave: fadeOutBatch,
-        onLeaveBack: fadeOutBatch,
         start: 'top 90%',
-        end: 'bottom 10%',
       });
 
       return () => {

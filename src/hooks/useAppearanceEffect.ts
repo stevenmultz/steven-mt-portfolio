@@ -25,7 +25,7 @@ export function useAppearanceEffect(
     stagger = 0.03,
     duration = DURATION.MEDIUM,
     yOffset = 0,
-    once = false,
+    once = true,
   } = options;
 
   useEffect(() => {
