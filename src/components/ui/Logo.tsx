@@ -9,10 +9,19 @@ import { APP_EVENTS } from '@/lib/events';
 import { scrollToTarget } from '@/lib/scroll';
 
 const TARGET_TEXT = 'mulaworks';
-const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
-const NARROW_SCRAMBLE_CHARS = 'iljt1';
-const SCRAMBLE_INTERVAL_MS = 24;
-const SCRAMBLE_DURATION_MS = 950;
+const TICK_INTERVAL_MS = 50; // 20fps stepped cadence matching 2xa.studio Typer
+const REVEAL_DURATION_MS = 1050;
+
+type CharState = 'init' | 'fill' | 'border' | 'accentFill' | 'accent' | 'settled';
+
+const CYCLE_STATES: readonly Exclude<CharState, 'init' | 'settled'>[] = [
+  'border',
+  'accentFill',
+  'fill',
+  'accent',
+  'border',
+  'fill',
+];
 
 // Exact horizontal slot bounds (percentage of 1200x148 logo-mulaworks.png)
 const LETTER_SLOTS = [
@@ -27,11 +36,12 @@ const LETTER_SLOTS = [
   { left: 90.27, width: 9.67, end: 100 },   // s
 ] as const;
 
-interface GlitchState {
-  active: boolean;
-  topShift: number;
-  bottomShift: number;
-  skew: number;
+// Non-linear ease shaping (inspired by cubic-bezier(0, 0.75, 0.75, 0))
+function easeCharProgress(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t));
+  return clamped < 0.5
+    ? 0.5 * Math.pow(clamped * 2, 0.65)
+    : 1 - 0.5 * Math.pow((1 - clamped) * 2, 1.35);
 }
 
 interface LogoProps {
@@ -47,15 +57,10 @@ export default function Logo({
   style,
   scrambleOnEntrance = false,
 }: LogoProps) {
-  const [scrambleChars, setScrambleChars] = useState<string[]>(() => TARGET_TEXT.split(''));
-  const [lockedCount, setLockedCount] = useState(scrambleOnEntrance ? 0 : TARGET_TEXT.length);
+  const [charStates, setCharStates] = useState<CharState[]>(() =>
+    TARGET_TEXT.split('').map(() => (scrambleOnEntrance ? 'init' : 'settled'))
+  );
   const [showEffects, setShowEffects] = useState(scrambleOnEntrance);
-  const [glitch, setGlitch] = useState<GlitchState>({
-    active: false,
-    topShift: 0,
-    bottomShift: 0,
-    skew: 0,
-  });
   const hasStartedRef = useRef(false);
 
   useEffect(() => {
@@ -67,18 +72,17 @@ export default function Logo({
 
     let rafId = 0;
     let startTimer: ReturnType<typeof setTimeout> | null = null;
-    let settleTimer: ReturnType<typeof setTimeout> | null = null;
     let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
 
     if (prefersReducedMotion || window.scrollY > 40) {
       rafId = requestAnimationFrame(() => {
-        setLockedCount(TARGET_TEXT.length);
+        setCharStates(TARGET_TEXT.split('').map(() => 'settled'));
         setShowEffects(false);
       });
       return () => cancelAnimationFrame(rafId);
     }
 
-    const startScramble = () => {
+    const startReveal = () => {
       if (hasStartedRef.current) return;
       hasStartedRef.current = true;
 
@@ -86,55 +90,41 @@ export default function Logo({
       startTimer = setTimeout(() => {
         const startTime = performance.now();
         let lastTick = 0;
+        const len = TARGET_TEXT.length;
 
         const step = (now: number) => {
           const elapsed = Math.max(0, now - startTime);
-          const progress = Math.min(elapsed / SCRAMBLE_DURATION_MS, 1);
+          const rawProgress = Math.min(elapsed / REVEAL_DURATION_MS, 1);
 
-          if (now - lastTick >= SCRAMBLE_INTERVAL_MS || progress >= 1) {
+          if (now - lastTick >= TICK_INTERVAL_MS || rawProgress >= 1) {
             lastTick = now;
-            // Hold full-word scramble longer (~38%) before cascading smoothly left-to-right
-            const lockProgress = Math.pow(progress, 1.85);
-            const nextLocked = Math.floor(lockProgress * TARGET_TEXT.length);
-            setLockedCount(nextLocked);
+            // Quantize overall progress in 0.05 steps for snappy computational rhythm
+            const qProgress = Math.round(rawProgress * 20) / 20;
+            const cycleTick = Math.floor(elapsed / TICK_INTERVAL_MS);
 
-            setScrambleChars(
-              TARGET_TEXT.split('').map((char, idx) => {
-                if (idx < nextLocked) return char;
-                const pool = idx === 2 ? NARROW_SCRAMBLE_CHARS : SCRAMBLE_CHARS;
-                return pool[Math.floor(Math.random() * pool.length)];
-              })
-            );
+            const nextStates: CharState[] = TARGET_TEXT.split('').map((_, idx) => {
+              const charOffset = (idx / len) * 0.55;
+              const charSpan = 0.45;
+              const localT = (qProgress - charOffset) / charSpan;
 
-            // Subtle, crisp horizontal-slice glitch bursts (no harsh heavy skew)
-            const inGlitchBurst =
-              (progress > 0.22 && progress < 0.32) ||
-              (progress > 0.62 && progress < 0.72) ||
-              (progress > 0.88 && progress < 0.96);
+              if (localT <= 0.02) return 'init';
+              if (localT >= 1 || rawProgress >= 1) return 'settled';
 
-            if (inGlitchBurst) {
-              setGlitch({
-                active: true,
-                topShift: (Math.random() > 0.5 ? 1 : -1) * (1.5 + Math.random() * 2.5),
-                bottomShift: (Math.random() > 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5),
-                skew: (Math.random() - 0.5) * 4,
-              });
-            } else {
-              setGlitch({ active: false, topShift: 0, bottomShift: 0, skew: 0 });
-            }
+              const shaped = easeCharProgress(localT);
+              const cycleIdx = (Math.floor(shaped * 5) + cycleTick + idx * 2) % CYCLE_STATES.length;
+              return CYCLE_STATES[cycleIdx];
+            });
+
+            setCharStates(nextStates);
           }
 
-          if (progress < 1) {
+          if (rawProgress < 1) {
             rafId = requestAnimationFrame(step);
           } else {
-            setLockedCount(TARGET_TEXT.length);
-            setGlitch({ active: true, topShift: 2, bottomShift: -2, skew: -1.5 });
-            settleTimer = setTimeout(() => {
-              setGlitch({ active: false, topShift: 0, bottomShift: 0, skew: 0 });
-              cleanupTimer = setTimeout(() => {
-                setShowEffects(false);
-              }, 90);
-            }, 65);
+            setCharStates(TARGET_TEXT.split('').map(() => 'settled'));
+            cleanupTimer = setTimeout(() => {
+              setShowEffects(false);
+            }, 80);
           }
         };
 
@@ -142,16 +132,15 @@ export default function Logo({
       }, 100);
     };
 
-    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startScramble);
-    const fallbackTimer = setTimeout(startScramble, 4200);
+    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startReveal);
+    const fallbackTimer = setTimeout(startReveal, 4200);
 
     return () => {
       clearTimeout(fallbackTimer);
       if (startTimer) clearTimeout(startTimer);
-      if (settleTimer) clearTimeout(settleTimer);
       if (cleanupTimer) clearTimeout(cleanupTimer);
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startScramble);
+      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startReveal);
     };
   }, [scrambleOnEntrance]);
 
@@ -160,12 +149,19 @@ export default function Logo({
     scrollToTarget(0);
   };
 
+  // Count contiguous settled prefix from left to right for crisp PNG clip reveal
+  let settledPrefix = 0;
+  for (let i = 0; i < charStates.length; i++) {
+    if (charStates[i] === 'settled') settledPrefix++;
+    else break;
+  }
+
   const activeSlot =
-    lockedCount > 0 && lockedCount < TARGET_TEXT.length
-      ? LETTER_SLOTS[lockedCount - 1]
+    settledPrefix > 0 && settledPrefix < TARGET_TEXT.length
+      ? LETTER_SLOTS[settledPrefix - 1]
       : undefined;
   const revealRightPct =
-    lockedCount >= TARGET_TEXT.length ? 0 : activeSlot ? 100 - activeSlot.end : 100;
+    settledPrefix >= TARGET_TEXT.length ? 0 : activeSlot ? 100 - activeSlot.end : 100;
 
   return (
     <Link
@@ -175,75 +171,48 @@ export default function Logo({
       aria-label={`${STUDIO_NAME} — Return to top`}
       style={style}
     >
-      {/* Primary crisp PNG logo (progressively revealed left-to-right as letters lock) */}
+      {/* Crisp PNG logo revealed progressively as each character slot settles */}
       <Image
         src="/logo-mulaworks.png"
         alt={STUDIO_NAME}
         width={1200}
         height={148}
         className={`w-auto object-contain ${textClassName}`.trim()}
-        style={
-          showEffects
-            ? {
-                clipPath: `inset(0 ${revealRightPct}% 0 0)`,
-                transform: glitch.active ? `skewX(${glitch.skew}deg)` : undefined,
-              }
-            : undefined
-        }
+        style={showEffects ? { clipPath: `inset(0 ${revealRightPct}% 0 0)` } : undefined}
         priority
       />
 
-      {/* Horizontal slice glitch ghost layers (unmounted once entrance settles) */}
-      {showEffects && glitch.active && (
-        <>
-          <Image
-            src="/logo-mulaworks.png"
-            alt=""
-            aria-hidden="true"
-            width={1200}
-            height={148}
-            className={`absolute inset-0 w-auto object-contain opacity-80 pointer-events-none select-none ${textClassName}`.trim()}
-            style={{
-              clipPath: `inset(0 ${revealRightPct}% 52% 0)`,
-              transform: `translateX(${glitch.topShift}px)`,
-            }}
-            priority
-          />
-          <Image
-            src="/logo-mulaworks.png"
-            alt=""
-            aria-hidden="true"
-            width={1200}
-            height={148}
-            className={`absolute inset-0 w-auto object-contain opacity-75 pointer-events-none select-none ${textClassName}`.trim()}
-            style={{
-              clipPath: `inset(48% ${revealRightPct}% 0 0)`,
-              transform: `translateX(${glitch.bottomShift}px)`,
-            }}
-            priority
-          />
-        </>
-      )}
-
-      {/* Exact-proportioned scramble slots for unlocked letters */}
-      {showEffects && lockedCount < TARGET_TEXT.length && (
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none"
-        >
+      {/* 2xa.studio-inspired character-state highlight blocks (unmounted after settle) */}
+      {showEffects && settledPrefix < TARGET_TEXT.length && (
+        <span aria-hidden="true" className="absolute inset-0 pointer-events-none select-none">
           {LETTER_SLOTS.map((slot, idx) => {
-            if (idx < lockedCount) return null;
+            const state = charStates[idx];
+            if (state === 'init' || state === 'settled') return null;
+
+            // Pure monochrome states (compensating for Navbar's mix-blend-mode: difference over white hero)
+            let boxClasses = '';
+            let hideGlyph = false;
+            if (state === 'fill') {
+              boxClasses = 'bg-[#FFFFFF] text-[#111111]';
+            } else if (state === 'border') {
+              boxClasses = 'border border-[#FFFFFF] text-[#FFFFFF]';
+            } else if (state === 'accentFill') {
+              boxClasses = 'bg-[#FFFFFF]';
+              hideGlyph = true;
+            } else if (state === 'accent') {
+              boxClasses = 'bg-[#999999] text-[#FFFFFF]';
+            }
+
             return (
               <span
                 key={idx}
-                className="absolute top-0 bottom-[1px] flex items-end justify-center font-tech font-bold text-[24px] md:text-[29px] leading-[0.74] text-white"
+                className={`absolute top-[6%] bottom-[3%] flex items-end justify-center font-heading font-medium text-[21px] md:text-[25px] leading-[0.76] ${boxClasses}`}
                 style={{
-                  left: `${slot.left}%`,
-                  width: `${slot.width}%`,
-                  transform: `scaleX(1.22)${glitch.active ? ` skewX(${glitch.skew}deg)` : ''}`,
+                  left: idx === 2 ? `calc(${slot.left}% - 1px)` : `${slot.left}%`,
+                  width: idx === 2 ? `calc(${slot.width}% + 2px)` : `${slot.width}%`,
                 }}
               >
-                {scrambleChars[idx]}
+                {hideGlyph ? '' : TARGET_TEXT[idx]}
               </span>
             );
           })}

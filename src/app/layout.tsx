@@ -26,9 +26,11 @@ const satoshi = localFont({
   display: 'swap',
 });
 
-const fragmentMono = localFont({
-  src: '../../public/fonts/FragmentMono-Regular.woff2',
-  weight: '400',
+const ibmPlexMono = localFont({
+  src: [
+    { path: '../../public/fonts/IBMPlexMono-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../../public/fonts/IBMPlexMono-Medium.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-tech',
   display: 'swap',
 });
@@ -85,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${satoshi.variable} ${fragmentMono.variable}`}
+      className={`${archivo.variable} ${satoshi.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

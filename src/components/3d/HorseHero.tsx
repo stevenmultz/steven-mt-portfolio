@@ -221,9 +221,9 @@ function HorseModel({ isMobile }: HorseModelProps) {
     <group ref={animGroup}>
       <group
         ref={group}
-        position={[0, isMobile ? 0 : -0.85, 0]}
+        position={[0, isMobile ? 0.15 : -0.55, 0]}
         rotation={[0, Math.PI / 2, 0]}
-        scale={isMobile ? 3.0 : 4.0}
+        scale={isMobile ? 2.4 : 3.2}
       >
         <Center>
           <primitive object={scene} />
@@ -233,9 +233,12 @@ function HorseModel({ isMobile }: HorseModelProps) {
   );
 }
 
+/**
+ * Soft camera-facing sprite mist layers (no flat plane edges or clipping on mobile).
+ */
 function IntroMist() {
   const groupRef = useRef<THREE.Group>(null);
-  const materialsRef = useRef<THREE.MeshBasicMaterial[]>([]);
+  const materialsRef = useRef<THREE.SpriteMaterial[]>([]);
   const [done, setDone] = useState(false);
 
   const mistTexture = React.useMemo(() => {
@@ -255,11 +258,9 @@ function IntroMist() {
       size / 2,
       size * 0.5
     );
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-    grad.addColorStop(0.22, 'rgba(255, 255, 255, 0.65)');
-    grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.38)');
-    grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.14)');
-    grad.addColorStop(0.88, 'rgba(255, 255, 255, 0.04)');
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+    grad.addColorStop(0.3, 'rgba(255, 255, 255, 0.45)');
+    grad.addColorStop(0.65, 'rgba(255, 255, 255, 0.14)');
     grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
     ctx.fillStyle = grad;
@@ -277,14 +278,15 @@ function IntroMist() {
   }, [mistTexture]);
 
   useEffect(() => {
+    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
+
     const handleLanding = () => {
-      // Gently dissolve and drift the mist veils as the horse walks through
       materialsRef.current.forEach((mat, idx) => {
         if (!mat) return;
         gsap.to(mat, {
           opacity: 0,
-          duration: 3.4 + (idx % 2) * 0.5,
-          delay: 0.9,
+          duration: 2.6 + (idx % 2) * 0.4,
+          delay: 0.4,
           ease: EASE.OUT,
         });
       });
@@ -292,9 +294,9 @@ function IntroMist() {
         groupRef.current.children.forEach((child, idx) => {
           const dir = idx % 2 === 0 ? -1 : 1;
           gsap.to(child.position, {
-            x: child.position.x + dir * (1.8 + (idx % 2) * 0.5),
-            duration: 3.8,
-            delay: 0.6,
+            x: child.position.x + dir * 1.4,
+            duration: 2.8,
+            delay: 0.4,
             ease: EASE.OUT,
           });
         });
@@ -302,12 +304,13 @@ function IntroMist() {
     };
 
     const handleSideview = () => {
-      setTimeout(() => setDone(true), 1000);
+      cleanupTimer = setTimeout(() => setDone(true), 500);
     };
 
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLanding);
     window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, handleSideview);
     return () => {
+      if (cleanupTimer) clearTimeout(cleanupTimer);
       window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLanding);
       window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, handleSideview);
     };
@@ -316,7 +319,7 @@ function IntroMist() {
   useFrame((_, delta) => {
     if (!groupRef.current || done) return;
     groupRef.current.children.forEach((child, idx) => {
-      const drift = (idx % 2 === 0 ? 1 : -1) * 0.12;
+      const drift = (idx % 2 === 0 ? 1 : -1) * 0.08;
       child.position.x += drift * delta;
     });
   });
@@ -324,20 +327,17 @@ function IntroMist() {
   if (done || !mistTexture) return null;
 
   const clouds = [
-    { pos: [-1.5, 0.8, 2.5] as [number, number, number], scale: [14, 8.5, 1] as [number, number, number], op: 0.78 },
-    { pos: [1.6, 1.1, 2.0] as [number, number, number], scale: [15, 8.5, 1] as [number, number, number], op: 0.75 },
-    { pos: [0.0, 0.9, 1.2] as [number, number, number], scale: [16, 9.0, 1] as [number, number, number], op: 0.82 },
-    { pos: [-1.8, 1.2, 0.3] as [number, number, number], scale: [14, 8.5, 1] as [number, number, number], op: 0.72 },
-    { pos: [1.8, 0.7, -0.5] as [number, number, number], scale: [15, 8.5, 1] as [number, number, number], op: 0.72 },
-    { pos: [0.0, 1.1, -1.4] as [number, number, number], scale: [16, 9.5, 1] as [number, number, number], op: 0.76 },
+    { pos: [-1.1, 1.0, 1.4] as [number, number, number], scale: [9.5, 6.5, 1] as [number, number, number], op: 0.55 },
+    { pos: [1.2, 1.1, 1.0] as [number, number, number], scale: [9.5, 6.5, 1] as [number, number, number], op: 0.52 },
+    { pos: [0.0, 0.9, 0.2] as [number, number, number], scale: [10.5, 7.0, 1] as [number, number, number], op: 0.58 },
+    { pos: [0.0, 1.0, -1.0] as [number, number, number], scale: [10.5, 7.0, 1] as [number, number, number], op: 0.48 },
   ];
 
   return (
     <group ref={groupRef}>
       {clouds.map((c, idx) => (
-        <mesh key={idx} position={c.pos} scale={c.scale} renderOrder={2}>
-          <planeGeometry args={[1, 1]} />
-          <meshBasicMaterial
+        <sprite key={idx} position={c.pos} scale={c.scale} renderOrder={2}>
+          <spriteMaterial
             ref={(el) => {
               if (el) materialsRef.current[idx] = el;
             }}
@@ -347,7 +347,7 @@ function IntroMist() {
             depthWrite={false}
             fog={false}
           />
-        </mesh>
+        </sprite>
       ))}
     </group>
   );

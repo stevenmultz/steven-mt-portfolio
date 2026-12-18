@@ -1,24 +1,47 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
+import { APP_EVENTS } from '@/lib/events';
 import { EASE, FLICKER_KEYFRAMES_ENTRANCE } from '@/lib/animation';
 import { SECTION_IDS } from '@/constants/site';
-import MatrixParticlesCanvas from '../effects/MatrixParticlesCanvas';
-import SectionLabel from '@/components/ui/SectionLabel';
 
 const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
+
+const GRID_COLS = 20;
+const GRID_ROWS = 4;
+const TOTAL_TILES = GRID_COLS * GRID_ROWS;
+const TILE_TICK_MS = 45;
+const TILE_REVEAL_MS = 2200;
+
+type TileState = 'init' | 'border' | 'mid' | 'solid';
+const TILE_CYCLE: readonly Exclude<TileState, 'init' | 'solid'>[] = ['border', 'mid', 'border'];
+
+// Deterministic staggered order per tile (bottom-center outward + organic pixel scatter)
+const TILE_OFFSETS = Array.from({ length: TOTAL_TILES }, (_, i) => {
+  const row = Math.floor(i / GRID_COLS); // 0 (top) .. GRID_ROWS - 1 (bottom)
+  const col = i % GRID_COLS;
+  const rowProgress = (GRID_ROWS - 1 - row) / (GRID_ROWS - 1); // bottom row starts first
+  const centerDist = Math.abs(col - (GRID_COLS - 1) / 2) / ((GRID_COLS - 1) / 2);
+  const jitter = Math.abs(Math.sin(i * 12.9898 + 78.233)) * 0.14;
+  return Math.max(0, Math.min(0.62, rowProgress * 0.34 + centerDist * 0.16 + jitter));
+});
 
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
+  const [tileStates, setTileStates] = useState<TileState[]>(() =>
+    Array.from({ length: TOTAL_TILES }, () => 'init')
+  );
+  const [barSolid, setBarSolid] = useState(false);
+  const [showTiles, setShowTiles] = useState(true);
 
   useGSAP(() => {
     if (!heroRef.current || !bgRef.current) return;
 
-    // Parallax for the 3D Horse (Moves Down)
+    // Parallax for the 3D Horse on scroll (Moves Down)
     gsap.to(bgRef.current, {
       yPercent: 40,
       ease: EASE.NONE,
@@ -30,43 +53,181 @@ export default function SimpleHeroSection() {
       },
     });
 
+    gsap.set('.hero-horse-shift', { yPercent: 0 });
     gsap.set('.hero-bottom-content', { opacity: 0 });
-    gsap.to('.hero-bottom-content', {
-      delay: 0.15,
-      keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-      clearProps: 'opacity',
-    });
+
+    let hasSplitStarted = false;
+    const runSplitTransition = () => {
+      if (hasSplitStarted) return;
+      hasSplitStarted = true;
+
+      gsap.to('.hero-horse-shift', {
+        yPercent: -10,
+        duration: 2.4,
+        delay: 0.25,
+        ease: EASE.POWER2_IN_OUT,
+      });
+    };
+
+    let hasTextRun = false;
+    const runTextEntrance = () => {
+      if (hasTextRun) return;
+      hasTextRun = true;
+
+      gsap.to('.hero-bottom-content', {
+        delay: 0.15,
+        keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+        clearProps: 'opacity',
+      });
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, runSplitTransition);
+    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runTextEntrance);
+    const splitFallbackTimer = setTimeout(runSplitTransition, 1200);
+    const textFallbackTimer = setTimeout(runTextEntrance, 4200);
+
+    return () => {
+      clearTimeout(splitFallbackTimer);
+      clearTimeout(textFallbackTimer);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, runSplitTransition);
+      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runTextEntrance);
+    };
   }, { scope: heroRef });
+
+  // Pixel/tile block-by-block entrance for the 25% black bottom bar (matching Logo.tsx)
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let rafId = 0;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
+    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
+
+    if (prefersReducedMotion) {
+      rafId = requestAnimationFrame(() => {
+        setBarSolid(true);
+        setShowTiles(false);
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    let hasStarted = false;
+    const startTiles = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+
+      startTimer = setTimeout(() => {
+        const startTime = performance.now();
+        let lastTick = 0;
+
+        const step = (now: number) => {
+          const elapsed = Math.max(0, now - startTime);
+          const rawProgress = Math.min(elapsed / TILE_REVEAL_MS, 1);
+
+          if (now - lastTick >= TILE_TICK_MS || rawProgress >= 1) {
+            lastTick = now;
+            const qProgress = Math.round(rawProgress * 20) / 20;
+            const tick = Math.floor(elapsed / TILE_TICK_MS);
+
+            const next = TILE_OFFSETS.map((offset, idx): TileState => {
+              const localT = (qProgress - offset) / 0.38;
+              if (localT <= 0.02) return 'init';
+              if (localT >= 1 || rawProgress >= 1) return 'solid';
+              const cyclePos = (Math.floor(localT * 4) + tick + idx) % 3;
+              return TILE_CYCLE[cyclePos] === 'mid' ? 'mid' : 'border';
+            });
+
+            setTileStates(next);
+          }
+
+          if (rawProgress < 1) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            // Ensure all tiles are solid AND solid background is painted before unmounting tiles
+            setTileStates(Array.from({ length: TOTAL_TILES }, () => 'solid'));
+            setBarSolid(true);
+            cleanupTimer = setTimeout(() => {
+              setShowTiles(false);
+            }, 60);
+          }
+        };
+
+        rafId = requestAnimationFrame(step);
+      }, 250);
+    };
+
+    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, startTiles);
+    const fallbackTimer = setTimeout(startTiles, 1200);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      if (startTimer) clearTimeout(startTimer);
+      if (cleanupTimer) clearTimeout(cleanupTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, startTiles);
+    };
+  }, []);
 
   return (
     <div
       id={SECTION_IDS.HOME}
       ref={heroRef}
-      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden flex flex-col"
+      className="w-full h-[100svh] relative z-[var(--z-hero)] pointer-events-auto overflow-hidden hero-solar-silver"
     >
-      {/* ── Top 75%: Clean White 3D Hero Stage ── */}
-      <div className="relative w-full h-[75%] overflow-hidden hero-solar-silver">
-        <MatrixParticlesCanvas />
-        <div
-          ref={bgRef}
-          className="absolute top-0 left-0 w-full h-full"
-        >
+      {/* ── Fixed 100% 3D Canvas (never resized, avoiding WebGL stutter) ── */}
+      <div className="hero-horse-shift absolute inset-0 w-full h-full">
+        <div ref={bgRef} className="w-full h-full">
           <HorseHero />
         </div>
       </div>
 
-      {/* ── Bottom 25%: Black Editorial Bar (5 / 1 / 6 grid matching Section I & II) ── */}
-      <div className="w-full min-h-[25%] md:h-[25%] py-5 md:py-0 bg-[var(--color-black)] text-[var(--color-white)] flex items-center">
-        <div className="container">
+      {/* ── Bottom 25% Black Bar: pixel-by-pixel monochrome block entrance ── */}
+      <div
+        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 h-[25%] text-[var(--color-white)] flex items-center z-10 ${
+          barSolid ? 'bg-[var(--color-black)]' : 'bg-transparent'
+        }`}
+      >
+        {/* Pixel / block grid reveal layer (unmounts after bar settles solid) */}
+        {showTiles && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 grid pointer-events-none"
+            style={{
+              gridTemplateColumns: `repeat(${GRID_COLS}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${GRID_ROWS}, minmax(0, 1fr))`,
+            }}
+          >
+            {tileStates.map((state, idx) => {
+              if (state === 'init') {
+                return <div key={idx} className="w-full h-full opacity-0" />;
+              }
+              if (state === 'border') {
+                return (
+                  <div
+                    key={idx}
+                    className="w-full h-full border border-[#111111]/45 bg-transparent"
+                  />
+                );
+              }
+              if (state === 'mid') {
+                return (
+                  <div
+                    key={idx}
+                    className="w-full h-full bg-[#888888]/65 border border-[#111111]/25"
+                  />
+                );
+              }
+              return <div key={idx} className="w-full h-full bg-[var(--color-black)] scale-[1.03]" />;
+            })}
+          </div>
+        )}
+
+        <div className="container relative z-10 py-4 md:py-0">
           <div
             className="hero-bottom-content grid-12 w-full items-stretch gap-y-2.5 md:gap-y-0"
             style={{ opacity: 0 }}
           >
-            {/* Mobile-only top label above headline */}
-            <div className="col-span-12 md:hidden">
-              <SectionLabel label="WEBSITE-DEVELOPER" />
-            </div>
-
             <div className="col-span-12 md:col-span-5 flex items-center">
               <h1 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.08]">
                 Your
@@ -81,10 +242,7 @@ export default function SimpleHeroSection() {
               <div className="w-px h-full bg-white/20" />
             </div>
 
-            <div className="col-span-12 md:col-span-6 flex flex-col items-start justify-center gap-3">
-              <div className="hidden md:block">
-                <SectionLabel label="WEBSITE-DEVELOPER" />
-              </div>
+            <div className="col-span-12 md:col-span-6 flex items-center">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
               </p>

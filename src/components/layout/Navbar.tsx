@@ -165,7 +165,7 @@ export default function Navbar() {
       return window.innerHeight * 0.375 - navCenterY;
     };
 
-    const getStartScale = () => (window.innerWidth < 768 ? 1.85 : 1.65);
+    const getStartScale = () => (window.innerWidth < 768 ? 2.1 : 2.35);
 
     // Single continuous element: glides smoothly from Hero center straight into Navbar header
     gsap.fromTo(
