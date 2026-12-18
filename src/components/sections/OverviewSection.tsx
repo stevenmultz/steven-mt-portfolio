@@ -60,7 +60,7 @@ export default function OverviewSection() {
           {/* 6 COLUMNS: BODY PARAGRAPHS */}
           <div className="overview-block col-span-12 md:col-span-6 flex flex-col gap-4">
             <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-              Mulaworks is led by Steven Mulya, a full-stack engineer based in Jakarta. I design, build, and deploy websites and web apps end to end, working with a network of designers and developers when a project needs it.
+              Founded and led by Steven Mulya, a full-stack engineer in Jakarta. Mulaworks covers design, development, and deployment, with a team of designers and developers matched to each project.
             </p>
           </div>
         </div>

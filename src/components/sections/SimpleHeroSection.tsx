@@ -185,9 +185,9 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Bottom 25% Black Bar: pixel-by-pixel monochrome block entrance ── */}
+      {/* ── Bottom Black Bar (30% mobile breathing room, 25% desktop): pixel-by-pixel monochrome block entrance ── */}
       <div
-        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 h-[25%] text-[var(--color-white)] flex items-center z-10 ${
+        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 h-[30%] md:h-[25%] text-[var(--color-white)] flex items-center z-10 ${
           barSolid ? 'bg-[var(--color-black)]' : 'bg-transparent'
         }`}
       >
@@ -239,15 +239,16 @@ export default function SimpleHeroSection() {
           </div>
         )}
 
-        <div className="container relative z-10 py-4 md:py-0">
+        <div className="container relative z-10 py-5 md:py-0">
           <div
-            className="hero-bottom-content grid-12 w-full items-stretch gap-y-2.5 md:gap-y-0"
+            className="hero-bottom-content grid-12 w-full items-stretch gap-y-3 md:gap-y-0"
             style={{ opacity: 0 }}
           >
             <div className="col-span-12 md:col-span-5 flex items-center">
-              <h1 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.08]">
+              <h1 className="font-heading text-[1.125rem] md:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 Your
-                <br />
+                <span className="md:hidden"> </span>
+                <br className="hidden md:block" />
                 Digital
                 <br />
                 Companion
@@ -259,7 +260,7 @@ export default function SimpleHeroSection() {
             </div>
 
             <div className="col-span-12 md:col-span-6 flex items-center">
-              <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
+              <p className="font-body text-[0.8125rem] md:text-body-main text-[var(--color-silver)] leading-[1.5] md:leading-relaxed m-0 max-w-none">
                 Mulaworks is a full-cycle digital studio based in Jakarta, working remotely with clients worldwide. We handle design, development, and deployment for websites, e-commerce, and custom web apps.
               </p>
             </div>
