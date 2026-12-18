@@ -214,42 +214,22 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* RIGHT: Three-Dots Menu Button */}
+          {/* RIGHT: Menu Button (matching Footer WhatsApp & Email compact bar style) */}
           <div className="flex items-center justify-end z-10">
             <button
-              className={`${styles['menu-toggle-btn']} flex justify-end items-center h-[24px] md:h-[32px] p-1 cursor-pointer`}
+              className={`${styles['menu-toggle-btn']} group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-2.5 py-1.5 font-heading font-normal text-[11px] md:text-[12px] uppercase tracking-tight leading-none transition-colors cursor-pointer`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={isMenuOpen}
               style={{ opacity: 0 }}
             >
-              {isMenuOpen ? (
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              ) : (
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <circle cx="5" cy="12" r="2" />
-                  <circle cx="12" cy="12" r="2" />
-                  <circle cx="19" cy="12" r="2" />
-                </svg>
-              )}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#FFFFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                {isMenuOpen ? 'CLOSE' : 'MENU'}
+              </span>
             </button>
           </div>
         </div>
