@@ -358,7 +358,7 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
     <group>
       <React.Suspense fallback={null}>
         <HorseModel isMobile={isMobile} />
-        <IntroMist />
+        {!isMobile && <IntroMist />}
       </React.Suspense>
     </group>
   );

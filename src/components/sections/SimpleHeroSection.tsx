@@ -199,14 +199,17 @@ export default function SimpleHeroSection() {
             }}
           >
             {tileStates.map((state, idx) => {
+              const col = idx % GRID_COLS;
+              const responsiveClass = col % 2 === 0 ? 'col-span-2 md:col-span-1' : 'hidden md:block';
+
               if (state === 'init') {
-                return <div key={idx} className="w-full h-full opacity-0" />;
+                return <div key={idx} className={`w-full h-full opacity-0 ${responsiveClass}`} />;
               }
               if (state === 'border') {
                 return (
                   <div
                     key={idx}
-                    className="w-full h-full border border-[#111111]/45 bg-transparent"
+                    className={`w-full h-full border border-[#111111]/45 bg-transparent ${responsiveClass}`}
                   />
                 );
               }
@@ -214,11 +217,16 @@ export default function SimpleHeroSection() {
                 return (
                   <div
                     key={idx}
-                    className="w-full h-full bg-[#888888]/65 border border-[#111111]/25"
+                    className={`w-full h-full bg-[#888888]/65 border border-[#111111]/25 ${responsiveClass}`}
                   />
                 );
               }
-              return <div key={idx} className="w-full h-full bg-[var(--color-black)] scale-[1.03]" />;
+              return (
+                <div
+                  key={idx}
+                  className={`w-full h-full bg-[var(--color-black)] scale-[1.03] ${responsiveClass}`}
+                />
+              );
             })}
           </div>
         )}
