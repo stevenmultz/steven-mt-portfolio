@@ -24,7 +24,7 @@
   --z-menu-overlay:       99;
   --z-menu-bg:            98;
   --z-menu:               90;
-  --z-bottom-mask:        70;
+  --z-bottom-mask:        30;
   --z-hero:               60;
   --z-sculpture:          50;
   --z-sculpture-bg:       10;
@@ -277,16 +277,26 @@
   position: relative;
 }
 
-/* Smooth eased scrim fade fixed at the bottom of the viewport */
+/* Smooth eased scrim fade fixed at the bottom of the viewport.
+ * Extends 120px past bottom: 0 so iOS Safari's collapsing bottom URL bar
+ * never reveals a floating gap below the mask. */
 .bottom-screen-mask {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
-  height: calc(clamp(10rem, 30vh, 20rem) + env(safe-area-inset-bottom, 0px));
+  bottom: -120px;
+  height: calc(clamp(10rem, 30dvh, 20rem) + 120px);
   z-index: var(--z-bottom-mask);
   pointer-events: none;
-  transform: translate3d(0, 0, 0);
+}
+
+.bottom-screen-mask::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 120px;
   background: linear-gradient(
     to top,
     rgba(17, 17, 17, 0.96) 0%,
@@ -301,6 +311,16 @@
     rgba(17, 17, 17, 0.015) 90%,
     rgba(17, 17, 17, 0) 100%
   );
+}
+
+.bottom-screen-mask::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: rgba(17, 17, 17, 0.96);
 }
 
 /* Shared Reusable Link/Button Hover Effect */

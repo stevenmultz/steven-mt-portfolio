@@ -441,29 +441,30 @@ export default function WorksSection() {
             </div>
           </div>
         ))}
-        {/* Closing CTA between Projects and Footer */}
-        <div
-          id={SECTION_IDS.CONTACT}
-          className="border-t border-white/20 section-spacing"
-        >
-          <div className="container">
-            <div className="grid-12 w-full items-stretch gap-y-6 md:gap-y-0">
-              <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
-                <SectionLabel label="CONTACT" />
-                <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-                  Let&apos;s build something together.
-                </h2>
-              </div>
+      </div>
 
-              <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
-                <div className="w-px h-full bg-white/20" />
-              </div>
+      {/* Closing CTA between Projects and Footer */}
+      <div
+        id={SECTION_IDS.CONTACT}
+        className="relative z-20 bg-[var(--color-bg)] border-t border-white/20 section-spacing"
+      >
+        <div className="container">
+          <div className="grid-12 w-full items-stretch gap-y-6 md:gap-y-0">
+            <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+              <SectionLabel label="CONTACT" />
+              <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
+                Let&apos;s build something together.
+              </h2>
+            </div>
 
-              <div className="col-span-12 md:col-span-6 flex items-center">
-                <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
-                  Available for freelance projects, collaborations, and remote roles. Send me a message and let&apos;s get started.
-                </p>
-              </div>
+            <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
+              <div className="w-px h-full bg-white/20" />
+            </div>
+
+            <div className="col-span-12 md:col-span-6 flex items-center">
+              <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
+                Available for freelance projects, collaborations, and remote roles. Send me a message and let&apos;s get started.
+              </p>
             </div>
           </div>
         </div>
