@@ -64,7 +64,7 @@ export default function ServicesSection() {
           <div className="col-span-12 md:col-span-5 service-item flex flex-col gap-3">
             <SectionLabel code="SECTION-II" label="SERVICES" />
             <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
-              WHAT CAN I BUILD FOR YOU?
+              WHAT WE BUILD
             </h2>
           </div>
 

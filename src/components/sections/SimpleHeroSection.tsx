@@ -18,6 +18,7 @@ const TILE_REVEAL_MS = 2200;
 
 type TileState = 'init' | 'border' | 'mid' | 'solid';
 const TILE_CYCLE: readonly Exclude<TileState, 'init' | 'solid'>[] = ['border', 'mid', 'border'];
+const TILE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
 // Deterministic staggered order per tile (bottom-center outward + organic pixel scatter)
 const TILE_OFFSETS = Array.from({ length: TOTAL_TILES }, (_, i) => {
@@ -35,6 +36,7 @@ export default function SimpleHeroSection() {
   const [tileStates, setTileStates] = useState<TileState[]>(() =>
     Array.from({ length: TOTAL_TILES }, () => 'init')
   );
+  const [tileTick, setTileTick] = useState(0);
   const [barSolid, setBarSolid] = useState(false);
   const [showTiles, setShowTiles] = useState(true);
 
@@ -139,6 +141,7 @@ export default function SimpleHeroSection() {
             });
 
             setTileStates(next);
+            setTileTick(tick);
           }
 
           if (rawProgress < 1) {
@@ -201,6 +204,7 @@ export default function SimpleHeroSection() {
             {tileStates.map((state, idx) => {
               const col = idx % GRID_COLS;
               const responsiveClass = col % 2 === 0 ? 'col-span-2 md:col-span-1' : 'hidden md:block';
+              const glyph = TILE_GLYPHS[(idx * 7 + tileTick * 3) % TILE_GLYPHS.length];
 
               if (state === 'init') {
                 return <div key={idx} className={`w-full h-full opacity-0 ${responsiveClass}`} />;
@@ -209,16 +213,20 @@ export default function SimpleHeroSection() {
                 return (
                   <div
                     key={idx}
-                    className={`w-full h-full border border-[#111111]/45 bg-transparent ${responsiveClass}`}
-                  />
+                    className={`w-full h-full border border-[#111111]/45 bg-transparent flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#111111]/75 select-none ${responsiveClass}`}
+                  >
+                    {glyph}
+                  </div>
                 );
               }
               if (state === 'mid') {
                 return (
                   <div
                     key={idx}
-                    className={`w-full h-full bg-[#888888]/65 border border-[#111111]/25 ${responsiveClass}`}
-                  />
+                    className={`w-full h-full bg-[#888888]/65 border border-[#111111]/25 flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#FFFFFF]/90 select-none ${responsiveClass}`}
+                  >
+                    {glyph}
+                  </div>
                 );
               }
               return (
@@ -252,7 +260,7 @@ export default function SimpleHeroSection() {
 
             <div className="col-span-12 md:col-span-6 flex items-center">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-                Mulaworks is a full-cycle digital studio. We design and build websites, from idea to launch.
+                Mulaworks is a full-cycle digital studio based in Jakarta, working remotely with clients worldwide. We handle design, development, and deployment for websites, e-commerce, and custom web apps.
               </p>
             </div>
           </div>

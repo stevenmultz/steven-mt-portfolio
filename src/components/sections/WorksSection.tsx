@@ -334,7 +334,7 @@ export default function WorksSection() {
         <div className="grid-12 w-full">
           <div className="col-span-12 flex justify-center text-center quick-link-anim">
             <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none md:max-w-[44ch]">
-              Building websites for businesses across Indonesia, Malaysia, and Singapore
+              Websites built for businesses in Indonesia and Malaysia. Open to clients worldwide.
             </h2>
           </div>
         </div>
@@ -463,7 +463,7 @@ export default function WorksSection() {
 
             <div className="col-span-12 md:col-span-6 flex items-center">
               <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
-                Available for freelance projects, collaborations, and remote roles. Send me a message and let&apos;s get started.
+                Available for new projects and collaborations. Send us a message and let&apos;s get started.
               </p>
             </div>
           </div>

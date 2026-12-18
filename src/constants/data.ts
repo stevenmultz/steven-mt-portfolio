@@ -61,6 +61,7 @@ export const SERVICES_AUDIENCES: ServiceOffering[] = [
   { title: 'E-Commerce', tag: 'Storefront & Checkout' },
   { title: 'Booking / Reservation System', tag: 'Reservation Flow' },
   { title: 'Landing Page', tag: 'Campaign & Launch' },
+  { title: 'Custom Web App', tag: 'Tailored Software' },
 ];
 
 // ---------------------------------------------------------------------------
