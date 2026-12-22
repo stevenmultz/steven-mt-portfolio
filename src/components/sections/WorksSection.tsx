@@ -397,10 +397,10 @@ export default function WorksSection() {
                   {/* Blank (1) */}
                   <div className="hidden md:block md:col-span-1" />
 
-                  {/* Left Side: Logo + (Brand Name & Category) Side-by-Side (6) */}
-                  <div className="col-span-12 md:col-span-6 flex flex-row items-center gap-5 md:gap-7 card-anim-element">
+                  {/* Left Side: Logo + (Brand Name & Category) */}
+                  <div className="col-span-12 md:col-span-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6 md:gap-7 card-anim-element">
                     {work.logo && (
-                      <div className="h-8 md:h-11 shrink-0 flex items-center">
+                      <div className="h-7 sm:h-8 md:h-11 shrink-0 flex items-center">
                         <Image
                           src={work.logo}
                           alt={`${work.title} logo`}
@@ -411,7 +411,7 @@ export default function WorksSection() {
                         />
                       </div>
                     )}
-                    <div className="flex flex-col items-start gap-1.5 min-w-0 flex-1 max-w-[260px] sm:max-w-[360px] md:max-w-none">
+                    <div className="flex flex-col items-start gap-1.5 min-w-0 w-full sm:flex-1">
                       <a
                         href={work.link}
                         target="_blank"
@@ -419,7 +419,7 @@ export default function WorksSection() {
                         className="inline-block max-w-full hover:opacity-80 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className="font-heading font-medium text-heading-2 uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 break-words [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+                        <h2 className="font-heading font-medium text-[clamp(0.95rem,4.1vw,1.875rem)] uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 whitespace-nowrap [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                       </a>
@@ -432,15 +432,23 @@ export default function WorksSection() {
                   </div>
 
                   {/* Right Side: Credits (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-1.5 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
-                    <p className="font-body text-label uppercase tracking-[0.12em] m-0 whitespace-nowrap">
-                      <span className="text-[var(--color-white)]/50 mr-2">Developed by</span>
-                      <span className="text-[var(--color-white)]/95 font-medium">{STUDIO_NAME}</span>
+                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-2 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
+                    <p className="inline-flex items-baseline gap-2.5 font-body uppercase m-0 whitespace-nowrap">
+                      <span className="text-micro tracking-[0.14em] text-[var(--color-silver)]/60">
+                        Developed by
+                      </span>
+                      <span className="text-body-main font-medium tracking-[0.04em] text-[var(--color-white)]">
+                        {STUDIO_NAME}
+                      </span>
                     </p>
                     {work.partners?.[1] && (
-                      <p className="font-body text-label uppercase tracking-[0.12em] m-0 whitespace-nowrap">
-                        <span className="text-[var(--color-white)]/50 mr-2">UI/UX by</span>
-                        <span className="text-[var(--color-white)]/95 font-medium">{work.partners[1]}</span>
+                      <p className="inline-flex items-baseline gap-2.5 font-body uppercase m-0 whitespace-nowrap">
+                        <span className="text-micro tracking-[0.14em] text-[var(--color-silver)]/60">
+                          UI/UX by
+                        </span>
+                        <span className="text-body-main font-medium tracking-[0.04em] text-[var(--color-white)]">
+                          {work.partners[1]}
+                        </span>
                       </p>
                     )}
                   </div>

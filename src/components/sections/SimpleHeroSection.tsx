@@ -237,12 +237,12 @@ export default function SimpleHeroSection() {
           if (rawProgress < 1) {
             rafId = requestAnimationFrame(step);
           } else {
-            // Ensure all tiles are solid AND solid background is painted before unmounting tiles
+            // Paint solid background immediately underneath solid tiles, then unmount tiles on next frame
             setTileStates(Array.from({ length: TOTAL_TILES }, () => 'solid'));
             setBarSolid(true);
             cleanupTimer = setTimeout(() => {
               setShowTiles(false);
-            }, 60);
+            }, 80);
           }
         };
 
@@ -289,12 +289,17 @@ export default function SimpleHeroSection() {
 
       {/* ── Bottom Black Bar (auto-fit min 32% mobile breathing room, 25% desktop): pixel-by-pixel monochrome block entrance ── */}
       <div
-        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 min-h-[32%] h-auto md:h-[25%] text-[var(--color-white)] flex items-center z-10 border-t transition-colors duration-300 ${
-          barSolid
-            ? 'bg-[var(--color-black)] border-white/15'
-            : 'bg-transparent border-transparent'
+        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 min-h-[32%] h-auto md:h-[25%] text-[var(--color-white)] flex items-center z-10 ${
+          barSolid ? 'bg-[var(--color-black)]' : 'bg-transparent'
         }`}
       >
+        {/* Top border fades in only after pixel reveal settles solid */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-0 left-0 right-0 h-px bg-white/15 transition-opacity duration-300 ${
+            barSolid ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
         {/* Pixel / block grid reveal layer (unmounts after bar settles solid) */}
         {showTiles && (
           <div
@@ -344,9 +349,9 @@ export default function SimpleHeroSection() {
         )}
 
         <div className="container relative z-10 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:py-0">
-          <div className="hero-bottom-content grid-12 w-full items-stretch gap-y-5 md:gap-y-0">
-            <div className="col-span-12 md:col-span-4 flex items-center">
-              <h1 className="hero-bottom-text font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
+          <div className="hero-bottom-content grid-12 w-full items-center gap-x-3 gap-y-0 md:gap-4">
+            <div className="col-span-5 md:col-span-4 flex items-center">
+              <h1 className="hero-bottom-text font-heading font-medium text-[1rem] sm:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 <span className="hero-title-mobile-line-1 inline-block md:contents">
                   <span className="hero-title-word inline-block">Your</span>
                   <span className="md:hidden"> </span>
@@ -364,9 +369,9 @@ export default function SimpleHeroSection() {
               <div className="hero-bottom-text w-px h-4/5 bg-white/25" />
             </div>
 
-            <div className="col-span-12 md:col-span-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
-              <div className="flex flex-col justify-center gap-3 md:gap-3 min-w-0">
-                <p className="hero-bottom-text font-body font-normal text-body-main uppercase text-[var(--color-white)] leading-[1.45] md:leading-relaxed m-0 max-w-none">
+            <div className="col-span-7 md:col-span-7 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8">
+              <div className="flex flex-col justify-center gap-2.5 md:gap-3 min-w-0">
+                <p className="hero-bottom-text font-body font-normal text-[0.8125rem] sm:text-body-main uppercase text-[var(--color-white)] leading-[1.4] md:leading-relaxed m-0 max-w-none">
                   <span className="relative inline-block">
                     <span className="sr-only">{HERO_LEAD_TEXT}</span>
                     <span aria-hidden="true" className="invisible select-none pointer-events-none whitespace-pre-line">
@@ -381,9 +386,9 @@ export default function SimpleHeroSection() {
                   </span>
                 </p>
 
-                <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-                  <span className="hero-bottom-text inline-flex items-center gap-2 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-silver)]/75">
-                    <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block" aria-hidden="true" />
+                <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
+                  <span className="hero-bottom-text inline-flex items-center gap-1.5 md:gap-2 font-tech font-normal text-micro md:text-label uppercase tracking-[0.1em] md:tracking-[0.14em] text-[var(--color-silver)]/75">
+                    <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block shrink-0" aria-hidden="true" />
                     Based in Jakarta, Indonesia
                   </span>
 
