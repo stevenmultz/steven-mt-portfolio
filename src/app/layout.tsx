@@ -26,15 +26,6 @@ const satoshi = localFont({
   display: 'swap',
 });
 
-const ibmPlexMono = localFont({
-  src: [
-    { path: '../../public/fonts/IBMPlexMono-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../../public/fonts/IBMPlexMono-Medium.woff2', weight: '500', style: 'normal' },
-  ],
-  variable: '--font-tech',
-  display: 'swap',
-});
-
 const META = {
   title: `${STUDIO_NAME} - WEBSITE DEVELOPER`,
   description: `A space to create something. Portfolio of Steven Mulya (${STUDIO_NAME}).`,
@@ -87,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${satoshi.variable} ${ibmPlexMono.variable}`}
+      className={`${archivo.variable} ${satoshi.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased">

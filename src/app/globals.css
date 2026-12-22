@@ -35,7 +35,7 @@
   --font-body: var(--font-satoshi), 'Satoshi', sans-serif;
   --font-display: var(--font-heading);
   --font-digital: var(--font-heading);
-  --font-mono: var(--font-tech), ui-monospace, monospace;
+  --font-mono: var(--font-body);
 
   /* TIER 1: PRIMITIVES */
   --text-scale-12: 0.75rem;
@@ -69,7 +69,7 @@
   --text-micro: 0.625rem;
 
   --layout-padding-x: 5vw;
-  --section-spacing-y: clamp(3.5rem, 10svh, 6rem);
+  --section-spacing-y: clamp(6rem, 16svh, 8.5rem);
   --spacing-content-gap: clamp(2rem, 5vw, 3rem);
   --spacing-item-py: clamp(0.625rem, 2vw, 0.875rem);
 }
@@ -101,7 +101,7 @@
       --text-micro: 0.6875rem;
 
       --layout-padding-x: clamp(1rem, 5vw, 3rem);
-      --section-spacing-y: clamp(5rem, 12svh, 8.5rem);
+      --section-spacing-y: clamp(9rem, 20svh, 14rem);
       --spacing-content-gap: clamp(2.5rem, 5vw, 4.5rem);
       --spacing-item-py: clamp(0.75rem, 1.25vw, 1.1rem);
     }
@@ -166,9 +166,9 @@
     @apply grid grid-cols-12 gap-4 w-full;
   }
 
-  /* Tech monospace — for metadata labels, tags, credits, and navigation */
+  /* Satoshi alias for metadata labels, tags, credits, and navigation */
   .font-tech {
-    font-family: var(--font-mono) !important;
+    font-family: var(--font-body) !important;
   }
 
   /* Global Home Hero Text Hierarchy (Mobile & Desktop) */
@@ -213,9 +213,22 @@
   }
 }
 
-/* Clean white background for Home Hero */
+/* Dark solar gradient background for Home Hero */
 .hero-solar-silver {
-  background: #ffffff;
+  background-color: var(--color-black);
+  background-image:
+    radial-gradient(
+      ellipse 68% 58% at 50% 38%,
+      rgba(78, 68, 56, 0.36) 0%,
+      rgba(42, 39, 38, 0.42) 32%,
+      rgba(22, 22, 24, 0.85) 64%,
+      var(--color-black) 100%
+    ),
+    radial-gradient(
+      circle at 50% 36%,
+      rgba(168, 172, 184, 0.1) 0%,
+      transparent 48%
+    );
 }
 
 /* Custom Spacing Classes */
@@ -381,5 +394,29 @@
     word-break: normal;
     overflow-wrap: break-word;
     hyphens: none;
+  }
+}
+
+@keyframes clients-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.clients-marquee-track {
+  animation: clients-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.clients-marquee-viewport:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    animation: none;
   }
 }

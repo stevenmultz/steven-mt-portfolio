@@ -6,12 +6,13 @@ import { useGSAP } from '@gsap/react';
 import Image from 'next/image';
 import styles from './WorksSection.module.css';
 import { EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
-import { WORKS_DATA } from '@/constants/data';
+import { WORKS_DATA, CONTACT_INFO } from '@/constants/data';
 import { FILTER_IVORY, FILTER_IVORY_CURSOR } from '@/constants/colors';
-import SectionLabel from '@/components/ui/SectionLabel';
+import DiagonalArrow from '@/components/ui/DiagonalArrow';
 import { BREAKPOINTS } from '@/constants/breakpoints';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { SECTION_IDS } from '@/constants/site';
+import { SECTION_IDS, STUDIO_NAME } from '@/constants/site';
+import { scrollToTarget } from '@/lib/scroll';
 
 /**
  * LazyVideo: loads video metadata only when the card is near the viewport.
@@ -139,6 +140,20 @@ export default function WorksSection() {
             onEnter: animateHeadersIn,
           });
 
+          // Line-by-line horizontal ScrollTrigger slide-right on Works headline
+          gsap.to('.works-headline-line', {
+            x: isDesktop ? 150 : 56,
+            ease: EASE.OUT,
+            stagger: 0.18,
+            scrollTrigger: {
+              trigger: titleContainerRef.current,
+              start: 'top 80%',
+              end: 'bottom 15%',
+              scrub: 1.0,
+              invalidateOnRefresh: true,
+            },
+          });
+
           // Custom Cursor tracking (Desktop ONLY)
           let moveCursor: ((e: MouseEvent) => void) | null = null;
           if (isDesktop) {
@@ -256,7 +271,7 @@ export default function WorksSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.PROJECTS}
-      className={`${styles['sticky-works-section']} section-spacing border-t border-white/20 ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}
+      className={`${styles['sticky-works-section']} pt-0 pb-0 ${hoveredLogo ? styles['hide-global-cursor'] : ''}`}
     >
       {/* Custom Floating Logo Cursor with Ghost Snake Effect (Desktop only) */}
       <div className="hidden md:block pointer-events-none fixed top-0 left-0 w-full h-full z-[var(--z-cursor-works)]">
@@ -301,23 +316,29 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <div ref={titleContainerRef} className="container works-title-container section-rows">
-        {/* ROW 1: Section Header */}
-        <div className="grid-12 w-full">
-          <div className="col-span-12 md:col-span-6 flex flex-col items-start quick-link-anim">
-            <SectionLabel code="SECTION-III" label="PROJECTS" />
-          </div>
-          <div className="hidden md:flex md:col-span-6 items-center justify-end text-right text-[var(--color-white)]/60 text-label uppercase tracking-[0.15em] font-tech quick-link-anim">
-            Recent Projects
-          </div>
-        </div>
-
-        {/* ROW 2: Centered Headline (matching Section I & II style) */}
-        <div className="grid-12 w-full">
-          <div className="col-span-12 flex justify-center text-center quick-link-anim">
-            <h2 className="font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none md:max-w-[44ch]">
-              Websites built for businesses in Indonesia and Malaysia. Open to clients worldwide.
+      <div ref={titleContainerRef} className="container works-title-container overflow-x-clip">
+        <div className="grid-12 w-full items-end gap-y-5 md:gap-y-0">
+          <div className="col-span-12 md:col-span-7">
+            <h2 className="quick-link-anim font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-silver)]/60 m-0 leading-[1.12]">
+              <span className="works-headline-line block indent-14 sm:indent-20 md:indent-28">
+                We&apos;ve built websites for
+              </span>
+              <span className="works-headline-line block">
+                businesses in <span className="text-[#FFFFFF]">Indonesia</span> and
+              </span>
+              <span className="works-headline-line block">
+                <span className="text-[#FFFFFF]">Malaysia</span>, and we&apos;re open
+              </span>
+              <span className="works-headline-line block">
+                to clients <span className="text-[#FFFFFF]">worldwide</span>.
+              </span>
             </h2>
+          </div>
+
+          <div className="col-span-12 md:col-span-4 md:col-start-9 flex items-end md:justify-end md:text-right quick-link-anim">
+            <p className="font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/90 m-0">
+              Collaborative project with UI/UX designer
+            </p>
           </div>
         </div>
       </div>
@@ -394,11 +415,11 @@ export default function WorksSection() {
                         className="inline-block max-w-full hover:opacity-80 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className="font-heading text-[clamp(1.05rem,4.4vw,1.875rem)] uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 break-words [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+                        <h2 className="font-heading font-medium text-heading-2 uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 break-words [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                       </a>
-                      <span className="font-tech text-micro md:text-label uppercase tracking-[0.14em] md:tracking-[0.18em] leading-[1.45] text-[var(--color-silver)]/85 max-w-[28ch] md:max-w-none">
+                      <span className="font-tech font-normal text-label uppercase tracking-[0.14em] md:tracking-[0.18em] leading-[1.45] text-[var(--color-silver)]/85 max-w-[28ch] md:max-w-none">
                         {work.category}
                         <span className="mx-1.5 md:mx-2 text-[var(--color-white)]/35">/</span>
                         <span className="text-[var(--color-white)]/65 whitespace-nowrap">{work.country}</span>
@@ -406,12 +427,16 @@ export default function WorksSection() {
                     </div>
                   </div>
 
-                  {/* Right Side: Single-line Designed By (4) */}
-                  <div className="col-span-12 md:col-span-4 flex items-center justify-start md:justify-end pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
+                  {/* Right Side: Credits (4) */}
+                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-1.5 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
+                    <p className="font-body text-label uppercase tracking-[0.12em] m-0 whitespace-nowrap">
+                      <span className="text-[var(--color-white)]/50 mr-2">Developed by</span>
+                      <span className="text-[var(--color-white)]/95 font-medium">{STUDIO_NAME}</span>
+                    </p>
                     {work.partners?.[1] && (
-                      <p className="font-tech text-label uppercase tracking-[0.16em] m-0 whitespace-nowrap">
-                        <span className="text-[var(--color-white)]/45 mr-2">UI/UX by</span>
-                        <span className="text-[var(--color-white)]/90">{work.partners[1]}</span>
+                      <p className="font-body text-label uppercase tracking-[0.12em] m-0 whitespace-nowrap">
+                        <span className="text-[var(--color-white)]/50 mr-2">UI/UX by</span>
+                        <span className="text-[var(--color-white)]/95 font-medium">{work.partners[1]}</span>
                       </p>
                     )}
                   </div>
@@ -428,27 +453,64 @@ export default function WorksSection() {
       {/* Closing CTA between Projects and Footer */}
       <div
         id={SECTION_IDS.CONTACT}
-        className="relative z-20 bg-[var(--color-bg)] border-t border-white/20 section-spacing"
+        className="relative z-20 bg-[var(--color-bg)] pt-[var(--section-spacing-y)] pb-8 md:pb-12"
       >
-        <div className="container">
-          <div className="grid-12 w-full items-stretch gap-y-6 md:gap-y-0">
-            <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
-              <div className="contact-flicker">
-                <SectionLabel label="CONTACT" />
-              </div>
-              <h2 className="contact-flicker font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12]">
-                Let&apos;s build something together.
-              </h2>
-            </div>
+        <div className="container flex flex-col gap-6 md:gap-8">
+          <h2 className="contact-flicker font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none">
+            Let&apos;s build something together.
+          </h2>
 
-            <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
-              <div className="w-px h-full bg-white/20" />
-            </div>
+          <div className="contact-flicker flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <button
+              type="button"
+              onClick={() => scrollToTarget(0)}
+              aria-label="Back to top"
+              className="group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-3.5 py-2 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors cursor-pointer shrink-0"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#FFFFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
+              <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                <span>Back to Top</span>
+                <DiagonalArrow className="-rotate-45" />
+              </span>
+            </button>
 
-            <div className="col-span-12 md:col-span-6 flex items-center">
-              <p className="contact-flicker font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none [hyphens:none]">
-                Available for new projects and collaborations. Send us a message and let&apos;s get started.
-              </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={CONTACT_INFO.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-3.5 py-2 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#FFFFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                  <span className="opacity-55">WhatsApp</span>
+                  <span className="opacity-35" aria-hidden="true">/</span>
+                  <span>{CONTACT_INFO.whatsapp.display}</span>
+                  <DiagonalArrow />
+                </span>
+              </a>
+
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-3.5 py-2 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#FFFFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                  <span className="opacity-55">Email</span>
+                  <span className="opacity-35" aria-hidden="true">/</span>
+                  <span>{CONTACT_INFO.email}</span>
+                  <DiagonalArrow />
+                </span>
+              </a>
             </div>
           </div>
         </div>

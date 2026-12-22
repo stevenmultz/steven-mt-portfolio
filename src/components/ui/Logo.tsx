@@ -206,7 +206,7 @@ export default function Logo({
             return (
               <span
                 key={idx}
-                className={`absolute top-[6%] bottom-[3%] flex items-end justify-center font-heading font-medium text-[21px] md:text-[25px] leading-[0.76] ${boxClasses}`}
+                className={`absolute top-[6%] bottom-[3%] flex items-end justify-center font-heading font-medium text-[16px] md:text-[19px] leading-[0.76] ${boxClasses}`}
                 style={{
                   left: idx === 2 ? `calc(${slot.left}% - 1px)` : `${slot.left}%`,
                   width: idx === 2 ? `calc(${slot.width}% + 2px)` : `${slot.width}%`,

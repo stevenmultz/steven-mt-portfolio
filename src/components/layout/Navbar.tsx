@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import Logo from '../ui/Logo';
+import DiagonalArrow from '../ui/DiagonalArrow';
 import { gsap } from '@/lib/gsap';
 import { useGSAP } from '@gsap/react';
 import { APP_EVENTS } from '@/lib/events';
@@ -63,7 +62,7 @@ export default function Navbar() {
 
   useGSAP(() => {
     gsap.set('.navbar-main-logo', { opacity: 0 });
-    gsap.set(['.header-logo-image', `.${styles['menu-toggle-btn']}`], { opacity: 0 });
+    gsap.set(`.${styles['menu-toggle-btn']}`, { opacity: 0 });
 
     let hasRun = false;
     const runEntrance = () => {
@@ -78,10 +77,9 @@ export default function Navbar() {
         clearProps: 'opacity',
       });
 
-      gsap.to(['.header-logo-image', `.${styles['menu-toggle-btn']}`], {
+      gsap.to(`.${styles['menu-toggle-btn']}`, {
         delay: 0.25,
         keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-        stagger: 0.1,
         clearProps: 'opacity',
       });
     };
@@ -154,7 +152,7 @@ export default function Navbar() {
     if (window.location.pathname !== '/') return;
 
     const logoScrollWrapper = navRef.current?.querySelector('.hero-logo-scroll-wrapper') as HTMLElement | null;
-    const horseIcon = navRef.current?.querySelector('.header-logo-image') as HTMLElement | null;
+    const leftSlot = navRef.current?.querySelector('.navbar-left-slot') as HTMLElement | null;
     const centerWrapper = logoScrollWrapper?.parentElement ?? null;
     if (!logoScrollWrapper) return;
 
@@ -167,19 +165,18 @@ export default function Navbar() {
       return window.innerHeight * 0.375 - navCenterY;
     };
 
-    const getStartScale = () => (window.innerWidth < 768 ? 2.1 : 2.35);
+    const getStartScale = () => (window.innerWidth < 768 ? 2.8 : 3.15);
 
     const getEndX = () => {
-      if (!horseIcon || !centerWrapper) return 0;
-      const horseRect = horseIcon.getBoundingClientRect();
+      if (!leftSlot || !centerWrapper) return 0;
+      const leftRect = leftSlot.getBoundingClientRect();
       const centerRect = centerWrapper.getBoundingClientRect();
       const centerX = centerRect.left + centerRect.width / 2;
       const logoWidth = logoScrollWrapper.offsetWidth;
-      const gap = window.innerWidth < 768 ? 8 : 12;
-      return horseRect.right + gap - (centerX - logoWidth / 2);
+      return leftRect.left - (centerX - logoWidth / 2);
     };
 
-    // Single continuous element: glides smoothly from Hero center to right beside the horse icon in Navbar
+    // Single continuous element: glides smoothly from Hero center to top-left in Navbar
     gsap.fromTo(
       logoScrollWrapper,
       {
@@ -207,23 +204,19 @@ export default function Navbar() {
     <>
       <nav ref={navRef} className={styles['navbar']}>
         <div className="container relative grid grid-cols-3 items-center h-full">
-          {/* LEFT: Logo PNG */}
-          <div className="flex items-center justify-start z-10">
-            <Link
-              href="/"
-              onClick={(e) => handleNavClick(e, SECTION_IDS.HOME)}
-              className="header-logo-image block relative w-[24px] h-[24px] md:w-[32px] md:h-[32px]"
-              style={{ opacity: 0 }}
-            >
-              <Image src="/logo-distressed.png" alt="Logo" fill sizes="32px" className="object-contain" priority />
-            </Link>
-          </div>
+          {/* LEFT: Dock anchor for scrolled mulaworks logo */}
+          <div className="navbar-left-slot flex items-center justify-start z-10" />
 
           {/* CENTER: LOGO */}
           <div className="flex flex-col items-center justify-center z-10 relative">
             <div className="hero-logo-scroll-wrapper relative z-10 flex flex-col items-center">
               <div className="hero-logo-menu-wrapper flex flex-col items-center">
-                <Logo className="navbar-main-logo" style={{ opacity: 0 }} scrambleOnEntrance />
+                <Logo
+                  className="navbar-main-logo"
+                  textClassName="h-[15px] md:h-[18px]"
+                  style={{ opacity: 0 }}
+                  scrambleOnEntrance
+                />
               </div>
             </div>
           </div>
@@ -231,7 +224,7 @@ export default function Navbar() {
           {/* RIGHT: Menu Button (matching Footer WhatsApp & Email compact bar style) */}
           <div className="flex items-center justify-end z-10">
             <button
-              className={`${styles['menu-toggle-btn']} group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-2.5 py-1.5 font-heading font-normal text-[11px] md:text-[12px] uppercase tracking-tight leading-none transition-colors cursor-pointer`}
+              className={`${styles['menu-toggle-btn']} group relative overflow-hidden inline-flex items-center bg-[#000000] text-[#FFFFFF] border border-[#FFFFFF]/55 hover:border-[#FFFFFF] px-3 py-2 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors cursor-pointer`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={isMenuOpen}
@@ -241,8 +234,9 @@ export default function Navbar() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-[#FFFFFF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
               />
-              <span className="relative z-10 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
-                {isMenuOpen ? 'CLOSE' : 'MENU'}
+              <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[#000000] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                <span>{isMenuOpen ? 'CLOSE' : 'MENU'}</span>
+                {!isMenuOpen && <DiagonalArrow />}
               </span>
             </button>
           </div>

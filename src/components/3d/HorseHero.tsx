@@ -12,87 +12,221 @@ import { gsap } from '@/lib/gsap';
 
 const GLB_PATH = '/source/horse.glb';
 
-function CameraController({ isMobile }: { isMobile: boolean }) {
+interface ShotPose {
+  position: [number, number, number];
+  lookAt: [number, number, number];
+  fov: number;
+}
+
+interface CameraFrame {
+  durationSec: number;
+  walkSpeed: number; // 0 = horse stops (sculptural pause), >0 = walking speed
+  desktop: {
+    start: ShotPose;
+    end: ShotPose;
+  };
+  mobile: {
+    start: ShotPose;
+    end: ShotPose;
+  };
+}
+
+// In world space, the horse faces +Z (head/face at +Z, rear/tail at -Z)
+const CAMERA_FRAMES: readonly CameraFrame[] = [
+  {
+    // Frame 1 (5s): Horse STOPS — Far front view (+Z) slowly closing up toward the horse
+    durationSec: 5.0,
+    walkSpeed: 0,
+    desktop: {
+      start: { position: [-1.1, 1.3, 8.2], lookAt: [0, 0.35, 0.4], fov: 46 },
+      end: { position: [-0.7, 1.05, 5.2], lookAt: [0, 0.65, 1.2], fov: 36 },
+    },
+    mobile: {
+      start: { position: [-1.0, 1.65, 7.8], lookAt: [0, 0.75, 0.3], fov: 50 },
+      end: { position: [-0.65, 1.4, 4.9], lookAt: [0, 0.95, 1.0], fov: 40 },
+    },
+  },
+  {
+    // Frame 2 (2s): Horse STOPS — Side detail of body & shoulder with moving camera
+    durationSec: 2.0,
+    walkSpeed: 0,
+    desktop: {
+      start: { position: [3.1, 0.55, 1.8], lookAt: [0, 0.25, 0.8], fov: 34 },
+      end: { position: [3.3, 0.4, -0.6], lookAt: [0, 0.15, -0.3], fov: 32 },
+    },
+    mobile: {
+      start: { position: [2.9, 0.9, 1.5], lookAt: [0, 0.65, 0.6], fov: 38 },
+      end: { position: [3.1, 0.75, -0.6], lookAt: [0, 0.6, -0.2], fov: 36 },
+    },
+  },
+  {
+    // Frame 3 (2s): Horse STOPS — Side detail of horse face/head (+Z) with moving camera
+    durationSec: 2.0,
+    walkSpeed: 0,
+    desktop: {
+      start: { position: [-1.85, 1.95, 4.4], lookAt: [0, 1.55, 2.35], fov: 32 },
+      end: { position: [-1.25, 1.78, 3.95], lookAt: [0, 1.58, 2.42], fov: 27 },
+    },
+    mobile: {
+      start: { position: [-1.75, 2.0, 3.7], lookAt: [0, 1.65, 1.75], fov: 35 },
+      end: { position: [-1.25, 1.88, 3.3], lookAt: [0, 1.68, 1.8], fov: 30 },
+    },
+  },
+  {
+    // Frame 4 (2s): Horse WALKS — Full side profile with smooth camera glide
+    durationSec: 2.0,
+    walkSpeed: 0.75,
+    desktop: {
+      start: { position: [-5.6, 0.9, 1.2], lookAt: [0, 0.4, 0.3], fov: 42 },
+      end: { position: [-5.2, 0.95, -0.6], lookAt: [0, 0.4, 0.2], fov: 40 },
+    },
+    mobile: {
+      start: { position: [-5.2, 1.3, 1.0], lookAt: [0, 0.8, 0.2], fov: 46 },
+      end: { position: [-4.8, 1.35, -0.6], lookAt: [0, 0.8, 0.1], fov: 44 },
+    },
+  },
+  {
+    // Frame 5 (2s): Horse WALKS — Front-right 3/4 (+Z) dynamic rising shot
+    durationSec: 2.0,
+    walkSpeed: 0.75,
+    desktop: {
+      start: { position: [2.6, 0.15, 4.6], lookAt: [0, 0.75, 1.2], fov: 40 },
+      end: { position: [3.3, 1.15, 4.9], lookAt: [0, 0.65, 1.0], fov: 44 },
+    },
+    mobile: {
+      start: { position: [2.5, 0.6, 4.0], lookAt: [0, 1.05, 0.9], fov: 44 },
+      end: { position: [3.1, 1.4, 4.3], lookAt: [0, 0.95, 0.8], fov: 48 },
+    },
+  },
+];
+
+function CameraController({
+  isMobile,
+  onFrameChange,
+}: {
+  isMobile: boolean;
+  onFrameChange: (index: number) => void;
+}) {
   const { camera, scene } = useThree();
-  const hasLandingStartedRef = useRef(false);
+  const frameIndexRef = useRef(0);
+  const elapsedRef = useRef(0);
+  const activeRef = useRef(false);
+  const hasDispatchedReadyRef = useRef(false);
+  const posVecRef = useRef(new THREE.Vector3());
+  const lookVecRef = useRef(new THREE.Vector3());
 
+  const applyPose = React.useCallback(
+    (pose: ShotPose) => {
+      camera.position.set(pose.position[0], pose.position[1], pose.position[2]);
+      camera.lookAt(pose.lookAt[0], pose.lookAt[1], pose.lookAt[2]);
+      if (camera instanceof THREE.PerspectiveCamera && camera.fov !== pose.fov) {
+        camera.fov = pose.fov;
+        camera.updateProjectionMatrix();
+      }
+    },
+    [camera]
+  );
+
+  // Set initial Frame 1 start pose & respond to breakpoint changes
   useEffect(() => {
-    const targetY = isMobile ? 1.55 : 1.0;
-    const targetX = isMobile ? -4.6 : -5;
-    const targetZ = isMobile ? 2.2 : 0.5;
-    const lookZ = isMobile ? 1.15 : 0;
-    const lookTarget = new THREE.Vector3(0, targetY, lookZ);
+    const frame = CAMERA_FRAMES[frameIndexRef.current];
+    const cfg = isMobile ? frame.mobile : frame.desktop;
+    applyPose(cfg.start);
+  }, [isMobile, applyPose]);
 
-    // If landing already completed before a responsive resize, keep camera in side view
-    if (hasLandingStartedRef.current) {
-      camera.position.set(targetX, targetY, targetZ);
-      camera.lookAt(lookTarget);
-      return;
-    }
-
-    const topStartPos = new THREE.Vector3(0.2, isMobile ? 5.6 : 5.8, isMobile ? 2.8 : 2.6);
-    camera.position.copy(topStartPos);
-    camera.lookAt(lookTarget);
-
+  // Start sequence and clear fog on LANDING_COMPLETE
+  useEffect(() => {
     const handleLandingComplete = () => {
-      hasLandingStartedRef.current = true;
-
       if (scene.fog instanceof THREE.Fog) {
         gsap.to(scene.fog, {
-          near: 4.5,
-          far: 10.5,
-          duration: 3.2,
+          near: 7.5,
+          far: 18.0,
+          duration: 3.0,
           ease: EASE.POWER2_OUT,
         });
       }
-
-      const curve = new THREE.CatmullRomCurve3(
-        [
-          topStartPos.clone(), // 1. Awal dari atas (Top view)
-          new THREE.Vector3(isMobile ? -3.4 : -3.8, isMobile ? 3.5 : 3.2, isMobile ? 3.2 : 2.6), // 2. Swing halus ke kiri (radius konstan, tanpa zoom in/out)
-          new THREE.Vector3(targetX, targetY, targetZ), // 3. Settle ke tampak samping
-        ],
-        false,
-        'centripetal'
-      );
-      const camState = { t: 0 };
-      const pos = new THREE.Vector3();
-
-      gsap.to(camState, {
-        t: 1,
-        duration: 2.6,
-        delay: 0.6,
-        ease: EASE.POWER2_IN_OUT,
-        onUpdate: () => {
-          // getPointAt uses arc-length parameterization for constant, silky velocity
-          curve.getPointAt(camState.t, pos);
-          camera.position.copy(pos);
-          camera.lookAt(lookTarget);
-        },
-        onComplete: () => {
-          camera.position.set(targetX, targetY, targetZ);
-          camera.lookAt(lookTarget);
-          window.dispatchEvent(new Event(APP_EVENTS.HORSE_SIDEVIEW_READY));
-        },
-      });
+      activeRef.current = true;
     };
 
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
     return () => window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
-  }, [camera, isMobile, scene]);
+  }, [scene]);
+
+  // Smooth per-frame camera motion + hard cut between the 5 shots (3s, 2s, 2s, 2s, 2s)
+  useFrame((_, delta) => {
+    if (!activeRef.current) return;
+
+    const currentFrame = CAMERA_FRAMES[frameIndexRef.current];
+    elapsedRef.current += Math.min(delta, 0.1);
+
+    if (elapsedRef.current >= currentFrame.durationSec) {
+      if (!hasDispatchedReadyRef.current) {
+        hasDispatchedReadyRef.current = true;
+        window.dispatchEvent(new Event(APP_EVENTS.HORSE_SIDEVIEW_READY));
+      }
+      frameIndexRef.current = (frameIndexRef.current + 1) % CAMERA_FRAMES.length;
+      elapsedRef.current = 0;
+      onFrameChange(frameIndexRef.current);
+
+      const nextCfg = isMobile
+        ? CAMERA_FRAMES[frameIndexRef.current].mobile
+        : CAMERA_FRAMES[frameIndexRef.current].desktop;
+      applyPose(nextCfg.start);
+      return;
+    }
+
+    const rawT = Math.min(elapsedRef.current / currentFrame.durationSec, 1);
+    // Subtle smoothstep-like ease so every dolly/orbit starts and ends gracefully
+    const t = rawT * rawT * (3 - 2 * rawT);
+
+    const cfg = isMobile ? currentFrame.mobile : currentFrame.desktop;
+    const s = cfg.start;
+    const e = cfg.end;
+
+    posVecRef.current.set(
+      s.position[0] + (e.position[0] - s.position[0]) * t,
+      s.position[1] + (e.position[1] - s.position[1]) * t,
+      s.position[2] + (e.position[2] - s.position[2]) * t
+    );
+    lookVecRef.current.set(
+      s.lookAt[0] + (e.lookAt[0] - s.lookAt[0]) * t,
+      s.lookAt[1] + (e.lookAt[1] - s.lookAt[1]) * t,
+      s.lookAt[2] + (e.lookAt[2] - s.lookAt[2]) * t
+    );
+
+    camera.position.copy(posVecRef.current);
+    camera.lookAt(lookVecRef.current);
+
+    if (camera instanceof THREE.PerspectiveCamera) {
+      const nextFov = s.fov + (e.fov - s.fov) * t;
+      if (Math.abs(camera.fov - nextFov) > 0.01) {
+        camera.fov = nextFov;
+        camera.updateProjectionMatrix();
+      }
+    }
+  });
 
   return null;
 }
 
 interface HorseModelProps {
   isMobile: boolean;
+  frameIndex: number;
 }
 
-function HorseModel({ isMobile }: HorseModelProps) {
+function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
   const { scene, animations } = useGLTF(GLB_PATH);
   const group = useRef<THREE.Group>(null);
   const { actions } = useAnimations(animations, group);
   const animGroup = useRef<THREE.Group>(null);
+  const activeActionRef = useRef<THREE.AnimationAction | null>(null);
+  const hoveredRef = useRef(false);
+  const targetHitPointRef = useRef(new THREE.Vector3(0, 0.5, 0));
+  const noiseUniformsRef = useRef({
+    uHover: { value: 0 },
+    uTime: { value: 0 },
+    uHitPoint: { value: new THREE.Vector3(0, 0.5, 0) },
+  });
 
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
@@ -100,12 +234,13 @@ function HorseModel({ isMobile }: HorseModelProps) {
       const action = actions[actionName];
       if (action) {
         action.play();
-        action.setEffectiveTimeScale(1.2);
+        action.setEffectiveTimeScale(CAMERA_FRAMES[0].walkSpeed);
+        activeActionRef.current = action;
       }
     }
 
     if (animGroup.current) {
-      animGroup.current.position.z = -3.5;
+      animGroup.current.position.z = 0;
       animGroup.current.rotation.y = -Math.PI / 2;
     }
 
@@ -113,23 +248,23 @@ function HorseModel({ isMobile }: HorseModelProps) {
       window.dispatchEvent(new Event(APP_EVENTS.LANDING_COMPLETE));
     }, 300);
 
-    const handleLandingComplete = () => {
-      if (animGroup.current) {
-        gsap.to(animGroup.current.position, {
-          z: 0,
-          duration: 3.0,
-          ease: EASE.NONE,
-        });
-      }
-    };
-
-    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
-
     return () => {
       clearTimeout(timer);
-      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, handleLandingComplete);
     };
   }, [actions]);
+
+  // Smoothly transition horse walk speed (walking vs stopped) per camera frame
+  useEffect(() => {
+    const action = activeActionRef.current;
+    if (!action) return;
+    const targetSpeed = CAMERA_FRAMES[frameIndex]?.walkSpeed ?? 0.75;
+    gsap.to(action, {
+      timeScale: targetSpeed,
+      duration: 0.45,
+      ease: EASE.POWER2_OUT,
+      overwrite: 'auto',
+    });
+  }, [frameIndex]);
 
   React.useLayoutEffect(() => {
     const createdMaterials: THREE.Material[] = [];
@@ -171,25 +306,106 @@ function HorseModel({ isMobile }: HorseModelProps) {
     }
 
     const coatMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x161414),
-      roughness: 0.74,
+      color: new THREE.Color(0x100f0f),
+      roughness: 0.62,
       metalness: 0.0,
-      sheen: 0.85,
-      sheenRoughness: 0.48,
-      sheenColor: new THREE.Color(0x4a433d),
+      sheen: 0.65,
+      sheenRoughness: 0.55,
+      sheenColor: new THREE.Color(0x5c554e),
+      envMapIntensity: 0.45,
       bumpMap: coatTexture,
-      bumpScale: 0.008,
+      bumpScale: 0.002,
       roughnessMap: coatTexture,
       side: THREE.DoubleSide,
     });
+    coatMaterial.customProgramCacheKey = () => 'horse-hover-grid-v4';
+    coatMaterial.onBeforeCompile = (shader) => {
+      shader.uniforms.uHover = noiseUniformsRef.current.uHover;
+      shader.uniforms.uTime = noiseUniformsRef.current.uTime;
+      shader.uniforms.uHitPoint = noiseUniformsRef.current.uHitPoint;
+
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+varying vec3 vHorseWorldPos;
+varying vec3 vHorseWorldNormal;`
+        )
+        .replace(
+          '#include <project_vertex>',
+          `#include <project_vertex>
+vHorseWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+vHorseWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
+        );
+
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+uniform float uHover;
+uniform float uTime;
+uniform vec3 uHitPoint;
+varying vec3 vHorseWorldPos;
+varying vec3 vHorseWorldNormal;
+
+float triplanarGrid(vec3 worldPos, vec3 worldNormal, float scale, float thickness) {
+  vec3 coord = worldPos * scale;
+  vec3 deriv = max(fwidth(coord), vec3(0.0005));
+  vec3 grid = abs(fract(coord - 0.5) - 0.5) / (deriv * thickness);
+
+  vec3 n = abs(normalize(worldNormal));
+  n = pow(n, vec3(4.0));
+  n /= (n.x + n.y + n.z + 0.0001);
+
+  float lineYZ = 1.0 - clamp(min(grid.y, grid.z), 0.0, 1.0);
+  float lineXZ = 1.0 - clamp(min(grid.x, grid.z), 0.0, 1.0);
+  float lineXY = 1.0 - clamp(min(grid.x, grid.y), 0.0, 1.0);
+
+  return clamp(n.x * lineYZ + n.y * lineXZ + n.z * lineXY, 0.0, 1.0);
+}
+
+float horseDetailedGrid(vec3 worldPos, vec3 worldNormal) {
+  float fineGrid = triplanarGrid(worldPos, worldNormal, 34.0, 1.05);
+  float majorGrid = triplanarGrid(worldPos, worldNormal, 8.5, 1.25);
+  return clamp(fineGrid * 0.45 + majorGrid * 0.9, 0.0, 1.0);
+}`
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+if (uHover > 0.001) {
+  float dist = distance(vHorseWorldPos, uHitPoint);
+  float spot = 1.0 - smoothstep(0.05, 0.52, dist);
+  if (spot > 0.001) {
+    float gridMask = horseDetailedGrid(vHorseWorldPos, vHorseWorldNormal);
+    vec3 whiteCol = vec3(0.95, 0.95, 0.93);
+    float strength = uHover * spot * gridMask;
+    diffuseColor.rgb = mix(diffuseColor.rgb, whiteCol, clamp(strength, 0.0, 0.95));
+  }
+}`
+        )
+        .replace(
+          '#include <emissivemap_fragment>',
+          `#include <emissivemap_fragment>
+if (uHover > 0.001) {
+  float eDist = distance(vHorseWorldPos, uHitPoint);
+  float eSpot = 1.0 - smoothstep(0.05, 0.52, eDist);
+  if (eSpot > 0.001) {
+    float eGrid = horseDetailedGrid(vHorseWorldPos, vHorseWorldNormal);
+    totalEmissiveRadiance += vec3(0.85, 0.85, 0.83) * uHover * eSpot * eGrid * 0.75;
+  }
+}`
+        );
+    };
     createdMaterials.push(coatMaterial);
 
     const eyeMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x0b0a0a),
-      roughness: 0.08,
+      color: new THREE.Color(0x080707),
+      roughness: 0.06,
       metalness: 0.0,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.5,
     });
     createdMaterials.push(eyeMaterial);
 
@@ -208,6 +424,8 @@ function HorseModel({ isMobile }: HorseModelProps) {
         } else if (mesh.material) {
           mesh.material = coatMaterial;
         }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
       }
     });
 
@@ -217,6 +435,23 @@ function HorseModel({ isMobile }: HorseModelProps) {
     };
   }, [scene]);
 
+  useFrame((_, delta) => {
+    const clampedDelta = Math.min(delta, 0.1);
+    const uniforms = noiseUniformsRef.current;
+    uniforms.uTime.value += clampedDelta;
+    const targetHover = hoveredRef.current ? 1 : 0;
+    uniforms.uHover.value += (targetHover - uniforms.uHover.value) * Math.min(1, clampedDelta * 8);
+    uniforms.uHitPoint.value.lerp(targetHitPointRef.current, Math.min(1, clampedDelta * 12));
+  });
+
+  useEffect(() => {
+    return () => {
+      if (typeof document !== 'undefined') {
+        document.body.style.cursor = '';
+      }
+    };
+  }, []);
+
   return (
     <group ref={animGroup}>
       <group
@@ -224,6 +459,25 @@ function HorseModel({ isMobile }: HorseModelProps) {
         position={[0, isMobile ? 0.15 : -0.55, 0]}
         rotation={[0, Math.PI / 2, 0]}
         scale={isMobile ? 2.4 : 3.2}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          hoveredRef.current = true;
+          targetHitPointRef.current.copy(e.point);
+          if (typeof document !== 'undefined') {
+            document.body.style.cursor = 'pointer';
+          }
+        }}
+        onPointerMove={(e) => {
+          e.stopPropagation();
+          hoveredRef.current = true;
+          targetHitPointRef.current.copy(e.point);
+        }}
+        onPointerOut={() => {
+          hoveredRef.current = false;
+          if (typeof document !== 'undefined') {
+            document.body.style.cursor = '';
+          }
+        }}
       >
         <Center>
           <primitive object={scene} />
@@ -258,10 +512,10 @@ function IntroMist() {
       size / 2,
       size * 0.5
     );
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-    grad.addColorStop(0.3, 'rgba(255, 255, 255, 0.45)');
-    grad.addColorStop(0.65, 'rgba(255, 255, 255, 0.14)');
-    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    grad.addColorStop(0, 'rgba(17, 17, 17, 0.78)');
+    grad.addColorStop(0.3, 'rgba(17, 17, 17, 0.5)');
+    grad.addColorStop(0.65, 'rgba(17, 17, 17, 0.16)');
+    grad.addColorStop(1, 'rgba(17, 17, 17, 0)');
 
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -353,13 +607,105 @@ function IntroMist() {
   );
 }
 
-function SceneContent({ isMobile }: { isMobile: boolean }) {
+function StudioEnvironment() {
+  const { gl, scene } = useThree();
+
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    pmrem.compileEquirectangularShader();
+
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x070709);
+
+    const geometries: THREE.BufferGeometry[] = [];
+    const materials: THREE.Material[] = [];
+    const textures: THREE.Texture[] = [];
+
+    // Smooth diffused softbox texture (avoids harsh rectangular CGI reflections)
+    let scrimTex: THREE.CanvasTexture | null = null;
+    if (typeof document !== 'undefined') {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      if (ctx) {
+        const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.55, 'rgba(255,255,255,0.45)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        scrimTex = new THREE.CanvasTexture(c);
+        textures.push(scrimTex);
+      }
+    }
+
+    const addSoftbox = (
+      pos: [number, number, number],
+      look: [number, number, number],
+      size: [number, number],
+      color: number,
+      intensity: number
+    ) => {
+      const geo = new THREE.PlaneGeometry(size[0], size[1]);
+      const mat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(color).multiplyScalar(intensity),
+        map: scrimTex,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+      const panel = new THREE.Mesh(geo, mat);
+      panel.position.set(pos[0], pos[1], pos[2]);
+      panel.lookAt(look[0], look[1], look[2]);
+      envScene.add(panel);
+      geometries.push(geo);
+      materials.push(mat);
+    };
+
+    // Diffused overhead scrim
+    addSoftbox([0, 10, 1], [0, 0, 0], [12, 8], 0xfff4e6, 1.8);
+    // Soft front-left key scrim
+    addSoftbox([-9, 4, 6], [0, 0, 0], [7, 10], 0xfff6eb, 1.5);
+    // Crisp cool rim scrim
+    addSoftbox([7, 5, -8], [0, 0, 0], [6, 9], 0xcfd8e8, 2.2);
+
+    const rt = pmrem.fromScene(envScene, 0.06);
+    const prevEnv = scene.environment;
+    const prevEnvIntensity = scene.environmentIntensity;
+    scene.environment = rt.texture;
+    scene.environmentIntensity = 0.55;
+
+    return () => {
+      scene.environment = prevEnv;
+      scene.environmentIntensity = prevEnvIntensity;
+      rt.dispose();
+      pmrem.dispose();
+      geometries.forEach((g) => g.dispose());
+      materials.forEach((m) => m.dispose());
+      textures.forEach((t) => t.dispose());
+    };
+  }, [gl, scene]);
+
+  return null;
+}
+
+function SceneContent({ isMobile, frameIndex }: { isMobile: boolean; frameIndex: number }) {
   return (
     <group>
+      <StudioEnvironment />
       <React.Suspense fallback={null}>
-        <HorseModel isMobile={isMobile} />
+        <HorseModel isMobile={isMobile} frameIndex={frameIndex} />
         {!isMobile && <IntroMist />}
       </React.Suspense>
+      {/* Soft studio ground shadow catcher (preserves dark solar gradient behind horse) */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, isMobile ? -2.14 : -3.6, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[24, 24]} />
+        <shadowMaterial transparent opacity={0.55} color="#030304" />
+      </mesh>
     </group>
   );
 }
@@ -368,6 +714,7 @@ export default function HorseHero() {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
+  const [frameIndex, setFrameIndex] = useState(0);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -387,20 +734,45 @@ export default function HorseHero() {
       className="absolute inset-0 w-full h-full flex justify-center items-center pointer-events-auto select-none overflow-hidden"
     >
       <Canvas
+        shadows
         frameloop={inView ? 'always' : 'never'}
         camera={{ position: [0, 1.5, 5], fov: 50 }}
-        dpr={[1, 2]}
-        gl={{ alpha: true, antialias: true }}
+        dpr={[1, 1.5]}
+        gl={{
+          alpha: true,
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 0.98,
+        }}
         onCreated={({ scene }) => {
-          scene.fog = new THREE.Fog(0xffffff, 0.8, 5.2);
+          scene.fog = new THREE.Fog(0x111111, 3.5, 13.5);
         }}
       >
-        <CameraController isMobile={isMobile} />
-        <ambientLight intensity={0.55} />
-        <directionalLight position={[6, 8, 6]} intensity={3.2} color="#fffaf2" />
-        <directionalLight position={[-6, 4, -5]} intensity={2.8} color="#e6ebf5" />
-        <pointLight position={[0, -2, 3]} intensity={1.2} color="#f0ece6" />
-        <SceneContent isMobile={isMobile} />
+        <CameraController isMobile={isMobile} onFrameChange={setFrameIndex} />
+        <ambientLight intensity={0.08} />
+        <hemisphereLight args={['#262930', '#0a0a0b', 0.25]} />
+        {/* Chiaroscuro key light with soft studio shadow */}
+        <directionalLight
+          castShadow
+          position={[-5, 9, 5]}
+          intensity={2.8}
+          color="#fff4e6"
+          shadow-mapSize={[1024, 1024]}
+          shadow-radius={4}
+          shadow-bias={-0.0004}
+          shadow-normalBias={0.02}
+          shadow-camera-near={1}
+          shadow-camera-far={24}
+          shadow-camera-left={-5}
+          shadow-camera-right={5}
+          shadow-camera-top={5}
+          shadow-camera-bottom={-5}
+        />
+        {/* Crisp cool rim light along back, neck & ears */}
+        <directionalLight position={[4, 6, -8]} intensity={3.4} color="#cfd8e8" />
+        {/* Subtle shadow-side bounce fill */}
+        <directionalLight position={[6, 1, 4]} intensity={0.65} color="#9aa2b2" />
+        <SceneContent isMobile={isMobile} frameIndex={frameIndex} />
       </Canvas>
     </div>
   );

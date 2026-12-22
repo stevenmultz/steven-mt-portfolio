@@ -1,18 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { FLICKER_KEYFRAMES } from '@/lib/animation';
+import { ScrollTrigger } from '@/lib/gsap';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
 import { SECTION_IDS } from '@/constants/site';
+import DiagonalArrow from '@/components/ui/DiagonalArrow';
 import Image from 'next/image';
 
 const SLOT_COUNT = 6;
-const TICK_INTERVAL_MS = 50; // 20fps stepped cadence matching Logo.tsx
-const REVEAL_DURATION_MS = 850;
-const STAGGER_MS = 110;
+const TOTAL_LOGOS = WORKS_DATA.length;
 
 type SlotState = 'init' | 'fill' | 'border' | 'accentFill' | 'accent' | 'settled';
 
@@ -39,7 +37,7 @@ interface ClientLogoRevealProps {
   height: number;
   className: string;
   index: number;
-  isActive: boolean;
+  progress: number;
 }
 
 function ClientLogoReveal({
@@ -49,86 +47,26 @@ function ClientLogoReveal({
   height,
   className,
   index,
-  isActive,
+  progress,
 }: ClientLogoRevealProps) {
-  const [slotStates, setSlotStates] = useState<SlotState[]>(() =>
-    Array.from({ length: SLOT_COUNT }, () => 'init')
-  );
-  const [showEffects, setShowEffects] = useState(true);
+  const logoStart = (index / TOTAL_LOGOS) * 0.45;
+  const logoSpan = 0.55;
+  const rawProgress = Math.max(0, Math.min(1, (progress - logoStart) / logoSpan));
+  const qProgress = Math.round(rawProgress * 20) / 20;
+  const scrollTick = Math.floor(rawProgress * 18);
 
-  useEffect(() => {
-    let rafId = 0;
-    let startTimer: ReturnType<typeof setTimeout> | null = null;
-    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
+  const slotStates: SlotState[] = Array.from({ length: SLOT_COUNT }, (_, idx) => {
+    const slotOffset = (idx / SLOT_COUNT) * 0.55;
+    const slotSpan = 0.45;
+    const localT = (qProgress - slotOffset) / slotSpan;
 
-    if (!isActive) {
-      rafId = requestAnimationFrame(() => {
-        setSlotStates(Array.from({ length: SLOT_COUNT }, () => 'init'));
-        setShowEffects(true);
-      });
-      return () => cancelAnimationFrame(rafId);
-    }
+    if (localT <= 0.02) return 'init';
+    if (localT >= 1 || rawProgress >= 1) return 'settled';
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      rafId = requestAnimationFrame(() => {
-        setSlotStates(Array.from({ length: SLOT_COUNT }, () => 'settled'));
-        setShowEffects(false);
-      });
-      return () => cancelAnimationFrame(rafId);
-    }
-
-    startTimer = setTimeout(() => {
-      const startTime = performance.now();
-      let lastTick = 0;
-
-      const step = (now: number) => {
-        const elapsed = Math.max(0, now - startTime);
-        const rawProgress = Math.min(elapsed / REVEAL_DURATION_MS, 1);
-
-        if (now - lastTick >= TICK_INTERVAL_MS || rawProgress >= 1) {
-          lastTick = now;
-          const qProgress = Math.round(rawProgress * 20) / 20;
-          const cycleTick = Math.floor(elapsed / TICK_INTERVAL_MS);
-
-          const nextStates: SlotState[] = Array.from({ length: SLOT_COUNT }, (_, idx) => {
-            const slotOffset = (idx / SLOT_COUNT) * 0.55;
-            const slotSpan = 0.45;
-            const localT = (qProgress - slotOffset) / slotSpan;
-
-            if (localT <= 0.02) return 'init';
-            if (localT >= 1 || rawProgress >= 1) return 'settled';
-
-            const shaped = easeSlotProgress(localT);
-            const cycleIdx = (Math.floor(shaped * 5) + cycleTick + idx * 2) % CYCLE_STATES.length;
-            return CYCLE_STATES[cycleIdx];
-          });
-
-          setSlotStates(nextStates);
-        }
-
-        if (rawProgress < 1) {
-          rafId = requestAnimationFrame(step);
-        } else {
-          setSlotStates(Array.from({ length: SLOT_COUNT }, () => 'settled'));
-          cleanupTimer = setTimeout(() => {
-            setShowEffects(false);
-          }, 80);
-        }
-      };
-
-      rafId = requestAnimationFrame(step);
-    }, index * STAGGER_MS);
-
-    return () => {
-      if (startTimer) clearTimeout(startTimer);
-      if (cleanupTimer) clearTimeout(cleanupTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [isActive, index]);
+    const shaped = easeSlotProgress(localT);
+    const cycleIdx = (Math.floor(shaped * 5) + scrollTick + idx * 2) % CYCLE_STATES.length;
+    return CYCLE_STATES[cycleIdx];
+  });
 
   let settledPrefix = 0;
   for (let i = 0; i < slotStates.length; i++) {
@@ -136,6 +74,7 @@ function ClientLogoReveal({
     else break;
   }
 
+  const showEffects = settledPrefix < SLOT_COUNT;
   const revealRightPct =
     settledPrefix >= SLOT_COUNT ? 0 : 100 - (settledPrefix / SLOT_COUNT) * 100;
 
@@ -188,28 +127,35 @@ function ClientLogoReveal({
 
 export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [logoProgress, setLogoProgress] = useState(0);
+  const [hoveredClient, setHoveredClient] = useState<string | null>(null);
 
   useGSAP(
     () => {
       if (!containerRef.current) return;
-      gsap.set('.clients-label', { opacity: 0 });
 
-      const trigger = ScrollTrigger.create({
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion) {
+        requestAnimationFrame(() => setLogoProgress(1));
+        return;
+      }
+
+      const logoTrigger = ScrollTrigger.create({
         trigger: containerRef.current,
-        start: 'top 90%',
-        once: true,
-        onEnter: () => {
-          setIsVisible(true);
-          gsap.to('.clients-label', {
-            keyframes: FLICKER_KEYFRAMES,
-            overwrite: 'auto',
-          });
+        start: 'top 85%',
+        end: 'top 35%',
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setLogoProgress((prev) => Math.max(prev, self.progress));
         },
       });
 
       return () => {
-        trigger.kill();
+        logoTrigger.kill();
       };
     },
     { scope: containerRef }
@@ -219,55 +165,71 @@ export default function ClientsSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.CLIENTS}
-      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center border-t border-white/20"
+      className="py-[var(--section-spacing-y)] overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
-      <div className="container section-rows text-[var(--color-white)]">
-        {/* ROW 1: Small Label */}
-        <div className="grid-12 w-full">
-          <div className="col-span-12 flex justify-center">
-            <span className="clients-label section-header-label inline-flex items-center font-tech text-label uppercase tracking-[0.15em] text-[var(--color-text)]">
-              &lt; our clients &gt;
-            </span>
-          </div>
+      <div className="container flex flex-col gap-3.5 text-[var(--color-white)]">
+        <div className="flex items-center">
+          <span
+            key={hoveredClient ?? 'default'}
+            className={`font-body text-label font-medium uppercase tracking-[0.14em] text-[var(--color-white)] whitespace-nowrap ${
+              hoveredClient ? 'animate-[hover-flicker_0.35s_ease-in-out_forwards]' : ''
+            }`.trim()}
+          >
+            Trusted by {hoveredClient ?? 'visionaries'}
+          </span>
         </div>
 
-        {/* ROW 2: Logos Grid */}
+        {/* Infinite Horizontal Marquee with Left/Right Fade Mask */}
         <div className="grid-12 w-full">
           <div className="col-span-12">
-            <div className="hidden md:flex flex-wrap justify-center items-center gap-16 md:gap-24 lg:gap-32">
-              {WORKS_DATA.map((work, idx) => (
-                <div key={work.id}>
-                  <div className="client-logo flex justify-center items-center">
-                    <ClientLogoReveal
-                      src={work.logo}
-                      alt={work.title}
-                      width={140}
-                      height={60}
-                      className="object-contain max-h-[30px] md:max-h-[40px] w-auto"
-                      index={idx}
-                      isActive={isVisible}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <div
+              className="clients-marquee-viewport relative w-full overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+              }}
+            >
+              <div className="clients-marquee-track flex w-max">
+                {[0, 1].map((trackIdx) => (
+                  <div
+                    key={trackIdx}
+                    aria-hidden={trackIdx === 1}
+                    className="flex shrink-0"
+                  >
+                    {WORKS_DATA.map((work, idx) => (
+                      <a
+                        key={`${trackIdx}-${work.id}`}
+                        href={work.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={trackIdx === 1 ? -1 : undefined}
+                        aria-label={`Visit ${work.title}`}
+                        title={work.title}
+                        onMouseEnter={() => setHoveredClient(work.title)}
+                        onMouseLeave={() => setHoveredClient(null)}
+                        onFocus={() => setHoveredClient(work.title)}
+                        onBlur={() => setHoveredClient(null)}
+                        className="client-logo group relative flex flex-col items-center justify-center w-[145px] sm:w-[165px] md:w-[185px] h-20 sm:h-24 md:h-26 px-3.5 py-4 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
+                      >
+                        <span className="absolute top-2 right-2.5 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
+                          <DiagonalArrow className="!w-[9px] !h-[9px]" />
+                        </span>
 
-            {/* Mobile Scrollable Row */}
-            <div className="flex md:hidden w-full overflow-x-auto snap-x snap-mandatory py-4 hide-scrollbar">
-              <div className="flex flex-nowrap items-center gap-8 w-max px-4">
-                {WORKS_DATA.map((work, idx) => (
-                  <div key={`mobile-${work.id}`} className="snap-center shrink-0">
-                    <div className="client-logo-mobile flex justify-center items-center">
-                      <ClientLogoReveal
-                        src={work.logo}
-                        alt={work.title}
-                        width={120}
-                        height={50}
-                        className="object-contain max-h-[30px] w-auto opacity-100"
-                        index={idx}
-                        isActive={isVisible}
-                      />
-                    </div>
+                        <div className="flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300">
+                          <ClientLogoReveal
+                            src={work.logo}
+                            alt={work.title}
+                            width={140}
+                            height={60}
+                            className="object-contain max-h-[22px] md:max-h-[28px] w-auto"
+                            index={idx}
+                            progress={logoProgress}
+                          />
+                        </div>
+                      </a>
+                    ))}
                   </div>
                 ))}
               </div>

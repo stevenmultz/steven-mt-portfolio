@@ -5,8 +5,9 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
 import { SERVICES_AUDIENCES } from '@/constants/data';
-import SectionLabel from '@/components/ui/SectionLabel';
 import { SECTION_IDS } from '@/constants/site';
+import { scrollToTarget } from '@/lib/scroll';
+import DiagonalArrow from '@/components/ui/DiagonalArrow';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,14 +21,43 @@ export default function ServicesSection() {
         onEnter: (batch) => {
           gsap.to(batch, {
             keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.08,
+            stagger: 0.07,
             overwrite: 'auto',
           });
         },
         start: 'top 90%',
       });
 
+      const listItems = gsap.utils.toArray('.service-list-item') as HTMLElement[];
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let listTween: gsap.core.Tween | null = null;
+      if (listItems.length > 0 && containerRef.current) {
+        if (prefersReducedMotion) {
+          gsap.set(listItems, { opacity: 1, y: 0 });
+        } else {
+          gsap.set(listItems, { opacity: 0.12, y: 18 });
+          listTween = gsap.to(listItems, {
+            opacity: 1,
+            y: 0,
+            ease: 'none',
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top 85%',
+              end: 'center 55%',
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+      }
+
       return () => {
+        listTween?.scrollTrigger?.kill();
+        listTween?.kill();
         triggers.forEach((t) => t.kill());
       };
     },
@@ -38,48 +68,64 @@ export default function ServicesSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.SERVICES}
-      className="section-spacing overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center border-t border-white/20"
+      className="pb-[var(--section-spacing-y)] pt-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container text-[var(--color-white)]">
         <div className="grid-12 w-full items-stretch gap-y-10 md:gap-y-0">
-          {/* Left Column (5): Section Label & Headline */}
-          <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
-            <div className="service-item">
-              <SectionLabel code="SECTION-II" label="SERVICES" />
-            </div>
-            <h2 className="service-item font-heading text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
-              WHAT WE BUILD
+          {/* Left Column (5): "HOW CAN WE HELP?" (top) & CTA (bottom) */}
+          <div className="col-span-12 md:col-span-5 flex flex-col justify-between gap-8">
+            <h2 className="service-item font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
+              How Can We Help?
             </h2>
+
+            <div className="service-item flex flex-col items-start gap-4">
+              <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
+                Tell us what you have in mind.
+              </p>
+              <a
+                href={`#${SECTION_IDS.CONTACT}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget(`#${SECTION_IDS.CONTACT}`);
+                }}
+                className="group relative overflow-hidden inline-flex items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] px-3.5 py-2.5 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[var(--color-white)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[var(--color-black)] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                  <span>Let&apos;s talk</span>
+                  <DiagonalArrow />
+                </span>
+              </a>
+            </div>
           </div>
 
-          {/* 1 COLUMN: CENTERED VERTICAL GRID DIVIDER */}
-          <div className="hidden md:flex md:col-span-1 justify-center" aria-hidden="true">
-            <div className="w-px h-full bg-white/20" />
-          </div>
-
-          {/* Right Column (6): Bold Minimal Vertical Stack + Scope + Discussion */}
-          <div className="col-span-12 md:col-span-6 flex flex-col gap-8">
-            <ul className="service-item flex flex-col list-none p-0 m-0 border-t border-white/20">
+          {/* Right Column (6, with 1-col breathing gap): Right-aligned Service List */}
+          <div className="col-span-12 md:col-span-6 md:col-start-7">
+            <ul className="flex flex-col list-none p-0 m-0 border-t border-white/15">
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
                   key={item.title}
-                  className="group flex items-baseline gap-4 py-3.5 md:py-4 border-b border-white/20 transition-colors duration-300 hover:border-white/45 cursor-default"
+                  className="service-list-item group relative flex items-center justify-start md:justify-end gap-4 py-4 sm:py-5 px-0 md:px-3 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300 cursor-default"
                 >
-                  <span className="font-tech text-micro tracking-[0.2em] text-[var(--color-white)]/35 group-hover:text-[var(--color-white)]/75 transition-colors">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-heading text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] group-hover:translate-x-2 transition-all duration-300 ease-out">
-                    {item.title}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/60 origin-left md:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                  />
+
+                  <div className="flex flex-row-reverse md:flex-row items-baseline justify-end gap-4 sm:gap-6 min-w-0 text-left md:text-right">
+                    <span className="font-heading font-normal text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/80 group-hover:text-[var(--color-white)] group-hover:translate-x-2 md:group-hover:-translate-x-2 transition-all duration-300 ease-out truncate">
+                      {item.title}
+                    </span>
+                    <span className="font-tech text-micro tracking-[0.2em] text-[var(--color-white)]/35 group-hover:text-[var(--color-white)]/85 transition-colors duration-300 shrink-0 tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
-
-            <div className="service-item">
-              <p className="font-body text-body-main text-[var(--color-silver)] leading-relaxed m-0 max-w-none">
-                Something else in mind? Let&apos;s discuss it.
-              </p>
-            </div>
           </div>
         </div>
       </div>
