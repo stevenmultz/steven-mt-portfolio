@@ -161,8 +161,9 @@ export default function WorksSection() {
             });
           }
 
-          // Custom Cursor tracking (Desktop ONLY)
+          // Custom Cursor tracking (Desktop ONLY) — updates both on mousemove AND automatically on scroll
           let moveCursor: ((e: MouseEvent) => void) | null = null;
+          let syncCursorOnScroll: (() => void) | null = null;
           if (isDesktop) {
             const cursors = gsap.utils.toArray('.cursor-ghost') as Element[];
             gsap.set(cursors, { xPercent: -50, yPercent: -50 });
@@ -174,23 +175,74 @@ export default function WorksSection() {
             );
             cursorQuickTosRef.current = { xTos, yTos };
 
+            let lastX = -1;
+            let lastY = -1;
+            let currentWorkId: number | null = null;
+
+            const syncHoveredCardAtPoint = (x: number, y: number) => {
+              if (x < 0 || y < 0) return;
+
+              // Check from topmost (last) card to bottommost (first) card
+              let matchedWork: (typeof WORKS_DATA)[number] | null = null;
+              for (let i = cards.length - 1; i >= 0; i--) {
+                const rect = cards[i].getBoundingClientRect();
+                if (
+                  y >= rect.top &&
+                  y <= rect.bottom &&
+                  x >= rect.left &&
+                  x <= rect.right
+                ) {
+                  matchedWork = WORKS_DATA[i] ?? null;
+                  break;
+                }
+              }
+
+              const nextId = matchedWork ? matchedWork.id : null;
+              if (nextId !== currentWorkId) {
+                currentWorkId = nextId;
+                if (matchedWork && matchedWork.logo) {
+                  gsap.set(cursors, { x, y });
+                  xTos.forEach((fn) => fn(x));
+                  yTos.forEach((fn) => fn(y));
+                  setHasCursorPos(true);
+                  setHoveredLogo({
+                    src: matchedWork.logo,
+                    size: matchedWork.logoSize || 60,
+                  });
+                } else {
+                  setHoveredLogo(null);
+                }
+              }
+            };
+
             let ticking = false;
             moveCursor = (e: MouseEvent) => {
+              lastX = e.clientX;
+              lastY = e.clientY;
               if (!ticking) {
                 requestAnimationFrame(() => {
                   setHasCursorPos(true);
-                  xTos.forEach((fn) => fn(e.clientX));
-                  yTos.forEach((fn) => fn(e.clientY));
+                  xTos.forEach((fn) => fn(lastX));
+                  yTos.forEach((fn) => fn(lastY));
+                  syncHoveredCardAtPoint(lastX, lastY);
                   ticking = false;
                 });
                 ticking = true;
               }
             };
-            if (containerRef.current) {
-              containerRef.current.addEventListener('mousemove', moveCursor as EventListener);
-            } else {
-              window.addEventListener('mousemove', moveCursor);
-            }
+
+            let scrollTicking = false;
+            syncCursorOnScroll = () => {
+              if (lastX < 0 || lastY < 0 || scrollTicking) return;
+              scrollTicking = true;
+              requestAnimationFrame(() => {
+                syncHoveredCardAtPoint(lastX, lastY);
+                scrollTicking = false;
+              });
+            };
+
+            window.addEventListener('mousemove', moveCursor, { passive: true });
+            window.addEventListener('scroll', syncCursorOnScroll, { passive: true });
           }
 
           // Card Animations
@@ -264,11 +316,10 @@ export default function WorksSection() {
 
           return () => {
             if (moveCursor) {
-              if (containerRef.current) {
-                containerRef.current.removeEventListener('mousemove', moveCursor as EventListener);
-              } else {
-                window.removeEventListener('mousemove', moveCursor);
-              }
+              window.removeEventListener('mousemove', moveCursor);
+            }
+            if (syncCursorOnScroll) {
+              window.removeEventListener('scroll', syncCursorOnScroll);
             }
           };
         }

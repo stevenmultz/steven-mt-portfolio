@@ -211,7 +211,7 @@ export default function ClientsSection() {
                         onMouseLeave={() => setHoveredClient(null)}
                         onFocus={() => setHoveredClient(work.title)}
                         onBlur={() => setHoveredClient(null)}
-                        className="client-logo group relative flex flex-col items-center justify-center w-[160px] sm:w-[185px] md:w-[210px] h-28 sm:h-32 md:h-36 px-5 py-6 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
+                        className="client-logo group relative flex flex-col items-center justify-center w-[140px] sm:w-[160px] md:w-[180px] h-20 sm:h-24 md:h-26 px-3 py-3 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
                       >
                         <span className="absolute top-2.5 right-3 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
                           <DiagonalArrow className="!w-[9px] !h-[9px]" />
