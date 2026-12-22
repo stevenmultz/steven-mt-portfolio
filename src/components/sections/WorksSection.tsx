@@ -210,7 +210,7 @@ export default function WorksSection() {
 
             ScrollTrigger.create({
               trigger: card,
-              start: 'top 65%',
+              start: 'top 70%',
               once: true,
               onEnter: animateCardTextIn,
             });
@@ -227,16 +227,17 @@ export default function WorksSection() {
                   trigger: card,
                   start: 'top bottom',
                   end: 'top top',
-                  scrub: 1,
+                  scrub: true,
+                  invalidateOnRefresh: true,
                 },
               });
 
-              enterTl.fromTo(g3, { scale: 0, opacity: 0.3 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.0);
-              enterTl.fromTo(g2, { scale: 0, opacity: 0.6 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.1);
-              enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.2);
-              enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: EASE.NONE }, 0.3);
+              enterTl.fromTo(g3, { scale: 0.86, opacity: 0.25 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.0);
+              enterTl.fromTo(g2, { scale: 0.9, opacity: 0.45 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.08);
+              enterTl.fromTo(g1, { scale: 0.94, opacity: 0.7 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.16);
+              enterTl.fromTo([bg, contentWrapper], { scale: 0.86 }, { scale: 1, ease: EASE.NONE }, 0.0);
 
-              // Smooth fade away when the next card scrolls in
+              // Smooth fade away only once the next card is actively covering this card
               if (contentWrapper && index < cards.length - 1) {
                 const nextCard = cards[index + 1];
                 gsap.to(contentWrapper, {
@@ -244,9 +245,9 @@ export default function WorksSection() {
                   ease: EASE.NONE,
                   scrollTrigger: {
                     trigger: nextCard,
-                    start: 'top bottom',
+                    start: 'top 75%',
                     end: 'top top',
-                    scrub: 0.5,
+                    scrub: true,
                     invalidateOnRefresh: true,
                   },
                 });
