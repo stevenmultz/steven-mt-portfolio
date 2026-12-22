@@ -8,6 +8,7 @@
 .sticky-cards-wrapper {
   position: relative;
   width: 100%;
+  padding-bottom: 65svh;
 }
 
 .sticky-card {
@@ -22,7 +23,7 @@
 }
 
 .sticky-card:last-child {
-  margin-bottom: 45svh;
+  margin-bottom: 0;
 }
 
 .sticky-card-bg {

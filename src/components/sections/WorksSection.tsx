@@ -71,6 +71,11 @@ export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
+  const [hasCursorPos, setHasCursorPos] = useState(false);
+  const cursorQuickTosRef = useRef<{
+    xTos: ((v: number) => gsap.core.Tween)[];
+    yTos: ((v: number) => gsap.core.Tween)[];
+  } | null>(null);
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
 
   useGSAP(
@@ -167,11 +172,13 @@ export default function WorksSection() {
             const yTos = cursors.map((c: Element, i) =>
               gsap.quickTo(c, 'y', { duration: 0.1 + i * 0.12, ease: EASE.OUT })
             );
+            cursorQuickTosRef.current = { xTos, yTos };
 
             let ticking = false;
             moveCursor = (e: MouseEvent) => {
               if (!ticking) {
                 requestAnimationFrame(() => {
+                  setHasCursorPos(true);
                   xTos.forEach((fn) => fn(e.clientX));
                   yTos.forEach((fn) => fn(e.clientY));
                   ticking = false;
@@ -232,10 +239,10 @@ export default function WorksSection() {
                 },
               });
 
-              enterTl.fromTo(g3, { scale: 0.86, opacity: 0.25 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.0);
-              enterTl.fromTo(g2, { scale: 0.9, opacity: 0.45 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.08);
-              enterTl.fromTo(g1, { scale: 0.94, opacity: 0.7 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.16);
-              enterTl.fromTo([bg, contentWrapper], { scale: 0.86 }, { scale: 1, ease: EASE.NONE }, 0.0);
+              enterTl.fromTo(g3, { scale: 0, opacity: 0.35 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.0);
+              enterTl.fromTo(g2, { scale: 0, opacity: 0.65 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.1);
+              enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.2);
+              enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: EASE.NONE }, 0.3);
 
               // Smooth fade away only once the next card is actively covering this card
               if (contentWrapper && index < cards.length - 1) {
@@ -286,7 +293,7 @@ export default function WorksSection() {
               position: 'absolute',
               top: 0,
               left: 0,
-              opacity: hoveredLogo ? (ghostIndex === 0 ? 1 : Math.max(0.05, 0.7 - ghostIndex * 0.1)) : 0,
+              opacity: hoveredLogo && hasCursorPos ? (ghostIndex === 0 ? 1 : Math.max(0.05, 0.7 - ghostIndex * 0.1)) : 0,
               transition: 'opacity 0.3s ease',
               display: 'flex',
               justifyContent: 'center',
@@ -354,8 +361,14 @@ export default function WorksSection() {
           <div
             key={work.id}
             className={`${styles['sticky-card']} ${hoveredLogo ? 'cursor-none' : ''}`}
-            onMouseEnter={() => {
+            onMouseEnter={(e) => {
               if (work.logo && !isMobile) {
+                if (e.clientX > 0 || e.clientY > 0) {
+                  gsap.set('.cursor-ghost', { x: e.clientX, y: e.clientY });
+                  cursorQuickTosRef.current?.xTos.forEach((fn) => fn(e.clientX));
+                  cursorQuickTosRef.current?.yTos.forEach((fn) => fn(e.clientY));
+                  setHasCursorPos(true);
+                }
                 setHoveredLogo({ src: work.logo, size: work.logoSize || 60 });
               }
             }}

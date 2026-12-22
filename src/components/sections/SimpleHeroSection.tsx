@@ -349,7 +349,7 @@ export default function SimpleHeroSection() {
         )}
 
         <div className="container relative z-10 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:py-0">
-          <div className="hero-bottom-content grid-12 w-full items-center gap-x-3 gap-y-0 md:gap-4">
+          <div className="hero-bottom-content grid-12 w-full items-center md:items-stretch gap-x-3 gap-y-0 md:gap-4">
             <div className="col-span-5 md:col-span-4 flex items-center">
               <h1 className="hero-bottom-text font-heading font-medium text-[1rem] sm:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 <span className="hero-title-mobile-line-1 inline-block md:contents">
