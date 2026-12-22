@@ -34,33 +34,20 @@ interface CameraFrame {
 // In world space, the horse faces +Z (head/face at +Z, rear/tail at -Z)
 const CAMERA_FRAMES: readonly CameraFrame[] = [
   {
-    // Frame 1 (5s): Horse STOPS — Far front view (+Z) slowly closing up toward the horse
+    // Frame 1 (5s): Horse STOPS — Side profile from far away slowly closing up
     durationSec: 5.0,
     walkSpeed: 0,
     desktop: {
-      start: { position: [-1.1, 1.3, 8.2], lookAt: [0, 0.35, 0.4], fov: 46 },
-      end: { position: [-0.7, 1.05, 5.2], lookAt: [0, 0.65, 1.2], fov: 36 },
+      start: { position: [-6.8, 0.75, 0.6], lookAt: [0, 0.35, 0.2], fov: 46 },
+      end: { position: [-4.5, 0.65, 0.3], lookAt: [0, 0.45, 0.3], fov: 36 },
     },
     mobile: {
-      start: { position: [-1.0, 1.65, 7.8], lookAt: [0, 0.75, 0.3], fov: 50 },
-      end: { position: [-0.65, 1.4, 4.9], lookAt: [0, 0.95, 1.0], fov: 40 },
+      start: { position: [-6.5, 1.15, 0.8], lookAt: [0, 0.75, 0.2], fov: 50 },
+      end: { position: [-4.4, 1.0, 0.5], lookAt: [0, 0.85, 0.3], fov: 40 },
     },
   },
   {
-    // Frame 2 (2s): Horse STOPS — Side detail of body & shoulder with moving camera
-    durationSec: 2.0,
-    walkSpeed: 0,
-    desktop: {
-      start: { position: [3.1, 0.55, 1.8], lookAt: [0, 0.25, 0.8], fov: 34 },
-      end: { position: [3.3, 0.4, -0.6], lookAt: [0, 0.15, -0.3], fov: 32 },
-    },
-    mobile: {
-      start: { position: [2.9, 0.9, 1.5], lookAt: [0, 0.65, 0.6], fov: 38 },
-      end: { position: [3.1, 0.75, -0.6], lookAt: [0, 0.6, -0.2], fov: 36 },
-    },
-  },
-  {
-    // Frame 3 (2s): Horse STOPS — Side detail of horse face/head (+Z) with moving camera
+    // Frame 2 (2s): Horse STOPS — Side detail of horse face/head (+Z) with moving camera
     durationSec: 2.0,
     walkSpeed: 0,
     desktop: {
@@ -70,6 +57,19 @@ const CAMERA_FRAMES: readonly CameraFrame[] = [
     mobile: {
       start: { position: [-1.75, 2.0, 3.7], lookAt: [0, 1.65, 1.75], fov: 35 },
       end: { position: [-1.25, 1.88, 3.3], lookAt: [0, 1.68, 1.8], fov: 30 },
+    },
+  },
+  {
+    // Frame 3 (2s): Horse WALKS — Side detail of body & shoulder with moving camera
+    durationSec: 2.0,
+    walkSpeed: 0.65,
+    desktop: {
+      start: { position: [3.1, 0.55, 1.8], lookAt: [0, 0.25, 0.8], fov: 34 },
+      end: { position: [3.3, 0.4, -0.6], lookAt: [0, 0.15, -0.3], fov: 32 },
+    },
+    mobile: {
+      start: { position: [2.9, 0.9, 1.5], lookAt: [0, 0.65, 0.6], fov: 38 },
+      end: { position: [3.1, 0.75, -0.6], lookAt: [0, 0.6, -0.2], fov: 36 },
     },
   },
   {
@@ -318,7 +318,7 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
       roughnessMap: coatTexture,
       side: THREE.DoubleSide,
     });
-    coatMaterial.customProgramCacheKey = () => 'horse-hover-grid-v4';
+    coatMaterial.customProgramCacheKey = () => 'horse-hover-dotgrid-v2';
     coatMaterial.onBeforeCompile = (shader) => {
       shader.uniforms.uHover = noiseUniformsRef.current.uHover;
       shader.uniforms.uTime = noiseUniformsRef.current.uTime;
@@ -348,26 +348,30 @@ uniform vec3 uHitPoint;
 varying vec3 vHorseWorldPos;
 varying vec3 vHorseWorldNormal;
 
-float triplanarGrid(vec3 worldPos, vec3 worldNormal, float scale, float thickness) {
-  vec3 coord = worldPos * scale;
-  vec3 deriv = max(fwidth(coord), vec3(0.0005));
-  vec3 grid = abs(fract(coord - 0.5) - 0.5) / (deriv * thickness);
+float planeDot(vec2 uv, float radius) {
+  vec2 cell = fract(uv) - 0.5;
+  float dist = length(cell);
+  float aa = max(length(fwidth(uv)) * 0.75, 0.025);
+  return 1.0 - smoothstep(radius - aa, radius + aa, dist);
+}
 
+float triplanarDotGrid(vec3 worldPos, vec3 worldNormal, float scale, float radius) {
+  vec3 coord = worldPos * scale;
   vec3 n = abs(normalize(worldNormal));
   n = pow(n, vec3(4.0));
   n /= (n.x + n.y + n.z + 0.0001);
 
-  float lineYZ = 1.0 - clamp(min(grid.y, grid.z), 0.0, 1.0);
-  float lineXZ = 1.0 - clamp(min(grid.x, grid.z), 0.0, 1.0);
-  float lineXY = 1.0 - clamp(min(grid.x, grid.y), 0.0, 1.0);
+  float dotYZ = planeDot(coord.yz, radius);
+  float dotXZ = planeDot(coord.xz, radius);
+  float dotXY = planeDot(coord.xy, radius);
 
-  return clamp(n.x * lineYZ + n.y * lineXZ + n.z * lineXY, 0.0, 1.0);
+  return clamp(n.x * dotYZ + n.y * dotXZ + n.z * dotXY, 0.0, 1.0);
 }
 
-float horseDetailedGrid(vec3 worldPos, vec3 worldNormal) {
-  float fineGrid = triplanarGrid(worldPos, worldNormal, 34.0, 1.05);
-  float majorGrid = triplanarGrid(worldPos, worldNormal, 8.5, 1.25);
-  return clamp(fineGrid * 0.45 + majorGrid * 0.9, 0.0, 1.0);
+float horseDetailedDotGrid(vec3 worldPos, vec3 worldNormal) {
+  float primaryDots = triplanarDotGrid(worldPos, worldNormal, 24.0, 0.16);
+  float microDots = triplanarDotGrid(worldPos, worldNormal, 48.0, 0.11);
+  return clamp(primaryDots * 0.95 + microDots * 0.45, 0.0, 1.0);
 }`
         )
         .replace(
@@ -375,12 +379,14 @@ float horseDetailedGrid(vec3 worldPos, vec3 worldNormal) {
           `#include <color_fragment>
 if (uHover > 0.001) {
   float dist = distance(vHorseWorldPos, uHitPoint);
-  float spot = 1.0 - smoothstep(0.05, 0.52, dist);
-  if (spot > 0.001) {
-    float gridMask = horseDetailedGrid(vHorseWorldPos, vHorseWorldNormal);
-    vec3 whiteCol = vec3(0.95, 0.95, 0.93);
-    float strength = uHover * spot * gridMask;
-    diffuseColor.rgb = mix(diffuseColor.rgb, whiteCol, clamp(strength, 0.0, 0.95));
+  float grad = pow(clamp(1.0 - dist / 0.56, 0.0, 1.0), 1.65);
+  if (grad > 0.001) {
+    float dotMask = horseDetailedDotGrid(vHorseWorldPos, vHorseWorldNormal);
+    vec3 edgeCol = vec3(0.42, 0.43, 0.45);
+    vec3 coreCol = vec3(1.0, 1.0, 0.98);
+    vec3 gradCol = mix(edgeCol, coreCol, grad);
+    float strength = uHover * grad * dotMask;
+    diffuseColor.rgb = mix(diffuseColor.rgb, gradCol, clamp(strength, 0.0, 0.98));
   }
 }`
         )
@@ -389,10 +395,11 @@ if (uHover > 0.001) {
           `#include <emissivemap_fragment>
 if (uHover > 0.001) {
   float eDist = distance(vHorseWorldPos, uHitPoint);
-  float eSpot = 1.0 - smoothstep(0.05, 0.52, eDist);
-  if (eSpot > 0.001) {
-    float eGrid = horseDetailedGrid(vHorseWorldPos, vHorseWorldNormal);
-    totalEmissiveRadiance += vec3(0.85, 0.85, 0.83) * uHover * eSpot * eGrid * 0.75;
+  float eGrad = pow(clamp(1.0 - eDist / 0.56, 0.0, 1.0), 1.65);
+  if (eGrad > 0.001) {
+    float eDot = horseDetailedDotGrid(vHorseWorldPos, vHorseWorldNormal);
+    vec3 eCol = mix(vec3(0.32, 0.33, 0.35), vec3(0.96, 0.96, 0.94), eGrad);
+    totalEmissiveRadiance += eCol * uHover * eGrad * eDot * 1.1;
   }
 }`
         );

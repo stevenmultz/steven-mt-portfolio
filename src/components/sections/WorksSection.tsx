@@ -72,12 +72,59 @@ export default function WorksSection() {
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
   const [hasCursorPos, setHasCursorPos] = useState(false);
-  const [collabCount, setCollabCount] = useState(5);
+  const [collabCount, setCollabCount] = useState(0);
+  const hasPlayedCountRef = useRef(false);
   const cursorQuickTosRef = useRef<{
     xTos: ((v: number) => gsap.core.Tween)[];
     yTos: ((v: number) => gsap.core.Tween)[];
   } | null>(null);
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
+
+  // Independent IntersectionObserver for crisp, clearly visible random-digit -> 5+ entrance
+  useEffect(() => {
+    const el = titleContainerRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let stepTimer: ReturnType<typeof setInterval> | null = null;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hasPlayedCountRef.current) return;
+        hasPlayedCountRef.current = true;
+        observer.disconnect();
+
+        if (prefersReducedMotion) {
+          setCollabCount(5);
+          return;
+        }
+
+        const sequence = [1, 8, 3, 9, 2, 7, 4, 6, 5];
+        let stepIdx = 0;
+        setCollabCount(sequence[0]);
+
+        stepTimer = setInterval(() => {
+          stepIdx += 1;
+          if (stepIdx >= sequence.length) {
+            if (stepTimer) clearInterval(stepTimer);
+            setCollabCount(5);
+            return;
+          }
+          setCollabCount(sequence[stepIdx]);
+        }, 110);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (stepTimer) clearInterval(stepTimer);
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -138,31 +185,12 @@ export default function WorksSection() {
             });
           };
 
-          let collabInterval: ReturnType<typeof setInterval> | null = null;
-          let collabDoneTimer: ReturnType<typeof setTimeout> | null = null;
-
           // Quick links and Works headers animation (once-only entrance)
           ScrollTrigger.create({
             trigger: titleContainerRef.current,
             start: 'top 80%',
             once: true,
-            onEnter: () => {
-              animateHeadersIn();
-              const prefersReducedMotion =
-                typeof window !== 'undefined' &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              if (prefersReducedMotion) {
-                setCollabCount(5);
-                return;
-              }
-              collabInterval = setInterval(() => {
-                setCollabCount(Math.floor(Math.random() * 9) + 1);
-              }, 50);
-              collabDoneTimer = setTimeout(() => {
-                if (collabInterval) clearInterval(collabInterval);
-                setCollabCount(5);
-              }, 750);
-            },
+            onEnter: animateHeadersIn,
           });
 
           // Line-by-line horizontal ScrollTrigger slide-right on Works headline (Desktop only)
@@ -335,8 +363,6 @@ export default function WorksSection() {
           });
 
           return () => {
-            if (collabInterval) clearInterval(collabInterval);
-            if (collabDoneTimer) clearTimeout(collabDoneTimer);
             if (moveCursor) {
               window.removeEventListener('mousemove', moveCursor);
             }
@@ -418,16 +444,16 @@ export default function WorksSection() {
             </h2>
           </div>
 
-          <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-start md:items-end justify-end gap-2 md:text-right quick-link-anim">
+          <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-start md:items-end justify-end gap-2 md:text-right">
             <div className="flex flex-col items-start md:items-end gap-1">
-              <span className="font-heading font-medium text-heading-2 text-[var(--color-white)] leading-none tabular-nums">
+              <span className="font-heading font-medium text-heading-1 text-[var(--color-white)] leading-none tabular-nums">
                 {collabCount}+
               </span>
-              <span className="font-heading font-medium text-heading-3 uppercase tracking-tight text-[var(--color-white)] leading-none">
+              <span className="quick-link-anim font-heading font-medium text-heading-3 uppercase tracking-tight text-[var(--color-white)] leading-none">
                 Projects
               </span>
             </div>
-            <p className="font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/80 m-0">
+            <p className="quick-link-anim font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/80 m-0">
               In collaboration with
               <br />
               designers and creative studios
