@@ -211,9 +211,9 @@ export default function ClientsSection() {
                         onMouseLeave={() => setHoveredClient(null)}
                         onFocus={() => setHoveredClient(work.title)}
                         onBlur={() => setHoveredClient(null)}
-                        className="client-logo group relative flex flex-col items-center justify-center w-[145px] sm:w-[165px] md:w-[185px] h-20 sm:h-24 md:h-26 px-3.5 py-4 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
+                        className="client-logo group relative flex flex-col items-center justify-center w-[160px] sm:w-[185px] md:w-[210px] h-28 sm:h-32 md:h-36 px-5 py-6 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
                       >
-                        <span className="absolute top-2 right-2.5 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
+                        <span className="absolute top-2.5 right-3 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
                           <DiagonalArrow className="!w-[9px] !h-[9px]" />
                         </span>
 
@@ -221,9 +221,9 @@ export default function ClientsSection() {
                           <ClientLogoReveal
                             src={work.logo}
                             alt={work.title}
-                            width={140}
-                            height={60}
-                            className="object-contain max-h-[22px] md:max-h-[28px] w-auto"
+                            width={160}
+                            height={72}
+                            className="object-contain max-h-[34px] sm:max-h-[38px] md:max-h-[44px] w-auto max-w-[120px] sm:max-w-[140px] md:max-w-[155px]"
                             index={idx}
                             progress={logoProgress}
                           />

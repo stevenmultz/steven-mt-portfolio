@@ -84,45 +84,22 @@ export default function SimpleHeroSection() {
       },
     });
 
-    // Smoothly slide "Your / Digital / Companion" sequentially to the right on scroll with easing
+    // Smoothly slide "Your / Digital / Companion" sequentially to the right on scroll (Desktop only)
     const mm = gsap.matchMedia();
-    mm.add(
-      {
-        isDesktop: `(min-width: ${BREAKPOINTS.MOBILE_CSS}px)`,
-        isMobile: `(max-width: ${BREAKPOINTS.MOBILE_CSS - 0.02}px)`,
-      },
-      (context) => {
-        const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean };
-
-        if (isDesktop) {
-          gsap.to('.hero-title-word', {
-            x: 170,
-            ease: EASE.OUT,
-            stagger: 0.22,
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 1.2,
-              invalidateOnRefresh: true,
-            },
-          });
-        } else {
-          gsap.to(['.hero-title-mobile-line-1', '.hero-title-mobile-line-2'], {
-            x: 85,
-            ease: EASE.OUT,
-            stagger: 0.25,
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 1.2,
-              invalidateOnRefresh: true,
-            },
-          });
-        }
-      }
-    );
+    mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
+      gsap.to('.hero-title-word', {
+        x: 170,
+        ease: EASE.OUT,
+        stagger: 0.22,
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.2,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
 
     gsap.set('.hero-horse-shift', { yPercent: 0 });
     gsap.set('.hero-bottom-text', { opacity: 0 });
@@ -310,10 +287,12 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Bottom Black Bar (30% mobile breathing room, 25% desktop): pixel-by-pixel monochrome block entrance ── */}
+      {/* ── Bottom Black Bar (auto-fit min 32% mobile breathing room, 25% desktop): pixel-by-pixel monochrome block entrance ── */}
       <div
-        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 h-[30%] md:h-[25%] text-[var(--color-white)] flex items-center z-10 border-t border-white/15 ${
-          barSolid ? 'bg-[var(--color-black)]' : 'bg-transparent'
+        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 min-h-[32%] h-auto md:h-[25%] text-[var(--color-white)] flex items-center z-10 border-t transition-colors duration-300 ${
+          barSolid
+            ? 'bg-[var(--color-black)] border-white/15'
+            : 'bg-transparent border-transparent'
         }`}
       >
         {/* Pixel / block grid reveal layer (unmounts after bar settles solid) */}
@@ -364,8 +343,8 @@ export default function SimpleHeroSection() {
           </div>
         )}
 
-        <div className="container relative z-10 py-5 md:py-0">
-          <div className="hero-bottom-content grid-12 w-full items-stretch gap-y-3 md:gap-y-0">
+        <div className="container relative z-10 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:py-0">
+          <div className="hero-bottom-content grid-12 w-full items-stretch gap-y-3.5 md:gap-y-0">
             <div className="col-span-12 md:col-span-4 flex items-center">
               <h1 className="hero-bottom-text font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 <span className="hero-title-mobile-line-1 inline-block md:contents">

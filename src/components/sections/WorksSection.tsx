@@ -140,19 +140,21 @@ export default function WorksSection() {
             onEnter: animateHeadersIn,
           });
 
-          // Line-by-line horizontal ScrollTrigger slide-right on Works headline
-          gsap.to('.works-headline-line', {
-            x: isDesktop ? 150 : 56,
-            ease: EASE.OUT,
-            stagger: 0.18,
-            scrollTrigger: {
-              trigger: titleContainerRef.current,
-              start: 'top 80%',
-              end: 'bottom 15%',
-              scrub: 1.0,
-              invalidateOnRefresh: true,
-            },
-          });
+          // Line-by-line horizontal ScrollTrigger slide-right on Works headline (Desktop only)
+          if (isDesktop) {
+            gsap.to('.works-headline-line', {
+              x: 150,
+              ease: EASE.OUT,
+              stagger: 0.18,
+              scrollTrigger: {
+                trigger: titleContainerRef.current,
+                start: 'top 80%',
+                end: 'bottom 15%',
+                scrub: 1.0,
+                invalidateOnRefresh: true,
+              },
+            });
+          }
 
           // Custom Cursor tracking (Desktop ONLY)
           let moveCursor: ((e: MouseEvent) => void) | null = null;
@@ -337,14 +339,16 @@ export default function WorksSection() {
 
           <div className="col-span-12 md:col-span-4 md:col-start-9 flex items-end md:justify-end md:text-right quick-link-anim">
             <p className="font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/90 m-0">
-              Collaborative project with UI/UX designer
+              Collaborative project
+              <br />
+              with UI/UX designer
             </p>
           </div>
         </div>
       </div>
 
       {/* Spacer between section header and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']} mt-12 md:mt-20`}>
+      <div className={`${styles['sticky-cards-wrapper']} mt-10 md:mt-20`}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
