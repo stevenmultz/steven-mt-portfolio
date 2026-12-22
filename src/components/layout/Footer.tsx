@@ -30,7 +30,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-[var(--color-black)] text-[var(--color-white)] relative z-[75] pt-0 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] md:pb-8 select-none">
-      <div className="container pt-8 md:pt-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-micro tracking-[0.12em] text-white/50 font-tech uppercase">
+      <div className="container pt-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-micro tracking-[0.12em] text-white/50 font-tech uppercase">
         <span>
           &copy; {currentYear} {STUDIO_NAME}. ALL RIGHTS RESERVED.
         </span>

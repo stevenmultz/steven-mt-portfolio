@@ -71,39 +71,16 @@ export default function ServicesSection() {
       className="pb-[var(--section-spacing-y)] pt-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container text-[var(--color-white)]">
-        <div className="grid-12 w-full items-stretch gap-y-10 md:gap-y-0">
-          {/* Left Column (5): "HOW CAN WE HELP?" (top) & CTA (bottom) */}
-          <div className="col-span-12 md:col-span-5 flex flex-col justify-between gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 w-full gap-y-12 md:gap-y-10">
+          {/* 1. "HOW CAN WE HELP?" (Mobile: top | Desktop: top-left) */}
+          <div className="md:col-span-5 md:row-start-1 md:self-start">
             <h2 className="service-item font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
               How Can We Help?
             </h2>
-
-            <div className="service-item flex flex-col items-start gap-4">
-              <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
-                Tell us what you have in mind.
-              </p>
-              <a
-                href={`#${SECTION_IDS.CONTACT}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget(`#${SECTION_IDS.CONTACT}`);
-                }}
-                className="group relative overflow-hidden inline-flex items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] px-3.5 py-2.5 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[var(--color-white)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
-                />
-                <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[var(--color-black)] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
-                  <span>Let&apos;s talk</span>
-                  <DiagonalArrow />
-                </span>
-              </a>
-            </div>
           </div>
 
-          {/* Right Column (6, with 1-col breathing gap): Right-aligned Service List */}
-          <div className="col-span-12 md:col-span-6 md:col-start-7">
+          {/* 2. Service List (Mobile: middle | Desktop: right spanning 2 rows) */}
+          <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:row-span-2">
             <ul className="flex flex-col list-none p-0 m-0 border-t border-white/15">
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
@@ -126,6 +103,30 @@ export default function ServicesSection() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* 3. CTA (Mobile: below service list | Desktop: bottom-left flush with list end) */}
+          <div className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-col items-start gap-4">
+            <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
+              Tell us what you have in mind.
+            </p>
+            <a
+              href={`#${SECTION_IDS.CONTACT}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget(`#${SECTION_IDS.CONTACT}`);
+              }}
+              className="group relative overflow-hidden inline-flex items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] px-3.5 py-2.5 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[var(--color-white)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
+              <span className="relative z-10 inline-flex items-center gap-1.5 transition-colors duration-300 group-hover:text-[var(--color-black)] group-hover:animate-[hover-flicker_0.4s_ease-in-out_forwards]">
+                <span>Let&apos;s talk</span>
+                <DiagonalArrow />
+              </span>
+            </a>
           </div>
         </div>
       </div>

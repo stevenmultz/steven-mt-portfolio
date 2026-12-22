@@ -319,10 +319,10 @@ export default function WorksSection() {
       </div>
 
       <div ref={titleContainerRef} className="container works-title-container overflow-x-clip">
-        <div className="grid-12 w-full items-end gap-y-5 md:gap-y-0">
+        <div className="grid-12 w-full items-end gap-y-8 md:gap-y-0">
           <div className="col-span-12 md:col-span-7">
             <h2 className="quick-link-anim font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-silver)]/60 m-0 leading-[1.12]">
-              <span className="works-headline-line block indent-14 sm:indent-20 md:indent-28">
+              <span className="works-headline-line block indent-0 md:indent-28">
                 We&apos;ve built websites for
               </span>
               <span className="works-headline-line block">
@@ -348,7 +348,7 @@ export default function WorksSection() {
       </div>
 
       {/* Spacer between section header and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']} mt-10 md:mt-20`}>
+      <div className={`${styles['sticky-cards-wrapper']} mt-14 md:mt-20`}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}
@@ -457,14 +457,14 @@ export default function WorksSection() {
       {/* Closing CTA between Projects and Footer */}
       <div
         id={SECTION_IDS.CONTACT}
-        className="relative z-20 bg-[var(--color-bg)] pt-[var(--section-spacing-y)] pb-8 md:pb-12"
+        className="relative z-20 bg-[var(--color-bg)] pt-[var(--section-spacing-y)] pb-12"
       >
-        <div className="container flex flex-col gap-6 md:gap-8">
+        <div className="container flex flex-col gap-10 md:gap-8">
           <h2 className="contact-flicker font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none">
             Let&apos;s build something together.
           </h2>
 
-          <div className="contact-flicker flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div className="contact-flicker flex flex-col md:flex-row justify-between items-start md:items-center gap-6 md:gap-4">
             <button
               type="button"
               onClick={() => scrollToTarget(0)}

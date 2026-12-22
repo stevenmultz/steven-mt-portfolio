@@ -167,7 +167,7 @@ export default function ClientsSection() {
       id={SECTION_IDS.CLIENTS}
       className="py-[var(--section-spacing-y)] overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
-      <div className="container flex flex-col gap-3.5 text-[var(--color-white)]">
+      <div className="container flex flex-col gap-5 md:gap-4 text-[var(--color-white)]">
         <div className="flex items-center">
           <span
             key={hoveredClient ?? 'default'}
