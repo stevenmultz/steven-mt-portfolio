@@ -72,7 +72,7 @@ export default function WorksSection() {
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
   const [hasCursorPos, setHasCursorPos] = useState(false);
-  const [collabCount, setCollabCount] = useState(0);
+  const [collabCount, setCollabCount] = useState(5);
   const cursorQuickTosRef = useRef<{
     xTos: ((v: number) => gsap.core.Tween)[];
     yTos: ((v: number) => gsap.core.Tween)[];
@@ -138,6 +138,9 @@ export default function WorksSection() {
             });
           };
 
+          let collabInterval: ReturnType<typeof setInterval> | null = null;
+          let collabDoneTimer: ReturnType<typeof setTimeout> | null = null;
+
           // Quick links and Works headers animation (once-only entrance)
           ScrollTrigger.create({
             trigger: titleContainerRef.current,
@@ -152,13 +155,13 @@ export default function WorksSection() {
                 setCollabCount(5);
                 return;
               }
-              const counter = { val: 0 };
-              gsap.to(counter, {
-                val: 5,
-                duration: 1.1,
-                ease: EASE.POWER2_OUT,
-                onUpdate: () => setCollabCount(Math.round(counter.val)),
-              });
+              collabInterval = setInterval(() => {
+                setCollabCount(Math.floor(Math.random() * 9) + 1);
+              }, 50);
+              collabDoneTimer = setTimeout(() => {
+                if (collabInterval) clearInterval(collabInterval);
+                setCollabCount(5);
+              }, 750);
             },
           });
 
@@ -332,6 +335,8 @@ export default function WorksSection() {
           });
 
           return () => {
+            if (collabInterval) clearInterval(collabInterval);
+            if (collabDoneTimer) clearTimeout(collabDoneTimer);
             if (moveCursor) {
               window.removeEventListener('mousemove', moveCursor);
             }
@@ -521,25 +526,25 @@ export default function WorksSection() {
                     </div>
                   </div>
 
-                  {/* Right Side: Credits (4) */}
-                  <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-end justify-center gap-2 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
-                    <p className="inline-flex items-baseline gap-2.5 font-body uppercase m-0 whitespace-nowrap">
-                      <span className="text-micro tracking-[0.14em] text-[var(--color-silver)]/60">
+                  {/* Right Side: Credits (4) — Clean 2-column stacked label/value */}
+                  <div className="col-span-12 md:col-span-4 flex flex-wrap items-start md:justify-end gap-x-8 gap-y-3 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
+                    <div className="flex flex-col items-start md:items-end gap-0.5">
+                      <span className="font-body text-micro uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
                         Developed by
                       </span>
-                      <span className="text-body-main font-medium tracking-[0.04em] text-[var(--color-white)]">
+                      <span className="font-heading font-medium text-body-main uppercase tracking-tight text-[var(--color-white)] whitespace-nowrap">
                         {STUDIO_NAME}
                       </span>
-                    </p>
+                    </div>
                     {work.partners?.[1] && (
-                      <p className="inline-flex items-baseline gap-2.5 font-body uppercase m-0 whitespace-nowrap">
-                        <span className="text-micro tracking-[0.14em] text-[var(--color-silver)]/60">
-                          UI/UX by
+                      <div className="flex flex-col items-start md:items-end gap-0.5">
+                        <span className="font-body text-micro uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
+                          Designed by
                         </span>
-                        <span className="text-body-main font-medium tracking-[0.04em] text-[var(--color-white)]">
+                        <span className="font-heading font-medium text-body-main uppercase tracking-tight text-[var(--color-white)] whitespace-nowrap">
                           {work.partners[1]}
                         </span>
-                      </p>
+                      </div>
                     )}
                   </div>
 

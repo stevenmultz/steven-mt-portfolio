@@ -396,8 +396,8 @@ export default function SimpleHeroSection() {
               <HeroCtaButton className="hidden md:inline-flex px-3.5 py-2.5" />
             </div>
 
-            {/* Mobile-only bottom row: Based in Jakarta, Indonesia + Start a Project */}
-            <div className="col-span-12 flex md:hidden items-center justify-between gap-3 pt-3 border-t border-white/10">
+            {/* Mobile-only bottom row: Based in Jakarta, Indonesia with Start a Project directly below */}
+            <div className="col-span-12 flex md:hidden flex-col items-start gap-3 pt-3 border-t border-white/10">
               <span className="hero-bottom-text inline-flex items-center gap-1.5 font-tech font-normal text-micro uppercase tracking-[0.12em] text-[var(--color-silver)]/75">
                 <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block shrink-0" aria-hidden="true" />
                 Based in Jakarta, Indonesia
