@@ -193,22 +193,6 @@ export default function WorksSection() {
             onEnter: animateHeadersIn,
           });
 
-          // Line-by-line horizontal ScrollTrigger slide-right on Works headline (Desktop only)
-          if (isDesktop) {
-            gsap.to('.works-headline-line', {
-              x: 150,
-              ease: EASE.OUT,
-              stagger: 0.18,
-              scrollTrigger: {
-                trigger: titleContainerRef.current,
-                start: 'top 80%',
-                end: 'bottom 15%',
-                scrub: 1.0,
-                invalidateOnRefresh: true,
-              },
-            });
-          }
-
           // Custom Cursor tracking (Desktop ONLY) — updates both on mousemove AND automatically on scroll
           let moveCursor: ((e: MouseEvent) => void) | null = null;
           let syncCursorOnScroll: (() => void) | null = null;
@@ -425,40 +409,21 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <div ref={titleContainerRef} className="container works-title-container overflow-x-clip">
-        <div className="grid-12 w-full items-end gap-y-8 md:gap-y-0">
-          <div className="col-span-12 md:col-span-7">
-            <h2 className="quick-link-anim font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-silver)]/60 m-0 leading-[1.12]">
-              <span className="works-headline-line block indent-0 md:indent-28">
-                We&apos;ve built websites for
-              </span>
-              <span className="works-headline-line block">
-                businesses in <span className="text-[#FFFFFF]">Indonesia</span> and
-              </span>
-              <span className="works-headline-line block">
-                <span className="text-[#FFFFFF]">Malaysia</span>, and we&apos;re open
-              </span>
-              <span className="works-headline-line block">
-                to clients <span className="text-[#FFFFFF]">worldwide</span>.
-              </span>
-            </h2>
+      <div ref={titleContainerRef} className="container works-title-container">
+        <div className="flex flex-col items-start md:items-end gap-2 md:text-right">
+          <div className="flex flex-col items-start md:items-end gap-1">
+            <span className="font-heading font-medium text-heading-1 text-[var(--color-white)] leading-none tabular-nums">
+              {collabCount}+
+            </span>
+            <span className="quick-link-anim font-heading font-medium text-heading-3 uppercase tracking-tight text-[var(--color-white)] leading-none">
+              Projects
+            </span>
           </div>
-
-          <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col items-start md:items-end justify-end gap-2 md:text-right">
-            <div className="flex flex-col items-start md:items-end gap-1">
-              <span className="font-heading font-medium text-heading-1 text-[var(--color-white)] leading-none tabular-nums">
-                {collabCount}+
-              </span>
-              <span className="quick-link-anim font-heading font-medium text-heading-3 uppercase tracking-tight text-[var(--color-white)] leading-none">
-                Projects
-              </span>
-            </div>
-            <p className="quick-link-anim font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/80 m-0">
-              In collaboration with
-              <br />
-              designers and creative studios
-            </p>
-          </div>
+          <p className="quick-link-anim font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/80 m-0">
+            In collaboration with
+            <br />
+            designers and creative studios
+          </p>
         </div>
       </div>
 

@@ -11,7 +11,10 @@ import { SECTION_IDS } from '@/constants/site';
 import { scrollToTarget } from '@/lib/scroll';
 import DiagonalArrow from '@/components/ui/DiagonalArrow';
 
-const HorseHero = dynamic(() => import('../3d/HorseHero'), { ssr: false });
+const HorseHero = dynamic<{ onFrameChange?: (index: number) => void }>(
+  () => import('../3d/HorseHero'),
+  { ssr: false }
+);
 
 const GRID_COLS = 20;
 const GRID_ROWS = 4;
@@ -22,14 +25,34 @@ const HERO_LEAD_TEXT = 'Full-cycle digital studio\nDesign and code';
 const TYPEWRITER_CHAR_MS = 22;
 
 function HeroCtaButton({ className = '' }: { className?: string }) {
+  const btnRef = useRef<HTMLAnchorElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = btnRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (btnRef.current) {
+      btnRef.current.style.transform = 'translate3d(0, 0, 0)';
+    }
+  };
+
   return (
     <a
+      ref={btnRef}
       href={`#${SECTION_IDS.CONTACT}`}
       onClick={(e) => {
         e.preventDefault();
         scrollToTarget(`#${SECTION_IDS.CONTACT}`);
       }}
-      className={`hero-bottom-text group relative overflow-hidden items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors ${className}`.trim()}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`hero-bottom-text group relative overflow-hidden items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] font-heading font-normal text-label uppercase tracking-tight leading-none transition-[border-color,transform] duration-200 ease-out ${className}`.trim()}
     >
       <span
         aria-hidden="true"
@@ -68,13 +91,29 @@ export default function SimpleHeroSection() {
   const [showTiles, setShowTiles] = useState(true);
   const [leadTypingActive, setLeadTypingActive] = useState(false);
   const [introCount, setIntroCount] = useState(0);
+  const [jakartaTime, setJakartaTime] = useState('');
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    const updateTime = () => setJakartaTime(formatter.format(new Date()));
+    updateTime();
+    const id = window.setInterval(updateTime, 10000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useGSAP(() => {
     if (!heroRef.current || !bgRef.current) return;
 
-    // Parallax for the 3D Horse on scroll (Moves Down)
+    // Cinematic lens-pull parallax for the 3D Horse on scroll
     gsap.to(bgRef.current, {
-      yPercent: 40,
+      yPercent: 32,
+      scale: 1.07,
+      opacity: 0.45,
       ease: EASE.NONE,
       scrollTrigger: {
         trigger: heroRef.current,
@@ -275,13 +314,38 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Flanking Hero Meta Label (aligned under mulaworks left edge on mobile, far right on desktop) ── */}
+      {/* ── Contemporary Experimental Corner Registration Marks ── */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[calc(37.5%+36px)] md:top-[37.5%] -translate-y-1/2 z-10"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[76px] md:top-[92px] bottom-[34%] md:bottom-[27%] z-10 hidden sm:block"
+      >
+        <div className="container relative h-full">
+          <span className="hero-bottom-text absolute top-0 left-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
+            +
+          </span>
+          <span className="hero-bottom-text absolute top-0 right-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
+            +
+          </span>
+          <span className="hero-bottom-text absolute bottom-0 left-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
+            +
+          </span>
+          <span className="hero-bottom-text absolute bottom-0 right-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
+            +
+          </span>
+        </div>
+      </div>
+
+      {/* ── Flanking Hero Meta Labels (live time left & @2026 right; above Mulaworks on mobile) ── */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[calc(37.5%-36px)] md:top-[37.5%] -translate-y-1/2 z-10"
         aria-hidden="false"
       >
-        <div className="container flex items-center justify-start md:justify-end">
-          <span className="hero-bottom-text pl-4 sm:pl-8 md:pl-0 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
+        <div className="container flex items-center justify-between">
+          <span className="hero-bottom-text font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/65 tabular-nums whitespace-nowrap">
+            {jakartaTime || '--:--'} UTC+7
+          </span>
+
+          <span className="hero-bottom-text font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
             @2026
           </span>
         </div>
@@ -397,7 +461,11 @@ export default function SimpleHeroSection() {
             </div>
 
             {/* Mobile-only bottom row: Based in Jakarta, Indonesia with Start a Project directly below */}
-            <div className="col-span-12 flex md:hidden flex-col items-start gap-3 pt-3 border-t border-white/10">
+            <div
+              className={`col-span-12 flex md:hidden flex-col items-start gap-3 pt-3 border-t transition-colors duration-300 ${
+                barSolid ? 'border-white/10' : 'border-transparent'
+              }`}
+            >
               <span className="hero-bottom-text inline-flex items-center gap-1.5 font-tech font-normal text-micro uppercase tracking-[0.12em] text-[var(--color-silver)]/75">
                 <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block shrink-0" aria-hidden="true" />
                 Based in Jakarta, Indonesia

@@ -409,6 +409,15 @@
   }
 }
 
+@keyframes casino-spin {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -66.6667%, 0);
+  }
+}
+
 .clients-marquee-track {
   animation: clients-marquee 28s linear infinite;
   will-change: transform;

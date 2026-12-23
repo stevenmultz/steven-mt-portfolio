@@ -114,6 +114,20 @@ function CameraController({
   const hasDispatchedReadyRef = useRef(false);
   const posVecRef = useRef(new THREE.Vector3());
   const lookVecRef = useRef(new THREE.Vector3());
+  const pointerTargetRef = useRef({ x: 0, y: 0 });
+  const pointerCurrentRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (isMobile) return;
+    const handlePointerMove = (e: PointerEvent) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      pointerTargetRef.current.x = nx * 0.18;
+      pointerTargetRef.current.y = -ny * 0.1;
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, [isMobile]);
 
   const applyPose = React.useCallback(
     (pose: ShotPose) => {
@@ -179,13 +193,21 @@ function CameraController({
     // Subtle smoothstep-like ease so every dolly/orbit starts and ends gracefully
     const t = rawT * rawT * (3 - 2 * rawT);
 
+    if (!isMobile) {
+      const lerpFactor = Math.min(1, delta * 4.5);
+      pointerCurrentRef.current.x +=
+        (pointerTargetRef.current.x - pointerCurrentRef.current.x) * lerpFactor;
+      pointerCurrentRef.current.y +=
+        (pointerTargetRef.current.y - pointerCurrentRef.current.y) * lerpFactor;
+    }
+
     const cfg = isMobile ? currentFrame.mobile : currentFrame.desktop;
     const s = cfg.start;
     const e = cfg.end;
 
     posVecRef.current.set(
-      s.position[0] + (e.position[0] - s.position[0]) * t,
-      s.position[1] + (e.position[1] - s.position[1]) * t,
+      s.position[0] + (e.position[0] - s.position[0]) * t + pointerCurrentRef.current.x,
+      s.position[1] + (e.position[1] - s.position[1]) * t + pointerCurrentRef.current.y,
       s.position[2] + (e.position[2] - s.position[2]) * t
     );
     lookVecRef.current.set(
@@ -318,7 +340,7 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
       roughnessMap: coatTexture,
       side: THREE.DoubleSide,
     });
-    coatMaterial.customProgramCacheKey = () => 'horse-hover-dotgrid-v2';
+    coatMaterial.customProgramCacheKey = () => 'horse-hover-dotgrid-v3';
     coatMaterial.onBeforeCompile = (shader) => {
       shader.uniforms.uHover = noiseUniformsRef.current.uHover;
       shader.uniforms.uTime = noiseUniformsRef.current.uTime;
@@ -393,6 +415,11 @@ if (uHover > 0.001) {
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
+// Subtle Fresnel grazing contour for contemporary sculptural edge on pure black
+vec3 viewDirHorse = normalize(cameraPosition - vHorseWorldPos);
+float fresnelRim = pow(1.0 - abs(dot(viewDirHorse, normalize(vHorseWorldNormal))), 3.8);
+totalEmissiveRadiance += vec3(0.22, 0.22, 0.23) * fresnelRim;
+
 if (uHover > 0.001) {
   float eDist = distance(vHorseWorldPos, uHitPoint);
   float eGrad = pow(clamp(1.0 - eDist / 0.56, 0.0, 1.0), 1.65);
@@ -717,11 +744,23 @@ function SceneContent({ isMobile, frameIndex }: { isMobile: boolean; frameIndex:
   );
 }
 
-export default function HorseHero() {
+export default function HorseHero({
+  onFrameChange,
+}: {
+  onFrameChange?: (index: number) => void;
+} = {}) {
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [frameIndex, setFrameIndex] = useState(0);
+
+  const handleFrameChange = React.useCallback(
+    (idx: number) => {
+      setFrameIndex(idx);
+      onFrameChange?.(idx);
+    },
+    [onFrameChange]
+  );
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -755,7 +794,7 @@ export default function HorseHero() {
           scene.fog = new THREE.Fog(0x000000, 3.5, 13.5);
         }}
       >
-        <CameraController isMobile={isMobile} onFrameChange={setFrameIndex} />
+        <CameraController isMobile={isMobile} onFrameChange={handleFrameChange} />
         <ambientLight intensity={0.08} />
         <hemisphereLight args={['#262930', '#0a0a0b', 0.25]} />
         {/* Chiaroscuro key light with soft studio shadow */}

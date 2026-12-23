@@ -2,7 +2,8 @@
 
 import { useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { FLICKER_KEYFRAMES } from '@/lib/animation';
+import { BREAKPOINTS } from '@/constants/breakpoints';
+import { EASE, FLICKER_KEYFRAMES } from '@/lib/animation';
 import { useGSAP } from '@gsap/react';
 import { SERVICES_AUDIENCES } from '@/constants/data';
 import { SECTION_IDS } from '@/constants/site';
@@ -11,6 +12,24 @@ import DiagonalArrow from '@/components/ui/DiagonalArrow';
 
 export default function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const talkBtnRef = useRef<HTMLAnchorElement>(null);
+
+  const handleTalkMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = talkBtnRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleTalkMouseLeave = () => {
+    if (talkBtnRef.current) {
+      talkBtnRef.current.style.transform = 'translate3d(0, 0, 0)';
+    }
+  };
 
   useGSAP(
     () => {
@@ -33,31 +52,118 @@ export default function ServicesSection() {
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let listTween: gsap.core.Tween | null = null;
+      let listTl: gsap.core.Timeline | null = null;
       if (listItems.length > 0 && containerRef.current) {
         if (prefersReducedMotion) {
-          gsap.set(listItems, { opacity: 1, y: 0 });
+          gsap.set(listItems, { opacity: 1 });
         } else {
-          gsap.set(listItems, { opacity: 0.12, y: 18 });
-          listTween = gsap.to(listItems, {
-            opacity: 1,
-            y: 0,
-            ease: 'none',
-            stagger: 0.12,
+          gsap.set(listItems, { opacity: 0.2 });
+          listTl = gsap.timeline({
             scrollTrigger: {
               trigger: containerRef.current,
-              start: 'top 85%',
-              end: 'center 55%',
-              scrub: 0.6,
+              start: 'top 65%',
+              end: 'bottom 75%',
+              scrub: true,
               invalidateOnRefresh: true,
             },
+          });
+
+          listItems.forEach((item, idx) => {
+            const content = item.querySelector('.service-list-content');
+            const arrow = item.querySelector('.service-list-arrow');
+            const numberEl = item.querySelector('.service-list-number');
+
+            listTl!.to(
+              item,
+              { opacity: 1, duration: 0.45, ease: EASE.NONE },
+              idx
+            );
+            if (content) {
+              listTl!.to(
+                content,
+                { scale: 1.08, duration: 0.45, ease: EASE.NONE },
+                idx
+              );
+            }
+            if (arrow) {
+              listTl!.to(
+                arrow,
+                { scale: 1.25, duration: 0.45, ease: EASE.NONE },
+                idx
+              );
+            }
+            if (numberEl) {
+              listTl!.to(
+                numberEl,
+                { scale: 1.25, duration: 0.45, ease: EASE.NONE },
+                idx
+              );
+            }
+
+            if (idx < listItems.length - 1) {
+              listTl!.to(
+                item,
+                { opacity: 0.22, duration: 0.45, ease: EASE.NONE },
+                idx + 0.55
+              );
+              if (content) {
+                listTl!.to(
+                  content,
+                  { scale: 1, duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
+                );
+              }
+              if (arrow) {
+                listTl!.to(
+                  arrow,
+                  { scale: 1, duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
+                );
+              }
+              if (numberEl) {
+                listTl!.to(
+                  numberEl,
+                  { scale: 1, duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
+                );
+              }
+            }
           });
         }
       }
 
+      const mm = gsap.matchMedia();
+      mm.add(`(min-width: ${BREAKPOINTS.MOBILE_CSS}px)`, () => {
+        if (!headingRef.current || !ctaRef.current || !containerRef.current) return;
+
+        const getTravelY = () => {
+          if (!headingRef.current || !ctaRef.current) return 0;
+          const gap = 24;
+          const dist =
+            ctaRef.current.offsetTop -
+            headingRef.current.offsetTop -
+            headingRef.current.offsetHeight -
+            gap;
+          return Math.max(0, dist);
+        };
+
+        gsap.to(headingRef.current, {
+          y: getTravelY,
+          ease: EASE.NONE,
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 65%',
+            end: 'bottom 75%',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+
       return () => {
-        listTween?.scrollTrigger?.kill();
-        listTween?.kill();
+        mm.revert();
+        listTl?.scrollTrigger?.kill();
+        listTl?.kill();
         triggers.forEach((t) => t.kill());
       };
     },
@@ -72,9 +178,12 @@ export default function ServicesSection() {
     >
       <div className="container text-[var(--color-white)]">
         <div className="grid grid-cols-1 md:grid-cols-12 w-full gap-y-12 md:gap-y-10">
-          {/* 1. "HOW CAN WE HELP?" (Mobile: top | Desktop: top-left) */}
+          {/* 1. "HOW CAN WE HELP?" (Mobile: top | Desktop: scrolls down to stop above CTA) */}
           <div className="md:col-span-5 md:row-start-1 md:self-start">
-            <h2 className="service-item font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0">
+            <h2
+              ref={headingRef}
+              className="service-item font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0"
+            >
               How Can We Help?
             </h2>
           </div>
@@ -85,19 +194,27 @@ export default function ServicesSection() {
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
                   key={item.title}
-                  className="service-list-item group relative flex items-center justify-start md:justify-end gap-4 py-4 sm:py-5 px-0 md:px-3 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300 cursor-default"
+                  onClick={() => scrollToTarget(`#${SECTION_IDS.CONTACT}`)}
+                  className="service-list-item group relative flex items-center justify-start md:justify-end gap-4 py-4 sm:py-5 px-0 md:px-3 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300 cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/60 origin-left md:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
                   />
 
-                  <div className="flex flex-row-reverse md:flex-row items-baseline justify-end gap-4 sm:gap-6 min-w-0 text-left md:text-right">
-                    <span className="font-heading font-normal text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/80 group-hover:text-[var(--color-white)] group-hover:translate-x-2 md:group-hover:-translate-x-2 transition-all duration-300 ease-out truncate">
+                  <span className="service-list-number order-last md:order-first ml-auto md:ml-0 md:mr-auto font-tech font-medium text-label sm:text-body tracking-[0.18em] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] transition-colors duration-300 shrink-0 tabular-nums origin-right md:origin-left">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="service-list-content flex flex-row-reverse md:flex-row items-center justify-end gap-4 sm:gap-5 min-w-0 text-left md:text-right origin-left md:origin-right">
+                    <span className="font-heading font-normal text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] group-hover:translate-x-2 md:group-hover:-translate-x-2 transition-all duration-300 ease-out truncate">
                       {item.title}
                     </span>
-                    <span className="font-tech text-micro tracking-[0.2em] text-[var(--color-white)]/35 group-hover:text-[var(--color-white)]/85 transition-colors duration-300 shrink-0 tabular-nums">
-                      {String(idx + 1).padStart(2, '0')}
+                    <span
+                      aria-hidden="true"
+                      className="service-list-arrow inline-flex items-center shrink-0 text-[var(--color-white)]/80 group-hover:text-[var(--color-white)] transition-colors duration-300"
+                    >
+                      <DiagonalArrow className="!w-[12px] !h-[12px] md:!w-[14px] md:!h-[14px]" />
                     </span>
                   </div>
                 </li>
@@ -106,17 +223,20 @@ export default function ServicesSection() {
           </div>
 
           {/* 3. CTA (Mobile: below service list | Desktop: bottom-left flush with list end) */}
-          <div className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-col items-start gap-4">
+          <div ref={ctaRef} className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-col items-start gap-4">
             <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
-              Tell us what you have in mind.
+              Or tell us what you have in mind.
             </p>
             <a
+              ref={talkBtnRef}
               href={`#${SECTION_IDS.CONTACT}`}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToTarget(`#${SECTION_IDS.CONTACT}`);
               }}
-              className="group relative overflow-hidden inline-flex items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] px-3.5 py-2.5 font-heading font-normal text-label uppercase tracking-tight leading-none transition-colors"
+              onMouseMove={handleTalkMouseMove}
+              onMouseLeave={handleTalkMouseLeave}
+              className="group relative overflow-hidden inline-flex items-center shrink-0 bg-[var(--color-black)] text-[var(--color-white)] border border-[var(--color-white)]/45 hover:border-[var(--color-white)] px-3.5 py-2.5 font-heading font-normal text-label uppercase tracking-tight leading-none transition-[border-color,transform] duration-200 ease-out"
             >
               <span
                 aria-hidden="true"

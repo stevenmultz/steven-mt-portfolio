@@ -66,7 +66,20 @@ export default function OverviewSection() {
       id={SECTION_IDS.ABOUT}
       className="pb-[var(--section-spacing-y)] pt-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
-      <div className="container text-[var(--color-white)] flex justify-start md:justify-center">
+      <div className="container relative text-[var(--color-white)] flex justify-start md:justify-center">
+        <span
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none absolute -top-6 left-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/45 select-none"
+        >
+          +
+        </span>
+        <span
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none absolute -top-6 right-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/45 select-none"
+        >
+          +
+        </span>
+
         <p className="font-heading font-normal text-heading-3 uppercase tracking-tight text-[var(--color-silver)]/70 leading-[1.42] text-left md:text-center m-0 max-w-[58ch]">
           {renderWordSpans('Founded and led by')}{' '}
           {renderWordSpans('Steven Mulya Tjendratama', 'text-[#FFFFFF] font-medium')}

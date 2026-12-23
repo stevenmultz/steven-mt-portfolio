@@ -1,44 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from '@/lib/gsap';
+import { useEffect, useRef, useState } from 'react';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
 import { SECTION_IDS } from '@/constants/site';
 import DiagonalArrow from '@/components/ui/DiagonalArrow';
 import Image from 'next/image';
-
-const SLOT_COUNT = 6;
-const TOTAL_LOGOS = WORKS_DATA.length;
-
-type SlotState = 'init' | 'fill' | 'border' | 'accentFill' | 'accent' | 'settled';
-
-const CYCLE_STATES: readonly Exclude<SlotState, 'init' | 'settled'>[] = [
-  'border',
-  'accentFill',
-  'fill',
-  'accent',
-  'border',
-  'fill',
-];
-
-function easeSlotProgress(t: number): number {
-  const clamped = Math.max(0, Math.min(1, t));
-  return clamped < 0.5
-    ? 0.5 * Math.pow(clamped * 2, 0.65)
-    : 1 - 0.5 * Math.pow((1 - clamped) * 2, 1.35);
-}
-
-interface ClientLogoRevealProps {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  className: string;
-  index: number;
-  progress: number;
-}
 
 function ClientLogoReveal({
   src,
@@ -46,120 +13,144 @@ function ClientLogoReveal({
   width,
   height,
   className,
-  index,
-  progress,
-}: ClientLogoRevealProps) {
-  const logoStart = (index / TOTAL_LOGOS) * 0.45;
-  const logoSpan = 0.55;
-  const rawProgress = Math.max(0, Math.min(1, (progress - logoStart) / logoSpan));
-  const qProgress = Math.round(rawProgress * 20) / 20;
-  const scrollTick = Math.floor(rawProgress * 18);
-
-  const slotStates: SlotState[] = Array.from({ length: SLOT_COUNT }, (_, idx) => {
-    const slotOffset = (idx / SLOT_COUNT) * 0.55;
-    const slotSpan = 0.45;
-    const localT = (qProgress - slotOffset) / slotSpan;
-
-    if (localT <= 0.02) return 'init';
-    if (localT >= 1 || rawProgress >= 1) return 'settled';
-
-    const shaped = easeSlotProgress(localT);
-    const cycleIdx = (Math.floor(shaped * 5) + scrollTick + idx * 2) % CYCLE_STATES.length;
-    return CYCLE_STATES[cycleIdx];
-  });
-
-  let settledPrefix = 0;
-  for (let i = 0; i < slotStates.length; i++) {
-    if (slotStates[i] === 'settled') settledPrefix++;
-    else break;
-  }
-
-  const showEffects = settledPrefix < SLOT_COUNT;
-  const revealRightPct =
-    settledPrefix >= SLOT_COUNT ? 0 : 100 - (settledPrefix / SLOT_COUNT) * 100;
-
+  spinGen,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className: string;
+  spinGen: number;
+}) {
   return (
-    <div className="relative inline-flex items-center justify-center">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        className={className}
-        style={{
-          filter: FILTER_IVORY,
-          ...(showEffects ? { clipPath: `inset(0 ${revealRightPct}% 0 0)` } : undefined),
-        }}
-      />
-
-      {showEffects && settledPrefix < SLOT_COUNT && (
-        <span aria-hidden="true" className="absolute inset-0 pointer-events-none select-none">
-          {slotStates.map((state, idx) => {
-            if (state === 'init' || state === 'settled') return null;
-
-            let boxClasses = '';
-            if (state === 'fill') {
-              boxClasses = 'bg-[#FFFFFF]';
-            } else if (state === 'border') {
-              boxClasses = 'border border-[#FFFFFF]/90 bg-transparent';
-            } else if (state === 'accentFill') {
-              boxClasses = 'bg-[#FFFFFF]/80';
-            } else if (state === 'accent') {
-              boxClasses = 'bg-[#666666]';
-            }
-
-            return (
-              <span
-                key={idx}
-                className={`absolute top-[6%] bottom-[6%] ${boxClasses}`}
-                style={{
-                  left: `${(idx / SLOT_COUNT) * 100}%`,
-                  width: `${100 / SLOT_COUNT - 1.5}%`,
-                }}
-              />
-            );
-          })}
-        </span>
-      )}
+    <div className="relative h-[46px] sm:h-[50px] md:h-[56px] w-full overflow-hidden flex items-start justify-center">
+      <div
+        key={spinGen}
+        className="flex flex-col items-center w-full will-change-transform"
+        style={
+          spinGen > 0
+            ? {
+                animation: 'casino-spin 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              }
+            : { transform: 'translate3d(0, -66.6667%, 0)' }
+        }
+      >
+        {[0, 1, 2].map((reelIdx) => (
+          <div
+            key={reelIdx}
+            className="h-[46px] sm:h-[50px] md:h-[56px] w-full flex items-center justify-center shrink-0"
+          >
+            <Image
+              src={src}
+              alt={reelIdx === 2 ? alt : ''}
+              aria-hidden={reelIdx !== 2}
+              width={width}
+              height={height}
+              className={className}
+              style={{ filter: FILTER_IVORY }}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 export default function ClientsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [logoProgress, setLogoProgress] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [spinGens, setSpinGens] = useState<number[]>(() =>
+    Array.from({ length: WORKS_DATA.length }, () => 0)
+  );
+  const [inView, setInView] = useState(false);
   const [hoveredClient, setHoveredClient] = useState<string | null>(null);
 
-  useGSAP(
-    () => {
-      if (!containerRef.current) return;
+  // Track section visibility so random casino reel loop pauses completely offscreen (0 CPU)
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '50px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-      const prefersReducedMotion =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Randomly spin one client logo reel at a time in a loop while section is visible
+  useEffect(() => {
+    if (!inView || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      if (prefersReducedMotion) {
-        requestAnimationFrame(() => setLogoProgress(1));
-        return;
+    let lastIdx = -1;
+    const triggerRandomSpin = () => {
+      let nextIdx = Math.floor(Math.random() * WORKS_DATA.length);
+      if (WORKS_DATA.length > 1 && nextIdx === lastIdx) {
+        nextIdx = (nextIdx + 1 + Math.floor(Math.random() * (WORKS_DATA.length - 1))) % WORKS_DATA.length;
+      }
+      lastIdx = nextIdx;
+      setSpinGens((prev) => {
+        const next = [...prev];
+        next[nextIdx] = (next[nextIdx] ?? 0) + 1;
+        return next;
+      });
+    };
+
+    const initialTimer = setTimeout(triggerRandomSpin, 180);
+    const interval = setInterval(triggerRandomSpin, 950);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
+  }, [inView]);
+
+  // Subtle scroll-velocity playbackRate boost on the CSS marquee (idle = 0 CPU)
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let lastScrollY = window.scrollY;
+    let targetRate = 1;
+    let currentRate = 1;
+    let rafId = 0;
+
+    const tick = () => {
+      currentRate += (targetRate - currentRate) * 0.12;
+      targetRate += (1 - targetRate) * 0.08;
+
+      const anim = track.getAnimations?.()[0];
+      if (anim && anim.playState === 'running') {
+        anim.playbackRate = currentRate;
       }
 
-      const logoTrigger = ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top 85%',
-        end: 'top 35%',
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          setLogoProgress((prev) => Math.max(prev, self.progress));
-        },
-      });
+      if (Math.abs(currentRate - 1) > 0.015 || Math.abs(targetRate - 1) > 0.015) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        if (anim && anim.playState === 'running') {
+          anim.playbackRate = 1;
+        }
+        rafId = 0;
+      }
+    };
 
-      return () => {
-        logoTrigger.kill();
-      };
-    },
-    { scope: containerRef }
-  );
+    const handleScroll = () => {
+      const nextY = window.scrollY;
+      const delta = Math.abs(nextY - lastScrollY);
+      lastScrollY = nextY;
+      targetRate = Math.min(2.8, 1 + delta * 0.035);
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section
@@ -179,9 +170,33 @@ export default function ClientsSection() {
           </span>
         </div>
 
-        {/* Infinite Horizontal Marquee with Left/Right Fade Mask */}
+        {/* Infinite Horizontal Marquee with Left/Right Fade Mask & 4 Corner + Marks */}
         <div className="grid-12 w-full">
-          <div className="col-span-12">
+          <div className="col-span-12 relative">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
             <div
               className="clients-marquee-viewport relative w-full overflow-hidden"
               style={{
@@ -191,50 +206,65 @@ export default function ClientsSection() {
                   'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
               }}
             >
-              <div className="clients-marquee-track flex w-max">
+              <div ref={trackRef} className="clients-marquee-track flex w-max">
                 {[0, 1].map((trackIdx) => (
                   <div
                     key={trackIdx}
                     aria-hidden={trackIdx === 1}
                     className="flex shrink-0"
                   >
-                    {WORKS_DATA.map((work, idx) => (
-                      <a
-                        key={`${trackIdx}-${work.id}`}
-                        href={work.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={trackIdx === 1 ? -1 : undefined}
-                        aria-label={`Visit ${work.title}`}
-                        title={work.title}
-                        onMouseEnter={() => setHoveredClient(work.title)}
-                        onMouseLeave={() => setHoveredClient(null)}
-                        onFocus={() => setHoveredClient(work.title)}
-                        onBlur={() => setHoveredClient(null)}
-                        className="client-logo group relative flex flex-col items-center justify-center w-[140px] sm:w-[160px] md:w-[180px] h-20 sm:h-24 md:h-26 px-3 py-3 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.04] transition-colors duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06]"
-                      >
-                        <span className="absolute top-2.5 right-3 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
-                          <DiagonalArrow className="!w-[9px] !h-[9px]" />
-                        </span>
+                    {WORKS_DATA.map((work, idx) => {
+                      const isDimmed = hoveredClient !== null && hoveredClient !== work.title;
+                      return (
+                        <a
+                          key={`${trackIdx}-${work.id}`}
+                          href={work.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={trackIdx === 1 ? -1 : undefined}
+                          aria-label={`Visit ${work.title}`}
+                          title={work.title}
+                          onMouseEnter={() => setHoveredClient(work.title)}
+                          onMouseLeave={() => setHoveredClient(null)}
+                          onFocus={() => setHoveredClient(work.title)}
+                          onBlur={() => setHoveredClient(null)}
+                          className={`client-logo group relative flex flex-col items-center justify-center w-[140px] sm:w-[160px] md:w-[180px] h-20 sm:h-24 md:h-26 px-3 py-3 border-y border-r border-white/15 bg-transparent hover:bg-white/[0.05] transition-all duration-300 shrink-0 focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+                            isDimmed ? 'opacity-35' : 'opacity-100'
+                          }`.trim()}
+                        >
+                          <span className="absolute top-2.5 right-3 text-[var(--color-white)]/0 group-hover:text-[var(--color-white)]/75 transition-colors duration-300">
+                            <DiagonalArrow className="!w-[9px] !h-[9px]" />
+                          </span>
 
-                        <div className="flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300">
-                          <ClientLogoReveal
-                            src={work.logo}
-                            alt={work.title}
-                            width={160}
-                            height={72}
-                            className="object-contain max-h-[34px] sm:max-h-[38px] md:max-h-[44px] w-auto max-w-[120px] sm:max-w-[140px] md:max-w-[155px]"
-                            index={idx}
-                            progress={logoProgress}
-                          />
-                        </div>
-                      </a>
-                    ))}
+                          <div className="flex items-center justify-center w-full opacity-85 group-hover:opacity-100 transition-opacity duration-300">
+                            <ClientLogoReveal
+                              src={work.logo}
+                              alt={work.title}
+                              width={160}
+                              height={72}
+                              className="object-contain max-h-[34px] sm:max-h-[38px] md:max-h-[44px] w-auto max-w-[120px] sm:max-w-[140px] md:max-w-[155px]"
+                              spinGen={spinGens[idx] ?? 0}
+                            />
+                          </div>
+                        </a>
+                      );
+                    })}
                   </div>
                 ))}
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="flex justify-start md:justify-end">
+          <p className="font-body text-label uppercase tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
+            We&apos;ve built websites for businesses in{' '}
+            <span className="text-[var(--color-white)] font-medium">Indonesia</span> and{' '}
+            <span className="text-[var(--color-white)] font-medium">Malaysia</span>,
+            <br />
+            and we&apos;re open to clients{' '}
+            <span className="text-[var(--color-white)] font-medium">worldwide</span>.
+          </p>
         </div>
       </div>
     </section>
