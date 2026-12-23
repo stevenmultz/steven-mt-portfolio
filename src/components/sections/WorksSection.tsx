@@ -69,6 +69,7 @@ function LazyVideo({
 
 export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
   const [hasCursorPos, setHasCursorPos] = useState(false);
   const cursorQuickTosRef = useRef<{
@@ -135,6 +136,16 @@ export default function WorksSection() {
 
             const syncHoveredCardAtPoint = (x: number, y: number) => {
               if (x < 0 || y < 0) return;
+
+              // If cursor is over the covering #contact section (z-20), clear card hover
+              const contactRect = contactRef.current?.getBoundingClientRect();
+              if (contactRect && y >= contactRect.top && y <= contactRect.bottom) {
+                if (currentWorkId !== null) {
+                  currentWorkId = null;
+                  setHoveredLogo(null);
+                }
+                return;
+              }
 
               // Check from topmost (last) card to bottommost (first) card
               let matchedWork: (typeof WORKS_DATA)[number] | null = null;
@@ -250,14 +261,14 @@ export default function WorksSection() {
               enterTl.fromTo(g1, { scale: 0, opacity: 1.0 }, { scale: 1, opacity: 0, ease: EASE.NONE }, 0.2);
               enterTl.fromTo([bg, contentWrapper], { scale: 0 }, { scale: 1, ease: EASE.NONE }, 0.3);
 
-              // Smooth fade away only once the next card is actively covering this card
-              if (contentWrapper && index < cards.length - 1) {
-                const nextCard = cards[index + 1];
+              // Smooth fade away once the next card (or #contact for the last card) covers this card
+              const nextTrigger = index < cards.length - 1 ? cards[index + 1] : contactRef.current;
+              if (contentWrapper && nextTrigger) {
                 gsap.to(contentWrapper, {
                   opacity: 0,
                   ease: EASE.NONE,
                   scrollTrigger: {
-                    trigger: nextCard,
+                    trigger: nextTrigger,
                     start: 'top 75%',
                     end: 'top top',
                     scrub: true,
@@ -449,13 +460,12 @@ export default function WorksSection() {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Closing CTA between Projects and Footer */}
-      <div
-        id={SECTION_IDS.CONTACT}
-        className="relative z-20 bg-[var(--color-bg)] pt-[var(--section-spacing-y)] pb-12"
-      >
+        {/* Closing CTA inside sticky wrapper so the last card stays pinned until fully covered */}
+        <div
+          ref={contactRef}
+          id={SECTION_IDS.CONTACT}
+          className="relative z-20 bg-[var(--color-bg)] min-h-[100svh] flex flex-col justify-center pt-[var(--section-spacing-y)] pb-12"
+        >
         <div className="container flex flex-col gap-10 md:gap-8">
           <h2 className="contact-flicker font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] max-w-none">
             Let&apos;s build something together.
@@ -514,6 +524,7 @@ export default function WorksSection() {
               </a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
