@@ -256,8 +256,8 @@ export default function ClientsSection() {
           </div>
         </div>
 
-        <div className="flex justify-start md:justify-end">
-          <p className="font-body text-label uppercase tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
+        <div className="flex justify-start md:justify-end mt-4 sm:mt-5 md:mt-0">
+          <p className="font-body text-body-main md:text-label uppercase tracking-[0.1em] md:tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
             We&apos;ve built websites for businesses in{' '}
             <span className="text-[var(--color-white)] font-medium">Indonesia</span> and{' '}
             <span className="text-[var(--color-white)] font-medium">Malaysia</span>,

@@ -341,11 +341,11 @@ export default function SimpleHeroSection() {
         aria-hidden="false"
       >
         <div className="container flex items-center justify-between">
-          <span className="hero-bottom-text font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/65 tabular-nums whitespace-nowrap">
+          <span className="hero-bottom-text pl-4 sm:pl-8 md:pl-0 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/65 tabular-nums whitespace-nowrap">
             {jakartaTime || '--:--'} UTC+7
           </span>
 
-          <span className="hero-bottom-text font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
+          <span className="hero-bottom-text pr-4 sm:pr-8 md:pr-0 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
             @2026
           </span>
         </div>
@@ -450,8 +450,8 @@ export default function SimpleHeroSection() {
                   </span>
                 </p>
 
-                {/* Desktop-only location (mobile moves below both columns) */}
-                <span className="hidden md:inline-flex hero-bottom-text items-center gap-2 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-silver)]/75">
+                {/* Mobile: above full-cycle lead text | Desktop: below full-cycle lead text */}
+                <span className="order-first md:order-last inline-flex hero-bottom-text items-center gap-1.5 md:gap-2 font-tech font-normal text-micro md:text-label uppercase tracking-[0.12em] md:tracking-[0.14em] text-[var(--color-silver)]/75">
                   <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block shrink-0" aria-hidden="true" />
                   Based in Jakarta, Indonesia
                 </span>
@@ -460,17 +460,12 @@ export default function SimpleHeroSection() {
               <HeroCtaButton className="hidden md:inline-flex px-3.5 py-2.5" />
             </div>
 
-            {/* Mobile-only bottom row: Based in Jakarta, Indonesia with Start a Project directly below */}
+            {/* Mobile-only bottom row: Start a Project */}
             <div
-              className={`col-span-12 flex md:hidden flex-col items-start gap-3 pt-3 border-t transition-colors duration-300 ${
+              className={`col-span-12 flex md:hidden flex-col items-start pt-3 border-t transition-colors duration-300 ${
                 barSolid ? 'border-white/10' : 'border-transparent'
               }`}
             >
-              <span className="hero-bottom-text inline-flex items-center gap-1.5 font-tech font-normal text-micro uppercase tracking-[0.12em] text-[var(--color-silver)]/75">
-                <span className="w-1.5 h-1.5 bg-[var(--color-silver)]/75 inline-block shrink-0" aria-hidden="true" />
-                Based in Jakarta, Indonesia
-              </span>
-
               <HeroCtaButton className="inline-flex px-3 py-2 shrink-0" />
             </div>
           </div>
