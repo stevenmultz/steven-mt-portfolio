@@ -457,16 +457,7 @@ export default function SimpleHeroSection() {
                 </span>
               </div>
 
-              <HeroCtaButton className="hidden md:inline-flex px-3.5 py-2.5" />
-            </div>
-
-            {/* Mobile-only bottom row: Start a Project */}
-            <div
-              className={`col-span-12 flex md:hidden flex-col items-start pt-3 border-t transition-colors duration-300 ${
-                barSolid ? 'border-white/10' : 'border-transparent'
-              }`}
-            >
-              <HeroCtaButton className="inline-flex px-3 py-2 shrink-0" />
+              <HeroCtaButton className="inline-flex self-start md:self-auto px-3 py-2 md:px-3.5 md:py-2.5" />
             </div>
           </div>
         </div>
