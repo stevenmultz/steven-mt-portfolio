@@ -111,6 +111,19 @@ export default function SimpleHeroSection() {
       gsap.set('.hero-bottom-bar', { clipPath: 'inset(100% 0% 0% 0%)' });
     }
 
+    let hasTextRun = false;
+    const runTextEntrance = () => {
+      if (hasTextRun) return;
+      hasTextRun = true;
+
+      gsap.to('.hero-bottom-text', {
+        keyframes: FLICKER_KEYFRAMES_ENTRANCE,
+        stagger: 0.03,
+        clearProps: 'opacity',
+      });
+      setLeadTypingActive(true);
+    };
+
     let hasSplitStarted = false;
     const runSplitTransition = () => {
       if (hasSplitStarted) return;
@@ -123,42 +136,29 @@ export default function SimpleHeroSection() {
         ease: EASE.POWER2_IN_OUT,
       });
 
-      if (!prefersReducedMotion) {
+      if (prefersReducedMotion) {
+        runTextEntrance();
+      } else {
         gsap.to('.hero-bottom-bar', {
           clipPath: 'inset(0% 0% 0% 0%)',
           duration: 0.9,
           delay: 0.15,
           ease: EASE.POWER2_IN_OUT,
           clearProps: 'clipPath',
+          onComplete: runTextEntrance,
         });
       }
     };
 
-    let hasTextRun = false;
-    const runTextEntrance = () => {
-      if (hasTextRun) return;
-      hasTextRun = true;
-
-      gsap.to('.hero-bottom-text', {
-        delay: 0.15,
-        keyframes: FLICKER_KEYFRAMES_ENTRANCE,
-        stagger: 0.14,
-        clearProps: 'opacity',
-      });
-      setLeadTypingActive(true);
-    };
-
     window.addEventListener(APP_EVENTS.LANDING_COMPLETE, runSplitTransition);
-    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runTextEntrance);
     const splitFallbackTimer = setTimeout(runSplitTransition, 1200);
-    const textFallbackTimer = setTimeout(runTextEntrance, 4200);
+    const textFallbackTimer = setTimeout(runTextEntrance, 2500);
 
     return () => {
       mm.revert();
       clearTimeout(splitFallbackTimer);
       clearTimeout(textFallbackTimer);
       window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, runSplitTransition);
-      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runTextEntrance);
     };
   }, { scope: heroRef });
 
@@ -192,7 +192,7 @@ export default function SimpleHeroSection() {
       };
 
       rafId = requestAnimationFrame(step);
-    }, 200);
+    }, 50);
 
     return () => {
       if (delayTimer) clearTimeout(delayTimer);

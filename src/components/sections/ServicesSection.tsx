@@ -35,16 +35,17 @@ export default function ServicesSection() {
     () => {
       gsap.set('.service-item', { opacity: 0 });
 
-      const triggers = ScrollTrigger.batch('.service-item', {
+      const serviceAppearTrigger = ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top 85%',
         once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
+        onEnter: () => {
+          gsap.to('.service-item', {
             keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.07,
+            stagger: 0.04,
             overwrite: 'auto',
           });
         },
-        start: 'top 90%',
       });
 
       const listItems = gsap.utils.toArray('.service-list-item') as HTMLElement[];
@@ -179,7 +180,7 @@ export default function ServicesSection() {
         mm.revert();
         listTl?.scrollTrigger?.kill();
         listTl?.kill();
-        triggers.forEach((t) => t.kill());
+        serviceAppearTrigger.kill();
       };
     },
     { scope: containerRef }

@@ -85,13 +85,14 @@ export default function WorksSection() {
 
       // 1. Shared Initial States
       gsap.set('.contact-flicker', { opacity: 0 });
-      ScrollTrigger.batch('.contact-flicker', {
+      ScrollTrigger.create({
+        trigger: contactRef.current,
+        start: 'top 85%',
         once: true,
-        start: 'top 90%',
-        onEnter: (batch) => {
-          gsap.to(batch, {
+        onEnter: () => {
+          gsap.to('.contact-flicker', {
             keyframes: FLICKER_KEYFRAMES,
-            stagger: 0.1,
+            stagger: 0.05,
             overwrite: 'auto',
           });
         },
@@ -227,14 +228,14 @@ export default function WorksSection() {
                   },
                   ...FLICKER_KEYFRAMES.slice(1),
                 ],
-                stagger: 0.08,
+                stagger: 0.04,
                 overwrite: 'auto',
               });
             };
 
             ScrollTrigger.create({
               trigger: card,
-              start: 'top 70%',
+              start: 'top 85%',
               once: true,
               onEnter: animateCardTextIn,
             });

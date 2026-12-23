@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { FLICKER_KEYFRAMES } from '@/lib/animation';
 import { WORKS_DATA } from '@/constants/data';
 import { FILTER_IVORY } from '@/constants/colors';
 import { SECTION_IDS } from '@/constants/site';
@@ -152,6 +155,33 @@ export default function ClientsSection() {
     };
   }, []);
 
+  useGSAP(
+    () => {
+      if (!containerRef.current) return;
+      const items = gsap.utils.toArray('.clients-appear') as HTMLElement[];
+      if (items.length === 0) return;
+
+      gsap.set(items, { opacity: 0 });
+      const trigger = ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.to(items, {
+            keyframes: FLICKER_KEYFRAMES,
+            stagger: 0.04,
+            overwrite: 'auto',
+          });
+        },
+      });
+
+      return () => {
+        trigger.kill();
+      };
+    },
+    { scope: containerRef }
+  );
+
   return (
     <section
       ref={containerRef}
@@ -159,7 +189,7 @@ export default function ClientsSection() {
       className="py-[var(--section-spacing-y)] overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container flex flex-col gap-5 md:gap-4 text-[var(--color-white)]">
-        <div className="flex items-center">
+        <div className="clients-appear flex items-center">
           <span
             key={hoveredClient ?? 'default'}
             className={`font-body text-label font-medium uppercase tracking-[0.14em] text-[var(--color-white)] whitespace-nowrap ${
@@ -177,25 +207,25 @@ export default function ClientsSection() {
           <div className="col-span-12 relative">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+              className="clients-appear pointer-events-none absolute -top-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
             >
               +
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+              className="clients-appear pointer-events-none absolute -top-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
             >
               +
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+              className="clients-appear pointer-events-none absolute -bottom-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
             >
               +
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+              className="clients-appear pointer-events-none absolute -bottom-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
             >
               +
             </span>
@@ -258,7 +288,7 @@ export default function ClientsSection() {
           </div>
         </div>
 
-        <div className="flex justify-start md:justify-end mt-4 sm:mt-5 md:mt-0">
+        <div className="clients-appear flex justify-start md:justify-end mt-4 sm:mt-5 md:mt-0">
           <p className="font-body text-label uppercase tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
             Available <span className="text-[var(--color-white)] font-medium">worldwide</span>
           </p>
