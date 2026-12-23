@@ -57,74 +57,91 @@ export default function ServicesSection() {
         if (prefersReducedMotion) {
           gsap.set(listItems, { opacity: 1 });
         } else {
-          gsap.set(listItems, { opacity: 0.2 });
+          gsap.set(listItems, { opacity: 0.25, backgroundColor: 'rgba(255, 255, 255, 0)' });
           listTl = gsap.timeline({
             scrollTrigger: {
               trigger: containerRef.current,
-              start: 'top 65%',
-              end: 'bottom 75%',
-              scrub: true,
+              start: 'top 78%',
+              end: 'bottom 45%',
+              scrub: 1.2,
               invalidateOnRefresh: true,
             },
           });
 
           listItems.forEach((item, idx) => {
             const content = item.querySelector('.service-list-content');
+            const titleEl = item.querySelector('.service-list-title');
             const arrow = item.querySelector('.service-list-arrow');
             const numberEl = item.querySelector('.service-list-number');
+            const stepStart = idx * 1.4;
+            const stepOut = stepStart + 0.85;
 
             listTl!.to(
               item,
-              { opacity: 1, duration: 0.45, ease: EASE.NONE },
-              idx
+              { opacity: 1, backgroundColor: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
+              stepStart
             );
             if (content) {
               listTl!.to(
                 content,
-                { scale: 1.08, duration: 0.45, ease: EASE.NONE },
-                idx
+                { scale: 1.06, duration: 0.6, ease: EASE.NONE },
+                stepStart
+              );
+            }
+            if (titleEl) {
+              listTl!.to(
+                titleEl,
+                { color: '#000000', duration: 0.6, ease: EASE.NONE },
+                stepStart
               );
             }
             if (arrow) {
               listTl!.to(
                 arrow,
-                { scale: 1.25, duration: 0.45, ease: EASE.NONE },
-                idx
+                { scale: 1.2, color: '#000000', duration: 0.6, ease: EASE.NONE },
+                stepStart
               );
             }
             if (numberEl) {
               listTl!.to(
                 numberEl,
-                { scale: 1.25, duration: 0.45, ease: EASE.NONE },
-                idx
+                { scale: 1.2, color: '#000000', duration: 0.6, ease: EASE.NONE },
+                stepStart
               );
             }
 
             if (idx < listItems.length - 1) {
               listTl!.to(
                 item,
-                { opacity: 0.22, duration: 0.45, ease: EASE.NONE },
-                idx + 0.55
+                { opacity: 0.25, backgroundColor: 'rgba(255, 255, 255, 0)', duration: 0.6, ease: EASE.NONE },
+                stepOut
               );
               if (content) {
                 listTl!.to(
                   content,
-                  { scale: 1, duration: 0.45, ease: EASE.NONE },
-                  idx + 0.55
+                  { scale: 1, duration: 0.6, ease: EASE.NONE },
+                  stepOut
+                );
+              }
+              if (titleEl) {
+                listTl!.to(
+                  titleEl,
+                  { color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
+                  stepOut
                 );
               }
               if (arrow) {
                 listTl!.to(
                   arrow,
-                  { scale: 1, duration: 0.45, ease: EASE.NONE },
-                  idx + 0.55
+                  { scale: 1, color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
+                  stepOut
                 );
               }
               if (numberEl) {
                 listTl!.to(
                   numberEl,
-                  { scale: 1, duration: 0.45, ease: EASE.NONE },
-                  idx + 0.55
+                  { scale: 1, color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
+                  stepOut
                 );
               }
             }
@@ -195,24 +212,24 @@ export default function ServicesSection() {
                 <li
                   key={item.title}
                   onClick={() => scrollToTarget(`#${SECTION_IDS.CONTACT}`)}
-                  className="service-list-item group relative flex items-center justify-start md:justify-end gap-4 py-4 sm:py-5 px-0 md:px-3 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300 cursor-pointer"
+                  className="service-list-item group relative flex items-center justify-start md:justify-end gap-4 py-4 sm:py-5 px-3 border-b border-white/15 cursor-pointer"
                 >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/60 origin-left md:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
                   />
 
-                  <span className="service-list-number order-last md:order-first ml-auto md:ml-0 md:mr-auto font-tech font-medium text-label sm:text-body tracking-[0.18em] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] transition-colors duration-300 shrink-0 tabular-nums origin-right md:origin-left">
+                  <span className="service-list-number order-last md:order-first ml-auto md:ml-0 md:mr-auto font-tech font-medium text-label sm:text-body tracking-[0.18em] text-[var(--color-white)] shrink-0 tabular-nums origin-right md:origin-left">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
 
                   <div className="service-list-content flex flex-row-reverse md:flex-row items-center justify-end gap-4 sm:gap-5 min-w-0 text-left md:text-right origin-left md:origin-right">
-                    <span className="font-heading font-normal text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)]/85 group-hover:text-[var(--color-white)] group-hover:translate-x-2 md:group-hover:-translate-x-2 transition-all duration-300 ease-out truncate">
+                    <span className="service-list-title font-heading font-normal text-heading-3 uppercase tracking-tight leading-[1.08] text-[var(--color-white)] group-hover:translate-x-2 md:group-hover:-translate-x-2 transition-transform duration-300 ease-out truncate">
                       {item.title}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="service-list-arrow inline-flex items-center shrink-0 text-[var(--color-white)]/80 group-hover:text-[var(--color-white)] transition-colors duration-300"
+                      className="service-list-arrow inline-flex items-center shrink-0 text-[var(--color-white)]"
                     >
                       <DiagonalArrow className="!w-[12px] !h-[12px] md:!w-[14px] md:!h-[14px]" />
                     </span>
