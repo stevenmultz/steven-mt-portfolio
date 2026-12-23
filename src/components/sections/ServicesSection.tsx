@@ -190,7 +190,7 @@ export default function ServicesSection() {
 
           {/* 2. Service List (Mobile: middle | Desktop: right spanning 2 rows) */}
           <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:row-span-2">
-            <ul className="flex flex-col list-none p-0 m-0 border-t border-white/15">
+            <ul className="flex flex-col list-none p-0 m-0 md:border-t md:border-white/15">
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li
                   key={item.title}

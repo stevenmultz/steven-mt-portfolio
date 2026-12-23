@@ -260,8 +260,8 @@ export default function ClientsSection() {
           <p className="font-body text-label uppercase tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
             We&apos;ve built websites for businesses in{' '}
             <span className="text-[var(--color-white)] font-medium">Indonesia</span> and{' '}
-            <span className="text-[var(--color-white)] font-medium">Malaysia</span>,
-            <br />
+            <span className="text-[var(--color-white)] font-medium">Malaysia</span>,{' '}
+            <br className="hidden md:block" />
             and we&apos;re open to clients{' '}
             <span className="text-[var(--color-white)] font-medium">worldwide</span>.
           </p>

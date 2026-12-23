@@ -505,11 +505,11 @@ export default function WorksSection() {
                         className="inline-block max-w-full hover:opacity-80 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <h2 className="font-heading font-medium text-[clamp(0.95rem,4.1vw,1.875rem)] uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 whitespace-nowrap [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+                        <h2 className="font-heading font-medium text-body-main md:text-heading-2 uppercase tracking-tight leading-[1.08] text-[var(--color-white)] m-0 whitespace-nowrap [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
                           {work.title}
                         </h2>
                       </a>
-                      <span className="font-tech font-normal text-label uppercase tracking-[0.14em] md:tracking-[0.18em] leading-[1.45] text-[var(--color-silver)]/85 max-w-[28ch] md:max-w-none">
+                      <span className="font-tech font-normal text-micro md:text-label uppercase tracking-[0.14em] md:tracking-[0.18em] leading-[1.45] text-[var(--color-silver)]/85 max-w-[28ch] md:max-w-none">
                         {work.category}
                         <span className="mx-1.5 md:mx-2 text-[var(--color-white)]/35">/</span>
                         <span className="text-[var(--color-white)]/65 whitespace-nowrap">{work.country}</span>
@@ -520,7 +520,7 @@ export default function WorksSection() {
                   {/* Right Side: Credits (4) — Clean 2-column stacked label/value */}
                   <div className="col-span-12 md:col-span-4 flex flex-wrap items-start md:justify-end gap-x-8 gap-y-3 pt-4 border-t border-white/10 md:border-t-0 md:pt-0 card-anim-element">
                     <div className="flex flex-col items-start md:items-end gap-0.5">
-                      <span className="font-body text-micro uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
+                      <span className="font-body text-micro md:text-label uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
                         Developed by
                       </span>
                       <span className="font-heading font-medium text-body-main uppercase tracking-tight text-[var(--color-white)] whitespace-nowrap">
@@ -529,7 +529,7 @@ export default function WorksSection() {
                     </div>
                     {work.partners?.[1] && (
                       <div className="flex flex-col items-start md:items-end gap-0.5">
-                        <span className="font-body text-micro uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
+                        <span className="font-body text-micro md:text-label uppercase tracking-[0.14em] text-[var(--color-silver)]/55">
                           Designed by
                         </span>
                         <span className="font-heading font-medium text-body-main uppercase tracking-tight text-[var(--color-white)] whitespace-nowrap">
