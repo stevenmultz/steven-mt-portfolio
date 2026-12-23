@@ -122,6 +122,7 @@ export default function SimpleHeroSection() {
         clearProps: 'opacity',
       });
       setLeadTypingActive(true);
+      window.dispatchEvent(new Event(APP_EVENTS.HERO_REVEAL_READY));
     };
 
     let hasSplitStarted = false;

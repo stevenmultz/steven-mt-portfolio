@@ -84,12 +84,12 @@ export default function Navbar() {
       });
     };
 
-    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runEntrance);
-    const fallbackTimer = setTimeout(runEntrance, 4200);
+    window.addEventListener(APP_EVENTS.HERO_REVEAL_READY, runEntrance);
+    const fallbackTimer = setTimeout(runEntrance, 2600);
 
     return () => {
       clearTimeout(fallbackTimer);
-      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, runEntrance);
+      window.removeEventListener(APP_EVENTS.HERO_REVEAL_READY, runEntrance);
     };
   }, { scope: navRef });
 

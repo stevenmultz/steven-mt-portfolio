@@ -132,15 +132,15 @@ export default function Logo({
       }, 100);
     };
 
-    window.addEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startReveal);
-    const fallbackTimer = setTimeout(startReveal, 4200);
+    window.addEventListener(APP_EVENTS.HERO_REVEAL_READY, startReveal);
+    const fallbackTimer = setTimeout(startReveal, 2600);
 
     return () => {
       clearTimeout(fallbackTimer);
       if (startTimer) clearTimeout(startTimer);
       if (cleanupTimer) clearTimeout(cleanupTimer);
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener(APP_EVENTS.HORSE_SIDEVIEW_READY, startReveal);
+      window.removeEventListener(APP_EVENTS.HERO_REVEAL_READY, startReveal);
     };
   }, [scrambleOnEntrance]);
 

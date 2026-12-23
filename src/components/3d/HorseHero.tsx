@@ -89,17 +89,16 @@ const CAMERA_FRAMES: readonly CameraFrame[] = [
     },
   },
   {
-    // Frame 5 (3.8s): Sweeping orbital hero shot — low right-side to elevated front-3/4 as horse slows to a stop
-    durationSec: 3.8,
-    walkSpeed: 0,
-    orbit: true,
+    // Frame 5 (2.8s): Natural front-right 3/4 wide glide while horse walks steadily
+    durationSec: 2.8,
+    walkSpeed: 0.75,
     desktop: {
-      start: { position: [5.2, 0.2, 2.2], lookAt: [0, 0.5, 0.3], fov: 48, roll: -0.04 },
-      end: { position: [2.2, 1.45, 6.2], lookAt: [0, 0.65, 0.4], fov: 42, roll: 0 },
+      start: { position: [3.6, 0.75, 5.4], lookAt: [0, 0.65, 0.4], fov: 44, roll: 0 },
+      end: { position: [4.2, 1.15, 5.8], lookAt: [0, 0.65, 0.3], fov: 42, roll: 0 },
     },
     mobile: {
-      start: { position: [4.8, 0.6, 2.0], lookAt: [0, 0.85, 0.25], fov: 52, roll: -0.04 },
-      end: { position: [2.0, 1.65, 5.6], lookAt: [0, 0.95, 0.35], fov: 46, roll: 0 },
+      start: { position: [3.3, 1.05, 4.9], lookAt: [0, 0.9, 0.35], fov: 48, roll: 0 },
+      end: { position: [3.8, 1.38, 5.2], lookAt: [0, 0.9, 0.25], fov: 46, roll: 0 },
     },
   },
 ];
