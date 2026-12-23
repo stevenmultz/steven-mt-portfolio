@@ -91,20 +91,6 @@ export default function SimpleHeroSection() {
   const [showTiles, setShowTiles] = useState(true);
   const [leadTypingActive, setLeadTypingActive] = useState(false);
   const [introCount, setIntroCount] = useState(0);
-  const [jakartaTime, setJakartaTime] = useState('');
-
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Jakarta',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-    const updateTime = () => setJakartaTime(formatter.format(new Date()));
-    updateTime();
-    const id = window.setInterval(updateTime, 10000);
-    return () => window.clearInterval(id);
-  }, []);
 
   useGSAP(() => {
     if (!heroRef.current || !bgRef.current) return;
@@ -314,38 +300,13 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Contemporary Experimental Corner Registration Marks ── */}
+      {/* ── Flanking Hero Meta Label (@2026 above Mulaworks on mobile / right on desktop) ── */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[76px] md:top-[92px] bottom-[34%] md:bottom-[27%] z-10 hidden sm:block"
-      >
-        <div className="container relative h-full">
-          <span className="hero-bottom-text absolute top-0 left-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
-            +
-          </span>
-          <span className="hero-bottom-text absolute top-0 right-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
-            +
-          </span>
-          <span className="hero-bottom-text absolute bottom-0 left-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
-            +
-          </span>
-          <span className="hero-bottom-text absolute bottom-0 right-[var(--layout-padding-x)] font-tech text-label text-[var(--color-white)]/55 select-none leading-none">
-            +
-          </span>
-        </div>
-      </div>
-
-      {/* ── Flanking Hero Meta Labels (live time left & @2026 right; above Mulaworks on mobile) ── */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-[calc(37.5%-36px)] md:top-[37.5%] -translate-y-1/2 z-10"
+        className="pointer-events-none absolute inset-x-0 top-[calc(37.5%-36px)] md:top-[calc(37.5%+2px)] -translate-y-1/2 z-10"
         aria-hidden="false"
       >
-        <div className="container flex items-center justify-between">
-          <span className="hero-bottom-text pl-4 sm:pl-8 md:pl-0 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/65 tabular-nums whitespace-nowrap">
-            {jakartaTime || '--:--'} UTC+7
-          </span>
-
-          <span className="hero-bottom-text pr-4 sm:pr-8 md:pr-0 font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
+        <div className="container flex items-center justify-end">
+          <span className="hero-bottom-text pr-4 sm:pr-8 md:pr-0 font-tech font-normal text-micro leading-none uppercase tracking-[0.14em] text-[var(--color-white)]/75 tabular-nums whitespace-nowrap">
             @2026
           </span>
         </div>

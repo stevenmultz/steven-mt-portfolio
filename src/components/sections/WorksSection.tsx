@@ -69,62 +69,13 @@ function LazyVideo({
 
 export default function WorksSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const titleContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredLogo, setHoveredLogo] = useState<{ src: string; size: number } | null>(null);
   const [hasCursorPos, setHasCursorPos] = useState(false);
-  const [collabCount, setCollabCount] = useState(0);
-  const hasPlayedCountRef = useRef(false);
   const cursorQuickTosRef = useRef<{
     xTos: ((v: number) => gsap.core.Tween)[];
     yTos: ((v: number) => gsap.core.Tween)[];
   } | null>(null);
   const isMobile = useIsMobile(BREAKPOINTS.MOBILE_CSS);
-
-  // Independent IntersectionObserver for crisp, clearly visible random-digit -> 5+ entrance
-  useEffect(() => {
-    const el = titleContainerRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let stepTimer: ReturnType<typeof setInterval> | null = null;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || hasPlayedCountRef.current) return;
-        hasPlayedCountRef.current = true;
-        observer.disconnect();
-
-        if (prefersReducedMotion) {
-          setCollabCount(5);
-          return;
-        }
-
-        const sequence = [1, 8, 3, 9, 2, 7, 4, 6, 5];
-        let stepIdx = 0;
-        setCollabCount(sequence[0]);
-
-        stepTimer = setInterval(() => {
-          stepIdx += 1;
-          if (stepIdx >= sequence.length) {
-            if (stepTimer) clearInterval(stepTimer);
-            setCollabCount(5);
-            return;
-          }
-          setCollabCount(sequence[stepIdx]);
-        }, 110);
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (stepTimer) clearInterval(stepTimer);
-    };
-  }, []);
 
   useGSAP(
     () => {
@@ -132,9 +83,6 @@ export default function WorksSection() {
       const mm = gsap.matchMedia();
 
       // 1. Shared Initial States
-      const headerElements = gsap.utils.toArray('.quick-link-anim') as HTMLElement[];
-      gsap.set(headerElements, { opacity: 0, y: 15 });
-
       gsap.set('.contact-flicker', { opacity: 0 });
       ScrollTrigger.batch('.contact-flicker', {
         once: true,
@@ -162,35 +110,9 @@ export default function WorksSection() {
         (context) => {
           const { isDesktop } = context.conditions as { isDesktop: boolean; isMobile: boolean };
 
-          gsap.set(headerElements, { filter: isDesktop ? 'blur(4px)' : 'none' });
           cards.forEach((card: Element) => {
             const textElements = card.querySelectorAll('.card-anim-element') as NodeListOf<HTMLElement>;
             gsap.set(textElements, { filter: isDesktop ? 'blur(6px)' : 'none' });
-          });
-
-          const animateHeadersIn = () => {
-            gsap.to(headerElements, {
-              keyframes: [
-                {
-                  filter: isDesktop ? 'blur(0px)' : 'none',
-                  y: 0,
-                  ease: EASE.OUT,
-                  opacity: FLICKER_KEYFRAMES[0].opacity,
-                  duration: 0.12,
-                },
-                ...FLICKER_KEYFRAMES.slice(1),
-              ],
-              stagger: 0.06,
-              overwrite: 'auto',
-            });
-          };
-
-          // Quick links and Works headers animation (once-only entrance)
-          ScrollTrigger.create({
-            trigger: titleContainerRef.current,
-            start: 'top 80%',
-            once: true,
-            onEnter: animateHeadersIn,
           });
 
           // Custom Cursor tracking (Desktop ONLY) — updates both on mousemove AND automatically on scroll
@@ -409,26 +331,7 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <div ref={titleContainerRef} className="container works-title-container">
-        <div className="flex flex-col items-start md:items-end gap-2 md:text-right">
-          <div className="flex flex-col items-start md:items-end gap-1">
-            <span className="font-heading font-medium text-heading-1 text-[var(--color-white)] leading-none tabular-nums">
-              {collabCount}+
-            </span>
-            <span className="quick-link-anim font-heading font-medium text-heading-3 uppercase tracking-tight text-[var(--color-white)] leading-none">
-              Projects
-            </span>
-          </div>
-          <p className="quick-link-anim font-tech font-normal text-label uppercase tracking-[0.14em] text-[var(--color-white)]/80 m-0">
-            In collaboration with
-            <br />
-            designers and creative studios
-          </p>
-        </div>
-      </div>
-
-      {/* Spacer between section header and sticky cards */}
-      <div className={`${styles['sticky-cards-wrapper']} mt-14 md:mt-20`}>
+      <div className={styles['sticky-cards-wrapper']}>
         {WORKS_DATA.map((work) => (
           <div
             key={work.id}

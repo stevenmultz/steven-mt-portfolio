@@ -166,7 +166,9 @@ export default function ClientsSection() {
               hoveredClient ? 'animate-[hover-flicker_0.35s_ease-in-out_forwards]' : ''
             }`.trim()}
           >
-            Trusted by {hoveredClient ?? 'visionaries'}
+            {hoveredClient
+              ? `Trusted by ${hoveredClient}`
+              : 'Trusted across Indonesia and Malaysia'}
           </span>
         </div>
 
@@ -258,12 +260,7 @@ export default function ClientsSection() {
 
         <div className="flex justify-start md:justify-end mt-4 sm:mt-5 md:mt-0">
           <p className="font-body text-label uppercase tracking-[0.12em] text-[var(--color-silver)] text-left md:text-right leading-relaxed m-0 max-w-none">
-            We&apos;ve built websites for businesses in{' '}
-            <span className="text-[var(--color-white)] font-medium">Indonesia</span> and{' '}
-            <span className="text-[var(--color-white)] font-medium">Malaysia</span>,{' '}
-            <br className="hidden md:block" />
-            and we&apos;re open to clients{' '}
-            <span className="text-[var(--color-white)] font-medium">worldwide</span>.
+            Available <span className="text-[var(--color-white)] font-medium">worldwide</span>
           </p>
         </div>
       </div>

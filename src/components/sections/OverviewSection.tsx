@@ -92,15 +92,10 @@ export default function OverviewSection() {
           +
         </span>
 
-        <p className="font-heading font-normal text-heading-3 uppercase tracking-tight text-[var(--color-silver)]/70 leading-[1.42] text-center m-0 max-w-[58ch]">
+        <p className="font-heading font-normal text-heading-3 uppercase tracking-tight text-[var(--color-silver)]/70 leading-[1.42] text-center text-pretty m-0 max-w-none md:max-w-[68ch]">
           {renderWordSpans('Founded and led by')}{' '}
-          {renderWordSpans('Steven Mulya Tjendratama', 'text-[#FFFFFF] font-medium')}
-          {renderWordSpans(', a full-stack engineer based in Jakarta. We handle')}{' '}
-          {renderWordSpans('design,', 'text-[#FFFFFF] font-medium')}{' '}
-          {renderWordSpans('development,', 'text-[#FFFFFF] font-medium')}{' '}
-          {renderWordSpans('and')}{' '}
-          {renderWordSpans('deployment,', 'text-[#FFFFFF] font-medium')}{' '}
-          {renderWordSpans('bringing together the right designers and developers for each project.')}
+          {renderWordSpans('Steven Mulya Tjendratama,', 'text-[#FFFFFF] font-medium')}{' '}
+          {renderWordSpans('a full-stack engineer based in Jakarta, MULAWORKS takes the form of the horse, which has carried people forward for thousands of years. In that spirit, we are a companion for businesses and individuals stepping into the digital world, from websites to apps.')}
         </p>
       </div>
     </section>

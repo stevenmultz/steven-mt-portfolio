@@ -178,13 +178,13 @@ export default function ServicesSection() {
     >
       <div className="container text-[var(--color-white)]">
         <div className="grid grid-cols-1 md:grid-cols-12 w-full gap-y-12 md:gap-y-10">
-          {/* 1. "HOW CAN WE HELP?" (Mobile: top | Desktop: scrolls down to stop above CTA) */}
+          {/* 1. "WHAT WE BUILD" (Mobile: top | Desktop: scrolls down to stop above CTA) */}
           <div className="md:col-span-5 md:row-start-1 md:self-start">
             <h2
               ref={headingRef}
               className="service-item font-heading font-medium text-heading-2 uppercase tracking-tight text-[var(--color-white)] leading-[1.12] m-0"
             >
-              How Can We Help?
+              What We Build
             </h2>
           </div>
 
@@ -225,7 +225,7 @@ export default function ServicesSection() {
           {/* 3. CTA (Mobile: below service list | Desktop: bottom-left flush with list end) */}
           <div ref={ctaRef} className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-col items-start gap-4">
             <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
-              Or tell us what you have in mind.
+              Have something else in mind?
             </p>
             <a
               ref={talkBtnRef}
