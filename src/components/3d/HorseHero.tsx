@@ -16,11 +16,13 @@ interface ShotPose {
   position: [number, number, number];
   lookAt: [number, number, number];
   fov: number;
+  roll?: number;
 }
 
 interface CameraFrame {
   durationSec: number;
   walkSpeed: number; // 0 = horse stops (sculptural pause), >0 = walking speed
+  orbit?: boolean;   // Smooth polar arc around lookAt instead of straight-line XYZ
   desktop: {
     start: ShotPose;
     end: ShotPose;
@@ -34,68 +36,70 @@ interface CameraFrame {
 // In world space, the horse faces +Z (head/face at +Z, rear/tail at -Z)
 const CAMERA_FRAMES: readonly CameraFrame[] = [
   {
-    // Frame 1 (5s): Horse WALKS — Side profile from far away slowly closing up
-    durationSec: 5.0,
+    // Frame 1 (7.5s): Front close-up of horse face -> smooth spiral zoom-out & orbit to side profile
+    durationSec: 7.5,
     walkSpeed: 0.75,
+    orbit: true,
     desktop: {
-      start: { position: [-6.8, 0.75, 0.6], lookAt: [0, 0.35, 0.2], fov: 46 },
-      end: { position: [-4.5, 0.65, 0.3], lookAt: [0, 0.45, 0.3], fov: 36 },
+      start: { position: [0.15, 1.85, 3.6], lookAt: [0, 1.58, 2.2], fov: 28, roll: 0 },
+      end: { position: [-6.6, 0.85, 0.6], lookAt: [0, 0.45, 0.2], fov: 46, roll: 0 },
     },
     mobile: {
-      start: { position: [-6.5, 1.15, 0.8], lookAt: [0, 0.75, 0.2], fov: 50 },
-      end: { position: [-4.4, 1.0, 0.5], lookAt: [0, 0.85, 0.3], fov: 40 },
+      start: { position: [0.12, 1.92, 3.3], lookAt: [0, 1.65, 1.7], fov: 32, roll: 0 },
+      end: { position: [-6.2, 1.18, 0.5], lookAt: [0, 0.82, 0.15], fov: 50, roll: 0 },
     },
   },
   {
-    // Frame 2 (2s): Horse WALKS — Side detail of horse face/head (+Z) with moving camera
-    durationSec: 2.0,
+    // Frame 2 (2.5s): Body & shoulder detail from right side (+X), pulled back
+    durationSec: 2.5,
     walkSpeed: 0.65,
     desktop: {
-      start: { position: [-1.85, 1.95, 4.4], lookAt: [0, 1.55, 2.35], fov: 32 },
-      end: { position: [-1.25, 1.78, 3.95], lookAt: [0, 1.58, 2.42], fov: 27 },
+      start: { position: [4.8, 0.65, 2.0], lookAt: [0, 0.35, 0.6], fov: 34, roll: -0.04 },
+      end: { position: [5.1, 0.45, -1.0], lookAt: [0, 0.25, -0.3], fov: 35, roll: -0.02 },
     },
     mobile: {
-      start: { position: [-1.75, 2.0, 3.7], lookAt: [0, 1.65, 1.75], fov: 35 },
-      end: { position: [-1.25, 1.88, 3.3], lookAt: [0, 1.68, 1.8], fov: 30 },
+      start: { position: [4.4, 1.0, 1.8], lookAt: [0, 0.72, 0.5], fov: 38, roll: -0.04 },
+      end: { position: [4.7, 0.85, -0.9], lookAt: [0, 0.68, -0.2], fov: 39, roll: -0.02 },
     },
   },
   {
-    // Frame 3 (2s): Horse WALKS — Side detail of body & shoulder with moving camera
-    durationSec: 2.0,
+    // Frame 3 (2.5s): Body & flank from opposite high-diagonal angle (-X), pulled back
+    durationSec: 2.5,
     walkSpeed: 0.65,
     desktop: {
-      start: { position: [3.1, 0.55, 1.8], lookAt: [0, 0.25, 0.8], fov: 34 },
-      end: { position: [3.3, 0.4, -0.6], lookAt: [0, 0.15, -0.3], fov: 32 },
+      start: { position: [-4.8, 1.55, -2.2], lookAt: [0, 0.45, 0.0], fov: 36, roll: 0.04 },
+      end: { position: [-5.1, 1.3, 1.2], lookAt: [0, 0.45, 0.2], fov: 36, roll: 0.01 },
     },
     mobile: {
-      start: { position: [2.9, 0.9, 1.5], lookAt: [0, 0.65, 0.6], fov: 38 },
-      end: { position: [3.1, 0.75, -0.6], lookAt: [0, 0.6, -0.2], fov: 36 },
+      start: { position: [-4.5, 1.7, -2.0], lookAt: [0, 0.8, 0.0], fov: 40, roll: 0.04 },
+      end: { position: [-4.7, 1.45, 1.1], lookAt: [0, 0.8, 0.15], fov: 40, roll: 0.01 },
     },
   },
   {
-    // Frame 4 (2s): Horse WALKS — Full side profile with smooth camera glide
-    durationSec: 2.0,
-    walkSpeed: 0.75,
+    // Frame 4 (2.5s): Horse face / head medium close-up (+Z)
+    durationSec: 2.5,
+    walkSpeed: 0.65,
     desktop: {
-      start: { position: [-5.6, 0.9, 1.2], lookAt: [0, 0.4, 0.3], fov: 42 },
-      end: { position: [-5.2, 0.95, -0.6], lookAt: [0, 0.4, 0.2], fov: 40 },
+      start: { position: [-2.6, 2.05, 5.4], lookAt: [0, 1.5, 2.2], fov: 30, roll: 0.03 },
+      end: { position: [-2.0, 1.85, 5.0], lookAt: [0, 1.55, 2.25], fov: 31, roll: 0.01 },
     },
     mobile: {
-      start: { position: [-5.2, 1.3, 1.0], lookAt: [0, 0.8, 0.2], fov: 46 },
-      end: { position: [-4.8, 1.35, -0.6], lookAt: [0, 0.8, 0.1], fov: 44 },
+      start: { position: [-2.4, 2.1, 4.8], lookAt: [0, 1.62, 1.7], fov: 34, roll: 0.03 },
+      end: { position: [-1.9, 1.92, 4.4], lookAt: [0, 1.65, 1.75], fov: 35, roll: 0.01 },
     },
   },
   {
-    // Frame 5 (2s): Horse WALKS — Front-right 3/4 (+Z) dynamic rising shot
-    durationSec: 2.0,
-    walkSpeed: 0.75,
+    // Frame 5 (3.8s): Sweeping orbital hero shot — low right-side to elevated front-3/4 as horse slows to a stop
+    durationSec: 3.8,
+    walkSpeed: 0,
+    orbit: true,
     desktop: {
-      start: { position: [2.6, 0.15, 4.6], lookAt: [0, 0.75, 1.2], fov: 40 },
-      end: { position: [3.3, 1.15, 4.9], lookAt: [0, 0.65, 1.0], fov: 44 },
+      start: { position: [5.2, 0.2, 2.2], lookAt: [0, 0.5, 0.3], fov: 48, roll: -0.04 },
+      end: { position: [2.2, 1.45, 6.2], lookAt: [0, 0.65, 0.4], fov: 42, roll: 0 },
     },
     mobile: {
-      start: { position: [2.5, 0.6, 4.0], lookAt: [0, 1.05, 0.9], fov: 44 },
-      end: { position: [3.1, 1.4, 4.3], lookAt: [0, 0.95, 0.8], fov: 48 },
+      start: { position: [4.8, 0.6, 2.0], lookAt: [0, 0.85, 0.25], fov: 52, roll: -0.04 },
+      end: { position: [2.0, 1.65, 5.6], lookAt: [0, 0.95, 0.35], fov: 46, roll: 0 },
     },
   },
 ];
@@ -190,8 +194,10 @@ function CameraController({
     }
 
     const rawT = Math.min(elapsedRef.current / currentFrame.durationSec, 1);
-    // Subtle smoothstep-like ease so every dolly/orbit starts and ends gracefully
-    const t = rawT * rawT * (3 - 2 * rawT);
+    // Smooth sine-in-out ease for orbital zoom-out, smoothstep for linear dollies
+    const t = currentFrame.orbit
+      ? 0.5 - 0.5 * Math.cos(Math.PI * rawT)
+      : rawT * rawT * (3 - 2 * rawT);
 
     if (!isMobile) {
       const lerpFactor = Math.min(1, delta * 4.5);
@@ -205,19 +211,47 @@ function CameraController({
     const s = cfg.start;
     const e = cfg.end;
 
-    posVecRef.current.set(
-      s.position[0] + (e.position[0] - s.position[0]) * t + pointerCurrentRef.current.x,
-      s.position[1] + (e.position[1] - s.position[1]) * t + pointerCurrentRef.current.y,
-      s.position[2] + (e.position[2] - s.position[2]) * t
-    );
-    lookVecRef.current.set(
-      s.lookAt[0] + (e.lookAt[0] - s.lookAt[0]) * t,
-      s.lookAt[1] + (e.lookAt[1] - s.lookAt[1]) * t,
-      s.lookAt[2] + (e.lookAt[2] - s.lookAt[2]) * t
-    );
+    const lx = s.lookAt[0] + (e.lookAt[0] - s.lookAt[0]) * t;
+    const ly = s.lookAt[1] + (e.lookAt[1] - s.lookAt[1]) * t;
+    const lz = s.lookAt[2] + (e.lookAt[2] - s.lookAt[2]) * t;
+    lookVecRef.current.set(lx, ly, lz);
+
+    if (currentFrame.orbit) {
+      const sdx = s.position[0] - s.lookAt[0];
+      const sdz = s.position[2] - s.lookAt[2];
+      const edx = e.position[0] - e.lookAt[0];
+      const edz = e.position[2] - e.lookAt[2];
+      const startR = Math.hypot(sdx, sdz);
+      const endR = Math.hypot(edx, edz);
+      const startAngle = Math.atan2(sdx, sdz);
+      const endAngle = Math.atan2(edx, edz);
+      let deltaAngle = endAngle - startAngle;
+      if (deltaAngle > Math.PI) deltaAngle -= Math.PI * 2;
+      if (deltaAngle < -Math.PI) deltaAngle += Math.PI * 2;
+
+      const r = startR + (endR - startR) * t;
+      const angle = startAngle + deltaAngle * t;
+      const py = s.position[1] + (e.position[1] - s.position[1]) * t;
+
+      posVecRef.current.set(
+        lx + Math.sin(angle) * r + pointerCurrentRef.current.x,
+        py + pointerCurrentRef.current.y,
+        lz + Math.cos(angle) * r
+      );
+    } else {
+      posVecRef.current.set(
+        s.position[0] + (e.position[0] - s.position[0]) * t + pointerCurrentRef.current.x,
+        s.position[1] + (e.position[1] - s.position[1]) * t + pointerCurrentRef.current.y,
+        s.position[2] + (e.position[2] - s.position[2]) * t
+      );
+    }
 
     camera.position.copy(posVecRef.current);
     camera.lookAt(lookVecRef.current);
+    const roll = (s.roll ?? 0) + ((e.roll ?? 0) - (s.roll ?? 0)) * t;
+    if (roll !== 0) {
+      camera.rotateZ(roll);
+    }
 
     if (camera instanceof THREE.PerspectiveCamera) {
       const nextFov = s.fov + (e.fov - s.fov) * t;
@@ -243,11 +277,21 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
   const animGroup = useRef<THREE.Group>(null);
   const activeActionRef = useRef<THREE.AnimationAction | null>(null);
   const hoveredRef = useRef(false);
+  const horseModeRef = useRef(0); // 0: white | 1: gold | 2: electric blue | 3: infrared crimson
+  const pulseProgressRef = useRef(0); // 0 = idle, 0..1 = expanding click shockwave
   const targetHitPointRef = useRef(new THREE.Vector3(0, 0.5, 0));
   const noiseUniformsRef = useRef({
     uHover: { value: 0 },
     uTime: { value: 0 },
     uHitPoint: { value: new THREE.Vector3(0, 0.5, 0) },
+    uPulseOrigin: { value: new THREE.Vector3(0, 0.5, 0) },
+    uPulseProgress: { value: 0 },
+    uAuraBase: { value: new THREE.Color(0.68, 0.7, 0.74) },
+    uAuraHot: { value: new THREE.Color(1.0, 1.0, 1.0) },
+    uCursorC1: { value: new THREE.Color(0.16, 0.03, 0.0) },
+    uCursorC2: { value: new THREE.Color(0.72, 0.16, 0.0) },
+    uCursorC3: { value: new THREE.Color(1.0, 0.72, 0.0) },
+    uCursorC4: { value: new THREE.Color(1.0, 0.97, 0.84) },
   });
 
   useEffect(() => {
@@ -275,14 +319,14 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
     };
   }, [actions]);
 
-  // Smoothly transition horse walk speed (walking vs stopped) per camera frame
+  // Smoothly transition horse walk speed (walking vs decelerating to a stop) per camera frame
   useEffect(() => {
     const action = activeActionRef.current;
     if (!action) return;
     const targetSpeed = CAMERA_FRAMES[frameIndex]?.walkSpeed ?? 0.75;
     gsap.to(action, {
       timeScale: targetSpeed,
-      duration: 0.45,
+      duration: targetSpeed === 0 ? 1.4 : 0.55,
       ease: EASE.POWER2_OUT,
       overwrite: 'auto',
     });
@@ -328,23 +372,31 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
     }
 
     const coatMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x0e0e0e),
-      roughness: 0.62,
+      color: new THREE.Color(0x070606),
+      roughness: 0.56,
       metalness: 0.0,
-      sheen: 0.65,
-      sheenRoughness: 0.55,
-      sheenColor: new THREE.Color(0x4a4a4a),
+      sheen: 0.72,
+      sheenRoughness: 0.48,
+      sheenColor: new THREE.Color(0x5a5e66),
       envMapIntensity: 0.45,
       bumpMap: coatTexture,
-      bumpScale: 0.002,
+      bumpScale: 0.0045,
       roughnessMap: coatTexture,
       side: THREE.DoubleSide,
     });
-    coatMaterial.customProgramCacheKey = () => 'horse-hover-dotgrid-v3';
+    coatMaterial.customProgramCacheKey = () => 'horse-aura-modes-v13';
     coatMaterial.onBeforeCompile = (shader) => {
       shader.uniforms.uHover = noiseUniformsRef.current.uHover;
       shader.uniforms.uTime = noiseUniformsRef.current.uTime;
       shader.uniforms.uHitPoint = noiseUniformsRef.current.uHitPoint;
+      shader.uniforms.uPulseOrigin = noiseUniformsRef.current.uPulseOrigin;
+      shader.uniforms.uPulseProgress = noiseUniformsRef.current.uPulseProgress;
+      shader.uniforms.uAuraBase = noiseUniformsRef.current.uAuraBase;
+      shader.uniforms.uAuraHot = noiseUniformsRef.current.uAuraHot;
+      shader.uniforms.uCursorC1 = noiseUniformsRef.current.uCursorC1;
+      shader.uniforms.uCursorC2 = noiseUniformsRef.current.uCursorC2;
+      shader.uniforms.uCursorC3 = noiseUniformsRef.current.uCursorC3;
+      shader.uniforms.uCursorC4 = noiseUniformsRef.current.uCursorC4;
 
       shader.vertexShader = shader.vertexShader
         .replace(
@@ -367,66 +419,105 @@ vHorseWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
 uniform float uHover;
 uniform float uTime;
 uniform vec3 uHitPoint;
+uniform vec3 uPulseOrigin;
+uniform float uPulseProgress;
+uniform vec3 uAuraBase;
+uniform vec3 uAuraHot;
+uniform vec3 uCursorC1;
+uniform vec3 uCursorC2;
+uniform vec3 uCursorC3;
+uniform vec3 uCursorC4;
 varying vec3 vHorseWorldPos;
 varying vec3 vHorseWorldNormal;
 
-float planeDot(vec2 uv, float radius) {
-  vec2 cell = fract(uv) - 0.5;
-  float dist = length(cell);
-  float aa = max(length(fwidth(uv)) * 0.75, 0.025);
-  return 1.0 - smoothstep(radius - aa, radius + aa, dist);
+vec3 richHeatmap(float t, vec3 c1, vec3 c2, vec3 c3, vec3 c4) {
+  vec3 col = mix(c1 * 0.2, c1, smoothstep(0.0, 0.22, t));
+  col = mix(col, c2, smoothstep(0.22, 0.52, t));
+  col = mix(col, c3, smoothstep(0.52, 0.8, t));
+  col = mix(col, c4, smoothstep(0.8, 1.0, t));
+  return col;
 }
 
-float triplanarDotGrid(vec3 worldPos, vec3 worldNormal, float scale, float radius) {
-  vec3 coord = worldPos * scale;
-  vec3 n = abs(normalize(worldNormal));
-  n = pow(n, vec3(4.0));
-  n /= (n.x + n.y + n.z + 0.0001);
-
-  float dotYZ = planeDot(coord.yz, radius);
-  float dotXZ = planeDot(coord.xz, radius);
-  float dotXY = planeDot(coord.xy, radius);
-
-  return clamp(n.x * dotYZ + n.y * dotXZ + n.z * dotXY, 0.0, 1.0);
+float cursorHeatField(vec3 worldPos, vec3 hitPoint, float time) {
+  float dist = distance(worldPos, hitPoint);
+  // Flowing organic heat distortion so the cursor gradient feels alive
+  float swirl =
+    sin(worldPos.y * 9.0 - time * 3.4 + worldPos.x * 5.0) * 0.032 +
+    cos(worldPos.z * 11.0 + time * 2.6) * 0.024;
+  return pow(clamp(1.0 - (dist + swirl) / 0.84, 0.0, 1.0), 1.65);
 }
 
-float horseDetailedDotGrid(vec3 worldPos, vec3 worldNormal) {
-  float primaryDots = triplanarDotGrid(worldPos, worldNormal, 24.0, 0.16);
-  float microDots = triplanarDotGrid(worldPos, worldNormal, 48.0, 0.11);
-  return clamp(primaryDots * 0.95 + microDots * 0.45, 0.0, 1.0);
+float clickShockwave(vec3 worldPos, vec3 origin, float progress, float time) {
+  if (progress <= 0.001 || progress >= 0.999) return 0.0;
+  float easeP = 1.0 - pow(1.0 - progress, 2.1);
+  // Horse spans ~5.5-6.0 world units from rear hoof to muzzle; 6.8 guarantees full-body reach
+  float waveRadius = easeP * 6.8;
+  float dist = distance(worldPos, origin);
+  float organic =
+    sin(worldPos.y * 7.5 - time * 7.0 + worldPos.z * 3.5) * 0.08 +
+    cos(worldPos.x * 9.0 + time * 5.0) * 0.04;
+  float d = dist + organic;
+
+  // Sharp leading shockwave + trailing echo ring + luminous energy wake
+  float ring1 = exp(-pow((d - waveRadius) / 0.28, 2.0));
+  float ring2 = exp(-pow((d - (waveRadius - 0.65)) / 0.36, 2.0)) * 0.55;
+  float trail = smoothstep(waveRadius + 0.12, max(0.0, waveRadius - 1.35), d) * 0.38;
+  float fade = 1.0 - smoothstep(0.76, 1.0, progress);
+  return clamp((ring1 + ring2 + trail) * fade, 0.0, 1.0);
+}
+
+float superSaiyanAura(vec3 worldPos, float fresnel, float time) {
+  // Rising vertical flame-like energy along silhouette
+  float rise1 = sin(worldPos.y * 6.5 - time * 5.2 + worldPos.z * 3.0) * 0.5 + 0.5;
+  float rise2 = sin(worldPos.y * 13.0 - time * 8.4 + worldPos.x * 4.5) * 0.5 + 0.5;
+  float pulse = 0.85 + 0.15 * sin(time * 6.0);
+  float flame = pow(rise1 * 0.65 + rise2 * 0.35, 1.35);
+  return pow(fresnel, 1.25) * (0.45 + 1.05 * flame) * pulse;
 }`
         )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
+vec3 viewDirColor = normalize(cameraPosition - vHorseWorldPos);
+float fresnelColor = pow(1.0 - abs(dot(viewDirColor, normalize(vHorseWorldNormal))), 3.2);
+float auraTint = superSaiyanAura(vHorseWorldPos, fresnelColor, uTime);
+diffuseColor.rgb += uAuraBase * 0.34 * auraTint;
+
+float clickWave = clickShockwave(vHorseWorldPos, uPulseOrigin, uPulseProgress, uTime);
+if (clickWave > 0.001) {
+  vec3 waveCol = mix(uAuraBase, uAuraHot, clickWave);
+  diffuseColor.rgb = mix(diffuseColor.rgb, waveCol, clamp(clickWave * 0.9, 0.0, 0.9));
+}
+
 if (uHover > 0.001) {
-  float dist = distance(vHorseWorldPos, uHitPoint);
-  float grad = pow(clamp(1.0 - dist / 0.56, 0.0, 1.0), 1.65);
+  float grad = cursorHeatField(vHorseWorldPos, uHitPoint, uTime);
   if (grad > 0.001) {
-    float dotMask = horseDetailedDotGrid(vHorseWorldPos, vHorseWorldNormal);
-    vec3 edgeCol = vec3(0.42, 0.43, 0.45);
-    vec3 coreCol = vec3(1.0, 1.0, 0.98);
-    vec3 gradCol = mix(edgeCol, coreCol, grad);
-    float strength = uHover * grad * dotMask;
-    diffuseColor.rgb = mix(diffuseColor.rgb, gradCol, clamp(strength, 0.0, 0.98));
+    vec3 heatCol = richHeatmap(grad, uCursorC1, uCursorC2, uCursorC3, uCursorC4);
+    diffuseColor.rgb = mix(diffuseColor.rgb, heatCol, clamp(uHover * smoothstep(0.0, 0.25, grad) * 0.96, 0.0, 0.96));
   }
 }`
         )
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
-// Subtle Fresnel grazing contour for contemporary sculptural edge on pure black
+// Rising Super Saiyan-style energy aura & rim (cycles White -> Gold -> Blue -> Crimson)
 vec3 viewDirHorse = normalize(cameraPosition - vHorseWorldPos);
-float fresnelRim = pow(1.0 - abs(dot(viewDirHorse, normalize(vHorseWorldNormal))), 3.8);
-totalEmissiveRadiance += vec3(0.22, 0.22, 0.23) * fresnelRim;
+float fresnelRim = pow(1.0 - abs(dot(viewDirHorse, normalize(vHorseWorldNormal))), 3.1);
+float aura = superSaiyanAura(vHorseWorldPos, fresnelRim, uTime);
+vec3 auraCol = mix(uAuraBase, uAuraHot, clamp(aura * 0.85, 0.0, 1.0));
+totalEmissiveRadiance += auraCol * aura * 1.25;
+
+float eClickWave = clickShockwave(vHorseWorldPos, uPulseOrigin, uPulseProgress, uTime);
+if (eClickWave > 0.001) {
+  vec3 eWaveCol = mix(uAuraBase, uAuraHot, pow(eClickWave, 0.75));
+  totalEmissiveRadiance += eWaveCol * eClickWave * 1.65;
+}
 
 if (uHover > 0.001) {
-  float eDist = distance(vHorseWorldPos, uHitPoint);
-  float eGrad = pow(clamp(1.0 - eDist / 0.56, 0.0, 1.0), 1.65);
+  float eGrad = cursorHeatField(vHorseWorldPos, uHitPoint, uTime);
   if (eGrad > 0.001) {
-    float eDot = horseDetailedDotGrid(vHorseWorldPos, vHorseWorldNormal);
-    vec3 eCol = mix(vec3(0.32, 0.33, 0.35), vec3(0.96, 0.96, 0.94), eGrad);
-    totalEmissiveRadiance += eCol * uHover * eGrad * eDot * 1.1;
+    vec3 eHeatCol = richHeatmap(eGrad, uCursorC1, uCursorC2, uCursorC3, uCursorC4);
+    totalEmissiveRadiance += eHeatCol * uHover * pow(eGrad, 1.25) * 1.1;
   }
 }`
         );
@@ -476,6 +567,69 @@ if (uHover > 0.001) {
     const targetHover = hoveredRef.current ? 1 : 0;
     uniforms.uHover.value += (targetHover - uniforms.uHover.value) * Math.min(1, clampedDelta * 8);
     uniforms.uHitPoint.value.lerp(targetHitPointRef.current, Math.min(1, clampedDelta * 12));
+
+    if (pulseProgressRef.current > 0) {
+      pulseProgressRef.current += clampedDelta * 0.9;
+      if (pulseProgressRef.current >= 1) {
+        pulseProgressRef.current = 0;
+      }
+    }
+    uniforms.uPulseProgress.value = pulseProgressRef.current;
+
+    const auraLerp = Math.min(1, clampedDelta * 7);
+    const mode = horseModeRef.current;
+    const baseTargets: [number, number, number][] = [
+      [0.68, 0.7, 0.74],   // 0: White
+      [0.95, 0.58, 0.04],  // 1: Gold
+      [0.0, 0.278, 1.0],   // 2: Electric Blue (#0047FF)
+      [0.95, 0.08, 0.18],  // 3: Infrared Crimson
+    ];
+    const hotTargets: [number, number, number][] = [
+      [1.0, 1.0, 1.0],
+      [1.0, 0.92, 0.55],
+      [0.55, 0.78, 1.0],
+      [1.0, 0.62, 0.68],
+    ];
+    // Rich 4-stop thermal palette for the next color under cursor
+    const cursorStops: [[number, number, number], [number, number, number], [number, number, number], [number, number, number]][] = [
+      // Next = Gold (deep ember -> crimson-amber -> gold -> white-gold)
+      [[0.16, 0.03, 0.0], [0.72, 0.16, 0.0], [1.0, 0.72, 0.0], [1.0, 0.97, 0.84]],
+      // Next = Electric Blue (midnight indigo -> violet-cobalt -> #0047FF -> ice cyan)
+      [[0.02, 0.03, 0.15], [0.16, 0.08, 0.72], [0.0, 0.278, 1.0], [0.84, 0.93, 1.0]],
+      // Next = Infrared Crimson (obsidian wine -> magenta -> infrared red -> peach-white)
+      [[0.12, 0.01, 0.07], [0.61, 0.04, 0.36], [1.0, 0.08, 0.2], [1.0, 0.86, 0.89]],
+      // Next = White (deep charcoal -> cool slate -> silver -> pure white)
+      [[0.04, 0.045, 0.06], [0.23, 0.27, 0.35], [0.72, 0.76, 0.82], [1.0, 1.0, 1.0]],
+    ];
+    const [br, bg, bb] = baseTargets[mode];
+    const [hr, hg, hb] = hotTargets[mode];
+    const [c1, c2, c3, c4] = cursorStops[mode];
+    uniforms.uAuraBase.value.r += (br - uniforms.uAuraBase.value.r) * auraLerp;
+    uniforms.uAuraBase.value.g += (bg - uniforms.uAuraBase.value.g) * auraLerp;
+    uniforms.uAuraBase.value.b += (bb - uniforms.uAuraBase.value.b) * auraLerp;
+    uniforms.uAuraHot.value.r += (hr - uniforms.uAuraHot.value.r) * auraLerp;
+    uniforms.uAuraHot.value.g += (hg - uniforms.uAuraHot.value.g) * auraLerp;
+    uniforms.uAuraHot.value.b += (hb - uniforms.uAuraHot.value.b) * auraLerp;
+    uniforms.uCursorC1.value.setRGB(
+      uniforms.uCursorC1.value.r + (c1[0] - uniforms.uCursorC1.value.r) * auraLerp,
+      uniforms.uCursorC1.value.g + (c1[1] - uniforms.uCursorC1.value.g) * auraLerp,
+      uniforms.uCursorC1.value.b + (c1[2] - uniforms.uCursorC1.value.b) * auraLerp
+    );
+    uniforms.uCursorC2.value.setRGB(
+      uniforms.uCursorC2.value.r + (c2[0] - uniforms.uCursorC2.value.r) * auraLerp,
+      uniforms.uCursorC2.value.g + (c2[1] - uniforms.uCursorC2.value.g) * auraLerp,
+      uniforms.uCursorC2.value.b + (c2[2] - uniforms.uCursorC2.value.b) * auraLerp
+    );
+    uniforms.uCursorC3.value.setRGB(
+      uniforms.uCursorC3.value.r + (c3[0] - uniforms.uCursorC3.value.r) * auraLerp,
+      uniforms.uCursorC3.value.g + (c3[1] - uniforms.uCursorC3.value.g) * auraLerp,
+      uniforms.uCursorC3.value.b + (c3[2] - uniforms.uCursorC3.value.b) * auraLerp
+    );
+    uniforms.uCursorC4.value.setRGB(
+      uniforms.uCursorC4.value.r + (c4[0] - uniforms.uCursorC4.value.r) * auraLerp,
+      uniforms.uCursorC4.value.g + (c4[1] - uniforms.uCursorC4.value.g) * auraLerp,
+      uniforms.uCursorC4.value.b + (c4[2] - uniforms.uCursorC4.value.b) * auraLerp
+    );
   });
 
   useEffect(() => {
@@ -493,6 +647,13 @@ if (uHover > 0.001) {
         position={[0, isMobile ? 0.15 : -0.55, 0]}
         rotation={[0, Math.PI / 2, 0]}
         scale={isMobile ? 2.4 : 3.2}
+        onClick={(e) => {
+          e.stopPropagation();
+          horseModeRef.current = (horseModeRef.current + 1) % 4;
+          targetHitPointRef.current.copy(e.point);
+          noiseUniformsRef.current.uPulseOrigin.value.copy(e.point);
+          pulseProgressRef.current = 0.001;
+        }}
         onPointerOver={(e) => {
           e.stopPropagation();
           hoveredRef.current = true;

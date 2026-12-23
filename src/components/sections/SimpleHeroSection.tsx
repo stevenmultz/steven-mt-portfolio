@@ -16,10 +16,6 @@ const HorseHero = dynamic<{ onFrameChange?: (index: number) => void }>(
   { ssr: false }
 );
 
-const TILE_TICK_MS = 45;
-const TILE_REVEAL_MS = 2200;
-const GRID_ROWS_DESKTOP = 7;
-const GRID_ROWS_MOBILE = 8;
 const HERO_LEAD_TEXT = 'Full-cycle digital studio\nDesign and code';
 const TYPEWRITER_CHAR_MS = 22;
 
@@ -65,30 +61,9 @@ function HeroCtaButton({ className = '' }: { className?: string }) {
   );
 }
 
-type TileState = 'init' | 'border' | 'mid' | 'solid';
-const TILE_CYCLE: readonly Exclude<TileState, 'init' | 'solid'>[] = ['border', 'mid', 'border'];
-
-// Deterministic staggered order per square tile (bottom-center outward + organic pixel scatter)
-function computeTileOffsets(cols: number, rows: number) {
-  const total = cols * rows;
-  return Array.from({ length: total }, (_, i) => {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
-    const rowProgress = rows > 1 ? (rows - 1 - row) / (rows - 1) : 0;
-    const centerDist = cols > 1 ? Math.abs(col - (cols - 1) / 2) / ((cols - 1) / 2) : 0;
-    const jitter = Math.abs(Math.sin(i * 12.9898 + 78.233)) * 0.14;
-    return Math.max(0, Math.min(0.62, rowProgress * 0.34 + centerDist * 0.16 + jitter));
-  });
-}
-
 export default function SimpleHeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [tileGrid, setTileGrid] = useState({ cols: 0, rows: GRID_ROWS_DESKTOP, size: 0 });
-  const [tileStates, setTileStates] = useState<TileState[]>([]);
-  const [barSolid, setBarSolid] = useState(false);
-  const [showTiles, setShowTiles] = useState(true);
   const [leadTypingActive, setLeadTypingActive] = useState(false);
   const [introCount, setIntroCount] = useState(0);
 
@@ -126,8 +101,15 @@ export default function SimpleHeroSection() {
       });
     });
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     gsap.set('.hero-horse-shift', { yPercent: 0 });
     gsap.set('.hero-bottom-text', { opacity: 0 });
+    if (!prefersReducedMotion) {
+      gsap.set('.hero-bottom-bar', { clipPath: 'inset(100% 0% 0% 0%)' });
+    }
 
     let hasSplitStarted = false;
     const runSplitTransition = () => {
@@ -140,6 +122,16 @@ export default function SimpleHeroSection() {
         delay: 0.25,
         ease: EASE.POWER2_IN_OUT,
       });
+
+      if (!prefersReducedMotion) {
+        gsap.to('.hero-bottom-bar', {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.9,
+          delay: 0.15,
+          ease: EASE.POWER2_IN_OUT,
+          clearProps: 'clipPath',
+        });
+      }
     };
 
     let hasTextRun = false;
@@ -211,91 +203,6 @@ export default function SimpleHeroSection() {
   const visibleCount = introCount;
   const showCursor = leadTypingActive && visibleCount > 0 && visibleCount < HERO_LEAD_TEXT.length;
 
-  // Pixel/tile block-by-block entrance for the 25% black bottom bar (matching Logo.tsx)
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let rafId = 0;
-    let startTimer: ReturnType<typeof setTimeout> | null = null;
-    let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
-
-    if (prefersReducedMotion) {
-      rafId = requestAnimationFrame(() => {
-        setBarSolid(true);
-        setShowTiles(false);
-      });
-      return () => cancelAnimationFrame(rafId);
-    }
-
-    let hasStarted = false;
-    const startTiles = () => {
-      if (hasStarted) return;
-      hasStarted = true;
-
-      startTimer = setTimeout(() => {
-        const rect = barRef.current?.getBoundingClientRect();
-        const isMobileBar = (rect?.width ?? window.innerWidth) < BREAKPOINTS.MOBILE_CSS;
-        const rows = isMobileBar ? GRID_ROWS_MOBILE : GRID_ROWS_DESKTOP;
-        const size = rect && rect.height > 0 ? rect.height / rows : 32;
-        const cols = rect && rect.width > 0 ? Math.ceil(rect.width / size) : 36;
-        const total = cols * rows;
-        const offsets = computeTileOffsets(cols, rows);
-        setTileGrid({ cols, rows, size });
-        setTileStates(Array.from({ length: total }, () => 'init'));
-
-        const startTime = performance.now();
-        let lastTick = 0;
-
-        const step = (now: number) => {
-          const elapsed = Math.max(0, now - startTime);
-          const rawProgress = Math.min(elapsed / TILE_REVEAL_MS, 1);
-
-          if (now - lastTick >= TILE_TICK_MS || rawProgress >= 1) {
-            lastTick = now;
-            const qProgress = Math.round(rawProgress * 20) / 20;
-            const tick = Math.floor(elapsed / TILE_TICK_MS);
-
-            const next = offsets.map((offset, idx): TileState => {
-              const localT = (qProgress - offset) / 0.38;
-              if (localT <= 0.02) return 'init';
-              if (localT >= 1 || rawProgress >= 1) return 'solid';
-              const cyclePos = (Math.floor(localT * 4) + tick + idx) % 3;
-              return TILE_CYCLE[cyclePos] === 'mid' ? 'mid' : 'border';
-            });
-
-            setTileStates(next);
-          }
-
-          if (rawProgress < 1) {
-            rafId = requestAnimationFrame(step);
-          } else {
-            // Paint solid background immediately underneath solid tiles, then unmount tiles on next frame
-            setTileStates(Array.from({ length: total }, () => 'solid'));
-            setBarSolid(true);
-            cleanupTimer = setTimeout(() => {
-              setShowTiles(false);
-            }, 80);
-          }
-        };
-
-        rafId = requestAnimationFrame(step);
-      }, 250);
-    };
-
-    window.addEventListener(APP_EVENTS.LANDING_COMPLETE, startTiles);
-    const fallbackTimer = setTimeout(startTiles, 1200);
-
-    return () => {
-      clearTimeout(fallbackTimer);
-      if (startTimer) clearTimeout(startTimer);
-      if (cleanupTimer) clearTimeout(cleanupTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener(APP_EVENTS.LANDING_COMPLETE, startTiles);
-    };
-  }, []);
-
   return (
     <div
       id={SECTION_IDS.HOME}
@@ -321,57 +228,15 @@ export default function SimpleHeroSection() {
         </div>
       </div>
 
-      {/* ── Bottom Black Bar (auto-fit min 32% mobile breathing room, 25% desktop): pixel-by-pixel monochrome block entrance ── */}
+      {/* ── Bottom Black Bar (auto-fit min 32% mobile breathing room, 25% desktop): smooth curtain-up reveal ── */}
       <div
-        ref={barRef}
-        className={`hero-bottom-bar absolute bottom-0 left-0 right-0 min-h-[32%] h-auto md:h-[25%] text-[var(--color-white)] flex items-center z-10 ${
-          barSolid ? 'bg-[var(--color-black)]' : 'bg-transparent'
-        }`}
+        className="hero-bottom-bar absolute bottom-0 left-0 right-0 min-h-[32%] h-auto md:h-[25%] bg-[var(--color-black)] text-[var(--color-white)] flex items-center z-10"
       >
         {/* Top border appears together with hero-bottom-text */}
         <span
           aria-hidden="true"
           className="hero-bottom-text pointer-events-none absolute top-0 left-0 right-0 h-px bg-white/15"
         />
-        {/* Pixel / square grid reveal layer (unmounts after bar settles solid) */}
-        {showTiles && tileGrid.size > 0 && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 grid justify-center overflow-hidden pointer-events-none"
-            style={{
-              gridTemplateColumns: `repeat(${tileGrid.cols}, ${tileGrid.size}px)`,
-              gridTemplateRows: `repeat(${tileGrid.rows}, ${tileGrid.size}px)`,
-            }}
-          >
-            {tileStates.map((state, idx) => {
-              if (state === 'init') {
-                return <div key={idx} className="w-full h-full opacity-0" />;
-              }
-              if (state === 'border') {
-                return (
-                  <div
-                    key={idx}
-                    className="w-full h-full border border-[#FFFFFF]/25 bg-transparent"
-                  />
-                );
-              }
-              if (state === 'mid') {
-                return (
-                  <div
-                    key={idx}
-                    className="w-full h-full bg-[#FFFFFF]/20 border border-[#FFFFFF]/35"
-                  />
-                );
-              }
-              return (
-                <div
-                  key={idx}
-                  className="w-full h-full bg-[var(--color-black)] scale-[1.03]"
-                />
-              );
-            })}
-          </div>
-        )}
 
         {/* Corner + registration marks for bottom bar (fade in with hero-bottom-text) */}
         <div
