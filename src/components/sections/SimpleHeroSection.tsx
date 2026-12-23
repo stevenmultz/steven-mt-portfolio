@@ -374,8 +374,8 @@ export default function SimpleHeroSection() {
         )}
 
         <div className="container relative z-10 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:py-0">
-          <div className="hero-bottom-content grid-12 w-full items-center md:items-stretch gap-x-3 gap-y-4 md:gap-4">
-            <div className="col-span-5 md:col-span-4 flex items-center relative pr-2 md:pr-0">
+          <div className="hero-bottom-content grid-12 w-full items-stretch gap-x-3 gap-y-4 md:gap-4">
+            <div className="col-span-5 md:col-span-4 flex items-center relative pr-3 md:pr-0">
               <h1 className="hero-bottom-text font-heading font-medium text-heading-3 sm:text-heading-2 uppercase tracking-tight text-[var(--color-white)] m-0 leading-[1.12] md:leading-[1.08]">
                 <span className="hero-title-mobile-line-1 inline-block md:contents">
                   <span className="hero-title-word inline-block">Your</span>
@@ -390,7 +390,7 @@ export default function SimpleHeroSection() {
               </h1>
               <span
                 aria-hidden="true"
-                className={`md:hidden pointer-events-none absolute right-0 top-1 bottom-1 w-px transition-colors duration-300 ${
+                className={`md:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-px transition-colors duration-300 ${
                   barSolid ? 'bg-white/20' : 'bg-transparent'
                 }`}
               />
@@ -400,7 +400,7 @@ export default function SimpleHeroSection() {
               <div className="hero-bottom-text w-px h-4/5 bg-white/25" />
             </div>
 
-            <div className="col-span-7 md:col-span-7 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8">
+            <div className="col-span-7 md:col-span-7 pl-1 md:pl-0 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8">
               <div className="flex flex-col justify-center gap-2.5 md:gap-3 min-w-0">
                 <p className="hero-bottom-text font-body font-normal text-body-main uppercase text-[var(--color-white)] leading-[1.4] md:leading-relaxed m-0 max-w-none">
                   <span className="relative inline-block">

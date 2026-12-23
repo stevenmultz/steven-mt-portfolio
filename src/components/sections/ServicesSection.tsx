@@ -61,9 +61,9 @@ export default function ServicesSection() {
           listTl = gsap.timeline({
             scrollTrigger: {
               trigger: containerRef.current,
-              start: 'top 78%',
-              end: 'bottom 45%',
-              scrub: 1.2,
+              start: 'top 65%',
+              end: 'bottom 75%',
+              scrub: true,
               invalidateOnRefresh: true,
             },
           });
@@ -73,75 +73,73 @@ export default function ServicesSection() {
             const titleEl = item.querySelector('.service-list-title');
             const arrow = item.querySelector('.service-list-arrow');
             const numberEl = item.querySelector('.service-list-number');
-            const stepStart = idx * 1.4;
-            const stepOut = stepStart + 0.85;
 
             listTl!.to(
               item,
-              { opacity: 1, backgroundColor: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
-              stepStart
+              { opacity: 1, backgroundColor: '#FFFFFF', duration: 0.45, ease: EASE.NONE },
+              idx
             );
             if (content) {
               listTl!.to(
                 content,
-                { scale: 1.06, duration: 0.6, ease: EASE.NONE },
-                stepStart
+                { scale: 1.06, duration: 0.45, ease: EASE.NONE },
+                idx
               );
             }
             if (titleEl) {
               listTl!.to(
                 titleEl,
-                { color: '#000000', duration: 0.6, ease: EASE.NONE },
-                stepStart
+                { color: '#000000', duration: 0.45, ease: EASE.NONE },
+                idx
               );
             }
             if (arrow) {
               listTl!.to(
                 arrow,
-                { scale: 1.2, color: '#000000', duration: 0.6, ease: EASE.NONE },
-                stepStart
+                { scale: 1.2, color: '#000000', duration: 0.45, ease: EASE.NONE },
+                idx
               );
             }
             if (numberEl) {
               listTl!.to(
                 numberEl,
-                { scale: 1.2, color: '#000000', duration: 0.6, ease: EASE.NONE },
-                stepStart
+                { scale: 1.2, color: '#000000', duration: 0.45, ease: EASE.NONE },
+                idx
               );
             }
 
             if (idx < listItems.length - 1) {
               listTl!.to(
                 item,
-                { opacity: 0.25, backgroundColor: 'rgba(255, 255, 255, 0)', duration: 0.6, ease: EASE.NONE },
-                stepOut
+                { opacity: 0.25, backgroundColor: 'rgba(255, 255, 255, 0)', duration: 0.45, ease: EASE.NONE },
+                idx + 0.55
               );
               if (content) {
                 listTl!.to(
                   content,
-                  { scale: 1, duration: 0.6, ease: EASE.NONE },
-                  stepOut
+                  { scale: 1, duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
                 );
               }
               if (titleEl) {
                 listTl!.to(
                   titleEl,
-                  { color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
-                  stepOut
+                  { color: '#FFFFFF', duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
                 );
               }
               if (arrow) {
                 listTl!.to(
                   arrow,
-                  { scale: 1, color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
-                  stepOut
+                  { scale: 1, color: '#FFFFFF', duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
                 );
               }
               if (numberEl) {
                 listTl!.to(
                   numberEl,
-                  { scale: 1, color: '#FFFFFF', duration: 0.6, ease: EASE.NONE },
-                  stepOut
+                  { scale: 1, color: '#FFFFFF', duration: 0.45, ease: EASE.NONE },
+                  idx + 0.55
                 );
               }
             }
@@ -240,9 +238,11 @@ export default function ServicesSection() {
           </div>
 
           {/* 3. CTA (Mobile: below service list | Desktop: bottom-left flush with list end) */}
-          <div ref={ctaRef} className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-col items-start gap-4">
+          <div ref={ctaRef} className="service-item md:col-span-5 md:row-start-2 md:self-end flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-4">
             <p className="font-body font-normal text-label uppercase tracking-[0.12em] text-[var(--color-white)]/90 leading-relaxed m-0 max-w-none">
-              Have something else in mind?
+              Have something else
+              <br className="md:hidden" />{' '}
+              in mind?
             </p>
             <a
               ref={talkBtnRef}
