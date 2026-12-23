@@ -34,9 +34,9 @@ interface CameraFrame {
 // In world space, the horse faces +Z (head/face at +Z, rear/tail at -Z)
 const CAMERA_FRAMES: readonly CameraFrame[] = [
   {
-    // Frame 1 (5s): Horse STOPS — Side profile from far away slowly closing up
+    // Frame 1 (5s): Horse WALKS — Side profile from far away slowly closing up
     durationSec: 5.0,
-    walkSpeed: 0,
+    walkSpeed: 0.75,
     desktop: {
       start: { position: [-6.8, 0.75, 0.6], lookAt: [0, 0.35, 0.2], fov: 46 },
       end: { position: [-4.5, 0.65, 0.3], lookAt: [0, 0.45, 0.3], fov: 36 },
@@ -47,9 +47,9 @@ const CAMERA_FRAMES: readonly CameraFrame[] = [
     },
   },
   {
-    // Frame 2 (2s): Horse STOPS — Side detail of horse face/head (+Z) with moving camera
+    // Frame 2 (2s): Horse WALKS — Side detail of horse face/head (+Z) with moving camera
     durationSec: 2.0,
-    walkSpeed: 0,
+    walkSpeed: 0.65,
     desktop: {
       start: { position: [-1.85, 1.95, 4.4], lookAt: [0, 1.55, 2.35], fov: 32 },
       end: { position: [-1.25, 1.78, 3.95], lookAt: [0, 1.58, 2.42], fov: 27 },

@@ -189,7 +189,7 @@ export default function ServicesSection() {
     <section
       ref={containerRef}
       id={SECTION_IDS.SERVICES}
-      className="pb-[var(--section-spacing-y)] pt-0 overflow-x-hidden bg-transparent w-full relative z-20 flex flex-col justify-center"
+      className="pb-[var(--section-spacing-y)] pt-0 overflow-x-clip bg-transparent w-full relative z-20 flex flex-col justify-center"
     >
       <div className="container text-[var(--color-white)]">
         <div className="grid grid-cols-1 md:grid-cols-12 w-full gap-y-12 md:gap-y-10">
@@ -204,7 +204,31 @@ export default function ServicesSection() {
           </div>
 
           {/* 2. Service List (Mobile: middle | Desktop: right spanning 2 rows) */}
-          <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:row-span-2">
+          <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:row-span-2 relative">
+            <span
+              aria-hidden="true"
+              className="service-item pointer-events-none absolute -top-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="service-item pointer-events-none absolute -top-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="service-item pointer-events-none absolute -bottom-2.5 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="service-item pointer-events-none absolute -bottom-2.5 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none z-10"
+            >
+              +
+            </span>
             <ul className="flex flex-col list-none p-0 m-0 md:border-t md:border-white/15">
               {SERVICES_AUDIENCES.map((item, idx) => (
                 <li

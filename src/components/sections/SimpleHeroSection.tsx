@@ -373,6 +373,27 @@ export default function SimpleHeroSection() {
           </div>
         )}
 
+        {/* Corner + registration marks for bottom bar (fade in with hero-bottom-text) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-3 bottom-3 z-10"
+        >
+          <div className="container relative h-full">
+            <span className="hero-bottom-text absolute top-0 left-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/55 select-none">
+              +
+            </span>
+            <span className="hero-bottom-text absolute top-0 right-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/55 select-none">
+              +
+            </span>
+            <span className="hero-bottom-text absolute bottom-0 left-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/55 select-none">
+              +
+            </span>
+            <span className="hero-bottom-text absolute bottom-0 right-[var(--layout-padding-x)] font-tech text-label leading-none text-[var(--color-white)]/55 select-none">
+              +
+            </span>
+          </div>
+        </div>
+
         <div className="container relative z-10 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:py-0">
           <div className="hero-bottom-content grid-12 w-full items-stretch gap-x-3 gap-y-4 md:gap-4">
             <div className="col-span-5 md:col-span-4 flex items-center relative pr-3 md:pr-0">
@@ -402,7 +423,7 @@ export default function SimpleHeroSection() {
 
             <div className="col-span-7 md:col-span-7 pl-1 md:pl-0 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8">
               <div className="flex flex-col justify-center gap-2.5 md:gap-3 min-w-0">
-                <p className="hero-bottom-text font-body font-normal text-body-main uppercase text-[var(--color-white)] leading-[1.4] md:leading-relaxed m-0 max-w-none">
+                <p className="hero-bottom-text font-body font-normal text-[clamp(10px,3vw,14px)] md:text-body-main uppercase text-[var(--color-white)] leading-[1.4] md:leading-relaxed m-0 max-w-none">
                   <span className="relative inline-block">
                     <span className="sr-only">{HERO_LEAD_TEXT}</span>
                     <span aria-hidden="true" className="invisible select-none pointer-events-none whitespace-pre-line">
