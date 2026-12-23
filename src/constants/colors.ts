@@ -1,10 +1,10 @@
 export const HEX = {
-  WHITE: 0xEAEAE6,
-  BLACK: 0x111111,
-  CHARCOAL: 0x222222,
-  PEARL_EYE: 0xECECE8,
+  WHITE: 0xFFFFFF,
+  BLACK: 0x000000,
+  CHARCOAL: 0x1A1A1A,
+  PEARL_EYE: 0xFFFFFF,
   BLUE: 0x0047FF,
-  SILVER: 0xA8ACB8,
+  SILVER: 0xA3A3A3,
 } as const;
 
 /**
@@ -13,7 +13,7 @@ export const HEX = {
  * Single source of truth — update here to change all logo tints at once.
  */
 export const FILTER_IVORY =
-  'brightness(0) invert(96%) sepia(4%) saturate(400%) hue-rotate(350deg)';
+  'brightness(0) invert(100%)';
 
 /**
  * Cursor ghost filter variants — used by WorksSection floating logo cursor.

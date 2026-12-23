@@ -306,12 +306,12 @@ function HorseModel({ isMobile, frameIndex }: HorseModelProps) {
     }
 
     const coatMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x100f0f),
+      color: new THREE.Color(0x0e0e0e),
       roughness: 0.62,
       metalness: 0.0,
       sheen: 0.65,
       sheenRoughness: 0.55,
-      sheenColor: new THREE.Color(0x5c554e),
+      sheenColor: new THREE.Color(0x4a4a4a),
       envMapIntensity: 0.45,
       bumpMap: coatTexture,
       bumpScale: 0.002,
@@ -519,10 +519,10 @@ function IntroMist() {
       size / 2,
       size * 0.5
     );
-    grad.addColorStop(0, 'rgba(17, 17, 17, 0.78)');
-    grad.addColorStop(0.3, 'rgba(17, 17, 17, 0.5)');
-    grad.addColorStop(0.65, 'rgba(17, 17, 17, 0.16)');
-    grad.addColorStop(1, 'rgba(17, 17, 17, 0)');
+    grad.addColorStop(0, 'rgba(0, 0, 0, 0.82)');
+    grad.addColorStop(0.3, 'rgba(0, 0, 0, 0.52)');
+    grad.addColorStop(0.65, 'rgba(0, 0, 0, 0.16)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -622,7 +622,7 @@ function StudioEnvironment() {
     pmrem.compileEquirectangularShader();
 
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x070709);
+    envScene.background = new THREE.Color(0x040404);
 
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
@@ -711,7 +711,7 @@ function SceneContent({ isMobile, frameIndex }: { isMobile: boolean; frameIndex:
         receiveShadow
       >
         <planeGeometry args={[24, 24]} />
-        <shadowMaterial transparent opacity={0.55} color="#030304" />
+        <shadowMaterial transparent opacity={0.55} color="#000000" />
       </mesh>
     </group>
   );
@@ -752,7 +752,7 @@ export default function HorseHero() {
           toneMappingExposure: 0.98,
         }}
         onCreated={({ scene }) => {
-          scene.fog = new THREE.Fog(0x111111, 3.5, 13.5);
+          scene.fog = new THREE.Fog(0x000000, 3.5, 13.5);
         }}
       >
         <CameraController isMobile={isMobile} onFrameChange={setFrameIndex} />

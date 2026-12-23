@@ -322,7 +322,7 @@ export default function SimpleHeroSection() {
                 return (
                   <div
                     key={idx}
-                    className={`w-full h-full border border-[#EAEAE6]/25 bg-transparent flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#EAEAE6]/65 select-none ${responsiveClass}`}
+                    className={`w-full h-full border border-[#FFFFFF]/25 bg-transparent flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#FFFFFF]/65 select-none ${responsiveClass}`}
                   >
                     {glyph}
                   </div>
@@ -332,7 +332,7 @@ export default function SimpleHeroSection() {
                 return (
                   <div
                     key={idx}
-                    className={`w-full h-full bg-[#EAEAE6]/20 border border-[#EAEAE6]/35 flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#FFFFFF]/90 select-none ${responsiveClass}`}
+                    className={`w-full h-full bg-[#FFFFFF]/20 border border-[#FFFFFF]/35 flex items-center justify-center font-tech text-[10px] md:text-[11px] leading-none text-[#FFFFFF]/90 select-none ${responsiveClass}`}
                   >
                     {glyph}
                   </div>
