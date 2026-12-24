@@ -423,10 +423,6 @@
   will-change: transform;
 }
 
-.clients-marquee-viewport:hover .clients-marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .clients-marquee-track {
     animation: none;

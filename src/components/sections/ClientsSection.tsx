@@ -231,6 +231,7 @@ export default function ClientsSection() {
             </span>
             <div
               className="clients-marquee-viewport relative w-full overflow-hidden"
+              onMouseLeave={() => setHoveredClient(null)}
               style={{
                 maskImage:
                   'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
@@ -238,7 +239,11 @@ export default function ClientsSection() {
                   'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
               }}
             >
-              <div ref={trackRef} className="clients-marquee-track flex w-max">
+              <div
+                ref={trackRef}
+                className="clients-marquee-track flex w-max"
+                style={{ animationPlayState: hoveredClient ? 'paused' : 'running' }}
+              >
                 {[0, 1].map((trackIdx) => (
                   <div
                     key={trackIdx}
