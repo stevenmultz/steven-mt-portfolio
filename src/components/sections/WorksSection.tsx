@@ -394,7 +394,31 @@ export default function WorksSection() {
             {/* Content inside the card */}
             <div className={styles['sticky-card-content-wrapper']}>
               <div className={`${styles['sticky-card-content']} container flex flex-col justify-center`}>
-                <div className="grid-12 items-center max-w-[1500px] mx-auto w-full gap-y-6 md:gap-y-0">
+                <div className="grid-12 relative items-center max-w-[1500px] mx-auto w-full py-6 md:py-8 gap-y-6 md:gap-y-0">
+                  <span
+                    aria-hidden="true"
+                    className="card-anim-element pointer-events-none absolute top-0 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none"
+                  >
+                    +
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="card-anim-element pointer-events-none absolute top-0 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none"
+                  >
+                    +
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="card-anim-element pointer-events-none absolute bottom-0 left-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none"
+                  >
+                    +
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="card-anim-element pointer-events-none absolute bottom-0 right-0 font-tech text-label leading-none text-[var(--color-white)]/55 select-none"
+                  >
+                    +
+                  </span>
                   {/* Blank (1) */}
                   <div className="hidden md:block md:col-span-1" />
 
