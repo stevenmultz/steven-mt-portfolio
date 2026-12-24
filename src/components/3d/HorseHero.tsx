@@ -36,68 +36,68 @@ interface CameraFrame {
 // In world space, the horse faces +Z (head/face at +Z, rear/tail at -Z)
 const CAMERA_FRAMES: readonly CameraFrame[] = [
   {
-    // Frame 1 (6.0s): Wide Side Profile (Establishing Shot) -> slow push-in
-    durationSec: 6.0,
+    // Frame 1 (2.4s): Wide Centered Silhouette — subtle slow push-in
+    durationSec: 2.4,
     walkSpeed: 0.75,
     desktop: {
-      start: { position: [-7.4, 0.85, 0.8], lookAt: [0, 0.45, 0.25], fov: 46, roll: 0 },
-      end: { position: [-5.4, 0.78, 0.3], lookAt: [0, 0.5, 0.3], fov: 40, roll: 0 },
+      start: { position: [-7.0, 0.85, 0.6], lookAt: [0, 0.45, 0.2], fov: 44, roll: 0 },
+      end: { position: [-6.1, 0.82, 0.3], lookAt: [0, 0.48, 0.25], fov: 41, roll: 0 },
     },
     mobile: {
-      start: { position: [-7.0, 1.2, 0.9], lookAt: [0, 0.82, 0.2], fov: 50, roll: 0 },
-      end: { position: [-5.1, 1.12, 0.4], lookAt: [0, 0.85, 0.25], fov: 44, roll: 0 },
+      start: { position: [-6.8, 1.18, 0.7], lookAt: [0, 0.82, 0.2], fov: 48, roll: 0 },
+      end: { position: [-6.0, 1.14, 0.4], lookAt: [0, 0.84, 0.25], fov: 45, roll: 0 },
     },
   },
   {
-    // Frame 2 (2.8s): Anatomy / Shoulder & Muscle Macro (lateral tracking glide)
-    durationSec: 2.8,
+    // Frame 2 (1.5s): Tilted Diagonal Macro — shoulder, chest & mane slice
+    durationSec: 1.5,
     walkSpeed: 0.7,
     desktop: {
-      start: { position: [4.5, 0.65, 1.9], lookAt: [0, 0.35, 0.65], fov: 32, roll: -0.03 },
-      end: { position: [4.8, 0.48, -0.85], lookAt: [0, 0.28, -0.25], fov: 33, roll: -0.01 },
+      start: { position: [3.6, 0.85, 2.0], lookAt: [0, 0.72, 1.05], fov: 25, roll: -0.18 },
+      end: { position: [3.85, 0.72, 1.1], lookAt: [0, 0.65, 0.65], fov: 27, roll: -0.14 },
     },
     mobile: {
-      start: { position: [4.2, 1.0, 1.7], lookAt: [0, 0.72, 0.55], fov: 36, roll: -0.03 },
-      end: { position: [4.45, 0.85, -0.75], lookAt: [0, 0.68, -0.2], fov: 37, roll: -0.01 },
+      start: { position: [3.4, 1.15, 1.85], lookAt: [0, 1.0, 0.85], fov: 29, roll: -0.16 },
+      end: { position: [3.65, 1.02, 1.0], lookAt: [0, 0.94, 0.55], fov: 31, roll: -0.12 },
     },
   },
   {
-    // Frame 3 (2.6s): Ground-Level Stride / Hooves (momentum tracking shot)
-    durationSec: 2.6,
+    // Frame 3 (1.8s): Abstract Off-Center Negative Space — horse pushed right/lower, black void on left
+    durationSec: 1.8,
     walkSpeed: 0.75,
     desktop: {
-      start: { position: [-3.4, -0.26, 1.65], lookAt: [0, -0.22, 0.35], fov: 30, roll: -0.02 },
-      end: { position: [-3.7, -0.22, -0.85], lookAt: [0, -0.22, -0.15], fov: 29, roll: 0.01 },
+      start: { position: [-4.6, 1.35, -1.9], lookAt: [0, 0.85, -1.3], fov: 34, roll: 0 },
+      end: { position: [-5.1, 1.2, -1.1], lookAt: [0, 0.75, -0.8], fov: 32, roll: 0 },
     },
     mobile: {
-      start: { position: [-3.1, 0.22, 1.45], lookAt: [0, 0.26, 0.3], fov: 34, roll: -0.02 },
-      end: { position: [-3.35, 0.26, -0.75], lookAt: [0, 0.26, -0.15], fov: 33, roll: 0.01 },
+      start: { position: [-4.3, 1.55, -1.7], lookAt: [0, 1.1, -1.0], fov: 38, roll: 0 },
+      end: { position: [-4.7, 1.4, -0.9], lookAt: [0, 1.0, -0.6], fov: 36, roll: 0 },
     },
   },
   {
-    // Frame 4 (2.8s): Telephoto Head / Eye Close-Up (character drift)
-    durationSec: 2.8,
+    // Frame 4 (1.6s): Tilted 3/4 Depth Stride — dynamic 3D volume & walking legs
+    durationSec: 1.6,
+    walkSpeed: 0.8,
+    desktop: {
+      start: { position: [3.4, 0.35, 4.9], lookAt: [0, 0.6, 0.4], fov: 40, roll: 0.12 },
+      end: { position: [3.85, 0.65, 5.2], lookAt: [0, 0.58, 0.3], fov: 38, roll: 0.08 },
+    },
+    mobile: {
+      start: { position: [3.1, 0.68, 4.5], lookAt: [0, 0.88, 0.35], fov: 44, roll: 0.1 },
+      end: { position: [3.5, 0.92, 4.8], lookAt: [0, 0.86, 0.25], fov: 42, roll: 0.06 },
+    },
+  },
+  {
+    // Frame 5 (2.0s): Off-Center Head & Neck Frame — head positioned off-center framing wordmark
+    durationSec: 2.0,
     walkSpeed: 0.65,
     desktop: {
-      start: { position: [-2.45, 2.02, 5.2], lookAt: [0, 1.54, 2.25], fov: 28, roll: 0.02 },
-      end: { position: [-1.85, 1.84, 4.75], lookAt: [0, 1.58, 2.3], fov: 26, roll: 0 },
+      start: { position: [-2.4, 1.98, 4.9], lookAt: [0, 1.48, 1.45], fov: 28, roll: -0.04 },
+      end: { position: [-2.0, 1.85, 4.5], lookAt: [0, 1.52, 1.55], fov: 26, roll: 0 },
     },
     mobile: {
-      start: { position: [-2.25, 2.08, 4.6], lookAt: [0, 1.64, 1.72], fov: 32, roll: 0.02 },
-      end: { position: [-1.75, 1.92, 4.2], lookAt: [0, 1.66, 1.78], fov: 30, roll: 0 },
-    },
-  },
-  {
-    // Frame 5 (3.4s): Low-Angle Heroic 3/4 (rising hero dolly while horse walks)
-    durationSec: 3.4,
-    walkSpeed: 0.75,
-    desktop: {
-      start: { position: [3.4, 0.2, 5.3], lookAt: [0, 0.72, 0.5], fov: 46, roll: 0 },
-      end: { position: [4.1, 0.9, 5.9], lookAt: [0, 0.62, 0.3], fov: 42, roll: 0 },
-    },
-    mobile: {
-      start: { position: [3.1, 0.55, 4.8], lookAt: [0, 0.95, 0.4], fov: 50, roll: 0 },
-      end: { position: [3.7, 1.15, 5.3], lookAt: [0, 0.88, 0.25], fov: 46, roll: 0 },
+      start: { position: [-2.2, 2.05, 4.3], lookAt: [0, 1.58, 1.2], fov: 32, roll: -0.04 },
+      end: { position: [-1.85, 1.92, 3.95], lookAt: [0, 1.6, 1.3], fov: 30, roll: 0 },
     },
   },
 ];
@@ -135,6 +135,9 @@ function CameraController({
     (pose: ShotPose) => {
       camera.position.set(pose.position[0], pose.position[1], pose.position[2]);
       camera.lookAt(pose.lookAt[0], pose.lookAt[1], pose.lookAt[2]);
+      if (pose.roll) {
+        camera.rotateZ(pose.roll);
+      }
       if (camera instanceof THREE.PerspectiveCamera && camera.fov !== pose.fov) {
         camera.fov = pose.fov;
         camera.updateProjectionMatrix();
